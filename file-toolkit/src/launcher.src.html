@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Launcher v__VER__</title><style>/*CSS*/</style></head><body>
+<header><h1>Launcher <span class="ver">v__VER__</span></h1></header>
+<div id="wrap"><main>
+<div class="card"><b>Your program folder</b><p class="mut small" style="margin:6px 0 0">Pick the folder on your thumb drive that holds this Launcher (for example E:\FileToolkit). Chrome asks you to pick it each time you open the Launcher.</p><div class="row"><button id="conn" class="pri">Connect to my FileToolkit folder…</button><span id="cn" class="mut">Not connected</span></div><p id="warn" class="small" style="color:var(--bad)" hidden></p></div>
+<div id="app" hidden>
+<div class="card"><b>Add programs and groups</b><div class="row"><label class="ck">Put new programs in <select id="ag" style="width:auto"></select></label><button id="add" class="pri">Add programs…</button></div><div class="row"><input id="ng" placeholder="New group name, for example Folder tools" style="max-width:300px"><button id="mkg">Create group</button></div></div>
+<div id="list"></div></div>
+<div class="card"><b>Messages</b><div class="log" id="log"></div></div>
+</main><aside><h3>How to use the Launcher</h3>
+<p><b>What it is:</b> a menu for the programs on your thumb drive. You can add programs, remove them and sort them into your own groups. Each program opens in its own browser tab and works exactly as it does on its own.</p>
+<p><b>Set it up once</b></p><ol><li>On the thumb drive, make a folder called FileToolkit. Any name works.</li><li>Put Launcher.html inside that folder and open it in Chrome or Edge.</li><li>Click <b>Connect to my FileToolkit folder…</b>, pick that folder and allow the permission. The Launcher creates a <b>Programs</b> folder and a <b>Data</b> folder inside it.</li></ol>
+<p><b>Every time you plug the drive in</b></p><ol><li>Open Launcher.html and click Connect again. Chrome forgets folders between visits, so you pick it once per visit.</li><li>Click <b>Open</b> next to the program you want.</li></ol>
+<p><b>Add programs</b></p><ol><li>Choose the group they should go in, or leave it on Ungrouped.</li><li>Click <b>Add programs…</b> and choose one or more .html files. They are copied into the Programs folder. Your originals are not touched. A program with the same file name gets (2) added instead of replacing the old one.</li></ol>
+<p><b>Groups:</b> type a name and click <b>Create group</b>. Use the menu on each program to move it to another group. ▲ ▼ change the order inside a group. <b>Rename</b> changes only the name shown here. <b>Delete group</b> sends its programs back to Ungrouped.</p>
+<p><b>Remove:</b> the file is moved into Programs\_removed, not deleted. To restore it, add it again from that folder.</p>
+<p><b>Good to know:</b> programs you copy into the Programs folder yourself, using Explorer, show up automatically under Ungrouped. The Open links only work while Launcher.html sits in the same folder as Programs. Chrome won’t let a page use the top of a drive, which is why you use a folder. The name shown for each program comes from its page title, which includes its version number. Every change is written to Data\launcher-log.txt, so there is a record of what was added or removed.</p>
+<p><b>If something goes wrong:</b> “Open” does nothing or says the file can’t be found: move Launcher.html into the folder you connected. A program doesn’t show up: click Connect again to rescan.</p></aside></div>
+<script>
+const VER='__VER__';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),UN='Ungrouped';
+let root,P,D,cfg={groups:[],items:[]};
+const log=(m,c='')=>{const d=document.createElement('div');d.className=c;d.textContent=m;$('#log').append(d);$('#log').scrollTop=1e9};
+const jw=async(d,n,t)=>{const w=await(await d.getFileHandle(n,{create:true})).createWritable();await w.write(t);await w.close()};
+const jr=async(d,n)=>{try{return await(await(await d.getFileHandle(n)).getFile()).text()}catch{return null}};
+const audit=async t=>{log(t,'ok');await jw(D,'launcher-log.txt',(await jr(D,'launcher-log.txt')||'')+`[${new Date().toLocaleString()}] ${t}\r\n`)};
+const save=()=>jw(D,'launcher.json',JSON.stringify(cfg,null,1));
+const has=async(d,n)=>{for(const f of['getFileHandle','getDirectoryHandle'])try{await d[f](n);return 1}catch{}return 0};
+const uniq=async(d,n)=>{if(!await has(d,n))return n;const i=n.lastIndexOf('.'),b=i>0?n.slice(0,i):n,x=i>0?n.slice(i):'';for(let k=2;;k++){const m=`${b} (${k})${x}`;if(!await has(d,m))return m}};
+const copy=async(fh,d,n)=>{const f=await fh.getFile(),w=await(await d.getFileHandle(n,{create:true})).createWritable();await f.stream().pipeTo(w)};
+const title=async fh=>{const t=(await(await fh.getFile()).slice(0,8192).text()).match(/<title>([^<]*)<\/title>/i);let n=t&&t[1].trim();if(!n||(n=='File Toolkit'&&!/^filetoolkit/i.test(fh.name)))n=fh.name.replace(/\.html?$/i,'');return n};
+const groups=()=>[...cfg.groups.filter(g=>g!=UN),UN];
+async function sync(){const have=new Map();for await(const[n,h]of P.entries())if(h.kind=='file'&&/\.html?$/i.test(n))have.set(n,h);cfg.items=cfg.items.filter(i=>have.has(i.file));const k=new Set(cfg.items.map(i=>i.file));for(const[n,h]of have)if(!k.has(n))cfg.items.push({file:n,name:await title(h),group:UN});cfg.items.forEach(i=>{if(!groups().includes(i.group))i.group=UN})}
+function render(){const gs=groups();$('#ag').innerHTML=gs.map(g=>`<option>${esc(g)}</option>`).join('');
+$('#list').innerHTML=gs.map(g=>{const it=cfg.items.map((x,i)=>({x,i})).filter(o=>o.x.group==g);if(g==UN&&!it.length)return'';return`<div class="card"><div class="row" style="justify-content:space-between;margin:0"><b>${esc(g)}</b>${g!=UN?`<button data-a="delg" data-g="${esc(g)}">Delete group</button>`:''}</div>`+(it.length?it.map(({x,i})=>`<div class="prog"><div><b>${esc(x.name)}</b><div class="mut small">${esc(x.file)}</div></div><div class="row" style="margin:0"><a class="btn pri" href="Programs/${encodeURIComponent(x.file)}" target="_blank" rel="noopener">Open</a><select data-a="grp" data-i="${i}">${gs.map(h=>`<option ${h==x.group?'selected':''}>${esc(h)}</option>`).join('')}</select><button data-a="up" data-i="${i}" aria-label="Move up">▲</button><button data-a="dn" data-i="${i}" aria-label="Move down">▼</button><button data-a="ren" data-i="${i}">Rename</button><button data-a="rm" data-i="${i}">Remove</button></div></div>`).join(''):'<p class="mut small" style="margin:8px 0 0">No programs in this group yet.</p>')+'</div>'}).join('')}
+async function commit(msg){await save();render();if(msg)await audit(msg)}
+$('#conn').onclick=async()=>{try{root=await showDirectoryPicker({mode:'readwrite'});P=await root.getDirectoryHandle('Programs',{create:true});D=await root.getDirectoryHandle('Data',{create:true})}catch(e){if(e.name!='AbortError')log(e.message,'bad');return}
+try{cfg=JSON.parse(await jr(D,'launcher.json'))||cfg}catch{}cfg.groups=cfg.groups||[];cfg.items=cfg.items||[];await sync();const me=decodeURIComponent(location.pathname.split('/').pop());$('#warn').hidden=await has(root,me)||location.protocol!='file:';$('#warn').textContent=`${me} isn’t inside “${root.name}”. Move it into that folder, or the Open links won’t find your programs.`;
+$('#cn').textContent=`Connected: ${root.name}`;$('#app').hidden=false;await commit(`Connected to “${root.name}” (${cfg.items.length} programs), Launcher v${VER}`)};
+$('#add').onclick=async()=>{let hs;try{hs=await showOpenFilePicker({multiple:true,types:[{description:'HTML programs',accept:{'text/html':['.html','.htm']}}]})}catch(e){if(e.name!='AbortError')log(e.message,'bad');return}
+const g=$('#ag').value;for(const h of hs)try{const n=await uniq(P,h.name);await copy(h,P,n);const t=await title(await P.getFileHandle(n));cfg.items.push({file:n,name:t,group:g});await audit(`Added ${n} as “${t}” in group ${g}`)}catch(e){log(`${h.name}: ${e.message}`,'bad')}await commit()};
+$('#mkg').onclick=async()=>{const n=$('#ng').value.trim();if(!n||groups().includes(n))return log(n?'That group already exists.':'Type a group name first.','bad');cfg.groups.push(n);$('#ng').value='';await commit(`Created group “${n}”`)};
+$('#list').onchange=async e=>{const s=e.target;if(s.dataset.a!='grp')return;const x=cfg.items[+s.dataset.i];x.group=s.value;await commit(`Moved “${x.name}” to group ${x.group}`)};
+$('#list').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,x=cfg.items[i];
+try{if(a=='up'||a=='dn'){let j=i+(a=='up'?-1:1);while(cfg.items[j]&&cfg.items[j].group!=x.group)j+=a=='up'?-1:1;if(!cfg.items[j])return;[cfg.items[i],cfg.items[j]]=[cfg.items[j],cfg.items[i]];await commit()}
+else if(a=='ren'){const n=prompt('Name to show for this program:',x.name);if(!n||!n.trim())return;const o=x.name;x.name=n.trim();await commit(`Renamed “${o}” to “${x.name}”`)}
+else if(a=='rm'){if(!confirm(`Remove “${x.name}”? The file is moved into Programs\\_removed, not deleted.`))return;const R=await P.getDirectoryHandle('_removed',{create:true}),n=await uniq(R,x.file);await copy(await P.getFileHandle(x.file),R,n);await P.removeEntry(x.file);cfg.items.splice(i,1);await commit(`Removed ${x.file} (moved to Programs\\_removed\\${n})`)}
+else if(a=='delg'){const g=b.dataset.g;if(!confirm(`Delete the group “${g}”? Its programs go back to Ungrouped.`))return;cfg.items.forEach(y=>{if(y.group==g)y.group=UN});cfg.groups=cfg.groups.filter(h=>h!=g);await commit(`Deleted group “${g}”`)}}catch(err){log(err.message,'bad')}};
+if(!window.showDirectoryPicker)document.body.insertAdjacentHTML('afterbegin','<div style="background:#fde8e6;color:#8c1d18;padding:10px 20px">This browser can’t work with folders. Please open this file in Google Chrome or Microsoft Edge.</div>');
+</script></body></html>
