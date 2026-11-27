@@ -1,0 +1,19 @@
+# Changelog
+
+All six programs are at the same version for now. Newest first. Version numbers are in each program's file name, tab title, header badge and log.
+
+## 2026-11-27 - packaging
+
+* Gathered the six office programs into one repository-ready folder: finished programs, build source, bundled libraries and license texts, tests, and a full README.
+* Build script now writes to `programs/` and reads libraries from `source/lib/` so it works from a fresh checkout.
+* Tests moved into the package, made portable (relative paths, `CHROME_PATH`), and a barcode/QR scan-back check was added (`t_labels_verify.py`).
+* The rebuilt programs are byte-identical to the v1.0 files delivered earlier - no program changed.
+
+## v1.0 - first release (all six programs)
+
+* **List Compare v1.0** - only in A / only in B / in both / duplicates; four matching options; copy lists; Excel results workbook with summary; log.
+* **Expected vs Actual Audit v1.0** - Excel/CSV list of IDs vs the file names in a folder; four match types; required file types; OK / MISSING / MISSING TYPE / MULTIPLE statuses; unmatched-files tab; Excel report; log.
+* **Excel Cleanup v1.0** - hidden junk, trim, case, find/replace, leading zeros, numbers stored as text, blank rows/columns, duplicates (with removed-rows sheet), split and combine columns; `.xlsx` or `.csv` output; log.
+* **Workbook Merge and Split v1.0** - merge many workbooks/CSVs by header name or position with source columns and a per-file report; split by column value or by row count into a zip of files or one workbook with a sheet per group; log.
+* **PDF Merge and Split v1.0** - merge with natural sorting, bookmarks per file and optional size-limited parts; split every page / every N pages / page ranges / remove pages with `{name}` `{part}` `{pages}` file-name tokens; damaged PDFs skipped and listed; log.
+* **Label Maker v1.0** - Code 128 barcodes and QR codes; six Avery-style sheet layouts, three single-label sizes and a custom sheet editor; up to three text lines from column names; copies by number or column; start-on-label and test outlines; live preview; per-label warnings; log.

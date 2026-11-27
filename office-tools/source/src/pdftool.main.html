@@ -1,0 +1,38 @@
+<div id="paneMerge">
+  <div class="card"><h2>1 · Add the PDFs to combine</h2>
+    <div class="two"><div id="mDropFiles"></div><div id="mDropFolder"></div></div>
+    <div class="row"><button id="mSortAZ" class="small">Sort A-Z</button><button id="mSortZA" class="small">Sort Z-A</button><button id="mRev" class="small">Reverse order</button><button id="mClear" class="small">Clear the list</button><span class="muted" id="mCount">No files yet.</span></div>
+    <div id="mList"></div>
+  </div>
+  <div class="card"><h2>2 · Options</h2>
+    <div class="row"><label class="chk"><input type="checkbox" id="mBook" checked> Add a bookmark for each PDF (named after the file) so you can jump between them</label></div>
+    <div class="row">
+      <label class="col">Start a new output PDF after this many files (0 = never)<input type="number" id="mMaxFiles" value="0" min="0"></label>
+      <label class="col">...or after this many pages (0 = never)<input type="number" id="mMaxPages" value="0" min="0"></label>
+    </div>
+    <div class="row"><label class="col">Name for the combined PDF<input type="text" id="mOut" size="30" value="Merged.pdf"></label></div>
+    <div class="row"><button class="primary" id="mRun">Combine the PDFs</button></div>
+    <div id="mProg"></div>
+  </div>
+  <div class="card" id="mRes" hidden><h2>Result</h2><div class="stats" id="mStats"></div><div id="mWarn"></div><div id="mTable"></div><div class="row"><button id="mDl" class="primary">Download</button></div></div>
+</div>
+
+<div id="paneSplit" hidden>
+  <div class="card"><h2>1 · Choose the PDF to cut apart</h2>
+    <div id="sDrop"></div><div class="muted" id="sInfo"></div>
+  </div>
+  <div class="card"><h2>2 · How to cut it</h2>
+    <div class="row"><label class="chk"><input type="radio" name="sMode" id="sPer" checked> One file for every page</label></div>
+    <div class="row"><label class="chk"><input type="radio" name="sMode" id="sEvery"> A new file every <input type="number" id="sN" value="10" min="1"> pages</label></div>
+    <div class="row"><label class="chk"><input type="radio" name="sMode" id="sRanges"> Page ranges: <input type="text" id="sRangeTxt" size="26" placeholder="e.g. 1-3, 4-6, 9, 12-"></label></div>
+    <div class="row" style="margin-left:26px"><label class="chk"><input type="checkbox" id="sOne"> Put all those pages together in ONE new PDF (instead of one file per range)</label></div>
+    <div class="row"><label class="chk"><input type="radio" name="sMode" id="sRemove"> Remove these pages and keep the rest: <input type="text" id="sRemoveTxt" size="22" placeholder="e.g. 1, 5-6"></label></div>
+    <div class="row"><label class="col">File names (when several files are made)
+      <input type="text" id="sName" size="34" value="{name}_{pages}"></label>
+      <span class="muted">Tokens: <button class="link" data-tok="{name}">{name}</button> <button class="link" data-tok="{part}">{part}</button> <button class="link" data-tok="{pages}">{pages}</button></span></div>
+    <div class="row"><button class="primary" id="sRun">Cut it</button></div>
+    <div id="sProg"></div>
+  </div>
+  <div class="card" id="sRes" hidden><h2>Result</h2><div class="stats" id="sStats"></div><div id="sTable"></div><div class="row"><button id="sDl" class="primary">Download</button></div></div>
+</div>
+<div class="card" style="margin-top:0"><div id="logSlot"></div></div>

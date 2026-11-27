@@ -1,0 +1,8 @@
+[
+  { "id": "listcompare", "title": "List Compare", "ver": "1.0", "tagline": "What's only in A, only in B, or in both", "libs": ["jszip"] },
+  { "id": "audit", "title": "Expected vs Actual Audit", "ver": "1.0", "tagline": "Check an Excel list of IDs against what is really in a folder", "libs": ["jszip"] },
+  { "id": "cleanup", "title": "Excel Cleanup", "ver": "1.0", "tagline": "Trim, fix case, de-dupe, split and combine columns", "libs": ["jszip"] },
+  { "id": "mergesplit", "title": "Workbook Merge and Split", "ver": "1.0", "tagline": "Combine many workbooks into one, or split one into many", "libs": ["jszip"] },
+  { "id": "pdftool", "title": "PDF Merge and Split", "ver": "1.0", "tagline": "Combine PDFs into packets, or cut one PDF apart", "libs": ["jszip", "pdflib"] },
+  { "id": "labels", "title": "Label Maker", "ver": "1.0", "tagline": "Print labels with barcodes or QR codes from an Excel list", "libs": ["jszip", "pdflib", "qr"] }
+]

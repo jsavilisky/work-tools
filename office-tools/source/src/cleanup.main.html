@@ -1,0 +1,83 @@
+<div class="card"><h2>1 · Load the workbook</h2>
+  <div id="loadSlot"></div>
+  <div class="muted" id="loadInfo"></div>
+  <div id="sheetBox" hidden>
+    <h3>Which sheets should be cleaned?</h3>
+    <div id="sheetList" class="row tight"></div>
+    <div class="muted">Sheets you leave unticked are copied into the new file unchanged.</div>
+  </div>
+  <div class="warnbox">The cleaned file is a <b>values-only copy</b>: formulas turn into their last calculated value, and colors, column widths and charts are not carried over. Your original file is never touched.</div>
+</div>
+
+<div class="card"><h2>2 · Where should the cleaning apply?</h2>
+  <div class="row">
+    <label class="chk"><input type="radio" name="scope" id="scopeAll" checked> Every column</label>
+    <label class="chk"><input type="radio" name="scope" id="scopeSome"> Only these columns: <input type="text" id="scopeCols" size="16" placeholder="e.g. A, C, E-G"></label>
+  </div>
+  <div class="row"><label class="chk"><input type="checkbox" id="hdr" checked> First row is a header - leave it alone</label></div>
+</div>
+
+<div class="card"><h2>3 · What should be fixed?</h2>
+  <h3>Text clean-up (runs in this order)</h3>
+  <div class="row"><label class="chk"><input type="checkbox" id="opOdd" checked> Fix hidden junk: non-breaking spaces, line breaks and tabs inside a cell, invisible characters</label></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="opTrim" checked> Trim spaces at the start and end, and squeeze repeated spaces into one</label></div>
+  <div class="row"><label class="col">Change letter case
+    <select id="opCase"><option value="none">Leave as is</option><option value="upper">UPPER CASE</option><option value="lower">lower case</option><option value="title">Title Case</option></select></label></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="opFind"> Find and replace</label></div>
+  <div id="findBox" hidden>
+    <textarea id="findTxt" rows="4" placeholder="One rule per line:   find => replace with&#10;Example:   N/A =>&#10;Example:   Sch => School"></textarea>
+    <div class="row"><label class="chk"><input type="checkbox" id="findCase"> Match upper/lower case exactly</label>
+      <label class="chk"><input type="checkbox" id="findWhole"> Only when the whole cell equals the text</label></div>
+  </div>
+  <div class="row"><label class="chk"><input type="checkbox" id="opPad"> Add leading zeros to number-only codes so they are <input type="number" id="padN" value="6" min="2" max="30"> digits long</label></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="opNum"> Turn numbers stored as text into real numbers (codes like 007 stay text)</label>
+    <label class="chk"><input type="checkbox" id="numZeros"> ...even if they start with zeros</label></div>
+
+  <h3>Rows and columns</h3>
+  <div class="row"><label class="chk"><input type="checkbox" id="opBlankRows"> Remove completely blank rows</label>
+    <label class="chk"><input type="checkbox" id="opBlankCols"> Remove completely blank columns</label></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="opDedup"> Remove duplicate rows</label></div>
+  <div id="dedupBox" hidden class="row">
+    <label class="col">Rows are duplicates when these columns match (blank = whole row)<input type="text" id="dupCols" size="18" placeholder="e.g. A  or  A, C"></label>
+    <label class="col">Keep<select id="dupKeep"><option value="first">the first one</option><option value="last">the last one</option></select></label>
+    <label class="chk"><input type="checkbox" id="dupCase" checked> Ignore upper/lower case</label>
+    <label class="chk"><input type="checkbox" id="dupMove" checked> Put the removed rows on their own sheet</label>
+  </div>
+
+  <h3>Split and combine columns</h3>
+  <div class="row"><label class="chk"><input type="checkbox" id="opSplit"> Split one column into several</label></div>
+  <div id="splitBox" hidden class="row">
+    <label class="col">Column to split<input type="text" class="letter" id="splitCol" placeholder="B"></label>
+    <label class="col">At every<select id="splitDelim"><option value=",">comma ,</option><option value=";">semicolon ;</option><option value=" ">space</option><option value="-">dash -</option><option value="_">underscore _</option><option value="/">slash /</option><option value="|">pipe |</option><option value="\t">tab</option><option value="custom">other text...</option></select></label>
+    <label class="col">Other text<input type="text" id="splitCustom" size="8"></label>
+    <label class="col">At most this many pieces (0 = all)<input type="number" id="splitMax" value="0" min="0" max="50"></label>
+    <label class="chk"><input type="checkbox" id="splitKeep"> Keep the original column too</label>
+  </div>
+  <div class="row"><label class="chk"><input type="checkbox" id="opCombine"> Combine several columns into one new column (added at the far right)</label></div>
+  <div id="combBox" hidden class="row">
+    <label class="col">Columns to combine, in order<input type="text" id="combCols" size="16" placeholder="e.g. A, C"></label>
+    <label class="col">Put this between them<input type="text" id="combSep" size="8" value=" "></label>
+    <label class="col">New column title<input type="text" id="combName" size="16" value="Combined"></label>
+    <label class="chk"><input type="checkbox" id="combDel"> Remove the original columns</label>
+  </div>
+  <div class="muted">Column letters in every box above always mean the columns as they are in your ORIGINAL sheet.</div>
+</div>
+
+<div class="card"><h2>4 · Run</h2>
+  <div class="row">
+    <label class="col">Name for the cleaned file<input type="text" id="outName" size="34" value="Cleaned.xlsx"></label>
+    <label class="col">Save as<select id="outFmt"><option value="xlsx">Excel (.xlsx) - all sheets</option><option value="csv">CSV - first cleaned sheet only</option></select></label>
+  </div>
+  <div class="row"><button class="primary" id="run">Clean it</button><button id="dlBtn" disabled>Download the cleaned file</button></div>
+  <div id="prog"></div>
+  <div id="logSlot"></div>
+</div>
+
+<div class="card" id="resCard" hidden>
+  <h2>Result</h2>
+  <div class="stats" id="stats"></div>
+  <h3>What changed (first 40 cells - the log has every one)</h3>
+  <div id="chgTable"></div>
+  <h3>Preview of the cleaned sheet</h3>
+  <div id="preview"></div>
+</div>

@@ -1,0 +1,29 @@
+<p>Turns a list into a PDF of labels laid out for sheet stock (Avery-style) or single-label printers, with Code 128 barcodes or QR codes. Great for cable labels, asset tags and equipment tags.</p>
+<h3>Steps</h3>
+<ol>
+  <li><b>Data</b> - open an Excel/CSV file (pick the sheet; say if row 1 is a header) or paste lines. Each row becomes one label.</li>
+  <li><b>Design</b> - choose a layout. Type what goes on each line using column names in curly braces: <code>{Serial}</code> or just <code>{A}</code>. Mix in your own text: <code>SN: {B}</code>. Click a column chip to drop it into the box.</li>
+  <li><b>Code</b> - say what the barcode / QR holds, e.g. <code>{A}</code>.</li>
+  <li><b>Copies</b> - one each, a fixed number, or a number from a column (Qty).</li>
+  <li><b>Sheet</b> - pick your label stock. Not listed? Choose Custom and type the measurements from the label box.</li>
+  <li>Check the preview, then <b>Create the label PDF</b>.</li>
+</ol>
+<h3>Printing tips</h3>
+<ul>
+  <li>Print at <b>100% / Actual size</b>. "Fit to page" shifts everything.</li>
+  <li>First print on plain paper with <b>Draw an outline</b> ticked, hold it up to a real label sheet against a light, and compare. If it's off, use Custom and adjust the margins.</li>
+  <li><b>Start on label number</b> lets you reuse a sheet that already has some labels peeled off (labels count left to right, top to bottom).</li>
+  <li>The built-in sheet sizes are common Avery layouts typed from the published specs - always do the plain-paper check once.</li>
+</ul>
+<h3>Codes</h3>
+<ul>
+  <li><b>Barcode</b> is Code 128 - works with nearly every scanner. It handles letters, numbers and keyboard symbols. Long text makes thin bars; a warning appears if they'd be too thin to scan reliably.</li>
+  <li><b>QR code</b> holds longer text and any language. Error correction M is a good default.</li>
+  <li>Text that is too long shrinks to fit (down to 4 pt) and is cut off after that. Warnings list any label affected.</li>
+  <li>Text uses a standard font (Helvetica). Characters it can't show are printed as ?.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+  <li>The log (.txt) lists every label printed, its text, and any warning.</li>
+  <li>Before you load data, the preview shows sample text so you can play with the design.</li>
+</ul>

@@ -1,0 +1,52 @@
+<div id="paneMerge">
+  <div class="card"><h2>1 · Add the workbooks to combine</h2>
+    <div class="two"><div id="mDropFiles"></div><div id="mDropFolder"></div></div>
+    <div class="row"><button id="mSortAZ" class="small">Sort A-Z</button><button id="mSortZA" class="small">Sort Z-A</button><button id="mClear" class="small">Clear the list</button><span class="muted" id="mCount">No files yet.</span></div>
+    <div id="mList"></div>
+  </div>
+  <div class="card"><h2>2 · How to combine them</h2>
+    <div class="row">
+      <label class="col">Which sheets to take from each file
+        <select id="mSheetMode"><option value="first">the first sheet</option><option value="all">every sheet</option><option value="named">the sheet with this name:</option></select></label>
+      <label class="col">Sheet name<input type="text" id="mSheetName" size="16" placeholder="e.g. Data"></label>
+    </div>
+    <div class="row"><label class="chk"><input type="checkbox" id="mHdr" checked> Row 1 of each sheet is a header (keep it once, at the top)</label></div>
+    <div class="row"><label class="col">Line the columns up by
+      <select id="mAlign"><option value="name">header name (recommended - works even if columns are in a different order)</option><option value="pos">position (column A with column A, and so on)</option></select></label></div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="mSrc" checked> Add "Source file" and "Source sheet" columns at the front</label>
+      <label class="chk"><input type="checkbox" id="mSkipBlank" checked> Skip blank rows</label>
+    </div>
+    <div class="row">
+      <label class="col">Name for the combined file<input type="text" id="mOut" size="30" value="Merged.xlsx"></label>
+      <label class="col">Save as<select id="mFmt"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV</option></select></label>
+    </div>
+    <div class="row"><button class="primary" id="mRun">Combine them</button><button id="mDl" disabled>Download the combined file</button></div>
+    <div id="mProg"></div>
+  </div>
+  <div class="card" id="mRes" hidden><h2>Result</h2><div class="stats" id="mStats"></div><div id="mWarn"></div><div id="mTable"></div></div>
+</div>
+
+<div id="paneSplit" hidden>
+  <div class="card"><h2>1 · Load the workbook to split</h2><div id="sSrc"></div></div>
+  <div class="card"><h2>2 · How to split it</h2>
+    <div class="row"><label class="chk"><input type="radio" name="sMode" id="sByVal" checked> One group for each different value in the column chosen above</label></div>
+    <div class="row"><label class="chk"><input type="radio" name="sMode" id="sByN"> Cut into pieces of <input type="number" id="sN" value="1000" min="1"> rows each</label></div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="sCase" checked> Treat UPPER and lower case as the same value</label>
+      <label class="chk"><input type="checkbox" id="sSort"> Sort the groups A-Z (otherwise: order they first appear)</label>
+    </div>
+    <div class="row">
+      <label class="col">Put the groups in
+        <select id="sOutMode"><option value="zip">separate files, delivered together in one .zip</option><option value="sheets">one workbook with a sheet for each group</option></select></label>
+      <label class="col">File type (for separate files)
+        <select id="sFmt"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV</option></select></label>
+      <label class="col">Start each file name with<input type="text" id="sPrefix" size="14" placeholder="(optional)"></label>
+    </div>
+    <div class="row"><label class="col">Name for the download<input type="text" id="sOut" size="30" value="Split.zip"></label></div>
+    <div class="row"><button class="primary" id="sRun">Split it</button><button id="sDl" disabled>Download</button></div>
+    <div id="sProg"></div>
+  </div>
+  <div class="card" id="sRes" hidden><h2>Result</h2><div class="stats" id="sStats"></div><div id="sWarn"></div><div id="sTable"></div></div>
+</div>
+<div class="card" style="margin-top:0"><div id="logSlot"></div></div>

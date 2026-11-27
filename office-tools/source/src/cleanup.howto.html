@@ -1,0 +1,29 @@
+<p>Tidies a spreadsheet before you use it for lookups, matching or imports. Nothing is changed until you click Download, and your original file is never modified.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Load the workbook and tick the sheets to clean.</li>
+  <li>Say whether the cleaning applies to every column or just some (<code>A, C, E-G</code>), and whether row 1 is a header.</li>
+  <li>Tick the fixes you want.</li>
+  <li>Click <b>Clean it</b>. Check the "what changed" list and the preview.</li>
+  <li>Click <b>Download the cleaned file</b>. A change log (.txt) downloads with it unless you untick that box.</li>
+</ol>
+<h3>The fixes</h3>
+<ul>
+  <li><b>Hidden junk</b> - the invisible stuff that makes lookups fail: non-breaking spaces (from web pages/PDFs), line breaks in a cell, zero-width characters.</li>
+  <li><b>Trim</b> - removes spaces before/after and doubled spaces inside.</li>
+  <li><b>Case</b> - Title Case turns <code>JOHN SMITH</code> into <code>John Smith</code>. Names like O'Neil become O'neil - check them.</li>
+  <li><b>Find and replace</b> - one rule per line, <code>find =&gt; replace</code>. Leave the right side empty to delete the text.</li>
+  <li><b>Leading zeros</b> - makes codes like <code>42</code> into <code>000042</code>. They become text so Excel keeps the zeros.</li>
+  <li><b>Numbers stored as text</b> - the little green triangle in Excel. Codes starting with 0 and anything over 15 digits are left alone.</li>
+  <li><b>Duplicates</b> - pick the columns that define a duplicate (blank = the entire row). Removed rows can go on a separate sheet so nothing is lost.</li>
+  <li><b>Split</b> - e.g. <code>Smith, John</code> into two columns. New columns go right after the original.</li>
+  <li><b>Combine</b> - joins columns with a separator into a new last column. Blank cells are skipped.</li>
+</ul>
+<h3>Order of work</h3>
+<p>Cell fixes first, then blank rows, then duplicates, then split/combine, then blank columns last.</p>
+<h3>Good to know</h3>
+<ul>
+  <li>The output is a <b>values-only copy</b>: formulas become their last calculated values; colors, widths and charts are not copied.</li>
+  <li>Dates stay real dates. Old <code>.xls</code> files must be saved as <code>.xlsx</code> first.</li>
+  <li>Sheets over 1,048,575 rows can't be saved as Excel - choose CSV.</li>
+</ul>

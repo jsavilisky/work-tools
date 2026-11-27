@@ -1,0 +1,27 @@
+<p>Two jobs: <b>Merge</b> joins many PDFs into one, <b>Split</b> cuts one PDF into pieces. Use the tabs at the top. Everything happens in your browser - the PDFs never leave your computer, and the originals are never changed.</p>
+<h3>Merge</h3>
+<ol>
+  <li>Add PDFs by dropping them in, clicking to choose them, or adding a whole folder.</li>
+  <li>Put them in order: Sort A-Z (numbers sort naturally, so 2 comes before 10), Reverse, or use the arrows on each row.</li>
+  <li>Leave bookmarks on if you want a clickable list of the original files in the PDF's side panel.</li>
+  <li>Optional: start a new output PDF after N files or N pages - handy for keeping packets small enough to email. You'll get a .zip of parts.</li>
+  <li>Click <b>Combine the PDFs</b>, then <b>Download</b>.</li>
+</ol>
+<ul>
+  <li>A PDF that can't be read (damaged, or password protected) is skipped and listed in the result - the rest still merge.</li>
+  <li>Thousands of big PDFs use a lot of memory. If the browser struggles, use the "new output PDF after..." option to work in chunks.</li>
+</ul>
+<h3>Split</h3>
+<ol>
+  <li>Choose the PDF. Its page count appears.</li>
+  <li>Pick how to cut: every page, every N pages, page ranges, or remove some pages.</li>
+  <li>Page ranges: <code>1-3, 4-6, 9, 12-</code> means pages 1-3, 4-6, page 9 and 12 to the end. Each range becomes its own file unless you tick "ONE new PDF".</li>
+  <li>File names use tokens: <code>{name}</code> is the original name, <code>{part}</code> is 01, 02, 03..., <code>{pages}</code> is like p1-3.</li>
+  <li>Click <b>Cut it</b>, then <b>Download</b>. Several files come as one .zip; a single result comes as a plain PDF.</li>
+</ol>
+<h3>Good to know</h3>
+<ul>
+  <li>Page content is kept exactly as is. Bookmarks, form fields and links inside the original PDF are <b>not</b> carried into split pieces.</li>
+  <li>The change log (.txt) lists every file read, every page range, and every file written. It's also inside the .zip.</li>
+  <li>Password-protected PDFs: open and print/save them as a new PDF first, then use them here.</li>
+</ul>

@@ -1,0 +1,23 @@
+<div class="two">
+  <div class="card"><h2>1 · List A</h2><div id="srcA"></div></div>
+  <div class="card"><h2>2 · List B</h2><div id="srcB"></div></div>
+</div>
+<div class="card">
+  <h2>3 · How should items be matched?</h2>
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="oTrim" checked> Ignore extra spaces</label>
+    <label class="chk"><input type="checkbox" id="oCase" checked> Ignore UPPER / lower case</label>
+    <label class="chk"><input type="checkbox" id="oSeps"> Treat space, dash, underscore, dot and slash as the same</label>
+    <label class="chk"><input type="checkbox" id="oZeros"> Ignore leading zeros (007 = 7)</label>
+  </div>
+  <div class="row"><label class="col">Name for the Excel results file<input type="text" id="outName" size="34" value="List_Compare_Results.xlsx"></label></div>
+  <div class="row"><button class="primary" id="run">Compare the lists</button></div>
+  <div id="logSlot"></div>
+</div>
+<div class="card" id="resCard" hidden>
+  <h2>Results</h2>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="rtabs"></div>
+  <div class="row"><button id="copyBtn">Copy this list</button><button id="dlBtn" class="primary">Download results as Excel</button></div>
+  <div id="resTable"></div>
+</div>

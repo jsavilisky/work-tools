@@ -1,0 +1,35 @@
+import time, zipfile, pypdf, glob
+from pw import *
+with sync_playwright() as p:
+    b=launch(p); ctx=b.new_context(accept_downloads=True); pg=ctx.new_page(); errs=[]
+    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
+    pg.goto(url('PDF_Merge_and_Split_v1.0.html'))
+    pg.locator('#mDropFolder input[type=file]').set_input_files('data/pdfs'); pg.wait_for_timeout(1500)
+    print(pg.inner_text('#mCount')); pg.click('#mSortAZ')
+    print(pg.locator('#mList .listrow').all_inner_texts())
+    pg.click('#mRun'); pg.wait_for_timeout(1500)
+    print(pg.locator('#mStats').inner_text().replace('\n',' ')); print(pg.locator('#mTable tbody tr').all_inner_texts())
+    with pg.expect_download() as d: pg.click('#mDl')
+    d.value.save_as('data/out_merged.pdf'); time.sleep(0.8)
+    # parts of max 4 pages
+    pg.fill('#mMaxPages','4'); pg.click('#mRun'); pg.wait_for_timeout(1500)
+    print(pg.locator('#mTable tbody tr').all_inner_texts())
+    with pg.expect_download() as d: pg.click('#mDl')
+    d.value.save_as('data/out_merged_parts.zip'); time.sleep(0.8)
+    # split
+    pg.get_by_role('button',name='Split a PDF').click()
+    pg.locator('#sDrop input[type=file]').set_input_files('data/ten.pdf'); pg.wait_for_timeout(500); print(pg.inner_text('#sInfo'))
+    pg.check('#sRanges'); pg.fill('#sRangeTxt','1-3, 5, 8-'); pg.click('#sRun'); pg.wait_for_timeout(1000)
+    print(pg.locator('#sTable tbody tr').all_inner_texts())
+    with pg.expect_download() as d: pg.click('#sDl')
+    d.value.save_as('data/out_split_pdf.zip'); time.sleep(0.8)
+    pg.check('#sRemove'); pg.fill('#sRemoveTxt','2, 4-6'); pg.click('#sRun'); pg.wait_for_timeout(800)
+    with pg.expect_download() as d: pg.click('#sDl')
+    d.value.save_as('data/out_removed.pdf'); time.sleep(0.8)
+    pg.check('#sRanges'); pg.fill('#sRangeTxt','99'); pg.click('#sRun'); pg.wait_for_timeout(400); print('err bar:', pg.inner_text('#errbar'))
+    print('errors:', errs); b.close()
+r=pypdf.PdfReader('data/out_merged.pdf'); print('merged pages', len(r.pages), 'outline', [o.title for o in r.outline])
+print([ (pg.extract_text().strip()) for pg in r.pages])
+z=zipfile.ZipFile('data/out_merged_parts.zip'); print(z.namelist())
+z=zipfile.ZipFile('data/out_split_pdf.zip'); print(z.namelist())
+r=pypdf.PdfReader('data/out_removed.pdf'); print('removed:', [p.extract_text().strip() for p in r.pages])

@@ -1,0 +1,32 @@
+<p>Two jobs in one program. Use the tabs at the top of the left side: <b>Merge</b> glues many workbooks into one sheet, <b>Split</b> breaks one sheet into many files.</p>
+<h3>Merge - combining many files</h3>
+<ol>
+  <li>Add files (drop them, or click) or add a whole folder. Put them in the order you want with the arrows.</li>
+  <li>Choose which sheet to take from each file: the first, every sheet, or one with a certain name.</li>
+  <li>Leave "line up by header name" on. If one file has the columns in a different order, or an extra column, everything still lands under the right heading. New headings from later files are added on the right.</li>
+  <li>Click <b>Combine them</b>, read the per-file report, then download.</li>
+</ol>
+<ul>
+  <li>"Source file / Source sheet" columns tell you where every row came from.</li>
+  <li>Files that can't be read are skipped and listed - the rest still merge.</li>
+  <li>Choose <b>by position</b> only when the files have no headers or the headers are different but the layout is the same. The report warns when headers don't match.</li>
+  <li>One Excel sheet holds about 1,048,000 rows. For more, save as CSV.</li>
+</ul>
+<h3>Split - cutting one file apart</h3>
+<ol>
+  <li>Load the workbook, pick the sheet, and pick the column to split by (for example Technician or Job).</li>
+  <li>Either one group per value, or pieces of N rows (e.g. 1,000).</li>
+  <li>Pick separate files (delivered as one .zip) or one workbook with a sheet per group.</li>
+  <li>Click <b>Split it</b>, then download.</li>
+</ol>
+<ul>
+  <li>Every group gets its own copy of the header row.</li>
+  <li>Blank cells in the split column go to a group called <code>(blank)</code>.</li>
+  <li>File names are cleaned of characters Windows doesn't allow; sheet names are cut to 31 characters (an Excel rule).</li>
+  <li>Outputs are values-only copies (formulas become their last result; colors and widths aren't copied).</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+  <li>Old <code>.xls</code> files must be saved as <code>.xlsx</code> first.</li>
+  <li>The change log (.txt) lists every file/sheet used and every group made. It's included inside the .zip too.</li>
+</ul>
