@@ -1,0 +1,21 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+
+# Files the programs write while running
+*.log.txt
+
+# Thumb-drive data written by the Launcher (keep the empty folder)
+dist/thumb-drive/FileToolkit/Data/*
+!dist/thumb-drive/FileToolkit/Data/.gitkeep
+dist/thumb-drive/FileToolkit/Programs/_removed/
+
+# Python
+__pycache__/
+*.pyc

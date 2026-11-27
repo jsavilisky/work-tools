@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kit Builder v__VER__</title><style>/*CSS*/</style></head><body>
+<header><h1>Kit Builder <span class="ver">v__VER__</span></h1></header>
+<div id="wrap"><main>
+<div class="card"><b>Programs in this kit</b><p class="mut small" style="margin:6px 0 0">Add .html programs, or an older kit to change it. Tick the ones to keep, rename them, and put them in the order you want the tabs to appear.</p><div class="row"><button id="add" class="pri">Add programs or a kit…</button><button id="clr">Clear the list</button></div><div id="tbl" style="margin-top:10px;overflow-x:auto"></div></div>
+<div class="card"><b>Save the new kit</b><div class="row"><label style="flex:1;min-width:220px">Name shown at the top of the kit<input id="kt" value="My Kit"></label><label style="width:110px">Kit version<input id="kv" value="1.0"></label><label style="flex:1;min-width:220px">File name<input id="fn" value="MyKit_v1.0.html"></label></div><div class="row"><button id="save" class="pri">Save kit…</button></div></div>
+<div class="card"><b>Messages</b><div class="log" id="log"></div></div>
+</main><aside><h3>How to use the Kit Builder</h3>
+<p><b>What it does:</b> combines several .html programs into one new .html file with a tab for each program. The new file works on its own. You can copy it to a thumb drive and open it in Chrome or Edge.</p>
+<p><b>Make a kit</b></p><ol><li>Click <b>Add programs or a kit…</b> and choose one or more .html files. You can hold Ctrl to pick several.</li><li>Untick any you don’t want. Type a new name in the name box to change the tab’s name. Use ▲ ▼ to set the tab order and ✕ to drop one.</li><li>Type the name to show at the top of the kit, a version number (it is shown beside the name and used in the suggested file name) and the file name you want.</li><li>Click <b>Save kit…</b>. A Save window opens so you can choose the name and the folder, for example straight onto the thumb drive.</li></ol>
+<p><b>Change a kit later:</b> add the old kit file to the list. Its programs are pulled apart and listed one by one, so you can drop some, add others and save a new kit. The old kit file is never changed, so keep it until you’ve checked the new one.</p>
+<p><b>Good to know:</b> each program is stored inside the kit and runs in its own panel when you click its tab. A program only loads the first time you open its tab. Folder pickers, exports and downloads work the same as in the stand-alone program. Programs that use the PDF reader carry its code with them, so a kit with several of those gets big. Settings a program saves in the browser stay on that computer.</p>
+<p><b>Log file:</b> every time you save a kit, a log downloads listing the kit name, the file name and every program included. Chrome may ask once to allow downloads.</p>
+<p><b>If something goes wrong:</b> if the Save window doesn’t open, this browser can’t pick a save spot, so the kit downloads to your Downloads folder with the name you typed. If a tab stays blank, the program inside may not be a stand-alone .html file.</p></aside></div>
+<script>
+/*KIT64*/
+const VER='__VER__';
+const KIT=new TextDecoder().decode(Uint8Array.from(atob(KIT64),c=>c.charCodeAt(0)));
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const enc=s=>{const u=new TextEncoder().encode(s);let o='';for(let i=0;i<u.length;i+=32768)o+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(o)},dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
+const fmt=b=>b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB';
+const log=(m,c='')=>{const d=document.createElement('div');d.className=c;d.textContent=m;$('#log').append(d);$('#log').scrollTop=1e9};
+const dl=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:n.endsWith('.html')?'text/html':'text/plain'}));a.download=n;a.click()};
+let items=[];
+function render(){$('#tbl').innerHTML=items.length?'<table><tr><th>Keep<th>Tab name<th>From<th>Size<th></tr>'+items.map((x,i)=>`<tr><td><input type="checkbox" data-a="on" data-i="${i}" ${x.on?'checked':''}><td><input data-a="nm" data-i="${i}" value="${esc(x.name)}"><td class="mut small">${esc(x.src)}<td class="mut small">${fmt(x.size)}<td style="white-space:nowrap"><button data-a="up" data-i="${i}" aria-label="Move up">▲</button> <button data-a="dn" data-i="${i}" aria-label="Move down">▼</button> <button data-a="rm" data-i="${i}" aria-label="Remove">✕</button></tr>`).join('')+'</table>':'<p class="mut small">No programs yet. Click “Add programs or a kit…”.</p>'}
+$('#tbl').oninput=e=>{if(e.target.dataset.a=='nm')items[+e.target.dataset.i].name=e.target.value};
+$('#tbl').onchange=e=>{if(e.target.dataset.a=='on')items[+e.target.dataset.i].on=e.target.checked};
+$('#tbl').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;if(a=='rm')items.splice(i,1);else{const j=i+(a=='up'?-1:1);if(!items[j])return;[items[i],items[j]]=[items[j],items[i]]}render()};
+$('#clr').onclick=()=>{items=[];render();log('List cleared.')};
+$('#add').onclick=async()=>{let hs;try{hs=await showOpenFilePicker({multiple:true,types:[{description:'HTML programs or kits',accept:{'text/html':['.html','.htm']}}]})}catch(e){if(e.name!='AbortError')log(e.message,'bad');return}
+for(const h of hs){const t=await(await h.getFile()).text();if(/<body[^>]*data-kit="1"/.test(t)){const d=new DOMParser().parseFromString(t,'text/html'),P=[...d.querySelectorAll('script[data-prog]')];P.forEach(s=>{const html=dec(s.textContent.trim());items.push({name:s.dataset.name,html,src:h.name+' (kit)',size:new Blob([html]).size,on:true})});log(`Opened the kit ${h.name}: ${P.length} programs added to the list.`,'ok')}
+else{const m=t.match(/<title>([^<]*)<\/title>/i);let nm=m&&m[1].trim();if(!nm||(nm=='File Toolkit'&&!/^filetoolkit/i.test(h.name)))nm=h.name.replace(/\.html?$/i,'');items.push({name:nm,html:t,src:h.name,size:new Blob([t]).size,on:true});log(`Added ${h.name}.`,'ok')}}render()};
+$('#save').onclick=async()=>{const S=items.filter(x=>x.on);if(!S.length)return log('Tick at least one program first.','bad');let nm=($('#fn').value.trim()||'MyKit').replace(/[\\/:*?"<>|]/g,'-');if(!/\.html?$/i.test(nm))nm+='.html';
+let h=null;if(window.showSaveFilePicker){try{h=await showSaveFilePicker({suggestedName:nm,types:[{description:'HTML kit',accept:{'text/html':['.html']}}]})}catch(e){if(e.name=='AbortError')return;log(e.message,'bad');return}}
+const ttl=$('#kt').value.trim()||'My Kit',kv=$('#kv').value.trim()||'1.0',html=KIT.replace(/__TITLE__/g,()=>esc(ttl)).replace(/__KVER__/g,()=>esc(kv)).replace('__GEN__',()=>'Kit Builder v'+VER).replace('__PROGS__',()=>S.map(x=>`<script type="text/plain" data-prog data-name="${esc(x.name)}">${enc(x.html)}<\/script>`).join('\n'));
+try{if(h){const w=await h.createWritable();await w.write(html);await w.close();nm=h.name}else dl(nm,html)}catch(e){return log('Could not save: '+e.message,'bad')}
+log(`Saved ${nm}: ${S.length} programs, ${fmt(new Blob([html]).size)}.`,'ok');
+const d=new Date(),p=n=>String(n).padStart(2,'0'),ts=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+dl(`KitBuilder_${ts}.log.txt`,'\ufeff'+['KIT BUILDER LOG','Date: '+d.toLocaleString(),'Kit Builder version: v'+VER,'Kit title: '+ttl+' v'+kv,'Saved as: '+nm,'','Programs included ('+S.length+'):',...S.map((x,i)=>`  ${i+1}. ${x.name}  [from ${x.src}, ${fmt(x.size)}]`),'','Programs left out: '+(items.length-S.length)].join('\r\n'))};
+if(!window.showOpenFilePicker)document.body.insertAdjacentHTML('afterbegin','<div style="background:#fde8e6;color:#8c1d18;padding:10px 20px">This browser can’t open files this way. Please use Google Chrome or Microsoft Edge.</div>');
+let touched=false;const auto=()=>{if(!touched)$('#fn').value=($('#kt').value.replace(/[^A-Za-z0-9]+/g,'')||'Kit')+'_v'+($('#kv').value.trim()||'1.0')+'.html'};$('#fn').oninput=()=>touched=true;$('#kt').oninput=auto;$('#kv').oninput=auto;
+render();
+</script></body></html>

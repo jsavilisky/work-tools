@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__ v__KVER__</title><meta name="generator" content="__GEN__"><style>
+:root{--bg:#f3f5f6;--card:#fff;--ink:#14232b;--mut:#5b6b73;--line:#d5dde0}
+@media(prefers-color-scheme:dark){:root{--bg:#10181c;--card:#18242a;--ink:#e4eef1;--mut:#93a6ae;--line:#2a3a41}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}
+header{padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0}.ver{font-size:13px;font-weight:400;color:var(--mut);margin-left:6px}
+#tabs{display:flex;gap:4px;padding:8px 20px 0;flex-wrap:wrap;background:var(--card);border-bottom:1px solid var(--line)}
+#tabs button{font:inherit;padding:7px 14px;border:1px solid transparent;border-bottom:0;background:none;color:var(--mut);border-radius:8px 8px 0 0;cursor:pointer;position:relative;top:1px}
+#tabs button.on{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:600}
+iframe{display:block;width:100%;height:calc(100vh - 112px);border:0;background:var(--bg)}
+</style></head><body data-kit="1"><header><h1>__TITLE__ <span class="ver">v__KVER__</span></h1></header><div id="tabs"></div><div id="view"></div>
+__PROGS__
+<script>
+const T=document.getElementById('tabs'),V=document.getElementById('view'),dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
+const progs=[...document.querySelectorAll('script[data-prog]')].map(s=>({name:s.dataset.name,b64:s.textContent.trim()}));
+progs.forEach((p,i)=>{p.b=document.createElement('button');p.b.textContent=p.name;p.b.onclick=()=>show(i);T.append(p.b);p.f=document.createElement('iframe');p.f.title=p.name;p.f.hidden=true;V.append(p.f)});
+function show(i){progs.forEach((p,j)=>{p.f.hidden=i!=j;p.b.className=i==j?'on':''});const p=progs[i];if(!p.done){p.done=1;p.f.srcdoc=dec(p.b64)}}
+if(progs.length)show(0);else V.textContent='This kit has no programs.';
+</script></body></html>
