@@ -1,0 +1,116 @@
+# Folder tools
+
+**Just want to download?** Go to the [front page](../README.md).
+
+## Date Folder Creator v2.0
+
+Makes a tree of date folders for a date range, so you don't have to type hundreds of folder names. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it makes the folders. No install, no internet, nothing uploaded.
+
+Program: [`programs/Date_Folder_Creator_v2.0.html`](programs/Date_Folder_Creator_v2.0.html)
+
+### What's new in v2.0: pick your levels
+
+Tick any mix of **Year, Month, Week and Day**. They always nest in that order. Examples for 9 to 10 November 2026:
+
+| You tick | You get |
+|---|---|
+| Year, Month, Week, Day | `2026/2026 Nov/2026-11-09 to 2026-11-15/2026-11-9` |
+| Year, Month, Day | `2026/2026 Nov/2026-11-9` |
+| Month, Week, Day | `2026 Nov/2026-11-09 to 2026-11-15/2026-11-9` |
+| Year, Week, Day | `2026/2026-11-09 to 2026-11-15/2026-11-9` |
+| Month, Day | `2026 Nov/2026-11-9` |
+| Week, Day | `2026-11-09 to 2026-11-15/2026-11-9` |
+| Year, Month | `2026/2026 Nov` |
+| Day only | `2026-11-9` |
+
+Any other mix works too. There are quick-pick buttons for the common ones.
+
+### How to use it
+
+1. Open the file in Chrome or Edge.
+2. **Choose folder…** and allow the permission. The date folders are made inside it.
+3. Tick the levels you want.
+4. Set the first and last day, or tap *This month*, *This year*, *Next year* or *Next 12 months*.
+5. Pick a naming style for each level (see below). The example lines update as you go.
+6. **Preview** lists every folder it would make and how many are already there. Nothing is made yet.
+7. **Create folders**, confirm, and a log downloads when it finishes. **Stop** cancels part-way; what was already made stays.
+
+### It only adds folders
+
+It never deletes, renames or moves anything. A folder that already exists is left alone with whatever is inside it, and is logged as `EXISTS`. If a **file** already has the name of a folder it wants to make, that folder (and anything that would go inside it) is skipped and logged as `FAILED`. Running it twice is safe.
+
+### Folder names
+
+Each level has a list of styles, plus **Custom…**. The defaults match the original examples:
+
+| Level | Default | Other styles |
+|---|---|---|
+| Year | `2026` | `26` |
+| Month | `2026 Nov` | `2026-11`, `2026-11 Nov`, `11 Nov`, `Nov`, `November`, `2026 November` |
+| Week | `2026-11-09 to 2026-11-15` | `2026-11-9 to …`, `11-09 to 11-15`, `Nov 9 to Nov 15`, `Nov 9, 2026 to …` |
+| Day | `2026-11-9` | `2026-11-09`, `09`, `9`, `11-09`, `Mon 9`, `2026-11-09 Mon`, `09 Mon` |
+
+A week name is the first date and the last date with joining words between them. The joining words are `to` by default and can be changed.
+
+**Custom patterns** are built from these pieces:
+
+| Piece | Gives | Piece | Gives |
+|---|---|---|---|
+| `yyyy` | 2026 | `dddd` | Monday |
+| `yy` | 26 | `ddd` | Mon |
+| `MMMM` | November | `dd` | 09 |
+| `MMM` | Nov | `d` | 9 |
+| `MM` | 11 (and 03) | `M` | 11 (and 3) |
+
+Put plain words in square brackets, because letters such as `d` and `M` are pieces: `[Day] dd` gives `Day 09`. Month and day names are in English.
+
+Characters Windows doesn't allow in folder names (`\ / : * ? " < > |`) are swapped for a dash.
+
+### Weeks
+
+- **Weeks start on** Monday by default. Any day can be chosen.
+- A week is a calendar week. The first and last week of your range keep their full names (for example `2026-11-09 to 2026-11-15`), but only days inside your range are made.
+- **A week that runs past the end of a month** (such as 30 November to 6 December) can be handled two ways when Month is ticked:
+  - **Split** (default): `2026 Nov/2026-11-30 to 2026-11-30/2026-11-30` and `2026 Dec/2026-12-01 to 2026-12-06/…`. Every day is filed under its own month.
+  - **Keep the whole week** under the month it starts in: `2026 Nov/2026-11-30 to 2026-12-06/` with the December days inside it, and no `2026 Dec` folder unless another week starts in December.
+- If Year is ticked but Month isn't, the same choice applies at the end of a year. If neither is ticked, weeks are never cut.
+
+### Warnings
+
+The preview warns you about:
+
+- **Shared names.** Two different dates that would get the same folder name share one folder. For example month `Nov` over a range that covers two years, or day `09` with no week or month above it. Tick Year or put the year in the name.
+- A **file** already using a folder's name.
+- **Long paths.** Windows stops at 260 characters in total.
+- A very large number of folders.
+
+Limits: 15,000 days (about 41 years) and 30,000 folders at once. Years 1900 to 2200.
+
+### Log file
+
+Every run that creates folders downloads `DateFolderCreator_<date>_<time>.log.txt`. It starts with the version, the folder, the levels, the date range, the week settings and the name patterns, then lists every folder as `CREATED`, `EXISTS` or `FAILED`, and ends with a summary. A preview makes no log.
+
+### Remembered choices
+
+Your levels, name styles, week start and week handling are remembered in the browser on that computer. They are not stored on the thumb drive, and the dates are not remembered.
+
+## Testing
+
+[`tests/t_datefolders.py`](tests/t_datefolders.py) runs the program in headless Chromium, using the browser's private file system in place of the real folder picker, and compares what it made with a separate Python version of the rules. It covers:
+
+- every one of the 15 level mixes, split and whole weeks, three week-start days and three date ranges (270 runs, including a leap year and a year end);
+- hand-checked cases for a week crossing a month end and a year end;
+- naming styles, custom patterns and joining words;
+- existing folders, a file blocking a name, running twice, Stop, the log, limits, warnings and remembered choices.
+
+All 44 checks pass. It has **not** been tried with Chrome's real folder picker on Windows, so test on a small range in a throw-away folder first.
+
+To run it: `python3 folder-tools/tests/t_datefolders.py` (needs Python and `playwright` with Chromium; set `CHROME_PATH` to use a specific browser).
+
+## Versions
+
+See the [changelog](CHANGELOG.md). The version is in the file name, the page title and header, and the top of every log.
+
+## Not here yet
+
+**Flatten by Type** (flatten nested folders and group files by file type) is planned for this folder. For flattening by itself, use **Flatten Folders** from the [File Toolkit](../file-toolkit/README.md).

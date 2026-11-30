@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files.  Version 1.0
+"""Rebuild the downloads folder from the current program files.  Version 1.1
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 """
@@ -10,6 +10,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRIVE = os.path.join(REPO, "file-toolkit", "dist", "thumb-drive", "FileToolkit")
 SINGLE = os.path.join(DRIVE, "Programs")
 OFFICE = os.path.join(REPO, "office-tools", "programs")
+FOLDER = os.path.join(REPO, "folder-tools", "programs")
 OUT = os.path.join(REPO, "downloads")
 STAMP = (2026, 1, 1, 0, 0, 0)  # fixed, so unchanged programs give identical zips
 
@@ -54,7 +55,7 @@ def main():
     write_zip(os.path.join(OUT, "Office-Tools_v1.0.zip"),
               [(p, "OfficeTools/" + os.path.basename(p)) for p in html_files(OFFICE)])
 
-    for p in html_files(SINGLE) + html_files(OFFICE):
+    for p in html_files(SINGLE) + html_files(OFFICE) + html_files(FOLDER):
         name = os.path.basename(p)
         write_zip(os.path.join(OUT, "single", name[:-5] + ".zip"), [(p, name)])
     print("Downloads rebuilt in", OUT)

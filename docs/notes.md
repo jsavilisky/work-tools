@@ -20,7 +20,6 @@
 | File Organizer | `powershell-scripts/` | PowerShell | TBD |
 | Folder Name Lists | `powershell-scripts/` | PowerShell | TBD |
 | No-PDF Folder Check and copy scripts | `powershell-scripts/` | PowerShell | TBD |
-| Date Folder Creator | `folder-tools/` | HTML | TBD |
 | Flatten by Type | `folder-tools/` | To be confirmed | TBD |
 | Excel Lookup and Match | `excel-match/` | To be confirmed | TBD |
 | Consumables Inventory | `spreadsheets/` | Excel | TBD |
@@ -85,14 +84,7 @@ Works from a `Data` sheet with test date, test time, cable ID and connector in c
 
 ### Date Folder Creator
 
-Creates nested folders for a chosen date range and date format:
-
-```text
-2026 Nov/
-  2026-11-09 to 2026-11-15/
-    2026-11-09/
-    2026-11-10/
-```
+Added as **v2.0** in `folder-tools/`. Any mix of year, month, week and day folders for a chosen date range, with selectable name styles. See the [folder tools README](../folder-tools/README.md).
 
 ### Flatten by Type
 

@@ -14,7 +14,7 @@
 
 ## Single programs
 
-All are version **1.0**. Some are marked as needing testing.
+All are version **1.0**, except Date Folder Creator, which is **2.0**. Some are marked as needing testing.
 
 ### Excel, lists and labels
 
@@ -47,6 +47,7 @@ All are version **1.0**. Some are marked as needing testing.
 | [**Name Pattern Checker**](downloads/single/NamePatternChecker_v1.0.zip?raw=true) | Flag file names that break your rules (needs testing) |
 | [**Flatten Folders**](downloads/single/FlattenFolders_v1.0.zip?raw=true) | Pull files out of subfolders into one folder |
 | [**Split into Batches**](downloads/single/SplitIntoBatches_v1.0.zip?raw=true) | Split a big folder into smaller ones |
+| [**Date Folder Creator**](downloads/single/Date_Folder_Creator_v2.0.zip?raw=true) | Make year, month, week and day folders for a date range, in any mix |
 | [**Merge Folders**](downloads/single/MergeFolders_v1.0.zip?raw=true) | Merge folders without overwriting |
 | [**Pull by List**](downloads/single/PullByList_v1.0.zip?raw=true) | Copy the files that match a list of IDs |
 
@@ -69,11 +70,12 @@ All are version **1.0**. Some are marked as needing testing.
 
 ## Not added yet
 
-EXFO tools, PowerShell scripts, Date Folder Creator, Flatten by Type, the two-file Excel lookup and same-sheet match, and the inventory and checkout spreadsheets. See the [notes](docs/notes.md).
+EXFO tools, PowerShell scripts, Flatten by Type, the two-file Excel lookup and same-sheet match, and the inventory and checkout spreadsheets. See the [notes](docs/notes.md).
 
 ## Help and other projects
 
 - [File Toolkit instructions](file-toolkit/docs/TOOLS.md)
 - [Office tools instructions](office-tools/README.md)
+- [Folder tools instructions (Date Folder Creator)](folder-tools/README.md)
 - [Notes: safety, version numbers, adding files](docs/notes.md)
 - [Home projects, including Cook Itinerary](https://github.com/jsavilisky/Home-projects)
