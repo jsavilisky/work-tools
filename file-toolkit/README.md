@@ -1,5 +1,7 @@
 # File Toolkit
 
+**Just want to download?** Go to the [front page](../README.md).
+
 A set of browser-based tools for sorting, renaming, checking, copying and cleaning up big piles of files and folders, with extra tools for reading EXFO OTDR report PDFs and matching Excel lists. Built for work where one folder can hold thousands of files and a silent mistake is costly.
 
 **Release 1.0** · 23 programs, each one a single `.html` file · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.

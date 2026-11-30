@@ -1,0 +1,64 @@
+"""Rebuild the downloads folder from the current program files.  Version 1.0
+Run from the repository folder:  py tools\\make_downloads.py   (Windows)
+Afterwards, update the links in README.md if any version number changed.
+"""
+import glob
+import os
+import zipfile
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DRIVE = os.path.join(REPO, "file-toolkit", "dist", "thumb-drive", "FileToolkit")
+SINGLE = os.path.join(DRIVE, "Programs")
+OFFICE = os.path.join(REPO, "office-tools", "programs")
+OUT = os.path.join(REPO, "downloads")
+STAMP = (2026, 1, 1, 0, 0, 0)  # fixed, so unchanged programs give identical zips
+
+
+def write_zip(target, items):
+    """items: list of (source file or None for an empty folder, name inside the zip)."""
+    with zipfile.ZipFile(target, "w") as z:
+        for source, name in items:
+            info = zipfile.ZipInfo(name, STAMP)
+            info.create_system = 3
+            if source is None:
+                info.external_attr = (0o40755 << 16) | 0x10
+                z.writestr(info, b"")
+                continue
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            with open(source, "rb") as f:
+                z.writestr(info, f.read())
+
+
+def html_files(folder):
+    found = sorted(glob.glob(os.path.join(folder, "*.html")))
+    if not found:
+        raise SystemExit("No programs found in " + folder)
+    return found
+
+
+def main():
+    os.makedirs(os.path.join(OUT, "single"), exist_ok=True)
+    for old in glob.glob(os.path.join(OUT, "*.zip")) + glob.glob(os.path.join(OUT, "single", "*.zip")):
+        os.remove(old)
+
+    drive = [(p, "FileToolkit/" + os.path.basename(p)) for p in html_files(DRIVE)]
+    drive += [(p, "FileToolkit/Programs/" + os.path.basename(p)) for p in html_files(SINGLE)]
+    drive.append((None, "FileToolkit/Data/"))
+    write_zip(os.path.join(OUT, "File-Toolkit-ThumbDrive_v1.0.zip"), drive)
+
+    all_in_one = os.path.join(REPO, "file-toolkit", "dist", "FileToolkit_v1.0.html")
+    write_zip(os.path.join(OUT, "File-Toolkit-AllInOne_v1.0.zip"),
+              [(all_in_one, os.path.basename(all_in_one))])
+
+    write_zip(os.path.join(OUT, "Office-Tools_v1.0.zip"),
+              [(p, "OfficeTools/" + os.path.basename(p)) for p in html_files(OFFICE)])
+
+    for p in html_files(SINGLE) + html_files(OFFICE):
+        name = os.path.basename(p)
+        write_zip(os.path.join(OUT, "single", name[:-5] + ".zip"), [(p, name)])
+    print("Downloads rebuilt in", OUT)
+
+
+if __name__ == "__main__":
+    main()

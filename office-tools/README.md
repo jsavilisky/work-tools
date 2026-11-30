@@ -1,5 +1,7 @@
 # Office Tools
 
+**Just want to download?** Go to the [front page](../README.md).
+
 Six small desktop-style utilities for everyday office and field-office paperwork. Each one is **a single `.html` file**: double-click it, it opens in Chrome or Edge, and it works with no install, no internet and no account. Your files are processed inside the browser tab and **never uploaded anywhere**.
 
 | Program | Version | What it does |
