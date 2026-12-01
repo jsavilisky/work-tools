@@ -2,6 +2,25 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.0 (2026-12-01)
+
+- **File Toolkit 2.0:** the single-tool programs and File Toolkit 1.0 are combined into one program with nine tool tabs.
+  - **Organizer** now also sorts by a pasted list (was Organize by List).
+  - **Gather Files** replaces Flatten Folders, PDF Collector and Pull by List.
+  - **Copy and Compare** replaces Copy and Verify, Merge Folders and Compare Two Folders.
+  - **Folder Report** replaces Folder Name List, Folder Size Report and Inventory Export.
+  - **Folder Check** replaces No-PDF Check, Empty Folder Cleaner and Name Pattern Checker.
+  - **Duplicate Finder** and **Excel Match** are now tabs. Bulk Renamer and Split into Batches are carried over.
+  - The two PDF tabs are gone. [OTDR Trace Tools](../otdr-trace-tools/README.md) does those jobs.
+- Fixed: copying no longer replaces a file that has contents and shares a name with a file of a different size.
+- Fixed: collecting PDFs skips a file only when its contents are identical, not just its name and size.
+- Fixed: scan results are cleared when another folder is chosen, so a button can't act on the earlier folder.
+- Fixed: Excel Match writes its log in *Inside one sheet* mode.
+- Changed: empty folders are checked again just before removal.
+- Changed: the `PDF`, `NoPDF` and `Duplicates` output folders are left out whatever capital letters they use.
+- Changed: tab order and hidden tabs start at the default.
+- **Retired:** all single-tool programs, File Toolkit 1.0 and Kit Builder 1.0 are in [`retired/`](../retired/README.md). The Launcher stays at 1.0.
+
 ## Release 1.1 (2026-12-01)
 
 - Retired the standalone **PDF Reader / Export** and **PDF Rename by Fields** programs. Both jobs are now in [OTDR Trace Tools v2.0](../otdr-trace-tools/README.md). The old files are in [`retired/`](../retired/README.md).

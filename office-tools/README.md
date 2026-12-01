@@ -2,18 +2,17 @@
 
 **Just want to download?** Go to the [front page](../README.md).
 
-Six small desktop-style utilities for everyday office and field-office paperwork. Each one is **a single `.html` file**: double-click it, it opens in Chrome or Edge, and it works with no install, no internet and no account. Your files are processed inside the browser tab and **never uploaded anywhere**.
+Five small desktop-style utilities for everyday office and field-office paperwork. Each one is **a single `.html` file**: double-click it, it opens in Chrome or Edge, and it works with no install, no internet and no account. Your files are processed inside the browser tab and **never uploaded anywhere**.
 
 | Program | Version | What it does |
 |---|---|---|
-| [List Compare](#1-list-compare) | **v1.0** | Shows what is only in list A, only in list B, in both, and duplicated within a list |
-| [Expected vs Actual Audit](#2-expected-vs-actual-audit) | **v1.0** | Checks an Excel/CSV list of IDs against the file names that are really in a folder |
-| [Excel Cleanup](#3-excel-cleanup) | **v1.0** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
-| [Workbook Merge and Split](#4-workbook-merge-and-split) | **v1.0** | Combines many workbooks into one sheet, or cuts one sheet into many files |
-| [PDF Merge and Split](#5-pdf-merge-and-split) | **v1.0** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
-| [Label Maker](#6-label-maker) | **v1.0** | Prints Avery-style or single-label PDFs with Code 128 barcodes or QR codes from an Excel list |
+| [List Compare](#1-list-compare) | **v2.0** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
+| [Excel Cleanup](#2-excel-cleanup) | **v1.0** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
+| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.0** | Combines many workbooks into one sheet, or cuts one sheet into many files |
+| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.0** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
+| [Label Maker](#5-label-maker) | **v1.0** | Prints Avery-style or single-label PDFs with Code 128 barcodes or QR codes from an Excel list |
 
-The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v1.0.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
+The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.0.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
 
 ---
 
@@ -23,11 +22,10 @@ The ready-to-use programs are in [`programs/`](programs/). The file name carries
 - [What every program has in common](#what-every-program-has-in-common)
 - [The programs](#the-programs)
   - [1. List Compare](#1-list-compare)
-  - [2. Expected vs Actual Audit](#2-expected-vs-actual-audit)
-  - [3. Excel Cleanup](#3-excel-cleanup)
-  - [4. Workbook Merge and Split](#4-workbook-merge-and-split)
-  - [5. PDF Merge and Split](#5-pdf-merge-and-split)
-  - [6. Label Maker](#6-label-maker)
+  - [2. Excel Cleanup](#2-excel-cleanup)
+  - [3. Workbook Merge and Split](#3-workbook-merge-and-split)
+  - [4. PDF Merge and Split](#4-pdf-merge-and-split)
+  - [5. Label Maker](#5-label-maker)
 - [Technical notes](#technical-notes)
 - [Repository layout](#repository-layout)
 - [Building from source](#building-from-source)
@@ -92,6 +90,10 @@ line of detail
 
 ### 1. List Compare
 
+Two jobs on two tabs at the top of the left side. Each tab has its own how-to, results and log, and keeps them while you use the other.
+
+#### Compare two lists
+
 **Use it for:** "Which serial numbers are on my sheet but not in the other list?" Compare any two lists in seconds.
 
 **Input (for each of list A and list B):** paste lines (one item per line; pasting a column from Excel works) *or* open an `.xlsx`/`.csv` and pick the sheet and the column.
@@ -120,7 +122,9 @@ Each item shows where it was found (row number in the file, or line number when 
 
 **Outputs:** copy any list to the clipboard; download an Excel workbook with one sheet per tab plus a *Summary* sheet; download the log (lists every item in *Only A* / *Only B* plus the options used).
 
-### 2. Expected vs Actual Audit
+#### Check a folder against a list (Expected vs Actual)
+
+This was the separate Expected vs Actual Audit program.
 
 **Use it for:** "Did every cable / serial number on my list actually end up in the folder?" - and "what files are in the folder that do not belong to anything on my list?"
 
@@ -151,7 +155,7 @@ IDs listed twice are flagged ("times in list"). The Excel report has these sheet
 
 > **Folder permission:** the browser asks you to allow reading the folder. That is normal; the data stays on your computer. Drag-and-drop of folders is not possible in browsers - click the box and choose the folder.
 
-### 3. Excel Cleanup
+### 2. Excel Cleanup
 
 **Use it for:** tidying a sheet *before* a lookup, a match or an import. Nothing is changed until you click Download, and the original is never modified.
 
@@ -176,7 +180,7 @@ IDs listed twice are flagged ("times in list"). The Excel report has these sheet
 
 **Output:** a **values-only copy** - `.xlsx` (all sheets) or `.csv` (first cleaned sheet only). Formulas become their last calculated value; colors, column widths and charts are not copied. Dates stay real dates. Sheets over 1,048,575 rows cannot be saved as Excel - choose CSV.
 
-### 4. Workbook Merge and Split
+### 3. Workbook Merge and Split
 
 Two jobs on two tabs at the top of the left side.
 
@@ -206,7 +210,7 @@ Two jobs on two tabs at the top of the left side.
 
 One Excel sheet holds about 1,048,000 data rows; for more, save as CSV.
 
-### 5. PDF Merge and Split
+### 4. PDF Merge and Split
 
 Everything happens in the browser; PDFs never leave the computer and the originals are never changed.
 
@@ -230,7 +234,7 @@ A PDF that cannot be read (damaged, or password protected) is **skipped and list
 
 Page content is copied exactly. **Bookmarks, form fields and links inside the original are not carried into split pieces.** Password-protected PDFs: open and print/save them to a new PDF first. Thousands of large PDFs use a lot of memory - use the "new output PDF after..." option to work in chunks.
 
-### 6. Label Maker
+### 5. Label Maker
 
 Turns a list into a PDF of labels laid out for sheet stock (Avery-style) or single-label printers, with Code 128 barcodes or QR codes. Made for cable labels, asset tags and equipment tags.
 
@@ -317,7 +321,7 @@ Label stock is described in points (1/72 inch) from: page size, columns × rows,
 
 ### Folder access
 
-Folder pickers use the browser's `webkitdirectory` file input, which provides the files' relative paths and names (and contents, when needed) after the user grants permission. Only the Audit tool reads names alone; the merge tools read file contents.
+Folder pickers use the browser's `webkitdirectory` file input, which provides the files' relative paths and names (and contents, when needed) after the user grants permission. Only List Compare's folder check reads names alone; the merge tools read file contents.
 
 ---
 
@@ -330,8 +334,7 @@ office-tools/
 ├── THIRD_PARTY_NOTICES.md        open-source libraries used
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
-│   ├── List_Compare_v1.0.html
-│   ├── Expected_vs_Actual_Audit_v1.0.html
+│   ├── List_Compare_v2.0.html
 │   ├── Excel_Cleanup_v1.0.html
 │   ├── Workbook_Merge_and_Split_v1.0.html
 │   ├── PDF_Merge_and_Split_v1.0.html
@@ -359,13 +362,15 @@ Only needed if you want to change a program. Requires **Node.js** (any recent ve
 
 ```bash
 cd office-tools
-node source/build.js            # rebuild all six programs into programs/
-node source/build.js audit      # rebuild just one (use the id from programs.json)
+node source/build.js            # rebuild all five programs into programs/
+node source/build.js listcompare # rebuild just one (use the id from programs.json)
 ```
 
-Then open the new file in `programs/` in Chrome. The build is deterministic: rebuilding from an unchanged source produces byte-identical files (this was checked against the released v1.0 files).
+Then open the new file in `programs/` in Chrome. The build is deterministic: rebuilding from an unchanged source produces byte-identical files.
 
-Program ids: `listcompare`, `audit`, `cleanup`, `mergesplit`, `pdftool`, `labels`.
+Program ids: `listcompare`, `cleanup`, `mergesplit`, `pdftool`, `labels`.
+
+List Compare has both tabs in one set of source files: each tab's code is wrapped in its own function in `listcompare.js`, and the element ids of the second tab that would clash start with `a`.
 
 ### Adding a new program
 
@@ -402,7 +407,7 @@ Needs: Python 3, `playwright` (with a Chrome/Chromium; set `CHROME_PATH` to poin
 * `t_labels_verify.py` is the exception: it renders the label PDFs and **fails if a Code 128 barcode or QR code does not scan back to the expected text**.
 * Generated data goes to `tests/data/` (git-ignored).
 
-What has **not** been tested: Firefox/Safari, very large inputs (hundreds of thousands of rows or thousands of large PDFs), and printing on real label stock - do the plain-paper test described in [Label Maker](#6-label-maker) once for your printer.
+What has **not** been tested: Firefox/Safari, very large inputs (hundreds of thousands of rows or thousands of large PDFs), and printing on real label stock - do the plain-paper test described in [Label Maker](#5-label-maker) once for your printer.
 
 ---
 
@@ -428,7 +433,7 @@ What has **not** been tested: Firefox/Safari, very large inputs (hundreds of tho
 
 **Only one of my two downloads appeared (output but no log).** Chrome may be blocking multiple automatic downloads. Click the icon in the address bar and choose *Always allow*, or use *Download log of last run*.
 
-**My Audit says MISSING but the file is in the folder.** Check the match type: *Own piece* needs the ID to stand alone (`112` will not match `3112.pdf`). Try *Anywhere* to see near-misses, and check the *Unmatched files* tab for slightly different spellings.
+**The folder check says MISSING but the file is in the folder.** Check the match type: *Own piece* needs the ID to stand alone (`112` will not match `3112.pdf`). Try *Anywhere* to see near-misses, and check the *Unmatched files* tab for slightly different spellings.
 
 **Leading zeros disappear in my output.** Use the *Leading zeros* fix (Excel Cleanup) to store codes as text, or load the CSV with the column as text. The programs themselves keep codes that start with `0` as text.
 
@@ -442,7 +447,7 @@ What has **not** been tested: Firefox/Safari, very large inputs (hundreds of tho
 
 ## Ideas for later
 
-* Fold the six programs into a single tabbed **File Toolkit** (one file, one tab each) alongside the file organizer, folder lists, rename and copy/verify tools.
+* Fold the five programs into a single tabbed **File Toolkit** (one file, one tab each) alongside the file organizer, folder lists, rename and copy/verify tools.
 * PDF: rotate pages, add page numbers, stamp a header/footer, extract text.
 * Label Maker: logo/image on label, more stock presets (A4 / mm sheets), saved designs.
 * List Compare: three-way compare; fuzzy matching for near-miss IDs.

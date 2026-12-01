@@ -113,4 +113,4 @@ See the [changelog](CHANGELOG.md). The version is in the file name, the page tit
 
 ## Not here yet
 
-**Flatten by Type** (flatten nested folders and group files by file type) is planned for this folder. For flattening by itself, use **Flatten Folders** from the [File Toolkit](../file-toolkit/README.md).
+**Flatten by Type** (flatten nested folders and group files by file type) is planned for this folder. For flattening by itself, use **Gather Files** (*Flatten folders*) in [File Toolkit](../file-toolkit/README.md).
