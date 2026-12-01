@@ -1,0 +1,88 @@
+# OTDR Trace Tools
+
+**Just want to download?** [Tap here for OTDR Trace Tools v2.0](../downloads/single/OTDR_Trace_Tools_v2.0.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+
+## OTDR Trace Tools v2.0
+
+One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
+
+Program: [`OTDR_Trace_Tools_v2.0.html`](OTDR_Trace_Tools_v2.0.html)
+
+| Tab | What it does | Works on |
+|---|---|---|
+| **Sort by ID** | Reads the Cable ID inside each file and puts it in a folder for that serial number and cable ID. Copy or move, exact-copy handling, typo warnings, downloadable plan. | PDF, `.sor`, `.trc` |
+| **Read fields to Excel / CSV** | Choose columns, preview, save column presets, export. | Trace files (`.sor`, `.trc`) or PDF reports |
+| **Rename** | Your naming convention, or a name you build from fields inside each file. Preview, downloadable plan, saved recipes. | Convention: PDF, `.sor`, `.trc`. Own name: trace files or PDF reports |
+
+Step-by-step instructions are in the panel on the right of each tab.
+
+### What's new in v2.0
+
+v2.0 is v1.2 plus the two PDF programs from the File Toolkit, **PDF Reader / Export** and **PDF Rename by Fields**.
+
+- **Read fields** now reads PDF reports: every report field, with its own saved column presets.
+- **Rename** has a third type, *Build my own name from PDF report fields*, with spots and separators, date style, empty-field choice and saved recipes.
+- **Which files** on the Read and Rename tabs: the whole folder, or only the files you tick. This now works for trace files too.
+
+How the PDF jobs differ from the old programs:
+
+| Old PDF programs | Now |
+|---|---|
+| Field tick boxes did not show after **Find fields** in PDF Reader / Export | They show |
+| Preview showed the first 5 rows | Preview shows the first 10 files |
+| Rename preview did not show name clashes | Preview shows the `(2)` names and the skipped files |
+| The example name did not update when date or empty-field settings changed | It updates |
+| With *keep both*, running Rename again could rename the numbered files again | Files that already carry their number are left alone |
+| No rename plan to download | Download the plan as Excel or CSV |
+
+Presets and recipes saved in the old File Toolkit are stored under the same names, so they show up here when the browser shares storage between the two files. This was checked in a test browser, not on a Windows PC. A preset or recipe only picks fields that the loaded reports have.
+
+### Naming convention
+
+Built from what is inside each file, for example (made-up numbers):
+
+`10000000001-R001-C0001_16F_22M_connector1_AA_BB_CC`
+
+Serial number, cable ID, fibres, length, connector (or `connector-bundle-number` for cables with bundles) and company codes. Parts a file does not have are left out. Fibres, length and company codes come from the Cable ID or the file name, and can optionally be borrowed from other files of the same cable.
+
+### Safety
+
+- Preview changes nothing. Moving and renaming ask first.
+- Nothing is overwritten. In Move mode an original is removed only after the copy is read back and matches.
+- Every run that copies, moves, renames or exports downloads a log.
+- There is no undo button. The rename log lists every old and new name.
+
+### Limits
+
+- Needs Google Chrome or Microsoft Edge on a computer.
+- PDF fields are written for the EXFO OTDR report layout. All the PDFs in a run should share it, and scanned images have no text to read.
+- Report dates are read as month/day/year.
+
+## Testing
+
+Run in headless Chromium, with the browser's private file system in place of the real folder picker:
+
+- **Against v1.2:** sorting, trace reading and renaming, run side by side on made-up trace files including bundle names. 60 comparisons, no differences.
+- **Against the old PDF programs** (File Toolkit v1.0), on the sample reports in the File Toolkit test data: 138 comparisons and checks, none failed. The intended differences are in the table above.
+
+It has **not** been tried with Chrome's real folder picker on Windows, or on a very large folder.
+
+## Building from source
+
+```
+python3 otdr-trace-tools/build.py
+```
+
+Python 3 is the only requirement. The source is [`src/otdr.src.html`](src/otdr.src.html). The build adds the PDF and zip libraries from `file-toolkit/src/vendor/` and names the output from the `VER` constant in the source. To release a change: raise `VER` and the page title, add to the [changelog](CHANGELOG.md), build, run `python3 tools/make_downloads.py`, and update the download links.
+
+## Third-party code
+
+Embeds **pdf.js** (Apache-2.0) and **JSZip** (used under its MIT option). Details and licence texts: [File Toolkit third-party notices](../file-toolkit/THIRD_PARTY_NOTICES.md). No licence has been chosen for this program's own code.
+
+## Before making this repository public
+
+The built-in how-to text uses example serial numbers and company codes that look real. Check them and swap in made-up ones first.
+
+## Older versions
+
+v1.2 is in the [retired folder](../retired/README.md).

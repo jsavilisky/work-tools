@@ -4,7 +4,7 @@
 
 A set of browser-based tools for sorting, renaming, checking, copying and cleaning up big piles of files and folders, with extra tools for reading EXFO OTDR report PDFs and matching Excel lists. Built for work where one folder can hold thousands of files and a silent mistake is costly.
 
-**Release 1.0** · 23 programs, each one a single `.html` file · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
+**Release 1.1** · 21 programs, each one a single `.html` file · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
 
 ---
 
@@ -52,7 +52,7 @@ Design rules that every tool follows:
 
 ## The programs and their versions
 
-All programs are at **v1.0** in release 1.0. The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build.
+All programs are at **v1.0** in release 1.1. The standalone PDF Reader / Export and PDF Rename by Fields programs are [retired](../retired/README.md); [OTDR Trace Tools](../otdr-trace-tools/README.md) does both jobs. The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build.
 
 | Program | File (in `dist/thumb-drive/FileToolkit/Programs/`) | Version | What it does | In the all-in-one? |
 |---|---|---|---|---|
@@ -63,8 +63,8 @@ All programs are at **v1.0** in release 1.0. The version number is in the file n
 | Flatten Folders | `FlattenFolders_v1.0.html` | 1.0 | Pulls every file out of subfolders into one folder | yes |
 | Split into Batches | `SplitIntoBatches_v1.0.html` | 1.0 | Splits one big folder into folders of N files (or N folders) | yes |
 | Bulk Renamer | `BulkRenamer_v1.0.html` | 1.0 | Serial number to the front, find and replace, add or trim text | yes |
-| PDF Reader / Export | `PDFReaderExport_v1.0.html` | 1.0 | Reads fields out of PDFs into Excel or CSV, one row per PDF | yes |
-| PDF Rename by Fields | `PDFRenameByFields_v1.0.html` | 1.0 | Renames PDFs from fields read inside them, with separators | yes |
+| PDF Reader / Export | tab only (standalone [retired](../retired/README.md)) | 1.0 | Reads fields out of PDFs into Excel or CSV, one row per PDF | yes |
+| PDF Rename by Fields | tab only (standalone [retired](../retired/README.md)) | 1.0 | Renames PDFs from fields read inside them, with separators | yes |
 | PDF Collector | `PDFCollector_v1.0.html` | 1.0 | Copies all PDFs from many folders into one, skipping duplicates | yes |
 | Copy and Verify | `CopyAndVerify_v1.0.html` | 1.0 | Copies a folder tree, then checks every file arrived | yes |
 | Compare Two Folders | `CompareTwoFolders_v1.0.html` | 1.0 | Lists what is only in A, only in B, or a different size | yes |
@@ -94,11 +94,11 @@ Open `dist/FileToolkit_v1.0.html` in Chrome or Edge. Click a tab, click **Choose
 
 ### 2. One tool at a time
 
-Open any file from `dist/thumb-drive/FileToolkit/Programs/`. Each one is a complete program with only that tool and its own how-to panel. Smaller and less to look at.
+Open any file from `dist/thumb-drive/FileToolkit/Programs/`. Each one is a complete program with only that tool and its own how-to panel. Smaller and less to look at. For reading or renaming report PDFs, use [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
 ### 3. A thumb drive with the Launcher
 
-Copy the whole `dist/thumb-drive/FileToolkit/` folder to the drive, then open `Launcher_v1.0.html` from inside it.
+Copy the whole `dist/thumb-drive/FileToolkit/` folder to the drive, then open `Launcher_v1.0.html` from inside it. The [thumb drive download](../downloads/File-Toolkit-ThumbDrive_v1.1.zip?raw=true) also has OTDR Trace Tools in `Programs`; if you copy the folder from here instead, add it with the Launcher's **Add programs…** button.
 
 ```
 E:\FileToolkit\
@@ -182,6 +182,8 @@ Each entry is a summary. The full steps, examples and warnings are in [`docs/TOO
 - **PDF Rename by Fields** renames PDFs from fields read inside them. See below.
 
 ## PDF tools and the fields they read
+
+These are now tabs in the all-in-one only. [OTDR Trace Tools](../otdr-trace-tools/README.md) does the same jobs and is the one being updated.
 
 The two PDF tools, **PDF Reader / Export** and **PDF Rename by Fields**, read text out of the PDFs with pdf.js and parse it. The parser is written for the **EXFO OTDR report layout** (developed against an FTBx-730C report). It needs every PDF to share that layout, with real text rather than scanned images. PDFs in subfolders named by cable ID are expected, but not required.
 
@@ -290,7 +292,7 @@ Because the version is part of the file name, a new build never overwrites an ol
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
 │       ├── Launcher_v1.0.html
 │       ├── KitBuilder_v1.0.html
-│       ├── Programs/                    the 20 single-tool programs
+│       ├── Programs/                    the 18 single-tool programs
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for all 20 tools (one file; see below)
@@ -320,7 +322,7 @@ This rebuilds all of `dist/`. `build.py` does these things:
 - Fills the version placeholders (`__VER__`, `__PROG__`) in `src/toolkit.src.html`.
 - For the all-in-one, embeds the PDF and Excel libraries and writes `FileToolkit_v<version>.html`.
 - For each single-tool program, inserts `window.ONLY='<tool id>'` before the main script. That one line makes the toolkit code show only that tool, hide the tab bar, and put the tool's name and version in the header.
-- Embeds the libraries a tool needs: the PDF tools get pdf.js, its worker and JSZip; Excel Match and Inventory Export get JSZip only; everything else gets none.
+- Embeds the libraries a program needs: the all-in-one gets pdf.js, its worker and JSZip; Excel Match and Inventory Export get JSZip only; the other single programs get none.
 - Builds the Launcher and Kit Builder (the Kit Builder carries the kit template inside itself as base64).
 
 The libraries are embedded as base64 in `<script type="text/plain">` blocks and turned into blob URLs at run time, which is how pdf.js and its worker load from a plain `file://` page without a server.
@@ -370,6 +372,7 @@ Not tested: the **Copy list** button (needs the clipboard), very large real-worl
 
 ## Known limitations
 
+- **PDF Reader / Export tab:** the field tick boxes do not appear after **Find fields**. **Select all** still works. To pick fields one by one, use [OTDR Trace Tools](../otdr-trace-tools/README.md).
 - **PDF layout:** the parser expects the EXFO OTDR report layout. Another layout will give missing or wrong fields. The first field found wins when a label appears twice.
 - **Scanned PDFs** (images of text) have nothing to read.
 - **Excel:** `.xlsx` and `.xlsm` only; values written as text; the copy is saved to Downloads, not in place.

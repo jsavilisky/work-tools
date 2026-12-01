@@ -19,11 +19,11 @@ For the tools in the all-in-one File Toolkit (also available as single-tool prog
 | `7_Empty_Folders` | Empty Folder Cleaner | Nested empty folders, and folders that must be left alone. |
 | `8_Split_Into_Batches` | Split into Batches | 2,345 small files: 1,000 per folder gives 1,000 / 1,000 / 345; 10 folders gives 235 or 234 each. |
 | `9_Bulk_Renamer` | Bulk Renamer | Serial number to the front (example `SN000123`), a clash that is skipped, files already in order, a subfolder. |
-| `10_PDF_Reader` | PDF Reader / Export | Three real EXFO report PDFs in cable-ID folders, plus `broken.pdf` that is listed as unreadable. |
+| `10_PDF_Reader` | PDF Reader / Export tab, or OTDR Trace Tools (Read fields) | Three real EXFO report PDFs in cable-ID folders, plus `broken.pdf` that is listed as unreadable. |
 | `11_PDF_Collector` | PDF Collector | 5 PDFs in several folders, one duplicate name and size that is skipped. |
 | `12_Two_Folder_Tests` | Copy and Verify, Compare Two Folders, Merge Folders | `First` and `Second` folders with matching, different and one-sided files. |
 | `13_Pull_By_List` | Pull by List | Paste `4026009841536`, `SN000124`, `SN000999`. The last matches nothing. |
-| `14_PDF_Rename` | PDF Rename by Fields | Real report PDFs for a Cable ID / Fiber ID / Job ID rename with clash numbering, plus `broken.pdf`. |
+| `14_PDF_Rename` | PDF Rename by Fields tab, or OTDR Trace Tools (Rename) | Real report PDFs for a Cable ID / Fiber ID / Job ID rename with clash numbering, plus `broken.pdf`. |
 
 The test readmes inside the zip are `README_TESTING.txt`, `_split`, `_rename`, `_pdf_rename_and_logs` and `_new_tools`. `README_TESTING_new_tools.txt` in this zip covers folders 10 to 13 and was written before the five newer programs existed. The folder-by-folder guide for those programs is in the other zip.
 

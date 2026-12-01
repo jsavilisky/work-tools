@@ -2,19 +2,19 @@
 
 **Tap a program name to download it.** Then unzip it (on Windows: right-click, **Extract All**) and open the `.html` file in Chrome or Edge. Try it on a copy of your files first.
 
-[Everything at once](#get-a-full-set) · [Excel and labels](#excel-lists-and-labels) · [PDF](#pdf) · [Organize and rename](#organize-and-rename) · [Copy and compare](#copy-and-compare) · [Reports and cleanup](#reports-and-cleanup)
+[Everything at once](#get-a-full-set) · [Excel and labels](#excel-lists-and-labels) · [OTDR traces and reports](#otdr-traces-and-reports) · [PDF](#pdf) · [Organize and rename](#organize-and-rename) · [Copy and compare](#copy-and-compare) · [Reports and cleanup](#reports-and-cleanup)
 
 ## Get a full set
 
 | Tap to download | What you get |
 |---|---|
 | [**File Toolkit, all-in-one**](downloads/File-Toolkit-AllInOne_v1.0.zip?raw=true) | One program with 15 tools as tabs |
-| [**File Toolkit thumb drive**](downloads/File-Toolkit-ThumbDrive_v1.0.zip?raw=true) | Launcher, Kit Builder and 20 single programs |
+| [**File Toolkit thumb drive**](downloads/File-Toolkit-ThumbDrive_v1.1.zip?raw=true) | Launcher, Kit Builder, 18 single programs and OTDR Trace Tools |
 | [**Office tools**](downloads/Office-Tools_v1.0.zip?raw=true) | List Compare, Audit, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, Label Maker |
 
 ## Single programs
 
-All are version **1.0**, except Date Folder Creator, which is **2.0**. Some are marked as needing testing.
+All are version **1.0**, except OTDR Trace Tools and Date Folder Creator, which are **2.0**. Some are marked as needing testing.
 
 ### Excel, lists and labels
 
@@ -27,12 +27,16 @@ All are version **1.0**, except Date Folder Creator, which is **2.0**. Some are 
 | [**Expected vs Actual Audit**](downloads/single/Expected_vs_Actual_Audit_v1.0.zip?raw=true) | Check a list of IDs against the files in a folder |
 | [**Label Maker**](downloads/single/Label_Maker_v1.0.zip?raw=true) | Labels with barcodes or QR codes from an Excel list |
 
+### OTDR traces and reports
+
+| Tap to download | What it does |
+|---|---|
+| [**OTDR Trace Tools**](downloads/single/OTDR_Trace_Tools_v2.0.zip?raw=true) | Sort `.sor`, `.trc` and PDF reports by cable ID, read their fields into Excel or CSV, and rename them. Includes the old PDF Reader / Export and PDF Rename by Fields |
+
 ### PDF
 
 | Tap to download | What it does |
 |---|---|
-| [**PDF Reader / Export**](downloads/single/PDFReaderExport_v1.0.zip?raw=true) | Read fields from PDFs into Excel or CSV |
-| [**PDF Rename by Fields**](downloads/single/PDFRenameByFields_v1.0.zip?raw=true) | Rename PDFs from fields inside them |
 | [**PDF Merge and Split**](downloads/single/PDF_Merge_and_Split_v1.0.zip?raw=true) | Join PDFs, or cut one apart by page |
 | [**PDF Collector**](downloads/single/PDFCollector_v1.0.zip?raw=true) | Copy all PDFs from many folders into one |
 | [**No-PDF Check**](downloads/single/NoPDFCheck_v1.0.zip?raw=true) | Find folders with no PDF |
@@ -70,12 +74,14 @@ All are version **1.0**, except Date Folder Creator, which is **2.0**. Some are 
 
 ## Not added yet
 
-EXFO tools, PowerShell scripts, Flatten by Type, the two-file Excel lookup and same-sheet match, and the inventory and checkout spreadsheets. See the [notes](docs/notes.md).
+The other EXFO tools (jobs sheet maker, tester FTP copy), PowerShell scripts, Flatten by Type, the two-file Excel lookup and same-sheet match, and the inventory and checkout spreadsheets. See the [notes](docs/notes.md).
 
 ## Help and other projects
 
+- [OTDR Trace Tools instructions](otdr-trace-tools/README.md)
 - [File Toolkit instructions](file-toolkit/docs/TOOLS.md)
 - [Office tools instructions](office-tools/README.md)
 - [Folder tools instructions (Date Folder Creator)](folder-tools/README.md)
 - [Notes: safety, version numbers, adding files](docs/notes.md)
+- [Retired programs](retired/README.md)
 - [Home projects, including Cook Itinerary](https://github.com/jsavilisky/Home-projects)

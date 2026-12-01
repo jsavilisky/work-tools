@@ -144,7 +144,7 @@ Contents: [Smart Organizer](#smart-organizer) · [Folder Name List](#folder-name
 
 | | |
 |---|---|
-| File | `Programs/PDFReaderExport_v1.0.html` |
+| File | all-in-one tab only. The standalone program is [retired](../../retired/README.md); see [OTDR Trace Tools](../../otdr-trace-tools/README.md) |
 | In the all-in-one File Toolkit | yes |
 | Built-in libraries | embedded PDF reader and Excel libraries (larger file) |
 
@@ -167,7 +167,7 @@ Contents: [Smart Organizer](#smart-organizer) · [Folder Name List](#folder-name
 
 | | |
 |---|---|
-| File | `Programs/PDFRenameByFields_v1.0.html` |
+| File | all-in-one tab only. The standalone program is [retired](../../retired/README.md); see [OTDR Trace Tools](../../otdr-trace-tools/README.md) |
 | In the all-in-one File Toolkit | yes |
 | Built-in libraries | embedded PDF reader and Excel libraries (larger file) |
 

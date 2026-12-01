@@ -4,7 +4,7 @@ The File Toolkit programs embed two open-source libraries so they work offline f
 
 ## pdf.js
 
-- Used by: PDF Reader / Export, PDF Rename by Fields (and the all-in-one File Toolkit).
+- Used by: the all-in-one File Toolkit (PDF tabs) and [OTDR Trace Tools](../otdr-trace-tools/README.md).
 - Files: `src/vendor/pdf.min.mjs`, `src/vendor/pdf.worker.min.mjs` (v6.2.108)
 - Copyright Mozilla Foundation
 - Licence: Apache License 2.0. Full text: `src/vendor/licenses/pdfjs-LICENSE.txt`
@@ -12,7 +12,7 @@ The File Toolkit programs embed two open-source libraries so they work offline f
 
 ## JSZip
 
-- Used by: Excel Match, Inventory Export, the PDF tools (to write `.xlsx` files), and the all-in-one File Toolkit.
+- Used by: Excel Match, Inventory Export, the all-in-one File Toolkit, and OTDR Trace Tools (to write `.xlsx` files).
 - File: `src/vendor/jszip.min.js` (v3.10.1)
 - Copyright 2009-2016 Stuart Knightley, David Duponchel, Franz Buchinger, António Afonso
 - Licence: JSZip is dual licensed under the MIT licence or the GPLv3, at the user's choice. This project uses it **under the MIT licence**. Full text: `src/vendor/licenses/jszip-LICENSE.md`

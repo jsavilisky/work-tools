@@ -1,4 +1,4 @@
-File Toolkit release 1.0
+File Toolkit release 1.1
 Programs and their current versions (built by build.py)
 
 BulkRenamer_v1.0.html
@@ -19,8 +19,6 @@ NamePatternChecker_v1.0.html
 NoPDFCheck_v1.0.html
 OrganizeByList_v1.0.html
 PDFCollector_v1.0.html
-PDFReaderExport_v1.0.html
-PDFRenameByFields_v1.0.html
 PullByList_v1.0.html
 SmartOrganizer_v1.0.html
 SplitIntoBatches_v1.0.html
