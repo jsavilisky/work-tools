@@ -2,6 +2,11 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.1 (2026-12-01)
+
+- **File Toolkit 2.1:** removed the Snarky How-To tab, and the line about it on the About tab. The tools did not change. Tab order and hidden tabs saved in 2.0 carry over.
+- **Retired:** File Toolkit 2.0 is in [`retired/`](../retired/README.md).
+
 ## Release 2.0 (2026-12-01)
 
 - **File Toolkit 2.0:** the single-tool programs and File Toolkit 1.0 are combined into one program with nine tool tabs.

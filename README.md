@@ -8,15 +8,15 @@
 
 | Tap to download | What you get |
 |---|---|
-| [**File Toolkit v2.0**](downloads/File-Toolkit-AllInOne_v2.0.zip?raw=true) | One program for organizing, copying, checking, renaming and matching, as tabs |
-| [**File Toolkit thumb drive v2.0**](downloads/File-Toolkit-ThumbDrive_v2.0.zip?raw=true) | The Launcher menu, File Toolkit and OTDR Trace Tools, ready to copy to a drive |
+| [**File Toolkit v2.1**](downloads/File-Toolkit-AllInOne_v2.1.zip?raw=true) | One program for organizing, copying, checking, renaming and matching, as tabs |
+| [**File Toolkit thumb drive v2.1**](downloads/File-Toolkit-ThumbDrive_v2.1.zip?raw=true) | The Launcher menu, File Toolkit and OTDR Trace Tools, ready to copy to a drive |
 | [**Office tools v2.0**](downloads/Office-Tools_v2.0.zip?raw=true) | List Compare, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, Label Maker |
 
 ## Single programs
 
 | Tap to download | Version | What it does |
 |---|---|---|
-| [**File Toolkit**](downloads/File-Toolkit-AllInOne_v2.0.zip?raw=true) | 2.0 | Files and folders: see the tabs below |
+| [**File Toolkit**](downloads/File-Toolkit-AllInOne_v2.1.zip?raw=true) | 2.1 | Files and folders: see the tabs below |
 | [**OTDR Trace Tools**](downloads/single/OTDR_Trace_Tools_v2.0.zip?raw=true) | 2.0 | Sort `.sor`, `.trc` and PDF reports by cable ID, read their fields into Excel or CSV, and rename them |
 | [**List Compare**](downloads/single/List_Compare_v2.0.zip?raw=true) | 2.0 | Compare two lists, or check a list of IDs against the files in a folder (Expected vs Actual) |
 | [**Excel Cleanup**](downloads/single/Excel_Cleanup_v1.0.zip?raw=true) | 1.0 | Trim, fix case, remove duplicates, split and combine columns |

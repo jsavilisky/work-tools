@@ -4,8 +4,8 @@ Needs only Python 3. The libraries are vendored in src/vendor/."""
 import base64, os, shutil
 ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = ROOT + '/src'; DIST = ROOT + '/dist'
 # ---- version numbers: bump the number of whatever you changed, then rebuild ----
-RELEASE = '2.0'   # the number on the whole bundle; bump it whenever any program changes
-VERSIONS = {'FileToolkit': '2.0', 'Launcher': '1.0'}
+RELEASE = '2.1'   # the number on the whole bundle; bump it whenever any program changes
+VERSIONS = {'FileToolkit': '2.1', 'Launcher': '1.0'}
 def rd(p): return open(p, encoding='utf-8').read()
 def lib(i, f): return f'<script type="text/plain" id="{i}">' + base64.b64encode(open(f'{SRC}/vendor/{f}', 'rb').read()).decode() + '</script>\n'
 def put(path, text):

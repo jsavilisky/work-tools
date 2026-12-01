@@ -1,6 +1,6 @@
 # Tool reference
 
-The same instructions you see in the side panel of [File Toolkit v2.0](../README.md), one section per tab. All tabs share the [common workflow](../README.md#how-every-tool-works): choose a folder, preview, run and confirm.
+The same instructions you see in the side panel of [File Toolkit v2.1](../README.md), one section per tab. All tabs share the [common workflow](../README.md#how-every-tool-works): choose a folder, preview, run and confirm.
 
 Contents: [Organizer](#organizer) · [Gather Files](#gather-files) · [Copy and Compare](#copy-and-compare) · [Folder Report](#folder-report) · [Folder Check](#folder-check) · [Bulk Renamer](#bulk-renamer) · [Split into Batches](#split-into-batches) · [Duplicate Finder](#duplicate-finder) · [Excel Match](#excel-match) · [Settings](#settings)
 

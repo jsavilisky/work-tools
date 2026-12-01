@@ -4,7 +4,7 @@ Two open-source libraries are kept in `src/vendor/` and built into programs so t
 
 ## pdf.js
 
-- Used by: [OTDR Trace Tools](../otdr-trace-tools/README.md). File Toolkit 2.0 does not include it.
+- Used by: [OTDR Trace Tools](../otdr-trace-tools/README.md). File Toolkit does not include it.
 - Files: `src/vendor/pdf.min.mjs`, `src/vendor/pdf.worker.min.mjs` (v6.2.108)
 - Copyright Mozilla Foundation
 - Licence: Apache License 2.0. Full text: `src/vendor/licenses/pdfjs-LICENSE.txt`
