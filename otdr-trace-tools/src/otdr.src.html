@@ -1,0 +1,910 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OTDR Trace Tools v2.0</title>
+<style>
+:root{--bg:#f3f5f6;--card:#fff;--ink:#14232b;--mut:#5b6b73;--line:#d5dde0;--acc:#0a7c86;--bad:#b3261e;--ok:#17754a;--hi:#e8f4f5}
+@media(prefers-color-scheme:dark){:root{--bg:#10181c;--card:#18242a;--ink:#e4eef1;--mut:#93a6ae;--line:#2a3a41;--acc:#4cc3cc;--bad:#ff8f86;--ok:#63d39a;--hi:#1c3238}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}
+header{padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:19px;margin:0}.ver{font-size:13px;font-weight:400;color:var(--mut);margin-left:6px}
+#tabs{display:flex;gap:4px;padding:8px 20px 0;flex-wrap:wrap;background:var(--card);border-bottom:1px solid var(--line)}
+#tabs button{border:1px solid transparent;border-bottom:0;background:none;color:var(--mut);border-radius:8px 8px 0 0;position:relative;top:1px}
+#tabs button.on{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:600}
+#wrap{display:flex;gap:16px;padding:16px 20px;align-items:flex-start}main{flex:1;min-width:0}
+aside{width:350px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+aside h3{margin:0 0 8px;font-size:15px}aside h4{margin:14px 0 4px;font-size:14px}aside p,aside li{font-size:14px}aside ol,aside ul{padding-left:20px}aside li{margin-bottom:3px}
+@media(max-width:900px){#wrap{flex-direction:column}aside{width:100%;position:static;max-height:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.card>b:first-child{display:block;margin-bottom:2px}
+button{font:inherit;padding:7px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--acc)}button.pri{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;margin-top:4px}input[type=checkbox],input[type=radio]{width:auto;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:10px}label{display:block;font-size:13px;color:var(--mut)}
+.ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.mut,.path{color:var(--mut)}.small{font-size:13px}
+progress{width:200px}.log{margin-top:10px;max-height:320px;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}.log .bad{color:var(--bad)}.log .ok{color:var(--ok)}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 14px;margin-top:6px}
+.rep{overflow:auto;max-height:480px;margin-top:10px}.rep h4{margin:14px 0 4px;font-size:14px}.rep p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.r{text-align:right}
+.tag{display:inline-block;padding:0 6px;border-radius:4px;background:var(--hi);font-size:12px}
+.warn{background:#fde8e6;color:#8c1d18;padding:10px 20px}
+.mix{list-style:none;padding:0}.mix li{padding:2px 0}
+code{font:13px ui-monospace,Consolas,monospace;background:var(--hi);padding:0 4px;border-radius:3px}
+.slist{grid-template-columns:1fr;max-height:260px;overflow:auto;margin-top:6px}.slist .ck{overflow-wrap:anywhere}.pflds{max-height:320px;overflow:auto}
+.rep table.wide td,.rep table.wide th{white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}aside code{word-break:break-all}
+
+</style></head><body>
+<header><h1>OTDR Trace Tools <span class="ver">v2.0</span></h1><span class="mut small">PDF · .sor · .trc &nbsp;|&nbsp; runs in Chrome or Edge &nbsp;|&nbsp; nothing is uploaded</span></header><div id="tabs"></div>
+<div id="wrap"><main id="main"></main><aside id="help"></aside></div>
+<!--LIBS-->
+
+<script>
+/* ===== OTDR file reader: EXFO .trc and .sor =====
+   A .trc is EXFO's own container. A .sor is the standard Telcordia SR-4731 file, and EXFO also
+   stores the same container inside it (block "ExfoNewProprietaryBlock 01"). Nothing is written. */
+const OTDR=(()=>{
+const TD16=new TextDecoder('utf-16le'),TD8=new TextDecoder('windows-1252');
+const MAGIC='AppReg Format Ex';
+const inflate=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+const isMagic=(u,p)=>{if(p<0||p+16>u.length)return false;for(let i=0;i<16;i++)if(u[p+i]!==MAGIC.charCodeAt(i))return false;return true};
+const findMagic=(u,from,to)=>{for(let p=from;p+16<=Math.min(to,u.length);p++)if(u[p]===65&&isMagic(u,p))return p;return -1};
+const SHORT='the EXFO data block is cut short (the file may be incomplete)';
+
+/* one container: "AppReg Format Ex" header, then zlib chunks of up to 32,768 bytes, each (after the first) led by its compressed size */
+async function containers(u,start){
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength),out=[];let pos=start;
+  while(pos+40<=u.length&&isMagic(u,pos)){
+    const total=dv.getUint32(pos+24,true);
+    if(total>400*1048576)throw Error('the EXFO data block is too large to be a real trace');
+    let p=pos+40,sz=dv.getUint32(pos+36,true),got=0;const parts=[];
+    for(;;){
+      if(!sz||p+sz>u.length)throw Error(SHORT);
+      let part;try{part=await inflate(u.subarray(p,p+sz))}catch(e){throw Error('the EXFO data block is damaged')}
+      if(!part.length)throw Error('the EXFO data block is damaged');
+      parts.push(part);got+=part.length;p+=sz;
+      if(got>=total)break;
+      if(p+4>u.length)throw Error(SHORT);
+      sz=dv.getUint32(p,true);p+=4;
+    }
+    const b=new Uint8Array(got);let o=0;for(const x of parts){b.set(x,o);o+=x.length}
+    out.push({b,pos,end:p});pos=p;
+  }
+  return out;
+}
+
+/* the container's payload is a tree of records: [own position+16][type][size][value position] name\0 value.
+   type 0 = a list of child record positions, 1 = int32, 3 = double, 4 = UTF-16 text, 2 = raw (CLSID or sample data) */
+const BAD='the EXFO data is not laid out the way this program expects';
+function tree(b){
+  const dv=new DataView(b.buffer,b.byteOffset,b.byteLength),c={b,dv};let cnt=0;
+  const rec=(R,d)=>{
+    if(d>40||++cnt>2e6||R<0||R+16>b.length||dv.getUint32(R,true)!==R+16)throw Error(BAD);
+    const t=dv.getUint32(R+4,true),sz=dv.getUint32(R+8,true),vo=dv.getUint32(R+12,true);
+    let e=R+16;while(e<b.length&&b[e]!==0)e++;
+    if(e>=b.length||vo!==e+1||vo+sz>b.length)throw Error(BAD);
+    const n={n:TD8.decode(b.subarray(R+16,e)),t,vo,sz,k:null,c};
+    if(t===0){if(sz%4)throw Error(BAD);n.k=[];for(let i=0;i<sz;i+=4){const ch=dv.getUint32(vo+i,true);if(ch<=R)throw Error(BAD);n.k.push(rec(ch,d+1))}}
+    return n};
+  return rec(12,0);
+}
+function val(n){const{b,dv}=n.c;if(n.sz>16384||n.t===0)return undefined;
+  if(n.t===4)return TD16.decode(b.subarray(n.vo,n.vo+n.sz)).replace(/\0+$/,'');
+  if(n.t===3&&n.sz%8===0){const a=[];for(let i=0;i<n.sz;i+=8)a.push(dv.getFloat64(n.vo+i,true));return a.length===1?a[0]:a}
+  if(n.t===1&&n.sz%4===0){const a=[];for(let i=0;i<n.sz;i+=4)a.push(dv.getInt32(n.vo+i,true));return a.length===1?a[0]:a}
+  return undefined}
+const kid=(n,name)=>n&&n.k?n.k.find(c=>c.n===name):undefined;
+const at=(n,path)=>path.split('/').reduce((a,s)=>a&&kid(a,s),n);
+const V=(n,path)=>{const c=at(n,path);return c?val(c):undefined};
+const S=(n,path)=>{const v=V(n,path);return typeof v==='string'?v.trim():''};
+const N=(n,path)=>{let v=V(n,path);if(Array.isArray(v))v=v[0];return typeof v==='number'&&isFinite(v)?v:null};
+const rd=(x,d)=>x==null||!isFinite(x)?'':(Math.round(x*10**d)/10**d)+0;
+const dpart=s=>{const m=/^(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d:\d\d))?/.exec(s||'');return m?[m[1],m[2]||'']:['','']};
+
+/* ---- the fields this program offers, in the order shown ---- */
+const FIELDS=[
+ ['File name',1,'file'],['Folder',1,'file'],['File type',0,'file'],
+ ['Cable ID',1,'ID'],['Fiber ID',1,'ID'],['Job ID',1,'ID'],['Customer',1,'ID'],['Company',1,'ID'],['Location A',0,'ID'],['Location B',0,'ID'],['Operator A',0,'ID'],['Operator B',0,'ID'],['Comments',0,'ID'],
+ ['Test date',1,'test'],['Test time',1,'test'],['Wavelength (nm)',1,'test'],['Range (m)',0,'test'],['Pulse (ns)',0,'test'],['Duration (s)',0,'test'],['IOR',0,'test'],['Backscatter (dB)',0,'test'],['Helix factor (%)',0,'test'],
+ ['Splice loss detection threshold (dB)',0,'test'],['Reflectance detection threshold (dB)',0,'test'],['End-of-fiber detection threshold (dB)',0,'test'],
+ ['Pass/fail: splice loss (dB)',0,'limits'],['Pass/fail: connector loss (dB)',0,'limits'],['Pass/fail: span ORL (dB)',0,'limits'],['Pass/fail: reflectance (dB)',0,'limits'],['Pass/fail: span loss (dB)',0,'limits'],
+ ['Span length (m)',1,'results'],['Span loss (dB)',1,'results'],['Span ORL (dB)',1,'results'],['Injection level (dB)',0,'results'],['Event count',1,'results'],['Event table (all rows)',0,'results'],
+ ['Instrument model',0,'instrument'],['Instrument serial number',0,'instrument'],['Instrument calibration date',0,'instrument'],
+ ['Trace no.',0,'file'],['Traces in file',0,'file'],['File size (bytes)',0,'file'],['Date modified (file)',0,'file'],
+ ['Values from',0,'check'],['Name vs content',1,'check'],['Notes',1,'check']
+].map(([k,on,g])=>({k,on:!!on,g}));
+const GROUPS={file:'The file',ID:'IDs and job',test:'Test settings',limits:'Pass/fail limits',results:'Results',instrument:'Instrument',check:'Checks'};
+
+/* ---- EXFO native data -> one record per trace ---- */
+const custom=(tr,name)=>{const l=kid(tr,'CustomIDList');for(const c of l?l.k:[])if(/^CustomID\d+$/.test(c.n)&&S(c,'Name')===name)return S(c,'Value');return ''};
+function oneNative(fib,tr){
+  const r={},[d,t]=dpart(S(tr,'Date'));
+  r['Cable ID']=S(fib,'Cable')||custom(tr,'Cable ID');r['Fiber ID']=S(fib,'Identifier')||custom(tr,'Fiber ID');
+  r['Job ID']=S(tr,'JobInformation/Identifier');r['Customer']=S(tr,'JobInformation/CustomerName');r['Company']=S(tr,'JobInformation/CompanyName');
+  r['Location A']=S(fib,'LocationA')||custom(tr,'Location A');r['Location B']=S(fib,'LocationB')||custom(tr,'Location B');
+  r['Operator A']=S(tr,'JobInformation/UserNameA');r['Operator B']=S(tr,'JobInformation/UserNameB');
+  r['Comments']=S(tr,'Comment')||S(tr,'JobInformation/Comment');
+  r['Test date']=d;r['Test time']=t;
+  const w=N(tr,'Wavelength');r['Wavelength (nm)']=w==null?'':Math.round(w*1e9);
+  r['Range (m)']=rd(N(tr,'Range'),1);const p=N(tr,'Pulse');r['Pulse (ns)']=p==null?'':rd(p*1e9,2);r['Duration (s)']=rd(N(tr,'Duration'),1);
+  r['IOR']=rd(N(tr,'FiberSectionCharacteristics/Section0/Ior'),5);r['Backscatter (dB)']=rd(N(tr,'FiberSectionCharacteristics/Section0/Rbs'),2);r['Helix factor (%)']=rd(N(tr,'FiberSectionCharacteristics/Section0/HelixFactor'),2);
+  r['Splice loss detection threshold (dB)']=rd(N(tr,'SpliceLossThreshold'),3);r['Reflectance detection threshold (dB)']=rd(N(tr,'ReflectanceThreshold'),1);r['End-of-fiber detection threshold (dB)']=rd(N(tr,'EndOfFiberThreshold'),1);
+  const th=k=>N(tr,`Thresholds/${k}/Applicable`)===0?'':rd(N(tr,`Thresholds/${k}/Fail`),3);
+  r['Pass/fail: splice loss (dB)']=th('SpliceLoss');r['Pass/fail: connector loss (dB)']=th('ConnectorLoss');r['Pass/fail: span ORL (dB)']=th('SpanOrl');r['Pass/fail: reflectance (dB)']=th('Reflectance');r['Pass/fail: span loss (dB)']=th('SpanLoss');
+  r['Span length (m)']=rd(N(tr,'SpansLength'),1);r['Span loss (dB)']=rd(N(tr,'SpansLoss'),3);
+  const orl=N(tr,'TotalOrl');r['Span ORL (dB)']=orl==null?'':rd(Math.abs(orl),2);r['Injection level (dB)']=rd(N(tr,'InjectionLevel'),1);
+  const ev=[];for(const e of(at(tr,'EventTable')||{k:[]}).k)if(/^Event\d+$/.test(e.n)&&(kid(e,'Reflectance')||kid(e,'Type')))ev.push({pos:N(e,'Position'),loss:N(e,'Loss'),refl:N(e,'Reflectance')});
+  r['Event count']=ev.length;r['Event table (all rows)']=evText(ev);
+  r['Instrument model']=S(tr,'ModuleInformation/ModelName');r['Instrument serial number']=S(tr,'ModuleInformation/SerialNumber');r['Instrument calibration date']=dpart(S(tr,'ModuleInformation/LastCalibrationDate'))[0];
+  return r}
+const evText=ev=>ev.map((e,i)=>`#${i+1} ${rd(e.pos,1)} m`+(e.loss!=null?` loss ${rd(e.loss,3)} dB`:'')+(e.refl!=null?` refl ${rd(e.refl,1)} dB`:'')).join(' ; ');
+function nativeRecords(root){
+  if(!root||root.n!=='OtdrFile')throw Error(BAD);
+  const fibs=at(root,'OtdrData/Fibers');if(!fibs)throw Error('the EXFO data has no fibre list');
+  const out=[];
+  for(const fib of fibs.k)if(/^Fiber\d+$/.test(fib.n)){const ts=kid(fib,'Traces');if(ts)for(const tr of ts.k)if(/^Trace\d+$/.test(tr.n))out.push(oneNative(fib,tr))}
+  if(!out.length)throw Error('the EXFO data has no traces in it');
+  return out}
+async function nativeFrom(u,start){
+  const cs=await containers(u,start);if(!cs.length)throw Error('no EXFO data block found');
+  let last=null;for(const c of cs.sort((a,b)=>b.b.length-a.b.length)){try{return nativeRecords(tree(c.b))}catch(e){last=e}}
+  throw last||Error(BAD)}
+
+/* ---- the standard SOR (version 2) blocks ---- */
+const asc=(u,p,n)=>TD8.decode(u.subarray(p,p+n));
+function cstr(u,p,end){let e=p;while(e<end&&u[e]!==0)e++;if(e>=end)throw Error('a text field in the file runs off its block');return[TD8.decode(u.subarray(p,e)).trim(),e+1]}
+function sorStd(u){
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);
+  if(u.length<20||asc(u,0,4)!=='Map\0')throw Error('it is not a version 2 SOR file (no Map block at the start)');
+  const mapSize=dv.getUint32(6,true),nb=dv.getUint16(10,true);let q=12,off=mapSize;const blocks=[];
+  for(let i=0;i<nb-1;i++){const[nm,e]=cstr(u,q,Math.min(u.length,mapSize));q=e;if(q+6>u.length)throw Error('the block list is cut short');const size=dv.getUint32(q+2,true);q+=6;blocks.push({name:nm,off,size});off+=size}
+  for(const b of blocks)if(b.off+b.size>u.length)throw Error('the file is cut short (a block runs past the end)');
+  const B=n=>blocks.find(b=>b.name===n),out={blocks};
+  const g=B('GenParams');if(!g)throw Error('the file has no GenParams block');
+  {let p=g.off+g.name.length+1;const end=g.off+g.size;p+=2;let s;
+   [s,p]=cstr(u,p,end);out.cable=s;[s,p]=cstr(u,p,end);out.fiber=s;if(p+4>end)throw Error('GenParams is cut short');out.nomWl=dv.getUint16(p+2,true);p+=4;
+   [s,p]=cstr(u,p,end);out.locA=s;[s,p]=cstr(u,p,end);out.locB=s;[s,p]=cstr(u,p,end);p+=2+8;[s,p]=cstr(u,p,end);out.operator=s;[s,p]=cstr(u,p,end);out.comments=s}
+  const sp=B('SupParams');if(sp){try{let p=sp.off+sp.name.length+1;const end=sp.off+sp.size,a=[];for(let i=0;i<7;i++){const[s,e]=cstr(u,p,end);a.push(s);p=e}out.module=a[3];out.moduleSn=a[4]}catch(e){}}
+  const fx=B('FxdParams');if(fx){try{let p=fx.off+fx.name.length+1;const end=fx.off+fx.size;out.ts=dv.getUint32(p,true);p+=4+2+2+8;const npw=dv.getUint16(p,true);p+=2;out.pw=dv.getUint16(p,true);p+=2*npw+4*npw+4*npw;out.ior=dv.getUint32(p,true)/1e5;out.bs=dv.getUint16(p+4,true)/-10;
+    out.lossThr=dv.getUint16(end-24,true)/1000;out.reflThr=-dv.getUint16(end-22,true)/1000;out.eotThr=dv.getUint16(end-20,true)/1000}catch(e){}}
+  const ke=B('KeyEvents');if(ke&&out.ior){try{let p=ke.off+ke.name.length+1;const n=dv.getUint16(p,true);p+=2;const ev=[],m=t=>t*1e-4*299.792458/out.ior;
+    for(let i=0;i<n;i++){const tot=dv.getUint32(p+2,true),loss=dv.getInt16(p+8,true)/1000,refl=dv.getInt32(p+10,true)/1000;p+=42;const[,e]=cstr(u,p,ke.off+ke.size);p=e;ev.push({pos:m(tot),loss:loss||null,refl:refl||null})}
+    out.events=ev;out.spanLoss=dv.getInt32(p,true)/1000;out.spanEnd=m(dv.getUint32(p+8,true));out.orl=dv.getUint16(p+12,true)/1000}catch(e){}}
+  return out}
+function stdRecord(s){
+  const r={},d=s.ts?new Date(s.ts*1000):null,z=n=>String(n).padStart(2,'0');
+  r['Cable ID']=s.cable;r['Fiber ID']=s.fiber;r['Location A']=s.locA;r['Location B']=s.locB;r['Comments']=s.comments;
+  if(d){r['Test date']=`${d.getUTCFullYear()}-${z(d.getUTCMonth()+1)}-${z(d.getUTCDate())}`;r['Test time']=`${z(d.getUTCHours())}:${z(d.getUTCMinutes())}:${z(d.getUTCSeconds())}`}
+  r['Wavelength (nm)']=s.nomWl||'';r['Pulse (ns)']=s.pw??'';r['IOR']=s.ior?rd(s.ior,5):'';r['Backscatter (dB)']=s.bs==null?'':rd(s.bs,2);
+  r['Splice loss detection threshold (dB)']=s.lossThr==null?'':rd(s.lossThr,3);r['Reflectance detection threshold (dB)']=s.reflThr==null?'':rd(s.reflThr,1);r['End-of-fiber detection threshold (dB)']=s.eotThr==null?'':rd(s.eotThr,1);
+  if(s.events){r['Event count']=s.events.length;r['Event table (all rows)']=evText(s.events);r['Span loss (dB)']=rd(s.spanLoss,3);r['Span length (m)']=rd(s.spanEnd,1);r['Span ORL (dB)']=rd(s.orl,2)}
+  r['Instrument model']=s.module||'';r['Instrument serial number']=s.moduleSn||'';
+  return r}
+
+/* ---- do the file names agree with what is inside? ---- */
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function nameCheck(fname,cable,fiber){
+  const base=fname.replace(/\.[^.]*$/,''),nb=norm(base),out=[],cb=norm(cable),fb=norm(fiber);
+  if(cb&&!nb.includes(cb)){const dg=String(cable).replace(/\D/g,'');
+    if(dg.length>=6&&dg.length>=cb.length-2){const bad=(base.match(/\d{6,}/g)||[]).find(r=>Math.abs(r.length-dg.length)<=2&&!cb.includes(r));if(bad)out.push(`Cable ID: name says ${bad}, file says ${String(cable).trim()}`)}}
+  if(fb&&!nb.includes(fb)){const pre=/^[A-Za-z]{3,}/.exec(String(fiber).trim());
+    if(pre){const m=new RegExp(pre[0]+'[\\s_-]*(\\d+)','i').exec(base);if(m&&parseInt(m[1],10)!==parseInt((/\d+$/.exec(String(fiber).trim())||[''])[0],10))out.push(`Fiber ID: name says ${m[0]}, file says ${String(fiber).trim()}`)}}
+  return out.join('; ')}
+
+/* ---- read one file ---- */
+async function read(buf,name){
+  const u=new Uint8Array(buf),ext=((/\.([^.]+)$/.exec(name)||[])[1]||'').toLowerCase(),res={type:ext,traces:[],notes:[],from:''};
+  let nat=null,natErr='',std=null,stdErr='';
+  if(ext==='sor'){
+    try{std=sorStd(u)}catch(e){stdErr=e.message}
+    let start=-1;if(std){const b=std.blocks.find(b=>/^ExfoNewProprietaryBlock/.test(b.name));if(b)start=findMagic(u,b.off,b.off+b.size)}else start=findMagic(u,0,u.length);
+    if(start>=0){try{nat=await nativeFrom(u,start)}catch(e){natErr=e.message}}
+    if(!std&&!nat)throw Error(stdErr||natErr||'no trace data found')}
+  else if(ext==='trc'){
+    if(!isMagic(u,0))throw Error('it does not start like an EXFO trace file');
+    try{nat=await nativeFrom(u,0)}catch(e){throw Error(e.message)}}
+  else throw Error('not a .trc or .sor file');
+  if(nat){res.traces=nat;res.from='EXFO data'}
+  else{res.traces=[{}];res.from='standard SOR blocks only';if(natErr)res.notes.push('EXFO data block not used: '+natErr);else if(ext==='sor')res.notes.push('no EXFO data block in this file')}
+  if(std){
+    const sr=stdRecord(std);
+    res.traces.forEach((t,i)=>{
+      if(i===0){
+        for(const k in sr)if(t[k]===undefined||t[k]===''||t[k]===null)t[k]=sr[k];
+        // for a .sor the standard block is what every SOR reader shows, so its two IDs lead; a difference is reported
+        if(nat){for(const[k,lab]of[['Cable ID','Cable ID'],['Fiber ID','Fiber ID']]){const a=norm(sr[k]),b=norm(nat[0][k]);if(a&&b&&a!==b)res.notes.push(`${lab} differs inside the file: standard block “${sr[k]}”, EXFO data “${nat[0][k]}”`)}}
+        if(sr['Cable ID'])t['Cable ID']=sr['Cable ID'];if(sr['Fiber ID'])t['Fiber ID']=sr['Fiber ID']}})}
+  else if(ext==='sor'&&stdErr)res.notes.push('standard SOR blocks not used: '+stdErr);
+  if(res.traces.length>1)res.notes.push(`${res.traces.length} traces in this file`);
+  return res}
+
+const api={read,nameCheck,FIELDS,GROUPS,norm,_t:{containers,tree,val,sorStd}};
+if(typeof module!=='undefined')module.exports=api;
+return api})();
+
+</script>
+<script>
+/* ===== ID rules: serial number, cable ID, connector, the final file name, typos ===== */
+const IDS=(function(){
+/* A Cable ID typed in a test looks like one of these:
+     39260002224                      serial number only
+     39260002224-4                    serial number + connector (older tests)
+     39260002224-R133-C0022           serial number + cable ID (newer tests)
+     39260002224-R133-C0022_16F_22M   ... with fibre count and length after it
+   40260093115_432 Fiber_24M_connector-18-3_FB_MP_BE   ... loosely written, and with a bundle:  connector-18-3 = bundle 18, connector 3
+   The serial number is digits only, any length. Everything is read with the same rules from the file,
+   the PDF text and (as a last resort) the file name. */
+const T_F=/^(\d+)F$/i,T_M=/^(\d+)M$/i,T_CONN=/^connector(?:-(\d+)-(\d+)|(\d+))$/i,T_CODE=/^[A-Z]{2,4}$/;
+const CABLE_STRICT=/^[A-Za-z]{1,3}\d+(?:-[A-Za-z]{1,3}\d+)*$/;      // R133   R133-C0022   (used when reading file names)
+const num=s=>String(parseInt(s,10));
+
+/* ---- connector, bundle, fibres and length written in all the ways techs write them ----
+   connector-18-3   connector18-3   connector_18_3   Connector 18-3   conn-18-3   bundle18_connector3   -> bundle 18, connector 3
+   connector3   Connector 3   conn3                                                                    -> connector 3 (no bundle)
+   432 Fiber   432Fiber   432 fibers   432 fibre   432F   432-F     -> 432F          24M   24 M   24 meters   24 metres  -> 24M
+   A second number after the connector is only a bundle when it is one number joined by one "-" or "_" and is not followed by Fiber, F, M ...
+   (so "Connector7__4_" from a download, and "connector3_432 Fiber_24M" are read correctly). */
+const CONN_RE=/(?<![A-Za-z])(?:bundle[\s_.-]*(\d+)[\s_.,-]*)?conn(?:ector)?[\s_.-]*(\d+)(?:[_-](\d+)(?![0-9A-Za-z])(?!\s*(?:fib|f(?![A-Za-z])|m(?![A-Za-z])|met|ft|feet)))?/i;
+const CONN_RE_G=new RegExp(CONN_RE.source,'gi');
+const FIB_RE=/(?<![0-9A-Za-z.-])(\d+)[\s_-]*(?:fib(?:er|re)s?|f)(?![A-Za-z])/gi,LEN_RE=/(?<![0-9A-Za-z.-])(\d+)[\s_-]*(?:m|met(?:er|re)s?)(?![A-Za-z])/gi;
+const connTok=(b,n)=>b?'connector-'+num(b)+'-'+num(n):'connector'+num(n);
+const connOf=m=>m[1]?{b:num(m[1]),n:num(m[2])}:m[3]?{b:num(m[2]),n:num(m[3])}:{b:'',n:num(m[2])};
+const connFrom=t=>{const m=CONN_RE.exec(String(t||''));return m?connOf(m):null};          // {b,n} or null
+const connLabel=c=>c&&c.n?(c.b?'connector-'+c.b+'-'+c.n:'connector'+c.n):'';
+const norm=s=>s.replace(CONN_RE_G,(...a)=>{const c=connOf(a);return' '+connTok(c.b,c.n)+' '}).replace(FIB_RE,(m,n)=>' '+num(n)+'F ').replace(LEN_RE,(m,n)=>' '+num(n)+'M ');
+
+function shapeOf(s){return String(s).replace(/\d+/g,m=>m.length<=4?'9'.repeat(m.length):'9{'+m.length+'}').replace(/[A-Za-z]+/g,m=>m.length<=2?'A'.repeat(m.length):'A{'+m.length+'}')}
+
+/* parse one ID string. strict=true is used for file names, where a cable ID must look like R133-C0022 */
+function parse(raw,strict){
+  let s=String(raw==null?'':raw).replace(/\s+/g,' ').trim();const out={ok:false,raw:s};
+  s=s.replace(/[-_ .]+$/,'');if(!s){out.why='empty';return out}
+  const m=/^(\d+)[-_ /\\.,:;]*(.*)$/.exec(s);if(!m){out.why='nosn';return out}
+  const serial=m[1],rest=(m[2]||'').trim();let cable='',conn='',bundle='',nf='',nm='';const codes=[],extra=[];
+  if(rest){const parts=norm(rest).split(/[_\s]+/).filter(Boolean);
+    parts.forEach((t,i)=>{let k;
+      if((k=T_CONN.exec(t))){if(!conn){conn=num(k[2]||k[3]);bundle=k[1]?num(k[1]):''}else extra.push(t)}
+      else if((k=T_F.exec(t))){if(!nf)nf=num(k[1]);else extra.push(t)}
+      else if((k=T_M.exec(t))){if(!nm)nm=num(k[1]);else extra.push(t)}
+      else if(i===0){
+        if(/^\d{1,3}$/.test(t))conn=num(t);
+        else if(/[A-Za-z]/.test(t)){if(!strict||CABLE_STRICT.test(t))cable=t;else extra.push(t)}
+        else if(/^\d{4,}$/.test(t)&&!strict)cable=t;
+        else extra.push(t)}
+      else if(T_CODE.test(t))codes.push(t);else extra.push(t)})}
+  Object.assign(out,{ok:true,serial,cable,conn,bundle,nf,nm,codes,extra,shape:shapeOf(s),key:serial+(cable?'-'+cable:'')});
+  out.kind=cable?(nf||nm||codes.length?'serial + cable ID + fibres/length/companies':'serial + cable ID'):nf||nm||codes.length?'serial + fibres/length/connector/companies':conn?'serial + connector':'serial only';
+  return out}
+
+/* the serial number and the rest, looked for in a file name (first run of 9 or more digits) */
+function fromName(fname){const base=String(fname).replace(/\.[^.]*$/,''),m=/\d{9,}/.exec(base);if(!m)return{ok:false,why:'noname'};
+  const p=parse(base.slice(m.index),true);if(p.ok)p.from='file name';return p}
+
+/* a name that already follows the final convention exactly:  39260002224-R133-C0022_16F_22M_connector1_FB_MP_BE */
+const FINAL=/^(\d+)(?:-([A-Za-z]{1,3}\d+(?:-[A-Za-z]{1,3}\d+)*))?_(\d+)F_(\d+)M_connector(?:-(\d+)-(\d+)|(\d+))((?:_[A-Z]{2,4})*)$/i;
+function parseFinal(fname){const base=String(fname).replace(/\.[^.]*$/,'').replace(/ \(\d+\)$/,''),m=FINAL.exec(base);if(!m)return null;
+  return{serial:m[1],cable:m[2]||'',nf:num(m[3]),nm:num(m[4]),bundle:m[5]?num(m[5]):'',conn:num(m[6]||m[7]),codes:m[8]?m[8].split('_').filter(Boolean).map(c=>c.toUpperCase()):[]}}
+function buildName(p){return p.serial+(p.cable?'-'+p.cable:'')+(p.nf?'_'+p.nf+'F':'')+(p.nm?'_'+p.nm+'M':'')+(p.conn?'_'+connLabel({b:p.bundle,n:p.conn}):'')+(p.codes&&p.codes.length?'_'+p.codes.join('_'):'')}
+const tailKey=t=>t.nf+'|'+t.nm+'|'+(t.codes||[]).join('_');
+
+/* which connector does the file say it is?  Fiber ID first, then a "-4" after the serial number */
+function connectorOf(p,fiber){const f=String(fiber||'').trim(),c=connFrom(f);
+  if(c)return{n:c.n,b:c.b,from:'Fiber ID'};
+  if(/^\d{1,3}$/.test(f))return{n:num(f),b:'',from:'Fiber ID'};
+  if(p&&p.ok&&p.conn)return{n:p.conn,b:p.bundle||'',from:'Cable ID'};return null}
+
+/* name vs. content: only real disagreements are reported */
+function mismatch(fname,p,fiber,cableRaw){const out=[],base=String(fname).replace(/\.[^.]*$/,'');
+  if(p&&p.ok){const runs=base.match(/\d{6,}/g)||[];
+    if(runs.length&&!runs.includes(p.serial)){const bad=runs.find(r=>Math.abs(r.length-p.serial.length)<=2&&!p.serial.includes(r));if(bad)out.push(`Cable ID: name says ${bad}, file says ${String(cableRaw).trim()}`)}
+    const nm=fromName(fname);if(nm.ok&&nm.serial===p.serial&&nm.cable&&p.cable&&nm.cable.toLowerCase()!==p.cable.toLowerCase())out.push(`Cable ID: name says ${nm.cable}, file says ${p.cable}`)}
+  const cm=CONN_RE.exec(base),cf=connectorOf(p,fiber);
+  if(cm&&cf){const nc=connOf(cm);if(nc.n!==cf.n||nc.b!==(cf.b||''))out.push(`${cf.from}: name says ${connLabel(nc)}, file says ${cf.from==='Fiber ID'?String(fiber).trim():connLabel(cf)}`)}
+  return out.join('; ')}
+
+/* ---- put files into groups.  items need .id (a parse result).  Sets x.k (group key, lower case), x.g (the group) ---- */
+function assign(items,join){const groups=new Map(),bySerial=new Map();
+  for(const x of items){if(!x.id||!x.id.ok)continue;let s=bySerial.get(x.id.serial);if(!s)bySerial.set(x.id.serial,s=new Map());if(x.id.cable){const k=x.id.key.toLowerCase();if(!s.has(k))s.set(k,x.id.key)}}
+  const joined=[],couldJoin=[];
+  for(const x of items){if(!x.id||!x.id.ok){x.k='';x.g=null;continue}
+    let key=x.id.key,cable=x.id.cable;x.joinedTo='';
+    if(!x.id.cable){const s=bySerial.get(x.id.serial);
+      if(s&&s.size===1){const [lk,spelled]=[...s.entries()][0];if(join){key=spelled;cable=spelled.slice(x.id.serial.length+1);x.joinedTo=spelled}else couldJoin.push({x,to:spelled})}}
+    const lk=key.toLowerCase();let g=groups.get(lk);if(!g)groups.set(lk,g={name:key,serial:x.id.serial,cable,items:[]});g.items.push(x);x.k=lk;x.g=g;if(x.joinedTo)joined.push(x)}
+  /* serials that ended up in more than one group */
+  const per=new Map();for(const g of groups.values()){let a=per.get(g.serial);if(!a)per.set(g.serial,a=[]);a.push(g)}
+  const split=[...per.entries()].filter(([,a])=>a.length>1).map(([serial,a])=>({serial,groups:a.map(g=>({name:g.name,n:g.items.length}))}));
+  const cj=new Map();for(const c of couldJoin){const o=cj.get(c.x.id.serial)||{serial:c.x.id.serial,to:c.to,n:0};o.n++;cj.set(c.x.id.serial,o)}
+  return{groups,split,joined,couldJoin:[...cj.values()]}}
+
+/* ---- serial numbers that may be typos of each other ----
+   Neighbouring serial numbers are normal (…224, …225), so a pair is only listed when
+   (a) both have the same cable ID, or (b) one of them has only 1 or 2 files, the other has at least 5 times as many, and they are not known to be different cables. */
+function nearSerials(info){      // info: Map serial -> {n, cables:Set(lower case)}
+  const ser=[...info.keys()],buck=new Map(),pairs=new Map();
+  const add=(v,s)=>{let a=buck.get(v);if(!a)buck.set(v,a=[]);a.push(s)};
+  for(const s of ser){add(s,s);for(let i=0;i<s.length;i++)add(s.slice(0,i)+s.slice(i+1),s)}
+  const how=(a,b)=>{if(a.length!==b.length)return Math.abs(a.length-b.length)===1?'one digit missing or extra':null;
+    const d=[];for(let i=0;i<a.length&&d.length<3;i++)if(a[i]!==b[i])d.push(i);
+    if(d.length===1)return'one digit different';if(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]])return'two digits swapped';return null};
+  const put=(a,b)=>{if(a===b)return;const k=a<b?a+'|'+b:b+'|'+a;if(pairs.has(k))return;const t=how(a,b);if(t)pairs.set(k,[a,b,t])};
+  for(const a of buck.values())if(a.length>1)for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)put(a[i],a[j]);
+  for(const s of ser)for(let i=0;i<s.length-1;i++)if(s[i]!==s[i+1]){const t=s.slice(0,i)+s[i+1]+s[i]+s.slice(i+2);if(info.has(t))put(s,t)}
+  const out=[];
+  for(const [a,b,t] of pairs.values()){const A=info.get(a),B=info.get(b);
+    const same=[...A.cables].some(c=>B.cables.has(c));
+    const lo=A.n<=B.n?[a,A]:[b,B],hi=A.n<=B.n?[b,B]:[a,A];
+    const disjoint=A.cables.size&&B.cables.size&&![...A.cables].some(c=>B.cables.has(c));      // two different cables: neighbours, not a typo
+    const rare=!disjoint&&lo[1].n<=2&&hi[1].n>=5*lo[1].n;
+    if(same||rare)out.push({a:lo[0],na:lo[1].n,b:hi[0],nb:hi[1].n,how:t,why:same?'same cable ID':'only '+lo[1].n+' file'+(lo[1].n===1?'':'s')+' next to '+hi[1].n})}
+  return out.sort((x,y)=>y.nb-x.nb||x.a.localeCompare(y.a))}
+
+const api={parse,fromName,parseFinal,buildName,tailKey,connectorOf,connFrom,connLabel,mismatch,assign,nearSerials,shapeOf};
+if(typeof module!=='undefined')module.exports=api;
+return api})();
+
+</script>
+<script>
+/* ===== OTDR Trace Tools: shared helpers (version, files, folders, panels, tables) ===== */
+const VER='2.0';
+const $=s=>document.querySelector(s),q=(e,s)=>e.querySelector(s),qa=(e,s)=>[...e.querySelectorAll(s)];
+const COLL=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'}),coll=(a,b)=>COLL.compare(a,b);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const clean=s=>s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/[ .]+$/,'').replace(/^ +/,'');
+const extOf=n=>{const i=n.lastIndexOf('.');return i>0?n.slice(i):''};
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+/* give the page a chance to repaint, at most every 25 ms (a message channel, because timers are slowed right down in a background tab) */
+const yld=(()=>{let last=performance.now();return async()=>{if(performance.now()-last<25)return;await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)});last=performance.now()}})();
+const POOL=6;       // files read at the same time
+async function pool(list,n,fn,P){let i=0;const run=async()=>{for(;;){if(P&&P.stop)return;const k=i++;if(k>=list.length)return;await fn(list[k],k)}};await Promise.all(Array.from({length:Math.max(1,Math.min(n,list.length))},run))}
+const pl=(n,w,w2)=>`${n.toLocaleString('en-US')} ${n===1?w:(w2||w+'s')}`;
+const dl=(n,t,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(t instanceof Blob?t:new Blob([t],{type:type||(n.endsWith('.csv')?'text/csv':'text/plain')}));a.download=n;document.body.append(a);a.click();a.remove()};
+const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`};
+const left=s=>{s=Math.round(s);return s<90?`about ${s} s left`:s<5400?`about ${Math.round(s/60)} min left`:`about ${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min left`};
+
+/* ---- libraries embedded in this file (PDF reader and zip writer) ---- */
+const b64=id=>{const t=atob($('#'+id).textContent.trim()),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Blob([u],{type:'text/javascript'})};
+let PJ,PW;async function pdfjs(){if(!PJ){PJ=await import(URL.createObjectURL(b64('pl')));PJ.GlobalWorkerOptions.workerSrc=URL.createObjectURL(b64('pw'));try{PW=new PJ.PDFWorker()}catch{PW=null}}return PJ}
+async function jszip(){if(!window.JSZip)await new Promise((r,j)=>{const e=document.createElement('script');e.src=URL.createObjectURL(b64('jz'));e.onload=r;e.onerror=j;document.head.append(e)});return JSZip}
+
+/* ---- the PDF report: pull out the Cable ID and Fiber ID ---- */
+const SECS=['General Information','Locations','Results','Graph','Markers','Event Table','Macrobend','Pass/Fail Thresholds','Test Parameters','Test Settings'];
+const LAB=['File name','Test date','Customer','Test time','Company','Cable ID','Fiber ID','Job ID','Comments','Span length','Average loss','Injection level','Span loss','Average splice loss','Span ORL','Maximum splice loss','A-B LSA attenuation','A-B average loss','A-B LSA loss','4-point Event Loss','A-B ORL','Maximum reflectance'].sort((a,b)=>b.length-a.length),LRE=new RegExp('(?<![\\w-])('+LAB.join('|')+'):','g');
+function pdfLabels(lines){const f={};let sec='';for(const t of lines){if(/^OTDR Report/.test(t))continue;if(SECS.includes(t)){sec=t;continue}const ms=[...t.matchAll(LRE)];ms.forEach((m,i)=>f[m[1]]=t.slice(m.index+m[0].length,i+1<ms.length?ms[i+1].index:undefined).trim())}return f}
+const textRows=c=>{const rows=[];for(const t of c.items){if(!t.str.trim())continue;const y=t.transform[5];let r=rows.find(r=>Math.abs(r.y-y)<2.5);if(!r)rows.push(r={y,it:[]});r.it.push([t.transform[4],t.str.trim()])}
+  return rows.sort((a,b)=>b.y-a.y).map(r=>r.it.sort((a,b)=>a[0]-b[0]).map(z=>z[1]).join(' '))};
+async function pdfIds(file){const P=await pdfjs(),data=new Uint8Array(await file.arrayBuffer()),task=P.getDocument(PW?{data,worker:PW}:{data});
+  try{const doc=await task.promise,f=pdfLabels(textRows(await(await doc.getPage(1)).getTextContent()));return{cable:f['Cable ID']||'',fiber:f['Fiber ID']||''}}
+  finally{await task.destroy()}}
+
+/* ---- every field a PDF report shows, from all its pages (used by Read fields and by the PDF-field rename) ---- */
+const TB={Locations:['Location: ',['Location','Operator','Model','Serial number','Calibration date']],'Pass/Fail Thresholds':['Threshold: ',['Splice loss (dB)','Connector loss (dB)','Span ORL (dB)']],'Test Parameters':['Parameter: ',['Wavelength (nm)','Range (m)','Pulse (ns)','Duration (s)']],'Test Settings':['Setting: ',['IOR','Backscatter (dB)','Helix factor (%)','Splice loss detection threshold (dB)','Reflectance detection threshold (dB)','End-of-fiber detection threshold (dB)']]};
+function pdfParse(lines,np){const f={},ev=[];let sec='';
+for(const t of lines){if(/^OTDR Report/.test(t)){const w=t.match(/\((\d+ nm)/),r=t.match(/(Pass|Fail)\s*$/i);if(w)f['Wavelength']=w[1];if(r)f['Result (Pass/Fail)']=r[1];continue}
+if(/^Signature/.test(t))continue;if(SECS.includes(t)){sec=t;continue}
+const ms=[...t.matchAll(LRE)];ms.forEach((m,i)=>f[m[1]]=t.slice(m.index+m[0].length,i+1<ms.length?ms[i+1].index:undefined).trim());
+if(sec=='Markers'){const k=t.match(/^([aAbB]) ([\d,]+\.\d) (-?[\d.]+)/);if(k){f[`Marker ${k[1]} position (m)`]=k[2];f[`Marker ${k[1]} value (dB)`]=k[3]}}
+const tb=TB[sec];if(tb)for(const l of tb[1])if(t==l||t.startsWith(l+' ')){if(sec=='Locations'&&/^Location [AB]/.test(t))break;f[tb[0]+l]=t.slice(l.length).trim();break}
+if(sec=='Event Table'&&!ms.length&&!/^(Type|\(m\)|Page|EXFO)/.test(t))ev.push(t)}
+f['Event count']=ev.length;f['Event table (all rows)']=ev.join(' ; ');f['Pages']=np;return f}
+async function pdfFields(file){const P=await pdfjs(),data=new Uint8Array(await file.arrayBuffer()),task=P.getDocument(PW?{data,worker:PW}:{data});
+  try{const doc=await task.promise,np=doc.numPages,lines=[];for(let i=1;i<=np;i++)lines.push(...textRows(await(await doc.getPage(i)).getTextContent()));return pdfParse(lines,np)}
+  finally{await task.destroy()}}
+const PDF_FIXED=['Subfolder (cable ID)','PDF file name'];
+const pdfRow=async x=>{const f=await pdfFields(await x.h.getFile());f['Subfolder (cable ID)']=x.p.split('/').filter(Boolean).pop()||'';f['PDF file name']=x.n;return f};
+/* learn the field names from the first reports that look right */
+async function sampleFields(L,P,want){const good=[];let best=null,tried=0;for(const x of L){if(P.stop||tried++>=40||good.length>=want)break;try{const f=await pdfRow(x),n=Object.keys(f).length;if(!best||n>Object.keys(best).length)best=f;if(n>=10)good.push(f);else P.log(`${x.p}${x.n}: doesn’t look like the usual report, skipping it for the field list.`)}catch(e){P.log(`${x.p}${x.n}: can’t be read (${e.message||e}), skipping it.`,'bad')}}
+  const src=good.length?good:best?[best]:[];if(!src.length)return null;const f={};for(const g of src)for(const k of Object.keys(g))if(!(k in f))f[k]=g[k];return f}
+const NOFIELDS='None of the first PDFs could be read, so no fields were found. Try “Only the files I tick” with a PDF you know opens.';
+
+/* ---- shared helpers ---- */
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const HASHMAX=1024*1048576;
+const sha=async f=>hex(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()));
+async function fileOf(d,n){try{return await d.getFileHandle(n)}catch{return null}}
+async function exists(d,n){if(await fileOf(d,n))return true;try{await d.getDirectoryHandle(n);return true}catch{return false}}
+const numbered=(n,k)=>{if(k<2)return n;const e=extOf(n),b=n.slice(0,n.length-e.length);return`${b} (${k})${e}`};
+async function uniqName(d,n){for(let k=1;;k++){const m=numbered(n,k);if(!await exists(d,m))return m}}
+async function copyOne(h,dir,name,verify){const f=await h.getFile(),fh=await dir.getFileHandle(name,{create:true}),w=await fh.createWritable();
+  try{await f.stream().pipeTo(w)}catch(e){try{await dir.removeEntry(name)}catch{}throw e}
+  const g=await fh.getFile();
+  if(g.size!==f.size||verify&&f.size<=HASHMAX&&await sha(g)!==await sha(f)){try{await dir.removeEntry(name)}catch{}throw Error('the copy did not match the original, so it was deleted and the original was left alone')}}
+async function scan(root,excl,exts){const out=[];let other=0;
+  const w=async(d,p)=>{for await(const[n,h]of d.entries()){if(h.kind==='directory'){const pp=p+n+'/';if(excl.some(x=>pp.toLowerCase().startsWith(x)))continue;await w(h,pp)}
+    else{const e=extOf(n).slice(1).toLowerCase();if(exts.has(e))out.push({d,n,h,p,e});else other++}}};
+  await w(root,'');out.sort((a,b)=>coll(a.p+a.n,b.p+b.n));return{files:out,other}}
+async function relation(src,dst){if(await src.isSameEntry(dst))return[];const r=await src.resolve(dst);return r||null}   // [] same folder, [names] destination is inside the source, null otherwise
+const trail=x=>x.p+x.n;
+const kinds=a=>['pdf','sor','trc'].map(e=>[e,a.filter(x=>x.e===e).length]).filter(x=>x[1]).map(([e,n])=>`${n.toLocaleString('en-US')} ${e==='pdf'?'PDF':'.'+e}`).join(', ')||'none';
+
+function saveLog(P,tool,action,settings){dl(`OTDRTraceTools_${tool.replace(/[^A-Za-z0-9]+/g,'')}_${stamp()}.log.txt`,new Blob(['﻿'+['OTDR TRACE TOOLS LOG','Program: OTDR Trace Tools v'+VER,'Tool: '+tool,'Action: '+action,'Date: '+new Date().toLocaleString(),'','Settings:',...settings.map(s=>'  '+s),'','Details ('+P.rec.length+' lines):'].join('\r\n')+'\r\n',P.rec.join('\r\n'),'\r\n\r\nMessages on screen:\r\n'+q(P.el,'.log').innerText],{type:'text/plain'}))}
+const LOGNOTE=`<p><b>Log file:</b> every time this program copies, moves, renames or exports something, it downloads a log called <code>OTDRTraceTools_(tool)_(date)_(time).log.txt</code> listing the settings, every file it touched and any problems. A preview makes no log. Chrome may ask you to allow multiple downloads the first time.</p>`;
+
+/* ---- one panel per tab: progress, Stop, log ---- */
+function panel(root,body){root.innerHTML=body+`<div class="card"><div class="row"><progress value="0" max="1"></progress><button class="stop">Stop</button><span class="stat mut"></span></div><div class="log" role="log"></div></div>`;
+  const P={el:root,rec:[],stop:0,busy:0,t0:0,pt:0};
+  P.log=(m,c='')=>{const d=q(root,'.log'),p=document.createElement('div');p.className=c;p.textContent=m;d.append(p);while(d.childElementCount>600)d.firstChild.remove();d.scrollTop=d.scrollHeight};
+  P.clr=()=>{q(root,'.log').textContent='';const r=q(root,'.rep');if(r)r.innerHTML=''};
+  P.phase=()=>{P.t0=performance.now();P.pt=0};
+  P.prog=(v,max,t)=>{const now=performance.now();if(v>0&&v<(max||1)&&now-P.pt<120)return;P.pt=now;const p=q(root,'progress');p.max=max||1;p.value=v;
+    let e='';if(P.t0&&max>300&&v>=40&&v<max)e=' · '+left((now-P.t0)/v*(max-v)/1000);q(root,'.stat').textContent=(t||'')+e};
+  q(root,'.stop').onclick=()=>P.stop=1;
+  P.act=(sel,fn)=>q(root,sel).onclick=async()=>{if(P.busy)return;P.busy=1;P.stop=0;P.rec=[];P.phase();let wl=null;qa(root,'button[data-act]').forEach(b=>b.disabled=true);
+    try{try{wl=await navigator.wakeLock.request('screen')}catch{}await fn()}catch(e){P.log(e.message||String(e),'bad')}finally{try{wl&&await wl.release()}catch{}P.busy=0;P.t0=0;P.prog(0,1,'');qa(root,'button[data-act]').forEach(b=>b.disabled=false)}};
+  P.pick=(sel,key,label)=>q(root,sel).onclick=async()=>{try{const d=await showDirectoryPicker({mode:'readwrite'});P[key]=d;P.R=P.last=null;q(root,'.'+key+'Name').textContent=d.name;P.log(`${label}: ${d.name}`);P.onfolder&&P.onfolder()}catch(e){if(e.name!=='AbortError')P.log(e.message,'bad')}};
+  return P}
+
+/* ---- .xlsx and .csv writers ---- */
+const xmlOk=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]/g,'');
+const colL=i=>{let t='';for(i++;i>0;i=Math.floor((i-1)/26))t=String.fromCharCode(65+(i-1)%26)+t;return t};
+async function xlsxBlob(H,R,sheet){const Z=new(await jszip())(),X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  Z.file('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+  Z.file('_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  Z.file('xl/workbook.xml',X+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${esc(sheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>`);
+  Z.file('xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  Z.file('xl/styles.xml',X+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="0"/></styleSheet>');
+  const w=H.map((h,c)=>Math.min(60,Math.max(8,String(h).length+2,...R.slice(0,200).map(r=>String(r[c]??'').length+1))));
+  const cell=(v,r,c,s)=>typeof v==='number'&&isFinite(v)?`<c r="${colL(c)}${r}"${s?` s="${s}"`:''}><v>${v}</v></c>`:v===''||v==null?'':`<c r="${colL(c)}${r}" t="inlineStr"${s?` s="${s}"`:''}><is><t xml:space="preserve">${esc(xmlOk(v))}</t></is></c>`;
+  const parts=[X+`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')}</cols><sheetData>`];
+  let buf=[];[H,...R].forEach((r,i)=>{buf.push(`<row r="${i+1}">`+r.map((v,c)=>cell(v,i+1,c,i?0:1)).join('')+'</row>');if(buf.length>=2000){parts.push(buf.join(''));buf=[]}});parts.push(buf.join(''));
+  parts.push(`</sheetData><autoFilter ref="A1:${colL(H.length-1)}${R.length+1}"/></worksheet>`);
+  Z.file('xl/worksheets/sheet1.xml',new Blob(parts,{type:'application/xml'}));
+  return Z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const csvText=(H,R)=>new Blob(['﻿',[H,...R].map(r=>r.map(v=>{const s=String(v??'');return/[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\r\n'),'\r\n'],{type:'text/csv'});
+/* a table the person can open before anything is changed */
+async function saveTable(P,kind,H,R,fmt){const name=`OTDR_${kind}_${stamp()}.${fmt}`;P.log('Writing '+name+'…');dl(name,fmt==='xlsx'?await xlsxBlob(H,R,kind.replace(/([a-z])([A-Z])/g,'$1 $2')):csvText(H,R),'text/csv');P.log(`Saved ${name}: ${pl(R.length,'row')}. Nothing was changed.`,'ok');return name}
+
+/* ---- "Which files": the whole folder, or only the ones ticked (Read fields and Rename) ---- */
+const scopeHTML=(id,extra='')=>`<div class="card"><b>Which files</b><div class="row"><label class="ck"><input type="radio" name="scope-${id}" class="sAll" value="all" checked> The whole folder (all its subfolders too)</label><label class="ck"><input type="radio" name="scope-${id}" class="sPick" value="pick"> Only the files I tick</label></div>${extra}<div class="sbox" hidden><div class="row"><input class="sflt" placeholder="Type to filter the list (part of a name or ID)" style="flex:1;min-width:220px;margin:0"><button class="sload">Reload list</button><button class="son">Tick all shown</button><button class="soff">Untick all shown</button></div><p class="scount mut small"></p><div class="slist fl"></div></div></div>`;
+function scopeUI(P,types){const el=P.el,T=new Set();let L=[],turn=0;
+  const picking=()=>q(el,'.sPick').checked,files=all=>picking()?all.filter(x=>T.has(trail(x))):all;
+  const shown=()=>{const f=q(el,'.sflt').value.toLowerCase();return L.filter(x=>trail(x).toLowerCase().includes(f))};
+  const count=()=>q(el,'.scount').textContent=P.src?`${L.filter(x=>T.has(trail(x))).length.toLocaleString('en-US')} ticked of ${pl(L.length,'file')}`:'Choose a folder to see its files.';
+  const draw=()=>{const sh=shown();q(el,'.slist').innerHTML=sh.slice(0,300).map((x,i)=>`<label class="ck"><input type="checkbox" data-i="${i}" ${T.has(trail(x))?'checked':''}> ${esc(trail(x))}</label>`).join('')+(sh.length>300?`<p class="mut">Showing the first 300 of ${sh.length.toLocaleString('en-US')}. Type in the filter box to narrow the list.</p>`:'');
+    qa(el,'.slist input').forEach(c=>c.onchange=()=>{const k=trail(sh[c.dataset.i]);c.checked?T.add(k):T.delete(k);count()});count()};
+  const load=async()=>{const mine=++turn;if(!P.src){L=[];return draw()}try{const r=await scan(P.src,[],types());if(mine===turn){L=r.files;draw()}}catch(e){P.log(e.message||String(e),'bad')}};
+  const mode=()=>{q(el,'.sbox').hidden=!picking();qa(el,'.allOnly').forEach(e=>e.hidden=picking());if(picking())load()};
+  q(el,'.sAll').onchange=mode;q(el,'.sPick').onchange=mode;q(el,'.sflt').oninput=draw;
+  q(el,'.sload').onclick=()=>{if(!P.src)P.log('Choose a folder first, then click Reload list.','bad');load()};
+  q(el,'.son').onclick=()=>{shown().forEach(x=>T.add(trail(x)));draw()};q(el,'.soff').onclick=()=>{shown().forEach(x=>T.delete(trail(x)));draw()};
+  P.onfolder=()=>{T.clear();L=[];draw();if(picking())load()};
+  return{picking,files,refresh:()=>{if(picking())load()},state:()=>picking()?[...T].sort().join('|'):'whole folder',label:()=>picking()?'only the ticked files':'the whole folder'}}
+
+/* ==================== TAB 1: Sort by ID ==================== */
+function sortTab(root){
+const P=panel(root,`
+<div class="card"><b>1. Where are your tests?</b><p class="mut small">Everything inside this folder is searched, including all of its subfolders.</p><div class="row"><button class="pkSrc">Choose source folder…</button><span class="srcName path">No folder chosen</span></div></div>
+<div class="card"><b>2. Where should the ID folders go?</b><p class="mut small">One folder per serial number and cable ID is made here, for example <code>39260002224-R133-C0022</code>. Each holds that cable’s PDFs, .sor and .trc files side by side, with no folders inside.</p><div class="row"><button class="pkDst">Choose destination folder…</button><button class="same">Same as the source</button><span class="dstName path">No folder chosen</span></div></div>
+<div class="card"><b>3. Settings</b><div class="grid">
+<label>What to do with the files<select class="mode"><option value="copy">Copy (originals stay where they are)<option value="move">Move (originals removed after checking)</select></label>
+<label>Files that are exact copies of each other<select class="dup"><option value="keep">Keep everything<option value="move">Put exact copies in a Duplicates folder</select></label>
+<label>If the Cable ID inside a file is empty or isn’t a serial number<select class="nfb"><option value="name">Look for the serial number in the file name<option value="none">Treat the file as having no ID</select></label>
+<label>Files with no usable ID, or that can’t be read<select class="uns"><option value="folder">Put them in Unsorted, in a folder named after the folder they came from<option value="leave">Leave them where they are</select></label>
+<label>Old files that have only a serial number (no cable ID)<select class="join"><option value="keep">Keep them in their own serial-number folder<option value="join">Add them to that serial number’s cable folder when it has just one cable ID</select></label></div>
+<div class="row"><span class="mut small">Look at:</span><label class="ck"><input type="checkbox" class="tPdf" checked> PDF reports</label><label class="ck"><input type="checkbox" class="tSor" checked> .sor files</label><label class="ck"><input type="checkbox" class="tTrc" checked> .trc files</label></div></div>
+<div class="card"><div class="row"><button data-act class="pv">Preview (changes nothing)</button><button data-act class="px">Download plan (Excel)</button><button data-act class="pc">Download plan (CSV)</button><button data-act class="pri go">Sort now</button></div><p class="mut small">The plan lists every file and the folder it would go to. Nothing is changed until you tap Sort now.</p><div class="rep"></div></div>`);
+P.pick('.pkSrc','src','Source folder');P.pick('.pkDst','dst','Destination folder');
+q(root,'.same').onclick=()=>{if(!P.src)return P.log('Choose the source folder first.','bad');P.dst=P.src;P.R=null;q(root,'.dstName').textContent=P.src.name+' (same as the source)';P.log('Destination: same as the source')};
+const opts=()=>({mv:q(root,'.mode').value==='move',dedupe:q(root,'.dup').value==='move',uns:q(root,'.uns').value==='folder',nfb:q(root,'.nfb').value==='name',join:q(root,'.join').value==='join',
+  types:new Set([['tPdf','pdf'],['tSor','sor'],['tTrc','trc']].filter(([c])=>q(root,'.'+c).checked).map(x=>x[1]))});
+const unsDir=x=>{const s=x.p.split('/').filter(Boolean);return'Unsorted/'+(clean(s.length?s[s.length-1]:P.src.name)||'folder')};
+
+/* ---- stage 1: look through the folders and read every file once (kept for the next step) ---- */
+async function readStage(o,rel){
+  const excl=rel===null?[]:rel.length?[rel.join('/').toLowerCase()+'/']:['unsorted/','duplicates/'];
+  P.log('Looking through the folders…');const sc=await scan(P.src,excl,o.types);
+  P.log(`${pl(sc.files.length,'file')} to read (${kinds(sc.files)}). ${pl(sc.other,'other file')} will be left alone.`);
+  const items=sc.files;let n=0;P.phase();
+  await pool(items,POOL,async x=>{x.notes=[];x.cable='';x.fiber='';x.err='';
+    try{const f=await x.h.getFile();x.size=f.size;x.lm=f.lastModified;
+      if(x.e==='pdf'){const r=await pdfIds(f);x.cable=r.cable;x.fiber=r.fiber}
+      else{const r=await OTDR.read(await f.arrayBuffer(),x.n),t=r.traces[0];x.cable=t['Cable ID']||'';x.fiber=t['Fiber ID']||'';x.notes=r.notes}}
+    catch(e){x.err=e.message||String(e)}
+    P.prog(++n,items.length,`reading ${n.toLocaleString('en-US')} of ${items.length.toLocaleString('en-US')}`)},P);
+  if(P.stop){P.log('Stopped.','bad');return null}
+  return{src:P.src,types:[...o.types].sort().join(),rel:JSON.stringify(rel),items,other:sc.other}}
+
+/* ---- stage 2: decide each file's ID and folder (quick, repeated whenever a setting changes) ---- */
+async function groupStage(R,o){
+  const items=R.items;
+  for(const x of items){x.id=null;x.idFrom='';x.why='';x.mism='';x.dupOf=null;x.typo='';x.splitNote='';
+    const c=x.err?null:IDS.parse(x.cable);
+    if(c&&c.ok){x.id=c;x.idFrom=x.e==='pdf'?'Cable ID in the PDF':'Cable ID in the file'}
+    else{if(o.nfb){const nm=IDS.fromName(x.n);if(nm.ok){x.id=nm;x.idFrom='file name'}}
+      if(!x.id){x.why=x.err?'it can’t be read: '+x.err:!String(x.cable||'').trim()?'there is no Cable ID inside it':`the Cable ID inside (${String(x.cable).trim()}) doesn’t start with a serial number`;if(o.nfb)x.why+=', and its file name has no serial number either'}}
+    if(x.id&&x.idFrom!=='file name')x.mism=IDS.mismatch(x.n,x.id,x.fiber,x.cable);
+    x.warn=x.err&&x.id?'can’t be read ('+x.err+'); sorted by its file name':''}
+  const ok=items.filter(x=>x.id),G=IDS.assign(ok,o.join),uns=items.filter(x=>!x.id);
+  let dups=0;
+  if(o.dedupe){P.log('Checking for exact copies (SHA-256 of files that are the same size)…');let m=0;P.phase();
+    for(const g of G.groups.values()){const by=new Map();for(const x of g.items)(by.get(x.size)||by.set(x.size,[]).get(x.size)).push(x);
+      for(const a of by.values())if(a.length>1){const seen=new Map();for(const x of a){if(P.stop){P.log('Stopped.','bad');return null}
+        if(x.size>HASHMAX){P.log(`${x.p}${x.n}: too large to compare, treated as different.`);continue}
+        x.hash=x.hash||await sha(await x.h.getFile());const f=seen.get(x.hash);if(f){x.dupOf=f;dups++}else seen.set(x.hash,x);P.prog(0,1,`compared ${(++m).toLocaleString('en-US')} files`);await yld()}}}}
+  /* serial numbers that might be typos, serials in more than one folder, what the Cable IDs look like */
+  const info=new Map();for(const g of G.groups.values())for(const x of g.items){let a=info.get(g.serial);if(!a)info.set(g.serial,a={n:0,cables:new Set()});a.n++;if(g.cable)a.cables.add(g.cable.toLowerCase())}
+  const typos=IDS.nearSerials(info),tmap=new Map(typos.map(t=>[t.a,t]));
+  const smap=new Map(G.split.map(s=>[s.serial,s]));
+  for(const x of ok){const t=tmap.get(x.g.serial);if(t)x.typo=`serial may be a typo of ${t.b} (${pl(t.nb,'file')}; ${t.how})`;const s=smap.get(x.g.serial);if(s)x.splitNote='this serial number is also in: '+s.groups.filter(g=>g.name!==x.g.name).map(g=>g.name).join(', ')}
+  const kc=new Map(),sc=new Map(),lc=new Map();
+  for(const x of ok){const k=(x.idFrom==='file name'?'From the file name: ':'')+x.id.kind;let a=kc.get(k);if(!a)kc.set(k,a={label:k,n:0,ex:[]});a.n++;const r=x.id.raw||x.id.key;if(a.ex.length<3&&!a.ex.includes(r))a.ex.push(r);
+    sc.set(x.id.shape,(sc.get(x.id.shape)||0)+1);lc.set(x.id.serial.length,(lc.get(x.id.serial.length)||0)+1)}
+  return{items,groups:[...G.groups.values()].sort((a,b)=>coll(a.name,b.name)),uns,dups,other:R.other,split:G.split,couldJoin:G.couldJoin,joined:G.joined,typos,
+    census:{kinds:[...kc.values()].sort((a,b)=>b.n-a.n),shapes:[...sc.entries()].sort((a,b)=>b[1]-a[1]),lens:[...lc.entries()].sort((a,b)=>b[1]-a[1])}}}
+
+async function analyze(o,rel){
+  const sig=[...o.types].sort().join(),rs=JSON.stringify(rel);let R=P.R;
+  if(R&&R.src===P.src&&R.types===sig&&R.rel===rs)P.log('Using the files already read for the last preview (each file is checked again before it is touched).');
+  else{R=await readStage(o,rel);if(!R)return null;P.R=R}
+  return groupStage(R,o)}
+
+function reportHTML(A,o){
+  const cnt=(g,e)=>g.items.filter(x=>x.e===e).length,N=n=>n.toLocaleString('en-US');
+  const rows=A.groups.slice(0,500).map(g=>`<tr><td>${esc(g.name)}<td class="r">${cnt(g,'pdf')}<td class="r">${cnt(g,'sor')}<td class="r">${cnt(g,'trc')}<td class="r">${g.items.filter(x=>x.dupOf).length||''}</tr>`).join('');
+  const lst=(a,f,mx=150)=>a.slice(0,mx).map(x=>`<p>${f(x)}</p>`).join('')+(a.length>mx?`<p class="mut">…and ${N(a.length-mx)} more. Everything is in the plan file and, once you run it, in the log file.</p>`:'');
+  const mm=A.items.filter(x=>x.mism),nt=A.items.filter(x=>(x.notes&&x.notes.length&&x.id)||x.warn),ok=A.items.length-A.uns.length;
+  const C=A.census;
+  return`<p><b>${pl(A.groups.length,'ID folder')}</b> found in <b>${pl(ok,'file')}</b>. <b>${pl(A.uns.length,'file')}</b> ${A.uns.length===1?'has':'have'} no usable ID. <b>${pl(A.dups,'exact copy','exact copies')}</b>. <b>${pl(mm.length,'file name')}</b> ${mm.length===1?'disagrees':'disagree'} with what is inside.${A.items.some(x=>x.idFrom==='file name')?` ${pl(A.items.filter(x=>x.idFrom==='file name').length,'file')} had no usable Cable ID inside, so the serial number came from the file name.`:''}</p>
+${C.kinds.length?`<h4>What the Cable IDs look like</h4><table><tr><th>Kind<th class="r">Files<th>Examples</tr>${C.kinds.map(k=>`<tr><td>${esc(k.label)}<td class="r">${N(k.n)}<td>${k.ex.map(esc).join(' &nbsp;·&nbsp; ')}</tr>`).join('')}</table>
+<p class="mut small">Shapes (9 = a digit, A = a letter): ${C.shapes.slice(0,8).map(([s,n])=>`<code>${esc(s)}</code> ${N(n)}`).join(' &nbsp; ')}${C.shapes.length>8?` … and ${C.shapes.length-8} more`:''}. Serial number lengths: ${C.lens.map(([l,n])=>`${l} digits ${N(n)}`).join(', ')}.</p>`:''}
+<h4>Folders it would make</h4><table><tr><th>Folder<th class="r">PDF<th class="r">.sor<th class="r">.trc<th class="r">Exact copies</tr>${rows}</table>${A.groups.length>500?`<p class="mut">Showing the first 500 of ${N(A.groups.length)} folders.</p>`:''}
+${A.typos.length?`<h4>Serial numbers that may be typos (${N(A.typos.length)})</h4><p class="mut">Nothing is merged. Look at these, and fix the file or the test if one is wrong.</p>${lst(A.typos,t=>`<code>${esc(t.a)}</code> (${pl(t.na,'file')}) next to <code>${esc(t.b)}</code> (${pl(t.nb,'file')}) – ${esc(t.how)}; ${esc(t.why)}`,100)}`:''}
+${A.split.length||A.couldJoin.length?`<h4>Serial numbers in more than one folder</h4>${A.split.length?lst(A.split,s=>`<code>${esc(s.serial)}</code>: ${s.groups.map(g=>`${esc(g.name)} (${pl(g.n,'file')})`).join(', ')}`,100):''}${A.couldJoin.length?`<p class="mut">${pl(A.couldJoin.reduce((a,c)=>a+c.n,0),'old file')} with only a serial number could be added to that serial’s one cable folder (setting “Old files that have only a serial number”):</p>${lst(A.couldJoin,c=>`<code>${esc(c.serial)}</code> → ${esc(c.to)} (${pl(c.n,'file')})`,100)}`:''}`:''}
+${A.uns.length?`<h4>No usable ID (${o.uns?'would go to Unsorted':'would be left where they are'})</h4>${lst(A.uns,x=>`${esc(trail(x))} <span class="mut">– ${esc(x.why)}${o.uns?' → '+esc(unsDir(x)):''}</span>`)}`:''}
+${A.dups?`<h4>Exact copies (would go to Duplicates)</h4>${lst(A.items.filter(x=>x.dupOf),x=>`${esc(trail(x))} <span class="mut">– same bytes as ${esc(trail(x.dupOf))}</span>`)}`:''}
+${mm.length?`<h4>The file name says one thing, the file says another</h4><p class="mut">Sorting always follows what is inside the file.</p>${lst(mm,x=>`${esc(trail(x))} <span class="mut">– ${esc(x.mism)}</span>`)}`:''}
+${nt.length?`<h4>Other things to know</h4>${lst(nt,x=>`${esc(trail(x))} <span class="mut">– ${esc([x.warn,...(x.notes||[])].filter(Boolean).join('; '))}</span>`)}`:''}`}
+
+/* ---- the plan: one row per file ---- */
+const PLAN_H=['What happens','Goes to folder','File name','Type','Folder it is in now','Size (bytes)','Cable ID in the file','Fiber ID in the file','ID read from','Serial number','Cable ID part','Bundle','Connector','Notes'];
+function planRows(A,o,rel){return A.items.map(x=>{let what,to='';
+  if(x.id&&!x.dupOf){to=x.g.name;what=rel&&rel.length===0&&x.p===to+'/'?'Already in its ID folder':(o.mv?'Move':'Copy')+' to the ID folder'}
+  else if(x.dupOf){to='Duplicates';what=(o.mv?'Move':'Copy')+' to Duplicates (exact copy)'}
+  else if(o.uns){to=unsDir(x);what=(o.mv?'Move':'Copy')+' to Unsorted'}else what='Leave where it is';
+  const note=[x.id?'':x.why,x.mism&&'name vs file: '+x.mism,x.dupOf&&'exact copy of '+trail(x.dupOf),x.typo,x.splitNote,x.id&&x.g&&x.joinedTo&&'old file with only a serial number, added to '+x.joinedTo,x.warn,...(x.id?(x.notes||[]):[])].filter(Boolean).join('; ');
+  return[what,to,x.n,x.e==='pdf'?'PDF':'.'+x.e,x.p.replace(/\/$/,''),x.size??'',x.cable||'',x.fiber||'',x.id?x.idFrom:'',x.id?x.id.serial:'',x.id?(x.g?x.g.cable:x.id.cable):'',x.id?(IDS.connectorOf(x.id,x.fiber)||{b:''}).b||'':'',x.id?(IDS.connectorOf(x.id,x.fiber)||{n:''}).n:'',note]})}
+
+const need=()=>{if(!P.src){P.log('Choose the source folder first.','bad');return null}if(!P.dst){P.log('Choose the destination folder (or “Same as the source”).','bad');return null}
+  const o=opts();if(!o.types.size){P.log('Tick at least one file type.','bad');return null}return o};
+
+P.act('.pv',async()=>{const o=need();if(!o)return;P.clr();
+  if(await P.dst.isSameEntry(P.src)===false&&await P.dst.resolve(P.src)!==null)P.log('Note: the source folder is inside the destination folder. That works, but check it is what you meant.');
+  const A=await analyze(o,await relation(P.src,P.dst));if(!A)return;q(root,'.rep').innerHTML=reportHTML(A,o);
+  P.log(`Preview done: ${pl(A.groups.length,'ID folder')}, ${A.uns.length} without an ID, ${pl(A.dups,'exact copy','exact copies')}. Nothing was changed.`,'ok')});
+for(const[b,f]of[['.px','xlsx'],['.pc','csv']])P.act(b,async()=>{const o=need();if(!o)return;P.clr();const rel=await relation(P.src,P.dst),A=await analyze(o,rel);if(!A)return;q(root,'.rep').innerHTML=reportHTML(A,o);
+  await saveTable(P,'SortPlan',PLAN_H,planRows(A,o,rel),f)});
+
+P.act('.go',async()=>{const o=need();if(!o)return;P.clr();
+  const rel=await relation(P.src,P.dst),A=await analyze(o,rel);if(!A)return;
+  const jobs=[];for(const g of A.groups)for(const x of g.items)jobs.push(x.dupOf?{x,kind:'dup'}:{x,kind:'id',dir:g.name});
+  if(o.uns)for(const x of A.uns)jobs.push({x,kind:'uns',dir:unsDir(x)});
+  q(root,'.rep').innerHTML=reportHTML(A,o);
+  if(!jobs.length)return P.log('Nothing to sort.','bad');
+  const verb=o.mv?'Move':'Copy';
+  if(!confirm(`${verb} ${pl(jobs.length,'file')} into ${pl(A.groups.length,'ID folder')}${A.uns.length&&o.uns?' (plus Unsorted)':''}?\n\n${o.mv?'Each original is removed only after its copy has been checked to be identical.':'The originals stay where they are.'}`))return P.log('Cancelled. Nothing was changed.');
+  const mvWord=o.mv?'MOVED ':'COPIED';let done=0,bad=0,skip=0,nD=0,nU=0,there=0,changed=0;const dirs=new Map(),claimed=new Set();
+  const dirFor=async path=>{let d=dirs.get(path);if(!d){d=P.dst;for(const s of path.split('/'))d=await d.getDirectoryHandle(s,{create:true});dirs.set(path,d)}return d};
+  P.log(`${verb==='Move'?'Moving':'Copying'} ${pl(jobs.length,'file')}…`);let n=0;P.phase();
+  for(const j of jobs){if(P.stop){P.log('Stopped. What was already done stays done. Run it again to carry on: files already there are recognised and skipped.','bad');P.rec.push('STOPPED by the user');break}
+    const x=j.x;
+    try{const dname=j.kind==='dup'?'Duplicates':j.dir,f0=await x.h.getFile();
+      if(f0.size!==x.size||f0.lastModified!==x.lm){changed++;P.rec.push(`SKIPPED  ${trail(x)}  (the file changed after it was read; run a new preview)`);continue}
+      if(rel&&rel.length===0&&j.kind==='id'&&x.p===j.dir+'/'){skip++;P.rec.push(`SKIPPED  ${trail(x)}  (already in its ID folder)`);continue}
+      const dir=await dirFor(dname),note=j.kind==='dup'?`  (exact copy of ${trail(x.dupOf)})`:j.kind==='uns'?`  – no usable ID: ${x.why}`:'';
+      /* is an identical file already there (from an earlier run)? then this one is already done */
+      let found='';for(let k=1;;k++){const cand=numbered(x.n,k),eh=await fileOf(dir,cand);if(!eh)break;const ck=dname+'/'+cand.toLowerCase();
+        if(!claimed.has(ck)){const ef=await eh.getFile();if(ef.size===x.size&&x.size<=HASHMAX&&await sha(ef)===(x.hash||(x.hash=await sha(f0)))){found=cand;claimed.add(ck);break}}}
+      if(found){there++;
+        if(o.mv){await x.d.removeEntry(x.n);P.rec.push(`MOVED    ${trail(x)}  →  ${dname}/${found}  (an identical file was already there, so only the original was removed)${note}`)}
+        else P.rec.push(`SKIPPED  ${trail(x)}  (an identical file is already there: ${dname}/${found})${note}`);
+      }else{
+        const name=await uniqName(dir,x.n),renamed=name!==x.n?`  (name already used, saved as ${name})`:'';
+        await copyOne(x.h,dir,name,o.mv);claimed.add(dname+'/'+name.toLowerCase());
+        let tail='';if(o.mv){try{await x.d.removeEntry(x.n)}catch(e){tail='  – COPIED, but the original could not be removed: '+(e.message||e);bad++;P.log(trail(x)+tail,'bad')}}
+        P.rec.push(`${tail?'COPIED ':mvWord}  ${trail(x)}  →  ${dname}/${name}${renamed}${note}${tail}`);
+        if(j.kind==='dup')nD++;else if(j.kind==='uns')nU++;done++}}
+    catch(e){bad++;P.log(`Problem with ${trail(x)}: ${e.message||e}`,'bad');P.rec.push(`FAILED   ${trail(x)}  – ${e.message||e}`)}
+    P.prog(++n,jobs.length,`${n.toLocaleString('en-US')} of ${jobs.length.toLocaleString('en-US')}`);await yld()}
+  for(const x of A.items.filter(x=>x.mism))P.rec.push(`MISMATCH ${trail(x)}  – ${x.mism}`);
+  for(const x of A.items.filter(x=>x.id&&x.notes&&x.notes.length))P.rec.push(`NOTE     ${trail(x)}  – ${x.notes.join('; ')}`);
+  for(const x of A.items.filter(x=>x.warn))P.rec.push(`NOTE     ${trail(x)}  – ${x.warn}`);
+  for(const x of A.items.filter(x=>x.idFrom==='file name'))P.rec.push(`FROMNAME ${trail(x)}  – no usable Cable ID inside; serial number read from the file name: ${x.id.serial}`);
+  for(const t of A.typos)P.rec.push(`TYPO?    serial ${t.a} (${pl(t.na,'file')}) next to ${t.b} (${pl(t.nb,'file')}): ${t.how}; ${t.why}`);
+  for(const s of A.split)P.rec.push(`SPLIT    serial ${s.serial} is in more than one folder: ${s.groups.map(g=>g.name+' ('+pl(g.n,'file')+')').join(', ')}`);
+  if(!o.uns)for(const x of A.uns)P.rec.push(`LEFT     ${trail(x)}  – ${x.why}`);
+  P.rec.push('',`Summary: ${done} files ${o.mv?'moved':'copied'} (${nD} to Duplicates, ${nU} to Unsorted), ${there} already in the destination from an earlier run${o.mv?' (only the originals were removed)':''}, ${skip} already in place, ${changed} changed since they were read, ${bad} problems, ${A.items.length-jobs.length} left where they were. ${A.other} other files ignored.`);
+  P.log(`Finished: ${pl(done,'file')} ${o.mv?'moved':'copied'}, ${nD} to Duplicates, ${nU} to Unsorted, ${there} already there, ${skip} already in place, ${pl(bad,'problem')}.`,bad?'bad':'ok');
+  P.R=null;
+  saveLog(P,'Sort by ID',verb,[`Source folder: ${P.src.name}`,`Destination folder: ${P.dst.name}${rel&&rel.length===0?' (same as the source)':''}`,`Mode: ${verb}`,`Exact copies: ${o.dedupe?'put in a Duplicates folder':'kept'}`,`No usable ID: ${o.uns?'put in Unsorted, in a folder named after the folder they came from':'left where they are'}`,`Empty or unusable Cable ID: ${o.nfb?'serial number looked for in the file name':'treated as no ID'}`,`Old files with only a serial number: ${o.join?'added to that serial’s cable folder when it has just one':'kept in their own serial-number folder'}`,`File types: ${[...o.types].join(', ')}`,`Folder name = serial number, then a dash and the cable ID if the file has one (for example 39260002224-R133-C0022). A dash and a short number after the serial (39260002224-4) is the connector, not part of the folder name. The ID is read from inside each file; capital letters are ignored when matching.`])});
+return P}
+
+/* ==================== shared: read every trace file in a folder ==================== */
+const EXTRA=[['Serial number (from Cable ID)','ID'],['Cable ID part (from Cable ID)','ID'],['Bundle (from Fiber ID or Cable ID)','ID'],['Connector (from Fiber ID or Cable ID)','ID']].map(([k,g])=>({k,on:false,g}));
+const FLD=[...OTDR.FIELDS,...EXTRA];
+const rowsFrom=(x,r,first)=>{const base={'File name':x.n,'Folder':x.p.replace(/\/$/,''),'File type':x.e,'File size (bytes)':x.size,'Date modified (file)':x.mod,'Values from':r.from};
+  return(first?r.traces.slice(0,1):r.traces).map((t,i)=>{const p=IDS.parse(t['Cable ID']),cn=IDS.connectorOf(p,t['Fiber ID']);
+    return{...t,...base,'Trace no.':i+1,'Traces in file':r.traces.length,'Name vs content':IDS.mismatch(x.n,p,t['Fiber ID'],t['Cable ID']),'Notes':r.notes.join('; '),
+      'Serial number (from Cable ID)':p.ok?p.serial:'','Cable ID part (from Cable ID)':p.ok?p.cable:'','Bundle (from Fiber ID or Cable ID)':cn?cn.b||'':'','Connector (from Fiber ID or Cable ID)':cn?cn.n:''}})};
+async function readAll(P,files,first,rows,bad){let n=0;const out=new Array(files.length);P.phase();
+  await pool(files,POOL,async(x,k)=>{
+    try{const f=await x.h.getFile();x.size=f.size;const d=new Date(f.lastModified),z=k=>String(k).padStart(2,'0');x.mod=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
+      const r=await OTDR.read(await f.arrayBuffer(),x.n);out[k]={rows:rowsFrom(x,r,first)}}
+    catch(e){out[k]={rows:[{'File name':x.n,'Folder':x.p.replace(/\/$/,''),'File type':x.e,'Notes':'can’t be read: '+(e.message||e)}],bad:`${x.p}${x.n}  – ${e.message||e}`}}
+    P.prog(++n,files.length,`reading ${n.toLocaleString('en-US')} of ${files.length.toLocaleString('en-US')}`)},P);
+  if(P.stop){P.log('Stopped.','bad');return false}
+  for(const o of out){for(const r of o.rows)rows.push(r);if(o.bad)bad.push(o.bad)}return true}
+
+/* ==================== TAB 2: Read fields to Excel / CSV ==================== */
+async function readAllPdf(P,files){let n=0;const out=new Array(files.length);P.phase();
+  await pool(files,POOL,async(x,k)=>{try{out[k]={row:await pdfRow(x)}}catch(e){out[k]={bad:`${x.p}${x.n}  – ${e.message||e}`}}
+    P.prog(++n,files.length,`reading ${n.toLocaleString('en-US')} of ${files.length.toLocaleString('en-US')}`)},P);
+  const rows=[],read=[],bad=[];out.forEach((o,k)=>{if(o.row){rows.push(o.row);read.push(trail(files[k]))}else bad.push(o.bad)});return{rows,read,bad,stopped:!!P.stop}}
+function readTab(root){
+const groups=Object.entries(OTDR.GROUPS),saved=lsGet('otdr.sel',null),sel=new Set(saved||FLD.filter(f=>f.on).map(f=>f.k));
+let PF=[],psel=new Set();      // PDF report fields are learned from the reports themselves
+const P=panel(root,`
+<div class="card"><b>1. Choose the folder</b><p class="mut small">Everything inside it and its subfolders can be read. Nothing is changed.</p><div class="row"><button class="pkSrc">Choose folder…</button><span class="srcName path">No folder chosen</span></div>
+<div class="grid"><label>What are you reading?<select class="kind"><option value="trace">Trace files (.sor and .trc)<option value="pdf">PDF reports</select></label></div>
+<div class="row trOnly"><span class="mut small">Read:</span><label class="ck"><input type="checkbox" class="tSor" checked> .sor files</label><label class="ck"><input type="checkbox" class="tTrc" checked> .trc files</label></div></div>
+${scopeHTML('read')}
+<div class="card"><b>2. Which columns do you want?</b>
+<div class="row trOnly"><button class="all">Tick all</button><button class="none">Untick all</button><button class="std">Standard set</button><span class="cnt mut small"></span></div><div class="flds trOnly"></div>
+<div class="row pdOnly"><button data-act class="pri find">Find fields</button><button class="pall">Select all</button><button class="pnone">Select none</button><span class="pcnt mut small"></span></div><div class="pflds fl pdOnly"></div>
+<div class="grid"><label>Saved column presets<select class="ps"></select></label><label class="trOnly">If a file holds more than one trace<select class="first"><option value="all">One row for every trace<option value="first">Only the first trace</select></label></div>
+<div class="row"><button class="pload">Load preset</button><button class="psave">Save ticked columns as preset…</button><button class="pdel">Delete preset</button></div></div>
+<div class="card"><div class="row"><button data-act class="pv">Preview first 10 files</button><button data-act class="pri xl">Export to Excel (.xlsx)</button><button data-act class="cs">Export to CSV</button></div><div class="rep"></div></div>`);
+P.pick('.pkSrc','src','Folder');
+const isPdf=()=>q(root,'.kind').value==='pdf';
+const types=()=>isPdf()?new Set(['pdf']):new Set([['tSor','sor'],['tTrc','trc']].filter(([c])=>q(root,'.'+c).checked).map(x=>x[1]));
+const scope=scopeUI(P,types);
+const cnt=()=>q(root,'.cnt').textContent=`${sel.size} of ${FLD.length} columns ticked`;
+const keep=()=>lsSet('otdr.sel',[...sel]);
+const draw=()=>{q(root,'.flds').innerHTML=groups.map(([g,t])=>`<h4 style="margin:12px 0 2px;font-size:13px;color:var(--mut)">${t}</h4><div class="fl">${FLD.filter(f=>f.g===g).map(f=>`<label class="ck"><input type="checkbox" data-k="${esc(f.k)}" ${sel.has(f.k)?'checked':''}> ${esc(f.k)}</label>`).join('')}</div>`).join('');
+  qa(root,'.flds input').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.k):sel.delete(c.dataset.k);keep();cnt()});cnt()};
+q(root,'.all').onclick=()=>{FLD.forEach(f=>sel.add(f.k));keep();draw()};q(root,'.none').onclick=()=>{sel.clear();keep();draw()};
+q(root,'.std').onclick=()=>{sel.clear();FLD.filter(f=>f.on).forEach(f=>sel.add(f.k));keep();draw()};
+/* PDF fields. The ticks and presets use the same storage names as the File Toolkit's old PDF Reader. */
+const pcnt=()=>q(root,'.pcnt').textContent=PF.length?`${psel.size} of ${PF.length} fields ticked`:'';
+const keepP=()=>lsSet('ftk.sel',[...psel]);
+const drawP=()=>{q(root,'.pflds').innerHTML=PF.map((k,i)=>`<label class="ck"><input type="checkbox" data-i="${i}" ${psel.has(k)?'checked':''}> ${esc(k)}</label>`).join('');
+  qa(root,'.pflds input').forEach(c=>c.onchange=()=>{const k=PF[c.dataset.i];c.checked?psel.add(k):psel.delete(k);keepP();pcnt()});pcnt()};
+q(root,'.pall').onclick=()=>{psel=new Set(PF);keepP();drawP()};q(root,'.pnone').onclick=()=>{psel=new Set();keepP();drawP()};
+P.act('.find',async()=>{if(!P.src)return P.log('Choose a folder first.','bad');P.clr();
+  const all=(await scan(P.src,[],new Set(['pdf']))).files,some=scope.files(all),L=some.length?some:all;if(!L.length)return P.log('No PDFs found in this folder.','bad');
+  P.log(`${pl(L.length,'PDF')} found. Reading the first few to learn the fields…`);const f=await sampleFields(L,P,3);if(!f)return P.log(NOFIELDS,'bad');
+  PF=[...PDF_FIXED,...Object.keys(f).filter(k=>!PDF_FIXED.includes(k))];const s=lsGet('ftk.sel',null);psel=new Set(s?s.filter(k=>PF.includes(k)):PF);if(!psel.size)psel=new Set(PF);drawP();
+  P.log(`${PF.length} fields found. Tick the ones you want.`,'ok')});
+/* presets: one list for trace columns, one for PDF fields */
+const pkey=()=>isPdf()?'ftk.presets':'otdr.presets';
+const presets=()=>q(root,'.ps').innerHTML=Object.keys(lsGet(pkey(),{})).map(n=>`<option>${esc(n)}</option>`).join('')||'<option value="">(no presets saved)</option>';
+q(root,'.psave').onclick=()=>{const n=prompt('Name for this preset:');if(!n)return;const R=lsGet(pkey(),{});R[n]=[...(isPdf()?psel:sel)];lsSet(pkey(),R);presets();q(root,'.ps').value=n};
+q(root,'.pload').onclick=()=>{const v=lsGet(pkey(),{})[q(root,'.ps').value];if(!v)return;
+  if(isPdf()){if(!PF.length)return P.log('Click “Find fields” first, then load the preset.','bad');psel=new Set(v.filter(k=>PF.includes(k)));keepP();drawP()}
+  else{sel.clear();v.filter(k=>FLD.some(f=>f.k===k)).forEach(k=>sel.add(k));keep();draw()}};
+q(root,'.pdel').onclick=()=>{const R=lsGet(pkey(),{});delete R[q(root,'.ps').value];lsSet(pkey(),R);presets()};
+const showKind=()=>{const p=isPdf();qa(root,'.trOnly').forEach(e=>e.hidden=p);qa(root,'.pdOnly').forEach(e=>e.hidden=!p);q(root,'.rep').innerHTML='';presets();lsSet('otdr.readkind',q(root,'.kind').value);scope.refresh()};
+q(root,'.kind').value=lsGet('otdr.readkind','trace');if(!q(root,'.kind').value)q(root,'.kind').value='trace';
+q(root,'.kind').onchange=showKind;q(root,'.tSor').onchange=scope.refresh;q(root,'.tTrc').onchange=scope.refresh;draw();showKind();
+const cols=()=>isPdf()?PF.filter(k=>psel.has(k)):FLD.filter(f=>sel.has(f.k)).map(f=>f.k);
+async function get(limit){if(!P.src){P.log('Choose a folder first.','bad');return null}const pdf=isPdf(),ex=types();if(!ex.size){P.log('Tick .sor or .trc.','bad');return null}
+  const C=cols();if(!C.length){P.log(pdf?'Click “Find fields” and tick some fields first.':'Tick at least one column.','bad');return null}
+  P.clr();P.log('Looking through the folders…');const sc=await scan(P.src,[],ex);let files=scope.files(sc.files);
+  if(!files.length){P.log(scope.picking()?'No files ticked. Tick some under “Which files”.':pdf?'No PDF files found.':'No .trc or .sor files found.','bad');return null}
+  const total=files.length;P.log(`${total.toLocaleString('en-US')} files found.`);if(limit)files=files.slice(0,limit);
+  if(pdf){const r=await readAllPdf(P,files);if(r.stopped){if(limit||!r.rows.length){P.log('Stopped.','bad');return null}P.log(`Stopped. Saving the ${pl(r.rows.length,'PDF')} read so far.`,'bad')}return{...r,pdf,C,files,total}}
+  const rows=[],bad=[];if(!await readAll(P,files,q(root,'.first').value==='first',rows,bad))return null;return{rows,bad,pdf,C,files,total}}
+P.act('.pv',async()=>{const g=await get(10);if(!g)return;const C=g.C;
+  q(root,'.rep').innerHTML=`<table class="wide"><tr>${C.map(c=>`<th>${esc(c)}`).join('')}</tr>${g.rows.map(r=>`<tr>${C.map(c=>`<td>${esc(r[c]??'')}`).join('')}</tr>`).join('')}</table><p class="mut">First ${g.files.length} of ${g.total} files. Scroll sideways for more columns.</p>`;
+  g.bad.forEach(t=>P.log(t,'bad'));P.log(`Preview done: ${g.rows.length} rows from ${g.files.length} files. Nothing was saved.`,'ok')});
+const exp=async fmt=>{const g=await get(0);if(!g)return;const C=g.C,R=g.rows.map(r=>C.map(c=>r[c]??'')),name=`OTDR_${g.pdf?'PDFFields':'Fields'}_${stamp()}.${fmt}`;
+  g.bad.slice(0,200).forEach(t=>P.log('Could not read: '+t,'bad'));
+  if(!R.length)return P.log('None of the files could be read, so nothing was saved.','bad');
+  dl(name,fmt==='xlsx'?await xlsxBlob(C,R,g.pdf?'PDF data':'Trace data'):csvText(C,R),'text/csv');
+  P.rec=[...(g.pdf?g.read.map(t=>'READ  '+t):g.rows.map(r=>`READ  ${r['Folder']?r['Folder']+'/':''}${r['File name']}${r['Traces in file']>1?`  (trace ${r['Trace no.']} of ${r['Traces in file']})`:''}${r['Notes']?'  – '+r['Notes']:''}`)),...g.bad.map(t=>'UNREADABLE '+t)];
+  P.log(`Saved ${name}: ${g.rows.length.toLocaleString('en-US')} rows, ${C.length} columns, ${g.bad.length} files could not be read.`,g.bad.length?'bad':'ok');
+  saveLog(P,'Read fields','Export to '+fmt.toUpperCase(),[`Folder: ${P.src.name}`,`Reading: ${g.pdf?'PDF reports':'trace files'}`,`Which files: ${scope.label()}`,`Columns: ${C.join(' | ')}`,`File types: ${[...types()].join(', ')}`,...(g.pdf?[]:[`Traces: ${q(root,'.first').selectedOptions[0].text}`]),...(g.stopped?['Stopped by the user: only the files read before that are in the export']:[]),`Output file: ${name}`])};
+P.act('.xl',()=>exp('xlsx'));P.act('.cs',()=>exp('csv'));
+return P}
+
+/* ==================== TAB 3: Rename ==================== */
+function renameTab(root){
+const NOT=new Set(['File name','Folder','File type','Trace no.','Traces in file','File size (bytes)','Date modified (file)','Values from','Name vs content','Notes','Event table (all rows)']);
+const F=[...FLD.map(f=>f.k).filter(k=>!NOT.has(k)),'Old name (without extension)','Subfolder name'];
+/* the two build-your-own kinds each keep their own spots and settings */
+const kept={custom:{S:[{f:'Cable ID',sep:'_'},{f:'Fiber ID',sep:''}],sample:null,df:'iso',em:'skip',du:'num',dash:'drop'},pdf:{S:[],sample:null,df:'iso',em:'skip',du:'skip',dash:'keep'}};
+let own='custom',S=kept.custom.S,sample=null,PF=[];
+const P=panel(root,`
+<div class="card"><b>What kind of rename?</b><div class="grid"><label>Rename type<select class="rmode"><option value="conv">Your naming convention: serial-cableID_fibres_length_connector_companies<option value="custom">Build my own name from trace fields (.sor and .trc)<option value="pdf">Build my own name from PDF report fields (PDFs only)</select></label></div></div>
+<div class="card"><b>1. Choose the folder</b><p class="mut small">Every file inside it and its subfolders can be renamed. Files stay in the folder they are in.</p><div class="row"><button class="pkSrc">Choose folder…</button><span class="srcName path">No folder chosen</span></div>
+<div class="row notPdf"><span class="mut small">Rename:</span><label class="ck cvOnly"><input type="checkbox" class="tPdf" checked> PDF reports</label><label class="ck"><input type="checkbox" class="tSor" checked> .sor files</label><label class="ck"><input type="checkbox" class="tTrc" checked> .trc files</label></div>
+</div>
+${scopeHTML('rename','<div class="row allOnly"><input class="filt" placeholder="Optional: only files whose name contains…" style="max-width:340px;margin:0"></div>')}
+<div class="card cv"><b>2. Naming convention</b><p class="mut small">Names are built like <code>39260002224-R133-C0022_16F_22M_connector1_FB_MP_BE</code>: serial number, cable ID, fibres, length, connector, companies. A cable with bundles has the bundle in the connector part: <code>…_connector-18-3_…</code> is bundle 18, connector 3. The serial number, cable ID, bundle and connector are read from inside each file. A part a file doesn’t have is left out. The file’s own ending (.pdf, .sor, .trc) is kept.</p>
+<div class="grid">
+<label>If the Cable ID inside a file is empty or isn’t a serial number<select class="cfb"><option value="skip">Skip the file<option value="name">Use the serial number in its file name</select></label>
+<label>Old files that have only a serial number (no cable ID)<select class="cjoin"><option value="keep">Leave the cable ID out of their name<option value="join">Use that serial number’s cable ID when it has just one</select></label>
+<label>Fibre count, length and company codes a file doesn’t have<select class="cbor"><option value="no">Leave them out of the name<option value="yes">Borrow them from other files of the same cable that already follow the convention</select></label>
+<label>If the new name is already used<select class="cdu"><option value="num">Keep both (add (2), (3)…)<option value="skip">Skip the file</select></label></div></div>
+<div class="card cu"><b>2. Build the new name</b><p class="mut small cuHelp"></p><div class="row"><button data-act class="pri rfind pdOnly">Find fields</button><button class="add">Add a spot</button><button class="del">Remove last spot</button></div><div class="slots"></div><p class="ex mut"></p>
+<div class="grid"><label>Dates look like<select class="df"><option value="iso">2026-11-09<option value="us">11-9-2026<option value="cmp">20261109</select></label>
+<label>If a chosen field is empty<select class="em"><option value="skip">Skip that file<option value="omit">Leave that spot out</select></label>
+<label>If the new name is already used<select class="du"><option value="num">Keep both (add (2), (3)…)<option value="skip">Skip the file</select></label>
+<label>IDs<select class="dash"><option value="drop">Drop a dash or space at the end<option value="keep">Keep exactly as stored</select></label></div></div>
+<div class="card cu"><b>Saved recipes</b><div class="grid"><label>Recipes<select class="rc"></select></label></div><div class="row"><button class="rload">Load recipe</button><button class="rsave">Save this as a recipe…</button><button class="rdel">Delete recipe</button></div></div>
+<div class="card"><div class="row"><button data-act class="pv">Preview first 20</button><button data-act class="px">Download plan (Excel)</button><button data-act class="pc">Download plan (CSV)</button><button data-act class="pri go">Rename now</button></div><p class="mut small">The plan lists every file with its old and new name, and why any file would be skipped. Nothing is renamed until you tap Rename now.</p><div class="rep"></div></div>`);
+P.pick('.pkSrc','src','Folder');
+const MODE=()=>q(root,'.rmode').value,conv=()=>MODE()==='conv',isPdf=()=>MODE()==='pdf';
+const types=()=>isPdf()?new Set(['pdf']):new Set((conv()?[['tPdf','pdf'],['tSor','sor'],['tTrc','trc']]:[['tSor','sor'],['tTrc','trc']]).filter(([c])=>q(root,'.'+c).checked).map(x=>x[1]));
+const scope=scopeUI(P,types);
+const CTL=['df','em','du','dash'];
+function useOwn(to){if(to===own)return;const a=kept[own];a.S=S;a.sample=sample;for(const c of CTL)a[c]=q(root,'.'+c).value;own=to;const b=kept[to];S=b.S;sample=b.sample;for(const c of CTL)q(root,'.'+c).value=b[c]}
+const showMode=()=>{const m=MODE(),c=m==='conv';if(!c)useOwn(m);qa(root,'.cv,.cvOnly').forEach(e=>e.hidden=!c);qa(root,'.cu').forEach(e=>e.hidden=c);qa(root,'.pdOnly').forEach(e=>e.hidden=m!=='pdf');q(root,'.notPdf').hidden=m==='pdf';
+  q(root,'.cuHelp').textContent=m==='pdf'?'Tap Find fields, then pick the field for each spot and the separator that follows it. The .pdf ending is kept.':'Pick the field for each spot and the separator that follows it. The file’s own ending (.trc or .sor) is kept.';
+  P.last=null;lsSet('otdr.rmode',m);if(!c){rcDraw();drawS()}scope.refresh()};
+q(root,'.rmode').value=lsGet('otdr.rmode','conv');if(!q(root,'.rmode').value)q(root,'.rmode').value='conv';q(root,'.rmode').onchange=showMode;
+['.tPdf','.tSor','.tTrc'].forEach(c=>q(root,c).onchange=scope.refresh);
+const opts=v=>[...new Set([...(own==='pdf'?PF:F),v].filter(Boolean))].map(k=>`<option ${k===v?'selected':''}>${esc(k)}</option>`).join('');
+const fmtDate=(v,df)=>{let m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v);if(m)return df==='iso'?v:df==='us'?`${+m[2]}-${+m[3]}-${m[1]}`:m[1]+m[2]+m[3];
+  m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);if(!m)return v;const mm=m[1].padStart(2,'0'),dd=m[2].padStart(2,'0');return df==='iso'?`${m[3]}-${mm}-${dd}`:df==='us'?`${m[1]}-${m[2]}-${m[3]}`:m[3]+mm+dd};
+const nameOf=(t,x)=>{const df=q(root,'.df').value,em=q(root,'.em').value,drop=q(root,'.dash').value==='drop',parts=[];
+  for(const s of S){let v;if(s.f==='Old name (without extension)')v=x.n.slice(0,x.n.length-extOf(x.n).length);else if(s.f==='Subfolder name')v=x.p.split('/').filter(Boolean).pop()||'';else v=String(t[s.f]??'').trim();
+    if(/date/i.test(s.f))v=fmtDate(v,df);if(drop&&/^(Cable ID|Fiber ID|Job ID)$/.test(s.f))v=v.replace(/[-_\s.]+$/,'');
+    v=v.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').replace(/\s+/g,' ').trim();if(!v){if(em==='skip')return null;continue}parts.push([v,s.sep])}
+  const r=parts.map((p,i)=>p[0]+(i<parts.length-1?p[1]:'')).join('').replace(/[ .]+$/,'');return r||null};
+const ex=()=>{const w=own==='pdf'?'PDF':'file',nb=sample&&S.length?nameOf(sample.t,sample.x):null;q(root,'.ex').textContent=sample&&S.length?`Example from the first ${w}: `+(nb?nb+extOf(sample.x.n):`(a chosen field is empty in that ${w})`):''};
+const drawS=()=>{q(root,'.slots').innerHTML=S.map((s,i)=>`<div class="row"><b style="min-width:62px">Spot ${i+1}</b><select class="sf" data-i="${i}" style="flex:1;min-width:200px;margin:0">${opts(s.f)}</select>${i<S.length-1?`<label class="ck">then this separator <input class="ss" data-i="${i}" value="${esc(s.sep)}" style="width:6em;margin:0"></label>`:''}</div>`).join('');
+  qa(root,'.sf').forEach(c=>c.onchange=()=>{S[c.dataset.i].f=c.value;ex()});qa(root,'.ss').forEach(c=>c.oninput=()=>{S[c.dataset.i].sep=c.value;ex()});ex()};
+q(root,'.add').onclick=()=>{S.push({f:own==='pdf'?PF[2]||'':'Job ID',sep:'_'});drawS()};q(root,'.del').onclick=()=>{if(S.length>1){S.pop();drawS()}};
+['.df','.em','.dash'].forEach(s=>q(root,s).onchange=ex);
+/* trace recipes and PDF recipes are kept apart; PDF ones use the same storage name as the File Toolkit's old PDF Rename */
+const rkey=()=>own==='pdf'?'ftk.recipes':'otdr.recipes';
+const rcDraw=()=>q(root,'.rc').innerHTML=Object.keys(lsGet(rkey(),{})).map(n=>`<option>${esc(n)}</option>`).join('')||'<option value="">(no recipes saved)</option>';
+q(root,'.rsave').onclick=()=>{const n=prompt('Name for this recipe:');if(!n)return;const R=lsGet(rkey(),{});R[n]={s:S,df:q(root,'.df').value,em:q(root,'.em').value,du:q(root,'.du').value,dash:q(root,'.dash').value};lsSet(rkey(),R);rcDraw();q(root,'.rc').value=n};
+q(root,'.rload').onclick=()=>{const r=lsGet(rkey(),{})[q(root,'.rc').value];if(!r)return;S=r.s.map(x=>({...x}));q(root,'.df').value=r.df;q(root,'.em').value=r.em;q(root,'.du').value=r.du;q(root,'.dash').value=r.dash||(own==='pdf'?'keep':'drop');drawS()};
+q(root,'.rdel').onclick=()=>{const R=lsGet(rkey(),{});delete R[q(root,'.rc').value];lsSet(rkey(),R);rcDraw()};
+rcDraw();drawS();showMode();
+P.act('.rfind',async()=>{if(!P.src)return P.log('Choose a folder first.','bad');P.clr();
+  const all=(await scan(P.src,[],types())).files;if(!all.length)return P.log('No PDFs found in this folder.','bad');
+  const some=await files(),f=await sampleFields(some.length?some:all,P,1);if(!f)return P.log(NOFIELDS,'bad');
+  PF=[...PDF_FIXED,...Object.keys(f).filter(k=>!PDF_FIXED.includes(k))];sample={t:f,x:{n:f['PDF file name'],p:''}};
+  if(!S.length||!S[0].f){const d=['Cable ID','Fiber ID','Job ID'].filter(k=>PF.includes(k));S=(d.length?d:PF.slice(2,4)).map(k=>({f:k,sep:'_'}))}drawS();
+  P.log(`${PF.length} fields found. Pick a field for each spot.`,'ok')});
+async function files(){const sc=await scan(P.src,[],types());if(scope.picking())return scope.files(sc.files);const f=q(root,'.filt').value.trim().toLowerCase();return f?sc.files.filter(x=>x.n.toLowerCase().includes(f)):sc.files}
+const sig=()=>JSON.stringify([MODE(),[...types()].sort(),scope.state(),q(root,'.filt').value,conv()?null:S,...['.df','.em','.du','.dash','.cfb','.cjoin','.cbor','.cdu'].map(s=>q(root,s).value)]);
+const N=n=>n.toLocaleString('en-US'),fix=s=>s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-');
+
+/* ---- read what each file says about itself (once) ---- */
+async function readInfo(list){let n=0;const full=isPdf();P.phase();
+  await pool(list,POOL,async x=>{x.err='';x.t=null;x.cable='';x.fiber='';
+    try{const f=await x.h.getFile();x.size=f.size;x.lm=f.lastModified;
+      if(full)x.t=await pdfRow(x);
+      else if(x.e==='pdf'){const r=await pdfIds(f);x.cable=r.cable;x.fiber=r.fiber}
+      else{const r=await OTDR.read(await f.arrayBuffer(),x.n),t=r.traces[0],p=IDS.parse(t['Cable ID']),cn=IDS.connectorOf(p,t['Fiber ID']);
+        x.t={...t,'Serial number (from Cable ID)':p.ok?p.serial:'','Cable ID part (from Cable ID)':p.ok?p.cable:'','Bundle (from Fiber ID or Cable ID)':cn?cn.b||'':'','Connector (from Fiber ID or Cable ID)':cn?cn.n:''};x.cable=t['Cable ID']||'';x.fiber=t['Fiber ID']||''}}
+    catch(e){x.err=e.message||String(e)}
+    P.prog(++n,list.length,`reading ${N(n)} of ${N(list.length)}`)},P);
+  if(P.stop){P.log('Stopped.','bad');return false}return true}
+
+/* ---- the naming convention ---- */
+function planConv(list,o){const recs=list.map(x=>({x,nn:'',status:'',note:'',t:null,tFrom:'',cn:null})),add=(r,m)=>r.note+=(r.note?'; ':'')+m;
+  for(const r of recs){const x=r.x;x.id=null;x.idFrom='';
+    const c=x.err?null:IDS.parse(x.cable);
+    if(c&&c.ok){x.id=c;x.idFrom='inside the file'}else if(o.fb){const nm=IDS.fromName(x.n);if(nm.ok){x.id=nm;x.idFrom='file name'}}
+    if(!x.id){r.status='Skipped';add(r,x.err?'can’t be read: '+x.err:!String(x.cable||'').trim()?'no Cable ID inside the file':`the Cable ID inside (${String(x.cable).trim()}) doesn’t start with a serial number`);if(o.fb)add(r,'and no serial number in the file name')}}
+  const live=recs.filter(r=>r.x.id);IDS.assign(live.map(r=>r.x),o.join);
+  const donors=new Map();
+  for(const r of live){const x=r.x;let t=null,src='';
+    if(x.idFrom==='inside the file'&&(x.id.nf||x.id.nm||x.id.codes.length)){t={nf:x.id.nf,nm:x.id.nm,codes:x.id.codes};src='the Cable ID inside the file'}
+    else{const f=IDS.fromName(x.n);   /* the file's own name, written the way the tech wrote it: 432 Fiber, 24M, 24 meters ... */
+      if(f.ok&&f.serial===x.id.serial&&(!f.cable||!x.g.cable||f.cable.toLowerCase()===x.g.cable.toLowerCase())&&(f.nf||f.nm)){t={nf:f.nf,nm:f.nm,codes:f.nf&&f.nm?f.codes:[]};src='the file’s own name'}}
+    r.t=t;r.tFrom=src;if(t&&t.nf&&t.nm){let m=donors.get(x.g);if(!m)donors.set(x.g,m=new Map());const k=IDS.tailKey(t);if(!m.has(k))m.set(k,{t,r})}}
+  for(const r of live){const x=r.x;
+    if(!r.t&&o.borrow){const m=donors.get(x.g);
+      if(m&&m.size===1){const d=[...m.values()][0];r.t=d.t;r.tFrom='borrowed from '+d.r.x.n}
+      else if(m&&m.size>1)add(r,'other files of this cable disagree on fibres/length/companies ('+[...m.keys()].map(k=>k.replace(/\|/g,' ').trim()).join(' / ')+'), so nothing was borrowed')}
+    let cn=IDS.connectorOf(x.idFrom==='file name'?{...x.id,conn:'',bundle:''}:x.id,x.fiber);
+    if(!cn&&x.idFrom==='file name'&&x.id.conn)cn={n:x.id.conn,b:x.id.bundle||'',from:'file name'};
+    if(!cn){const m=IDS.connFrom(x.n);if(m)cn={n:m.n,b:m.b,from:'file name'}}
+    r.cn=cn;
+    if(!cn){r.status='Skipped';add(r,`no connector number found (Fiber ID: “${String(x.fiber||'').trim()}”)`);continue}
+    if(x.joinedTo)add(r,'old file with only a serial number; cable ID taken from '+x.joinedTo);
+    const t=r.t||{nf:'',nm:'',codes:[]};
+    r.nn=fix(IDS.buildName({serial:x.id.serial,cable:x.g.cable,nf:t.nf,nm:t.nm,bundle:cn.b,conn:cn.n,codes:t.codes}))+extOf(x.n)}
+  return recs}
+
+/* ---- a name of your own ---- */
+function planCustom(list){return list.map(x=>{const r={x,nn:'',status:'',note:''};
+  if(x.err){r.status='Skipped';r.note='can’t be read: '+x.err;return r}
+  const nb=nameOf(x.t,x);if(nb==null){r.status='Skipped';r.note='a chosen field is empty';return r}r.nn=nb+extOf(x.n);return r})}
+
+/* ---- clashes with names already in the folder ---- */
+async function finish(recs,num){
+  const J=recs.filter(r=>r.nn&&!r.status),have={};
+  for(const r of J)if(!have[r.x.p]){const t=new Set();for await(const[n]of r.x.d.entries())t.add(n.toLowerCase());have[r.x.p]=t}
+  const seen=new Set();let same=0;const sk=(r,why)=>{r.status='Skipped';r.note+=(r.note?'; ':'')+why};
+  for(const r of J){const x=r.x;let nn=r.nn;const lo=nn.toLowerCase(),k=t=>x.p+t.toLowerCase();
+    if(nn===x.n){r.status='No change (already named this way)';same++;continue}
+    if(lo===x.n.toLowerCase()){sk(r,'only capital letters would change');continue}
+    if(have[x.p].has(lo)||seen.has(k(nn))){if(!num){sk(r,'that name is already used');continue}
+      const e=extOf(nn),b=nn.slice(0,nn.length-e.length);let i=2,own=false;
+      for(;;i++){const c=b+` (${i})`+e;if(c.toLowerCase()===x.n.toLowerCase()){own=true;break}if(!have[x.p].has(c.toLowerCase())&&!seen.has(k(c)))break}
+      if(own){r.status='No change (already named this way)';same++;continue}   /* a re-run: this file already carries its (2) */
+      nn=b+` (${i})`+e;r.note+=(r.note?'; ':'')+`the name was already used, so (${i}) was added`}
+    seen.add(k(nn));r.nn=nn;r.status='Rename'}
+  return{recs,R:recs.filter(r=>r.status==='Rename'),B:recs.filter(r=>r.status==='Skipped'),same,total:recs.length}}
+
+const cvOpts=limit=>({fb:q(root,'.cfb').value==='name',join:q(root,'.cjoin').value==='join',borrow:!limit&&q(root,'.cbor').value==='yes'});
+async function getPlan(limit){const sg=sig();
+  if(!limit&&P.last&&P.last.sig===sg&&P.last.src===P.src){P.log('Using the plan already made (each file is checked again before it is renamed).');return P.last}
+  let L=await files();if(!L.length){P.log(scope.picking()?'No files ticked. Tick some under “Which files”.':'No files found.','bad');return null}
+  if(limit)L=L.slice(0,limit);
+  P.log(`Reading ${N(L.length)} files…`);if(!await readInfo(L))return null;
+  sample=null;const f0=L.find(x=>x.t);if(f0)sample={t:f0.t,x:f0};
+  const A=await finish(conv()?planConv(L,cvOpts(limit)):planCustom(L),q(root,conv()?'.cdu':'.du').value==='num');
+  if(!limit){A.sig=sg;A.src=P.src;P.last=A}
+  return A}
+
+const H_CONV=['What happens','Folder','Old name','New name','Type','Cable ID in the file','Fiber ID in the file','ID read from','Serial number','Cable ID part','Bundle','Connector','Fibres','Length','Company codes','Fibres, length and companies from','Notes'];
+const H_OWN=['What happens','Folder','Old name','New name','Notes'];
+const rowOf=r=>{const x=r.x,st=r.status||'';
+  if(!conv())return[st,x.p.replace(/\/$/,''),x.n,r.nn,r.note];
+  const t=r.t,id=x.id;return[st,x.p.replace(/\/$/,''),x.n,r.status==='Skipped'&&!r.nn?'':r.nn,x.e==='pdf'?'PDF':'.'+x.e,x.cable||'',x.fiber||'',id?x.idFrom:'',id?id.serial:'',id&&x.g?x.g.cable:'',r.cn?r.cn.b||'':'',r.cn?r.cn.n:'',t?t.nf:'',t?t.nm:'',t?t.codes.join('_'):'',r.tFrom||'',r.note]};
+const need=()=>!P.src?(P.log('Choose a folder first.','bad'),0):!types().size?(P.log(conv()?'Tick PDF, .sor or .trc.':'Tick .sor or .trc.','bad'),0):!conv()&&(!S.length||!S[0].f)?(P.log(isPdf()?'Click “Find fields” and pick a field for each spot first.':'Pick a field for each spot first.','bad'),0):1;
+
+P.act('.pv',async()=>{if(!need())return;P.clr();const A=await getPlan(20);if(!A)return;ex();
+  q(root,'.rep').innerHTML='<table><tr><th>Old name<th>New name</tr>'+A.recs.map(r=>`<tr><td>${esc(r.x.p+r.x.n)}<td>${r.nn&&r.status!=='Skipped'?esc(r.nn):`<span class="mut">(skipped: ${esc(r.note)})</span>`}</tr>`).join('')+`</table><p class="mut">Showing up to 20 files.${conv()&&q(root,'.cbor').value==='yes'?' Parts borrowed from other files of the same cable are only worked out when the whole folder is read: use Download plan.':''} Names that clash with another file are sorted out when you rename.</p>`;
+  P.log('Preview done. Nothing was changed.','ok')});
+for(const[b,f]of[['.px','xlsx'],['.pc','csv']])P.act(b,async()=>{if(!need())return;P.clr();const A=await getPlan(0);if(!A)return;ex();
+  P.log(`${N(A.R.length)} files would be renamed, ${N(A.same)} already have that name, ${N(A.B.length)} would be skipped.`,A.B.length?'bad':'ok');
+  await saveTable(P,'RenamePlan',conv()?H_CONV:H_OWN,A.recs.map(rowOf),f)});
+
+const patternText=()=>conv()?'Naming convention: serial number, -cable ID, _fibres F, _length M, _connector N (or _connector-bundle-N), _company codes':(isPdf()?'Name pattern (PDF report fields): ':'Name pattern: ')+S.map((s,i)=>s.f+(i<S.length-1?` [${s.sep}] `:'')).join('');
+P.act('.go',async()=>{if(!need())return;P.clr();const A=await getPlan(0);if(!A)return;ex();
+  P.log(`${N(A.R.length)} files will be renamed. ${N(A.same)} already have that name. ${N(A.B.length)} skipped.`,A.B.length?'bad':'ok');
+  A.B.slice(0,200).forEach(r=>P.log(`${r.x.p}${r.x.n}  (skipped: ${r.note})`,'bad'));A.B.forEach(r=>P.rec.push(`SKIPPED  ${r.x.p}${r.x.n}  (${r.note})`));
+  if(!A.R.length)return;if(!confirm(`Rename ${N(A.R.length)} files?\n\nTip: “Download plan” lists every old and new name first. A log of every rename is saved when this finishes, so you can see (or undo) each one.`))return P.log('Cancelled. Nothing was changed.');
+  P.rec.push(patternText(),'Every file renamed is listed below as  old name  →  new name  (use that to undo a rename).');
+  let ok=0,bad=0,n=0,chg=0;P.phase();
+  for(const r of A.R){if(P.stop){P.log('Stopped. What was already renamed stays renamed.','bad');P.rec.push('STOPPED by the user');break}
+    const x=r.x;
+    try{const f=await x.h.getFile();if(f.size!==x.size||f.lastModified!==x.lm){chg++;P.rec.push(`SKIPPED  ${x.p}${x.n}  (the file changed after it was read; make a new plan)`);continue}
+      try{await x.h.move(r.nn)}catch(e){await copyOne(x.h,x.d,r.nn,true);await x.d.removeEntry(x.n)}ok++;P.rec.push(`RENAMED  ${x.p}${x.n}  →  ${r.nn}${r.tFrom&&/^borrowed/.test(r.tFrom)?`  [fibres, length and companies ${r.tFrom}]`:''}`)}
+    catch(e){bad++;P.log(`Problem with ${x.p}${x.n}: ${e.message||e}`,'bad');P.rec.push(`FAILED   ${x.p}${x.n}  – ${e.message||e}`)}
+    P.prog(++n,A.R.length,`${N(n)} of ${N(A.R.length)}`);await yld()}
+  P.last=null;
+  P.log(`Finished: ${N(ok)} renamed, ${chg} changed since they were read, ${bad} problems.`,bad?'bad':'ok');
+  saveLog(P,'Rename','Rename',[`Folder: ${P.src.name}`,patternText(),...(conv()?[`No usable Cable ID inside: ${q(root,'.cfb').selectedOptions[0].text}`,`Old files with only a serial number: ${q(root,'.cjoin').selectedOptions[0].text}`,`Missing fibres, length, companies: ${q(root,'.cbor').selectedOptions[0].text}`,`Name already used: ${q(root,'.cdu').selectedOptions[0].text}`]:[`Dates: ${q(root,'.df').selectedOptions[0].text}`,`Empty field: ${q(root,'.em').selectedOptions[0].text}`,`Name already used: ${q(root,'.du').selectedOptions[0].text}`,`IDs: ${q(root,'.dash').selectedOptions[0].text}`]),`File types: ${[...types()].join(', ')}`,`Which files: ${scope.label()}`,`Name filter: ${scope.picking()?'(not used)':q(root,'.filt').value||'(none)'}`])});
+return P}
+
+/* ==================== side panel and tab strip ==================== */
+const HELP={
+sort:`<h3>How to sort by ID</h3><ol><li>Choose the <b>source folder</b>: the pile of tests. All its subfolders are searched.</li><li>Choose the <b>destination folder</b>, or tap <b>Same as the source</b>.</li><li>Pick <b>Copy</b> or <b>Move</b>, and the other settings.</li><li>Tap <b>Preview</b> to see what it would do. Nothing changes.</li><li>Tap <b>Download plan</b> if you want every file and its folder in an Excel or CSV file to look through.</li><li>Tap <b>Sort now</b> and confirm.</li></ol>
+<h4>How the folder name is chosen</h4><p>The Cable ID is read from <b>inside</b> each file (PDF text, .sor, .trc), not from its name. The serial number is the digits at the start (any length). What follows decides the folder:</p>
+<ul><li><code>39260002224-R133-C0022</code> → folder <code>39260002224-R133-C0022</code> (serial number + cable ID, so two cables with the same serial number are kept apart)</li><li><code>39260002224-4</code> → folder <code>39260002224</code>. A dash and a short number after the serial number is the <b>connector</b>, not part of the folder name.</li><li><code>40260000915-</code> → folder <code>40260000915</code> (a dash at the end is dropped)</li><li>Anything after the cable ID, such as <code>_16F_22M</code>, is not part of the folder name.</li></ul>
+<p>Capital letters are ignored when matching, so <code>r133-c0022</code> and <code>R133-C0022</code> are one folder. File names are not changed.</p>
+<p><b>Big cables with bundles:</b> a Fiber ID such as <code>connector-18-3</code> means bundle 18, connector 3. The bundle does not change the folder: every bundle of a cable goes in that cable’s one flat folder.</p>
+<h4>When the ID inside is missing</h4><p>If a file has no Cable ID, or it doesn’t start with a serial number, the program can look for the serial number in the <b>file name</b> instead (the first run of 9 or more digits). Those files are marked “file name” in the plan and the log. Files with no usable ID go to <code>Unsorted</code>, inside a folder named after the folder they came from, or stay where they are.</p>
+<h4>Old files with only a serial number</h4><p>They get their own serial-number folder. If a serial number has just one cable ID in the other files, you can choose to add the old files to that cable’s folder. If a serial number has two or more cables, old files are never guessed into one of them.</p>
+<h4>Things the preview points out</h4><ul><li><b>What the Cable IDs look like</b>: a tally of every shape found, so you can spot odd ones before anything moves.</li><li><b>Possible typos</b>: serial numbers that are one digit off from each other, listed only when both have the same cable ID, or one has 1 or 2 files and the other has at least 5 times as many. Neighbouring serial numbers are normal and are not listed. Nothing is merged for you.</li><li><b>Serial numbers in more than one folder.</b></li><li><b>Name vs. content</b>: the name says <code>connector2</code> but the file says <code>connector8</code>, or the serial number differs. The file is sorted by what is inside.</li></ul>
+<h4>Exact copies</h4><p>“Exact copy” means every byte is the same (checked with SHA-256). A .sor and a .trc of the same test, a retest, or a file whose connector differs inside are <b>different</b> files and are never treated as copies. Copies are looked for among the files in the same ID folder. The first one (in folder and name order) stays; the others go to Duplicates, and the log says which file each one copies.</p>
+<h4>Safety</h4><ul><li>Nothing is deleted. In Move mode an original is removed only after its copy has been read back and checked to be identical (SHA-256).</li><li>If a <i>different</i> file with that name is already in the ID folder, the new one is saved as <code>name (2).ext</code>.</li><li>If an <i>identical</i> file is already there, the file is treated as done. That makes it safe to <b>run it again after Stop</b>, or after a crash: it carries on where it left off.</li><li>A file that changed after it was read is skipped.</li><li><b>Stop</b> halts after the current file.</li></ul>
+<h4>A very big pile</h4><p>Keep this tab open and the computer awake (the program asks the browser to keep the screen on). Work through one subfolder at a time if you like, and use <b>Copy</b> first. The progress line shows roughly how long is left.</p>${LOGNOTE}`,
+read:`<h3>How to read fields to Excel or CSV</h3><ol><li>Choose the folder. Its subfolders are included.</li><li>Under <b>What are you reading?</b> pick <b>Trace files</b> (.sor and .trc) or <b>PDF reports</b>.</li><li>Under <b>Which files</b>, leave <b>The whole folder</b>, or choose <b>Only the files I tick</b>. Type in the filter box to narrow the list (a cable ID works well), then tick files or use <b>Tick all shown</b>.</li><li>Tick the columns you want. For PDF reports, tap <b>Find fields</b> first. Your choice is remembered on this computer.</li><li><b>Preview</b> shows the first 10 files as a table.</li><li><b>Export</b> reads every chosen file and downloads one row per file (one per trace, if a trace file holds several).</li></ol>
+<h4>Presets</h4><p><b>Save ticked columns as preset…</b> keeps a set of columns, and <b>Load preset</b> brings it back. Trace files and PDF reports have separate preset lists. PDF presets saved in the old File Toolkit show up here in the same browser.</p>
+<h4>PDF reports</h4><p><b>Find fields</b> reads the first few reports to learn the field names. You get the cable ID folder name and PDF name, the general information, locations, results, markers, thresholds, test parameters and settings, plus the event table as one column with its rows separated by “ ; ”. All the PDFs must share the same layout.</p><p>IDs are saved as text so long cable IDs keep every digit. PDFs that can’t be read are listed in red and left out of the table. If you tap <b>Stop</b> during a PDF export, the rows read so far are saved.</p>
+<h4>Where trace values come from</h4><p>A .trc is EXFO’s own format. A .sor holds the standard SOR data and, for EXFO instruments, the same EXFO data again. Values come from the EXFO data when it is there, and from the standard SOR blocks when it isn’t. The <b>Values from</b> column says which. For a .sor the two IDs come from the standard block, and a difference between the two is reported in <b>Notes</b>.</p>
+<h4>Serial number, cable ID, bundle, connector (trace files)</h4><p>Four extra columns split the Cable ID and Fiber ID the same way the Sort tab does: <b>Serial number</b>, <b>Cable ID part</b> (for example <code>R133-C0022</code>), <b>Bundle</b> and <b>Connector</b>. A Fiber ID of <code>connector-18-3</code> gives Bundle 18 and Connector 3; a plain <code>connector3</code> gives no bundle and Connector 3. The connector also comes from the <code>-4</code> after an old serial number. They are not ticked at first.</p>
+<h4>Numbers</h4><p>For trace files, numbers are saved as numbers, rounded the way the PDF report shows them. IDs are saved as text so nothing is lost.</p>${LOGNOTE}`,
+rename:`<h3>How to rename</h3><ol><li>Pick the <b>type of rename</b>.</li><li>Choose the folder, and tick the file types.</li><li>Under <b>Which files</b>, leave <b>The whole folder</b> (you can narrow it by part of a name), or choose <b>Only the files I tick</b>.</li><li><b>Preview</b> shows the first 20.</li><li><b>Download plan</b> reads all the chosen files and gives you an Excel or CSV file of every old and new name, and why any file would be skipped. Nothing is renamed.</li><li><b>Rename now</b> asks before it does anything, and saves a log of every rename.</li></ol>
+<h4>Your naming convention</h4><p>Builds names like <code>39260002224-R133-C0022_16F_22M_connector1_FB_MP_BE</code> for PDFs, .sor and .trc files.</p>
+<ul><li><b>Serial number and cable ID</b> come from the Cable ID inside the file.</li><li><b>Bundle and connector</b> come from the Fiber ID: <code>connector1</code> is connector 1; <code>connector-18-3</code> is bundle 18, connector 3 and the name keeps it as <code>connector-18-3</code>. Bundle 18 connector 3 and bundle 19 connector 3 are different tests, so they never clash. If the Fiber ID is empty, the <code>-4</code> after an old serial number, or the file name, is used. A file with no connector number is skipped, because every file of a cable needs its connector to tell them apart.</li><li><b>Fibres, length and company codes</b> (<code>16F_22M</code>, <code>FB_MP_BE</code>) are not stored in a trace, so a file only gets them if its Cable ID or its own file name has them. Names written the way techs write them are understood: <code>432 Fiber</code>, <code>432Fiber</code>, <code>432 fibers</code>, <code>432F</code>, <code>24M</code>, <code>24 meters</code> and so on. Company codes are only taken from a file name that has both the fibres and the length. Anything that isn’t clearly labelled is left out. Otherwise you can <b>borrow</b> them from the other files of the same cable that already follow the convention. Borrowing is off at first, only happens when all those files agree, and every borrowed name is marked in the plan with the file it came from.</li><li>Files that can’t be given a full name get the shorter one, for example <code>39260002224_connector4</code>.</li><li>Borrowing and joining old files only look at the files you chose. Use <b>The whole folder</b> to let them see everything.</li></ul>
+<h4>Build my own name from trace fields</h4><p>Pick the field for each spot and the separator after it (.sor and .trc). A time such as 21:07:16 becomes 21-07-16.</p>
+<h4>Build my own name from PDF report fields</h4><ol><li>Tap <b>Find fields</b>. Spots appear, already set to Cable ID, Fiber ID and Job ID if the report has them.</li><li>For each spot pick the field, and type the separator that comes after it.</li><li>Use <b>Add a spot</b> or <b>Remove last spot</b>. The example line shows the name the first PDF would get.</li></ol><p>Report dates are read as month/day/year. All the PDFs must share the same layout.</p>
+<h4>Good to know</h4><ul><li>Files are renamed where they are. Nothing is moved.</li><li>A name that is already used gets <code>(2)</code>, <code>(3)</code>… or the file is skipped, whichever you choose.</li><li>Characters Windows doesn’t allow in names (<code>\\ / : * ? " &lt; &gt; |</code>) are swapped for a dash.</li><li>Save a <b>recipe</b> to reuse a pattern later. Trace and PDF recipes are listed separately, and PDF recipes saved in the old File Toolkit show up here in the same browser.</li><li>A file that changed after the plan was made is skipped.</li><li>The log lists <code>old name → new name</code> for every file, so any rename can be undone by hand.</li></ul>${LOGNOTE}`};
+const TABS=[['sort','Sort by ID',sortTab],['read','Read fields to Excel / CSV',readTab],['rename','Rename',renameTab]];
+(function boot(){
+  if(!window.showDirectoryPicker){const w=document.createElement('div');w.className='warn';w.textContent='This program needs Google Chrome or Microsoft Edge on a computer. This browser can’t open folders.';document.body.prepend(w)}
+  const tabs=$('#tabs'),main=$('#main'),help=$('#help'),secs={};
+  TABS.forEach(([id,name,fn])=>{const s=document.createElement('section');s.hidden=true;main.append(s);secs[id]=s;let built=0;
+    const b=document.createElement('button');b.textContent=name;b.dataset.t=id;b.onclick=()=>{qa(tabs,'button').forEach(x=>x.classList.toggle('on',x===b));for(const k in secs)secs[k].hidden=k!==id;if(!built){built=1;fn(s)}help.innerHTML=HELP[id];try{localStorage.setItem('otdr.tab',id)}catch{}};tabs.append(b)});
+  let t='sort';try{t=localStorage.getItem('otdr.tab')||'sort'}catch{}if(!TABS.some(x=>x[0]===t))t='sort';q(tabs,`[data-t=${t}]`).click()})();
+
+</script>
+</body></html>

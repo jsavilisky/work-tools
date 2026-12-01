@@ -14,7 +14,6 @@
 | Tool | Planned folder | Type | Version |
 |---|---|---|---|
 | EXFO Exchange Jobs Sheet Maker | `exfo-tools/` | HTML | TBD |
-| OTDR PDF Reader | `exfo-tools/` | HTML | TBD |
 | Tester FTP Copy | `exfo-tools/` | Script (no .exe) | TBD |
 | Test Time Averages | `exfo-tools/` | HTML / Excel | TBD |
 | File Organizer | `powershell-scripts/` | PowerShell | TBD |
@@ -26,6 +25,8 @@
 | Equipment Checkout | `spreadsheets/` | Excel | TBD |
 
 ## EXFO tools
+
+Reading and renaming OTDR reports and traces is done: see [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
 ### Jobs Sheet Maker
 
@@ -40,15 +41,6 @@ Builds job sheets for EXFO Exchange and exports **Excel** and **CSV**.
 - Lists for assignees, customers, company and custom job property values.
 - Save jobs and reopen them later. **Clear all jobs** button.
 - Beginner how-to with pictures and examples.
-
-### OTDR PDF Reader
-
-Reads EXFO OTDR report PDFs that share one layout and builds a table, one row per PDF. Test equipment: EXFO MaxTester 720D series.
-
-- Looks through subfolders named by cable ID.
-- Choose which fields to pull, and save presets.
-- Preview, progress bar, cancel, and a list of unreadable PDFs.
-- Exports CSV or Excel.
 
 ### Tester FTP Copy
 
@@ -139,6 +131,6 @@ Keep the blank copy in this repository unchanged. Save a separate working copy f
 ## Adding or updating a file
 
 1. On github.com, select **Add file**, then **Upload files**.
-2. Upload the latest program. For File Toolkit and Office tools, use `file-toolkit/dist/` or `office-tools/programs/`. For a tool not added yet, drag in a folder with its planned folder name (from a computer).
+2. Upload the latest program. For File Toolkit and Office tools, use `file-toolkit/dist/` or `office-tools/programs/`. For OTDR Trace Tools, use `otdr-trace-tools/`. Replaced programs go in `retired/` and get a row in its README. For a tool not added yet, drag in a folder with its planned folder name (from a computer).
 3. Describe the change, including the version, and select **Commit changes**.
-4. To refresh the downloads for File Toolkit or Office tools, run `py tools\make_downloads.py`, or ask Claude to do it. Zip names for the full sets are set inside that script.
+4. To refresh the downloads, run `py tools\make_downloads.py`, or ask Claude to do it. Zip names for the full sets are set inside that script.

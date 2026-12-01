@@ -4,14 +4,14 @@ Needs only Python 3. The PDF/Excel libraries are vendored in src/vendor/."""
 import base64, os, shutil, sys
 ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = ROOT + '/src'; DIST = ROOT + '/dist'
 # ---- version numbers: bump the number of whatever you changed, then rebuild ----
-RELEASE = '1.0'   # the number on the whole bundle; bump it whenever any program changes
+RELEASE = '1.1'   # the number on the whole bundle; bump it whenever any program changes
 VERSIONS = {'FileToolkit': '1.0', 'Launcher': '1.0', 'KitBuilder': '1.0'}
 DEFAULT_TOOL_VERSION = '1.0'
 VERSIONS_TOOLS = {}   # e.g. {'splitbatches': '1.1'} to give one tool its own number
 # id, display name, file base name, libraries (0 none, 1 PDF+Excel libraries, 2 Excel library only)
 TOOLS = [('smart','Smart Organizer','SmartOrganizer',0),('flist','Folder Name List','FolderNameList',0),('nopdf','No-PDF Check','NoPDFCheck',0),
  ('flat','Flatten Folders','FlattenFolders',0),('split','Split into Batches','SplitIntoBatches',0),('rename','Bulk Renamer','BulkRenamer',0),
- ('pdfread','PDF Reader / Export','PDFReaderExport',1),('pdfname','PDF Rename by Fields','PDFRenameByFields',1),('pdfcol','PDF Collector','PDFCollector',0),
+ ('pdfcol','PDF Collector','PDFCollector',0),   # pdfread and pdfname: standalone versions retired, see OTDR Trace Tools
  ('cv','Copy and Verify','CopyAndVerify',0),('cmp','Compare Two Folders','CompareTwoFolders',0),('merge','Merge Folders','MergeFolders',0),
  ('pull','Pull by List','PullByList',0),('size','Folder Size Report','FolderSizeReport',0),('empty','Empty Folder Cleaner','EmptyFolderCleaner',0),
  ('xlmatch','Excel Match','ExcelMatch',2),('dupes','Duplicate Finder','DuplicateFinder',0),('inv','Inventory Export','InventoryExport',2),

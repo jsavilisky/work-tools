@@ -2,6 +2,13 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 1.1 (2026-12-01)
+
+- Retired the standalone **PDF Reader / Export** and **PDF Rename by Fields** programs. Both jobs are now in [OTDR Trace Tools v2.0](../otdr-trace-tools/README.md). The old files are in [`retired/`](../retired/README.md).
+- The thumb drive download includes OTDR Trace Tools.
+- No program changed. The all-in-one (v1.0) still has both PDF tabs.
+- Known problem noted: field tick boxes do not appear on the PDF Reader / Export tab.
+
 ## Release 1.0 (2026-11-27)
 
 First versioned release. Every program is at **v1.0**.
