@@ -1,6 +1,12 @@
 # Changelog
 
-All six programs are at the same version for now. Newest first. Version numbers are in each program's file name, tab title, header badge and log.
+Newest first. Version numbers are in each program's file name, tab title, header badge and log.
+
+## 2026-12-01 - List Compare v2.0
+
+* **List Compare v2.0** now holds two tabs: *Compare two lists* and *Check a folder against a list (Expected vs Actual)*. The second is the former Expected vs Actual Audit program; its matching, results, Excel report and log work as before. The log and the report's Summary sheet now name List Compare.
+* **Expected vs Actual Audit v1.0** and **List Compare v1.0** are retired to [`retired/office-tools/`](../retired/README.md).
+* The other four programs did not change and stay at v1.0.
 
 ## 2026-11-27 - packaging
 

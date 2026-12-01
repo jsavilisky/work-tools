@@ -1,3 +1,5 @@
+<div id="howLists">
+<h3>Compare two lists</h3>
 <p>Finds out what two lists have in common and what they don't. Handy for "which serial numbers are on my sheet but not in the folder list?"</p>
 <h3>Steps</h3>
 <ol>
@@ -22,3 +24,37 @@
   <li>The Excel download has one sheet per tab plus a Summary. The log (.txt) lists every item in the Only A / Only B tabs and the options used.</li>
   <li>Everything runs in your browser. Nothing is uploaded anywhere.</li>
 </ul>
+</div>
+<div id="howAudit" hidden>
+<h3>Check a folder against a list (Expected vs Actual)</h3>
+<p>Answers "did every cable / serial number on my list actually end up in the folder?" - and shows files in the folder that don't belong to any ID on the list.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Load your Excel/CSV list and pick the <b>ID column</b>. Optionally pick a column with a description or job so it shows in the report.</li>
+  <li>Click the folder box and choose the folder to check. It reads file <i>names</i> only - nothing is opened, moved or changed.</li>
+  <li>Choose how to match (see below). If every ID needs a PDF, type <code>pdf</code> under file types.</li>
+  <li>Click <b>Run the audit</b>, then use the tabs to review. Download the Excel report when you're happy.</li>
+</ol>
+<h3>Status meanings</h3>
+<ul>
+  <li><b>OK</b> - at least one file matched (and every required type is there).</li>
+  <li><b>MISSING</b> - no file matched that ID at all.</li>
+  <li><b>MISSING TYPE</b> - files matched, but one of the required types (like pdf) isn't among them.</li>
+  <li><b>MULTIPLE</b> - only shown if you tick the "more than one file of the same type" box.</li>
+  <li><b>Unmatched files</b> tab - files in the folder that no ID matched.</li>
+</ul>
+<h3>Match types</h3>
+<ul>
+  <li><b>Own piece (recommended)</b> - the ID must stand alone in the name. ID <code>112</code> matches <code>112_report.pdf</code> but NOT <code>3112.pdf</code>. Spaces, dashes, underscores and dots all count as breaks, so <code>ABC-123</code> matches <code>ABC_123.pdf</code>.</li>
+  <li><b>Anywhere</b> - plain "contains". Short IDs can match too much.</li>
+  <li><b>Exactly</b> - file name (without .pdf etc.) must equal the ID.</li>
+  <li><b>Starts with</b> - name begins with the ID.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+  <li>"Whole path" also looks at folder names, so a folder called <code>ABC-123</code> counts for every file inside it.</li>
+  <li>The report lists every matching file path per ID on a separate sheet.</li>
+  <li>An ID that appears twice on your list is flagged ("times in list").</li>
+  <li>The browser asks permission to read the folder - that's normal, and it stays on your computer.</li>
+</ul>
+</div>

@@ -2,75 +2,73 @@
 
 **Tap a program name to download it.** Then unzip it (on Windows: right-click, **Extract All**) and open the `.html` file in Chrome or Edge. Try it on a copy of your files first.
 
-[Everything at once](#get-a-full-set) · [Excel and labels](#excel-lists-and-labels) · [OTDR traces and reports](#otdr-traces-and-reports) · [PDF](#pdf) · [Organize and rename](#organize-and-rename) · [Copy and compare](#copy-and-compare) · [Reports and cleanup](#reports-and-cleanup)
+[Everything at once](#get-a-full-set) · [Single programs](#single-programs) · [Where did the old tool go?](#where-did-the-old-tool-go)
 
 ## Get a full set
 
 | Tap to download | What you get |
 |---|---|
-| [**File Toolkit, all-in-one**](downloads/File-Toolkit-AllInOne_v1.0.zip?raw=true) | One program with 15 tools as tabs |
-| [**File Toolkit thumb drive**](downloads/File-Toolkit-ThumbDrive_v1.1.zip?raw=true) | Launcher, Kit Builder, 18 single programs and OTDR Trace Tools |
-| [**Office tools**](downloads/Office-Tools_v1.0.zip?raw=true) | List Compare, Audit, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, Label Maker |
+| [**File Toolkit v2.0**](downloads/File-Toolkit-AllInOne_v2.0.zip?raw=true) | One program for organizing, copying, checking, renaming and matching, as tabs |
+| [**File Toolkit thumb drive v2.0**](downloads/File-Toolkit-ThumbDrive_v2.0.zip?raw=true) | The Launcher menu, File Toolkit and OTDR Trace Tools, ready to copy to a drive |
+| [**Office tools v2.0**](downloads/Office-Tools_v2.0.zip?raw=true) | List Compare, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, Label Maker |
 
 ## Single programs
 
-All are version **1.0**, except OTDR Trace Tools and Date Folder Creator, which are **2.0**. Some are marked as needing testing.
+| Tap to download | Version | What it does |
+|---|---|---|
+| [**File Toolkit**](downloads/File-Toolkit-AllInOne_v2.0.zip?raw=true) | 2.0 | Files and folders: see the tabs below |
+| [**OTDR Trace Tools**](downloads/single/OTDR_Trace_Tools_v2.0.zip?raw=true) | 2.0 | Sort `.sor`, `.trc` and PDF reports by cable ID, read their fields into Excel or CSV, and rename them |
+| [**List Compare**](downloads/single/List_Compare_v2.0.zip?raw=true) | 2.0 | Compare two lists, or check a list of IDs against the files in a folder (Expected vs Actual) |
+| [**Excel Cleanup**](downloads/single/Excel_Cleanup_v1.0.zip?raw=true) | 1.0 | Trim, fix case, remove duplicates, split and combine columns |
+| [**Workbook Merge and Split**](downloads/single/Workbook_Merge_and_Split_v1.0.zip?raw=true) | 1.0 | Combine workbooks, or cut one sheet into many files |
+| [**PDF Merge and Split**](downloads/single/PDF_Merge_and_Split_v1.0.zip?raw=true) | 1.0 | Join PDFs, or cut one apart by page |
+| [**Label Maker**](downloads/single/Label_Maker_v1.0.zip?raw=true) | 1.0 | Labels with barcodes or QR codes from an Excel list |
+| [**Date Folder Creator**](downloads/single/Date_Folder_Creator_v2.0.zip?raw=true) | 2.0 | Make year, month, week and day folders for a date range, in any mix |
 
-### Excel, lists and labels
+### What is in File Toolkit
 
-| Tap to download | What it does |
+| Tab | What it does |
 |---|---|
-| [**Excel Match**](downloads/single/ExcelMatch_v1.0.zip?raw=true) | Match values between workbooks or within one sheet (needs testing) |
-| [**Excel Cleanup**](downloads/single/Excel_Cleanup_v1.0.zip?raw=true) | Trim, fix case, remove duplicates, split and combine columns |
-| [**Workbook Merge and Split**](downloads/single/Workbook_Merge_and_Split_v1.0.zip?raw=true) | Combine workbooks, or cut one sheet into many files |
-| [**List Compare**](downloads/single/List_Compare_v1.0.zip?raw=true) | See what is in list A, list B or both |
-| [**Expected vs Actual Audit**](downloads/single/Expected_vs_Actual_Audit_v1.0.zip?raw=true) | Check a list of IDs against the files in a folder |
-| [**Label Maker**](downloads/single/Label_Maker_v1.0.zip?raw=true) | Labels with barcodes or QR codes from an Excel list |
+| **Organizer** | Sort files into folders named from the file name, or from a pasted list of IDs |
+| **Gather Files** | Flatten folders, collect all PDFs, or pull the files on a list |
+| **Copy and Compare** | Copy a folder and check every file arrived, or see how two folders differ |
+| **Folder Report** | Folder names to a text file, folder sizes, or a list of every file |
+| **Folder Check** | Folders with no PDF, empty folders, and names that break your rules |
+| **Bulk Renamer** | Move serial numbers to the front, replace or trim text |
+| **Split into Batches** | Split a big folder into smaller ones |
+| **Duplicate Finder** | Find duplicate files and set the extras aside (needs testing) |
+| **Excel Match** | Match values between workbooks or within one sheet (needs testing) |
 
-### OTDR traces and reports
+Three jobs inside other tabs also still need testing on your own files: sorting by a pasted list (**Organizer**), the list of every file (**Folder Report**) and the name rules (**Folder Check**).
 
-| Tap to download | What it does |
+## Where did the old tool go?
+
+Programs that did similar jobs have been combined. The old files are kept in [retired programs](retired/README.md).
+
+| Old program | Now in |
 |---|---|
-| [**OTDR Trace Tools**](downloads/single/OTDR_Trace_Tools_v2.0.zip?raw=true) | Sort `.sor`, `.trc` and PDF reports by cable ID, read their fields into Excel or CSV, and rename them. Includes the old PDF Reader / Export and PDF Rename by Fields |
-
-### PDF
-
-| Tap to download | What it does |
-|---|---|
-| [**PDF Merge and Split**](downloads/single/PDF_Merge_and_Split_v1.0.zip?raw=true) | Join PDFs, or cut one apart by page |
-| [**PDF Collector**](downloads/single/PDFCollector_v1.0.zip?raw=true) | Copy all PDFs from many folders into one |
-| [**No-PDF Check**](downloads/single/NoPDFCheck_v1.0.zip?raw=true) | Find folders with no PDF |
-
-### Organize and rename
-
-| Tap to download | What it does |
-|---|---|
-| [**Smart Organizer**](downloads/single/SmartOrganizer_v1.0.zip?raw=true) | Sort files into folders by file name |
-| [**Organize by List**](downloads/single/OrganizeByList_v1.0.zip?raw=true) | Sort files into folders using a list of IDs (needs testing) |
-| [**Bulk Renamer**](downloads/single/BulkRenamer_v1.0.zip?raw=true) | Move serial numbers to the front, replace or trim text |
-| [**Name Pattern Checker**](downloads/single/NamePatternChecker_v1.0.zip?raw=true) | Flag file names that break your rules (needs testing) |
-| [**Flatten Folders**](downloads/single/FlattenFolders_v1.0.zip?raw=true) | Pull files out of subfolders into one folder |
-| [**Split into Batches**](downloads/single/SplitIntoBatches_v1.0.zip?raw=true) | Split a big folder into smaller ones |
-| [**Date Folder Creator**](downloads/single/Date_Folder_Creator_v2.0.zip?raw=true) | Make year, month, week and day folders for a date range, in any mix |
-| [**Merge Folders**](downloads/single/MergeFolders_v1.0.zip?raw=true) | Merge folders without overwriting |
-| [**Pull by List**](downloads/single/PullByList_v1.0.zip?raw=true) | Copy the files that match a list of IDs |
-
-### Copy and compare
-
-| Tap to download | What it does |
-|---|---|
-| [**Copy and Verify**](downloads/single/CopyAndVerify_v1.0.zip?raw=true) | Copy folders and check every file arrived |
-| [**Compare Two Folders**](downloads/single/CompareTwoFolders_v1.0.zip?raw=true) | See what is missing or a different size |
-| [**Duplicate Finder**](downloads/single/DuplicateFinder_v1.0.zip?raw=true) | Find duplicate files and set extras aside (needs testing) |
-
-### Reports and cleanup
-
-| Tap to download | What it does |
-|---|---|
-| [**Folder Name List**](downloads/single/FolderNameList_v1.0.zip?raw=true) | Save folder names to a text file |
-| [**Folder Size Report**](downloads/single/FolderSizeReport_v1.0.zip?raw=true) | File count and size of each folder |
-| [**Inventory Export**](downloads/single/InventoryExport_v1.0.zip?raw=true) | List every file with size and date (needs testing) |
-| [**Empty Folder Cleaner**](downloads/single/EmptyFolderCleaner_v1.0.zip?raw=true) | Find and remove empty folders |
+| Smart Organizer | File Toolkit › **Organizer** |
+| Organize by List | File Toolkit › **Organizer**, *A list of IDs that I paste* |
+| Flatten Folders | File Toolkit › **Gather Files**, *Flatten folders* |
+| PDF Collector | File Toolkit › **Gather Files**, *Collect all PDFs* |
+| Pull by List | File Toolkit › **Gather Files**, *Pull by list* |
+| Copy and Verify | File Toolkit › **Copy and Compare**, *Copy and verify* and *Verify only* |
+| Merge Folders | File Toolkit › **Copy and Compare**, *Preview copy* and *Copy and verify* |
+| Compare Two Folders | File Toolkit › **Copy and Compare**, *Compare both folders* |
+| Folder Name List | File Toolkit › **Folder Report**, *Folder names* |
+| Folder Size Report | File Toolkit › **Folder Report**, *Folder sizes* |
+| Inventory Export | File Toolkit › **Folder Report**, *Every file (inventory)* |
+| No-PDF Check | File Toolkit › **Folder Check**, *Folders with no PDF* |
+| Empty Folder Cleaner | File Toolkit › **Folder Check**, *Empty folders* |
+| Name Pattern Checker | File Toolkit › **Folder Check**, *Names that break your rules* |
+| Bulk Renamer | File Toolkit › **Bulk Renamer** |
+| Split into Batches | File Toolkit › **Split into Batches** |
+| Duplicate Finder | File Toolkit › **Duplicate Finder** |
+| Excel Match | File Toolkit › **Excel Match** |
+| Expected vs Actual Audit | List Compare › second tab, *Check a folder against a list* |
+| PDF Reader / Export | OTDR Trace Tools › **Read fields**, *PDF reports* |
+| PDF Rename by Fields | OTDR Trace Tools › **Rename**, *PDF report fields* |
+| Kit Builder | No replacement. The Launcher adds, removes and groups programs. Kit Builder is the one that made a single tabbed file, and it is in [retired](retired/README.md) |
 
 ## Not added yet
 
@@ -78,8 +76,8 @@ The other EXFO tools (jobs sheet maker, tester FTP copy), PowerShell scripts, Fl
 
 ## Help and other projects
 
-- [OTDR Trace Tools instructions](otdr-trace-tools/README.md)
 - [File Toolkit instructions](file-toolkit/docs/TOOLS.md)
+- [OTDR Trace Tools instructions](otdr-trace-tools/README.md)
 - [Office tools instructions](office-tools/README.md)
 - [Folder tools instructions (Date Folder Creator)](folder-tools/README.md)
 - [Notes: safety, version numbers, adding files](docs/notes.md)

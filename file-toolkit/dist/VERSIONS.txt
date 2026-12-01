@@ -1,24 +1,5 @@
-File Toolkit release 1.1
+File Toolkit release 2.0
 Programs and their current versions (built by build.py)
 
-BulkRenamer_v1.0.html
-CompareTwoFolders_v1.0.html
-CopyAndVerify_v1.0.html
-DuplicateFinder_v1.0.html
-EmptyFolderCleaner_v1.0.html
-ExcelMatch_v1.0.html
-FileToolkit_v1.0.html
-FlattenFolders_v1.0.html
-FolderNameList_v1.0.html
-FolderSizeReport_v1.0.html
-InventoryExport_v1.0.html
-KitBuilder_v1.0.html
+FileToolkit_v2.0.html
 Launcher_v1.0.html
-MergeFolders_v1.0.html
-NamePatternChecker_v1.0.html
-NoPDFCheck_v1.0.html
-OrganizeByList_v1.0.html
-PDFCollector_v1.0.html
-PullByList_v1.0.html
-SmartOrganizer_v1.0.html
-SplitIntoBatches_v1.0.html

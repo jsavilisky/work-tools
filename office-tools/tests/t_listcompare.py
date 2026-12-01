@@ -3,7 +3,7 @@ from pw import *
 with sync_playwright() as p:
     b=launch(p); ctx=b.new_context(accept_downloads=True); pg=ctx.new_page()
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
-    pg.goto(url('List_Compare_v1.0.html'))
+    pg.goto(url('List_Compare_v2.0.html'))
     # List A from file (Serial col A, header on)
     srcA=pg.locator('#srcA')
     srcA.locator('input[type=file]').set_input_files('data/A.xlsx')

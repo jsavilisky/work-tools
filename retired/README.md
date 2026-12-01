@@ -1,13 +1,61 @@
 # Retired programs
 
-Old programs that have been replaced. They are kept in case you need one back, and are **not updated**. Use the replacement.
+Old programs that have been replaced. They are kept in case you need one back, and are **not updated**. Use the replacement. Tap a program to download it.
 
 Back to the [front page](../README.md).
+
+## From File Toolkit
+
+All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.0](../file-toolkit/README.md) unless another program is named.
+
+| Retired program | Replaced by |
+|---|---|
+| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.0, plus OTDR Trace Tools for its two PDF tabs |
+| [Smart Organizer v1.0](file-toolkit/single-tools/SmartOrganizer_v1.0.html?raw=true) | **Organizer** |
+| [Organize by List v1.0](file-toolkit/single-tools/OrganizeByList_v1.0.html?raw=true) | **Organizer**, *A list of IDs that I paste* |
+| [Flatten Folders v1.0](file-toolkit/single-tools/FlattenFolders_v1.0.html?raw=true) | **Gather Files**, *Flatten folders* |
+| [PDF Collector v1.0](file-toolkit/single-tools/PDFCollector_v1.0.html?raw=true) | **Gather Files**, *Collect all PDFs* |
+| [Pull by List v1.0](file-toolkit/single-tools/PullByList_v1.0.html?raw=true) | **Gather Files**, *Pull by list* |
+| [Copy and Verify v1.0](file-toolkit/single-tools/CopyAndVerify_v1.0.html?raw=true) | **Copy and Compare** |
+| [Merge Folders v1.0](file-toolkit/single-tools/MergeFolders_v1.0.html?raw=true) | **Copy and Compare** |
+| [Compare Two Folders v1.0](file-toolkit/single-tools/CompareTwoFolders_v1.0.html?raw=true) | **Copy and Compare**, *Compare both folders* |
+| [Folder Name List v1.0](file-toolkit/single-tools/FolderNameList_v1.0.html?raw=true) | **Folder Report**, *Folder names* |
+| [Folder Size Report v1.0](file-toolkit/single-tools/FolderSizeReport_v1.0.html?raw=true) | **Folder Report**, *Folder sizes* |
+| [Inventory Export v1.0](file-toolkit/single-tools/InventoryExport_v1.0.html?raw=true) | **Folder Report**, *Every file (inventory)* |
+| [No-PDF Check v1.0](file-toolkit/single-tools/NoPDFCheck_v1.0.html?raw=true) | **Folder Check**, *Folders with no PDF* |
+| [Empty Folder Cleaner v1.0](file-toolkit/single-tools/EmptyFolderCleaner_v1.0.html?raw=true) | **Folder Check**, *Empty folders* |
+| [Name Pattern Checker v1.0](file-toolkit/single-tools/NamePatternChecker_v1.0.html?raw=true) | **Folder Check**, *Names that break your rules* |
+| [Bulk Renamer v1.0](file-toolkit/single-tools/BulkRenamer_v1.0.html?raw=true) | **Bulk Renamer** |
+| [Split into Batches v1.0](file-toolkit/single-tools/SplitIntoBatches_v1.0.html?raw=true) | **Split into Batches** |
+| [Duplicate Finder v1.0](file-toolkit/single-tools/DuplicateFinder_v1.0.html?raw=true) | **Duplicate Finder** |
+| [Excel Match v1.0](file-toolkit/single-tools/ExcelMatch_v1.0.html?raw=true) | **Excel Match** |
+| [PDF Reader / Export v1.0](file-toolkit/single-tools/PDFReaderExport_v1.0.html?raw=true) | [OTDR Trace Tools](../otdr-trace-tools/README.md), **Read fields** tab, *PDF reports* |
+| [PDF Rename by Fields v1.0](file-toolkit/single-tools/PDFRenameByFields_v1.0.html?raw=true) | [OTDR Trace Tools](../otdr-trace-tools/README.md), **Rename** tab, *PDF report fields* |
+| [Kit Builder v1.0](file-toolkit/KitBuilder_v1.0.html?raw=true) | No replacement. The Launcher adds, removes and groups programs, but does not make a single tabbed file |
+
+The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/). The sources of the other old File Toolkit programs are in the repository history.
+
+## From Office tools
+
+| Retired program | Retired | Replaced by |
+|---|---|---|
+| [List Compare v1.0](office-tools/List_Compare_v1.0.html?raw=true) | 2026-12-01 | [List Compare v2.0](../office-tools/README.md), *Compare two lists* |
+| [Expected vs Actual Audit v1.0](office-tools/Expected_vs_Actual_Audit_v1.0.html?raw=true) | 2026-12-01 | List Compare v2.0, *Check a folder against a list* |
+
+## OTDR trace tools
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
 | [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.0](../otdr-trace-tools/README.md) |
-| [PDF Reader / Export v1.0](file-toolkit/single-tools/PDFReaderExport_v1.0.html?raw=true) | 2026-12-01 | OTDR Trace Tools v2.0, **Read fields** tab, *PDF reports* |
-| [PDF Rename by Fields v1.0](file-toolkit/single-tools/PDFRenameByFields_v1.0.html?raw=true) | 2026-12-01 | OTDR Trace Tools v2.0, **Rename** tab, *PDF report fields* |
 
-The [File Toolkit all-in-one](../file-toolkit/README.md) still has its two PDF tabs for now.
+## Known problems in the old versions
+
+These were fixed in the replacements, not in the files above.
+
+| Old program | Problem |
+|---|---|
+| Copy and Verify, and the same tab in File Toolkit v1.0 | Replaces a file in the second folder that has the same name but a different size |
+| PDF Collector, and the same tab in File Toolkit v1.0 | Treats two PDFs with the same name and size as duplicates even when their contents differ |
+| Excel Match | *Inside one sheet* saves the copy but writes no log file |
+| Duplicate Finder, No-PDF Check, Empty Folder Cleaner | If you scan, then choose a different folder, the move, copy or remove button still acts on the files from the earlier scan |
+| PDF Reader / Export tab in File Toolkit v1.0 | The field tick boxes do not appear after **Find fields** |

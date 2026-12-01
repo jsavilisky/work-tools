@@ -1,3 +1,6 @@
+<style>#mtabs .tabs button{font-size:15px;padding:9px 18px}</style>
+<div id="mtabs"></div>
+<div id="tabLists">
 <div class="two">
   <div class="card"><h2>1 · List A</h2><div id="srcA"></div></div>
   <div class="card"><h2>2 · List B</h2><div id="srcB"></div></div>
@@ -20,4 +23,48 @@
   <div class="tabs" id="rtabs"></div>
   <div class="row"><button id="copyBtn">Copy this list</button><button id="dlBtn" class="primary">Download results as Excel</button></div>
   <div id="resTable"></div>
+</div>
+</div>
+<div id="tabAudit" hidden>
+<div class="card"><h2>1 · The list of IDs you expect</h2>
+  <div class="muted">An Excel or CSV file with the serial numbers / cable IDs / job numbers that SHOULD be there.</div>
+  <div id="srcList"></div>
+</div>
+<div class="card"><h2>2 · The folder to check</h2>
+  <div id="folderSlot"></div>
+  <div class="muted" id="folderInfo">No folder chosen yet.</div>
+</div>
+<div class="card"><h2>3 · How to match</h2>
+  <div class="row">
+    <label class="col">Look for the ID in
+      <select id="lookIn"><option value="file">the file name only</option><option value="path">the whole path (folder names + file name)</option></select></label>
+    <label class="col">An ID counts as found when
+      <select id="matchType">
+        <option value="whole">it appears as its own piece of the name (recommended)</option>
+        <option value="contains">it appears anywhere in the name</option>
+        <option value="equals">the name is exactly the ID</option>
+        <option value="starts">the name starts with the ID</option>
+      </select></label>
+  </div>
+  <div class="row">
+    <label class="col">File types each ID must have (optional)<input type="text" id="reqTypes" size="26" placeholder="e.g. pdf   or   pdf, sor"></label>
+    <label class="chk"><input type="checkbox" id="oMulti"> Flag IDs that have more than one file of the same type</label>
+  </div>
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="aCase" checked> Ignore UPPER / lower case</label>
+    <label class="chk"><input type="checkbox" id="oSub" checked> Include sub-folders</label>
+    <label class="chk"><input type="checkbox" id="oSys" checked> Skip system / temp files (Thumbs.db, desktop.ini, ~$ files)</label>
+  </div>
+  <div class="row"><label class="col">Name for the Excel results file<input type="text" id="aOutName" size="34" value="Audit_Results.xlsx"></label></div>
+  <div class="row"><button class="primary" id="aRun">Run the audit</button></div>
+  <div id="prog"></div>
+  <div id="aLogSlot"></div>
+</div>
+<div class="card" id="aResCard" hidden>
+  <h2>Results</h2>
+  <div class="stats" id="aStats"></div>
+  <div class="tabs" id="aRtabs"></div>
+  <div class="row"><button id="aCopyBtn">Copy the IDs on this tab</button><button id="aDlBtn" class="primary">Download results as Excel</button></div>
+  <div id="aResTable"></div>
+</div>
 </div>
