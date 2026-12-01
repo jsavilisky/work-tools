@@ -4,7 +4,7 @@ Two zips of throw-away files and folders for trying every job. Nothing in them i
 
 **Unzip a fresh copy before each test.** Most jobs move, copy, rename or remove files, so the folder changes when you run them. Inside each zip, every test has its own numbered folder and the `README_TESTING*.txt` files say what you should see.
 
-**The notes inside the zips use the old program names.** Use the tables below to find the tab in File Toolkit 2.0.
+**The notes inside the zips use the old program names.** Use the tables below to find the tab in File Toolkit.
 
 ## FileToolkit_TestData.zip
 

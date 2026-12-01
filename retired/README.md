@@ -6,11 +6,12 @@ Back to the [front page](../README.md).
 
 ## From File Toolkit
 
-All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.0](../file-toolkit/README.md) unless another program is named.
+All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.1](../file-toolkit/README.md) unless another program is named.
 
 | Retired program | Replaced by |
 |---|---|
-| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.0, plus OTDR Trace Tools for its two PDF tabs |
+| [File Toolkit v2.0](file-toolkit/FileToolkit_v2.0.html?raw=true) | File Toolkit v2.1, which has the same tools without the Snarky How-To tab |
+| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.1, plus OTDR Trace Tools for its two PDF tabs |
 | [Smart Organizer v1.0](file-toolkit/single-tools/SmartOrganizer_v1.0.html?raw=true) | **Organizer** |
 | [Organize by List v1.0](file-toolkit/single-tools/OrganizeByList_v1.0.html?raw=true) | **Organizer**, *A list of IDs that I paste* |
 | [Flatten Folders v1.0](file-toolkit/single-tools/FlattenFolders_v1.0.html?raw=true) | **Gather Files**, *Flatten folders* |

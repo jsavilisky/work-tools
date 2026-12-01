@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files.  Version 1.3
+"""Rebuild the downloads folder from the current program files.  Version 1.4
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 """
@@ -49,10 +49,10 @@ def main():
     # the report and trace tools are their own program, so the drive set carries it too
     drive += [(p, "FileToolkit/Programs/" + os.path.basename(p)) for p in html_files(OTDR)]
     drive.append((None, "FileToolkit/Data/"))
-    write_zip(os.path.join(OUT, "File-Toolkit-ThumbDrive_v2.0.zip"), drive)
+    write_zip(os.path.join(OUT, "File-Toolkit-ThumbDrive_v2.1.zip"), drive)
 
-    all_in_one = os.path.join(REPO, "file-toolkit", "dist", "FileToolkit_v2.0.html")
-    write_zip(os.path.join(OUT, "File-Toolkit-AllInOne_v2.0.zip"),
+    all_in_one = os.path.join(REPO, "file-toolkit", "dist", "FileToolkit_v2.1.html")
+    write_zip(os.path.join(OUT, "File-Toolkit-AllInOne_v2.1.zip"),
               [(all_in_one, os.path.basename(all_in_one))])
 
     write_zip(os.path.join(OUT, "Office-Tools_v2.0.zip"),

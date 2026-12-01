@@ -4,7 +4,7 @@
 
 A browser-based tool for sorting, renaming, checking, copying and cleaning up big piles of files and folders, and for matching Excel lists. Built for work where one folder can hold thousands of files and a silent mistake is costly.
 
-**Release 2.0** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
+**Release 2.1** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
 
 Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
@@ -37,10 +37,10 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.0.html`](dist/FileToolkit_v2.0.html) (also in the thumb-drive `Programs/` folder) | 2.0 | Nine tool tabs, plus About, Snarky How-To and Settings |
+| **File Toolkit** | [`dist/FileToolkit_v2.1.html`](dist/FileToolkit_v2.1.html) (also in the thumb-drive `Programs/` folder) | 2.1 | Nine tool tabs, plus About and Settings |
 | **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.0.html` | 1.0 | A menu for the programs on your thumb drive; add, remove, group |
 
-The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, File Toolkit 1.0 and Kit Builder are in [`retired/`](../retired/README.md).
+The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
 
 ## What is in each tab
 
@@ -78,17 +78,17 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.0.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.1.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.0.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.0.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.1.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.0.html` from inside it.
 
 ```
 E:\FileToolkit\
 ├── Launcher_v1.0.html
 ├── Programs\
-│   ├── FileToolkit_v2.0.html
+│   ├── FileToolkit_v2.1.html
 │   └── OTDR_Trace_Tools_v2.0.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
@@ -156,7 +156,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.0.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.1.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -180,10 +180,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.0.html
+│   ├── FileToolkit_v2.1.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
 │       ├── Launcher_v1.0.html
-│       ├── Programs/FileToolkit_v2.0.html
+│       ├── Programs/FileToolkit_v2.1.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (one file)
@@ -232,9 +232,9 @@ All tabs live in `src/toolkit.src.html`, which is written compactly. To add one:
 
 `test-data/` has two zips of throw-away files and folders, one folder per job, each with a note that says what to expect. [`test-data/README.md`](test-data/README.md) maps each folder to its tab. Unzip a fresh copy before repeating a test, because most tools change what is in the folder.
 
-**What has been tested for 2.0.** In a headless Chromium browser, with the browser's private file system standing in for Chrome's folder picker:
+**What has been tested for 2.1.** In a headless Chromium browser, with the browser's private file system standing in for Chrome's folder picker:
 
-- Each old single-tool program and the matching job in File Toolkit 2.0 were run on the same files and options, and the results compared: files and folders afterwards, previews, reports, exports and whether a log was written. They matched, apart from the intended changes listed above.
+- Each old single-tool program and the matching job in File Toolkit 2.1 were run on the same files and options, and the results compared: files and folders afterwards, previews, reports, exports and whether a log was written. They matched, apart from the intended changes listed above.
 - The intended changes were checked on their own.
 - The shipped test folders for the organizer, reports, checks, splitting, renaming preview, gathering, copying, duplicates and inventory gave the results their notes describe.
 
