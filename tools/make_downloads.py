@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files.  Version 1.8
+"""Rebuild the downloads folder from the current program files.  Version 1.9
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 """
@@ -69,7 +69,7 @@ def main():
     mobile.sort(key=lambda x: x[1])
     if not mobile:
         raise SystemExit("No programs found in " + CABLE_MOBILE)
-    write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.2.zip"), mobile)
+    write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.3.zip"), mobile)
 
     for p in html_files(OFFICE) + html_files(FOLDER) + html_files(OTDR) + html_files(CABLE) + html_files(CABLE_MOBILE):
         name = os.path.basename(p)

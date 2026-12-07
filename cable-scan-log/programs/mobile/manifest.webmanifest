@@ -2,7 +2,7 @@
   "name": "Cable Scan Log",
   "short_name": "Cable Scan",
   "description": "Barcode scan log for cables worked on. Works offline, scans with a keyboard, Bluetooth scanner or (optionally) the camera, and sends the log by email.",
-  "start_url": "Cable_Scan_Log_Mobile_v1.2.html",
+  "start_url": "Cable_Scan_Log_Mobile_v1.3.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

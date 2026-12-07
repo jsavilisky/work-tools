@@ -1,4 +1,4 @@
-/* Cable Scan Log desktop (v1.2) test - Playwright + Chromium.
+/* Cable Scan Log desktop (v1.3) test - Playwright + Chromium.
    Run:  node cable-scan-log/tests/t_desktop.js [path to the desktop .html]     (needs: npm i -g playwright, Google Chrome at /usr/bin/google-chrome)
    The phone CSV files used here are made by the real phone app (programs/mobile) through its Send button, in an emulated iPhone,
    then imported into the desktop page opened from a saved file (file://), the way it is used.
@@ -91,7 +91,7 @@ const closeDlg = async (p, label) => { await p.click('.dlg button:has-text("' + 
 async function openImport(page, files) {
   await tab(page, 'records');
   await page.setInputFiles('#importFile', files);
-  await page.waitForSelector('.dlg h2:has-text("Import phone files")');
+  await page.waitForSelector('.dlg h2:has-text("Import files")');
   await page.waitForFunction(() => /new record/.test(document.querySelector('.dlg').textContent));
 }
 /* confirm a template: click "Use this template", then close the "Template loaded" notice that follows */
@@ -119,7 +119,7 @@ const F = (id, label, extra) => Object.assign({ id: id, label: label, type: 'tex
 
     /* ============ A. basic import into the default boxes ============ */
     let { ctx, page } = await fresh(browser);
-    assert.ok((await page.textContent('h1')).includes('v1.2'));
+    assert.ok((await page.textContent('h1')).includes('v1.3'));
     await addName(page, 'Desk Op');
     await scan(page, ['CBL-001', 'SN-900', '50', '2']);               // CBL-001 is already logged on this computer
     await page.waitForFunction(() => window.__CSL.S().records.length === 1);
@@ -356,12 +356,12 @@ const F = (id, label, extra) => Object.assign({ id: id, label: label, type: 'tex
     S = await DS(page); assert.strictEqual(S.records.length, 1); assert.strictEqual(S.records[0].values.f_cable, 'OLD-1');
     await tab(page, 'settings'); assert.ok((await page.textContent('#tplLine')).includes('No template loaded'));
     await tab(page, 'scan'); await addName(page, 'Desk Op'); await scan(page, ['NEW-1', 'S-2', '5', '1']); await page.waitForFunction(() => window.__CSL.S().records.length === 2);
-    assert.strictEqual((await DS(page)).version, '1.2');
+    assert.strictEqual((await DS(page)).version, '1.3');
     await openImport(page, ann.file);
     assert.ok((await dlg(page)).includes('3 new records')); await doImport(page);
     assert.strictEqual((await DS(page)).records.length, 5);
     await ctx.close();
-    log('J: data saved by v1.1 opens, scans and imports in v1.2');
+    log('J: data saved by v1.1 opens, scans and imports in v1.3');
 
     /* ============ K. templates on the desktop ============ */
     ({ ctx, page } = await fresh(browser));
