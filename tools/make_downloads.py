@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files.  Version 1.4
+"""Rebuild the downloads folder from the current program files.  Version 1.5
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 """
@@ -11,6 +11,8 @@ DRIVE = os.path.join(REPO, "file-toolkit", "dist", "thumb-drive", "FileToolkit")
 PROGRAMS = os.path.join(DRIVE, "Programs")
 OFFICE = os.path.join(REPO, "office-tools", "programs")
 FOLDER = os.path.join(REPO, "folder-tools", "programs")
+CABLE = os.path.join(REPO, "cable-scan-log", "programs")
+CABLE_MOBILE = os.path.join(CABLE, "mobile")
 OTDR = os.path.join(REPO, "otdr-trace-tools")
 OUT = os.path.join(REPO, "downloads")
 STAMP = (2026, 1, 1, 0, 0, 0)  # fixed, so unchanged programs give identical zips
@@ -58,7 +60,14 @@ def main():
     write_zip(os.path.join(OUT, "Office-Tools_v2.0.zip"),
               [(p, "OfficeTools/" + os.path.basename(p)) for p in html_files(OFFICE)])
 
-    for p in html_files(OFFICE) + html_files(FOLDER) + html_files(OTDR):
+    # the phone version is a small folder (page, install files, offline copy) that must stay together
+    mobile = sorted(p for p in glob.glob(os.path.join(CABLE_MOBILE, "*")) if os.path.isfile(p))
+    if not mobile:
+        raise SystemExit("No programs found in " + CABLE_MOBILE)
+    write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.0.zip"),
+              [(p, "CableScanLogMobile/" + os.path.basename(p)) for p in mobile])
+
+    for p in html_files(OFFICE) + html_files(FOLDER) + html_files(OTDR) + html_files(CABLE):
         name = os.path.basename(p)
         write_zip(os.path.join(OUT, "single", name[:-5] + ".zip"), [(p, name)])
     print("Downloads rebuilt in", OUT)
