@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Cable Scan Log Mobile v1.1</title>
+<title>Cable Scan Log Mobile v1.2</title>
 <style>
 :root{--bg:#f2f4f7;--card:#fff;--ink:#17212b;--mut:#5b6b7b;--line:#d6dde5;--blue:#1f5fbf;--blue-d:#174a96;--green:#16803a;--green-l:#e3f4e8;--red:#c62828;--red-l:#fdeaea;--amber:#9a5b00;--amber-l:#fff3dc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -127,12 +127,19 @@ button.big svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width
 .cam-msg.ok{color:#7be495}.cam-msg.err{color:#ff8a80}
 .cam-btns{display:flex;gap:10px;padding:8px 16px calc(14px + env(safe-area-inset-bottom))}
 .cam-btns button{flex:1}
+.tpllist{max-height:48vh;max-height:48dvh;overflow:auto;margin-top:8px}
+button.tplitem{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;line-height:1.35}
+button.tplitem b{display:block;font-size:18px}
+button.tplitem .muted{display:block;font-size:14px;font-weight:400}
+.tplbad{margin:6px 0;font-size:14px;color:var(--red)}
+.tplboxes{margin:6px 0;padding-left:20px}
+.tplboxes li{margin:3px 0}
 @media (min-width:700px){#overlay{align-items:center}.dlg{border-radius:20px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Cable Scan Log <small>Mobile v1.1</small></h1>
+  <h1>Cable Scan Log <small>Mobile v1.2</small></h1>
   <button id="whoBtn" type="button" title="Change name">Name?</button>
   <button id="sendTop" type="button" class="primary">Send</button>
 </header>
@@ -210,6 +217,13 @@ button.big svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width
       <select id="optDup"><option value="today">records from today</option><option value="all">all records on this phone</option></select>
     </div>
     <div class="card">
+      <h3>Box templates</h3>
+      <p class="muted" style="margin-top:0">A template sets up the scan boxes in one tap, so every phone uses the same ones. You can still change the boxes afterwards.</p>
+      <p id="tplLine" class="muted"></p>
+      <div class="btnrow"><button id="tplLoadBtn" type="button" class="primary">Load template</button><button id="tplExportBtn" type="button">Export template</button></div>
+      <p class="muted" style="margin-bottom:0">Export saves the boxes as they are now, as a file for whoever looks after the templates.</p>
+    </div>
+    <div class="card">
       <h3>Scan boxes</h3>
       <p class="muted" style="margin-top:0">The boxes on the Scan screen, in scanning order. Date, time and your name are added automatically.</p>
       <div id="fieldsEditor"></div>
@@ -264,6 +278,13 @@ button.big svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width
         <li>Use <b>Light</b> (when shown) in dim places. Bars that are damaged, glossy or very small are hard to read; move closer or tilt away from glare.</li>
         <li>Some browsers only allow the camera on pages opened from an https web address. If it will not open, use the keyboard or a Bluetooth scanner.</li>
       </ul>
+      <h3>Box templates</h3>
+      <ul>
+        <li>In <b>Settings → Box templates</b> tap <b>Load template</b> to see ready-made box setups, for example “Cable scan”. Tap one, check the boxes it lists, then tap <b>Use this template</b>. Records you already saved keep their data.</li>
+        <li>You can still rename, move, add or remove boxes afterwards. Settings says when the boxes were changed after loading a template.</li>
+        <li>The list is read from the app’s web address, so it needs a signal the first time. After that the last list is kept on the phone. A copy opened from a saved file cannot load templates.</li>
+        <li><b>Export template</b> saves your current boxes as a small file, for whoever looks after the template list.</li>
+      </ul>
       <h3>Using a Bluetooth scanner</h3>
       <ul>
         <li>Pair the scanner in the phone’s Bluetooth settings. Use its <b>keyboard (HID)</b> mode, and make it send <b>Enter</b> after each scan.</li>
@@ -313,7 +334,7 @@ button.big svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width
 <script>
 (function(){
 'use strict';
-var VERSION='1.1';
+var VERSION='1.2';
 var LS_KEY='cableScanLog.mobile.data';
 var pad=function(n){return String(n).padStart(2,'0');};
 var dstr=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
@@ -342,7 +363,7 @@ function defaultFields(){return [
   {id:'f_len',label:'Fiber length',type:'number',required:true,dup:false,keep:false,prefix:'',suffix:'',choices:''},
   {id:'f_cnt',label:'Fiber count',type:'number',required:true,dup:false,keep:false,prefix:'',suffix:'',choices:''}
 ];}
-function baseData(){return {app:'Cable Scan Log Mobile',version:VERSION,settings:{fields:defaultFields(),name:'',sendTo:'',sound:true,vibrate:true,keyboard:true,autoSave:true,camera:false,dupScope:'today'},records:[],activity:[],retired:{}};}
+function baseData(){return {app:'Cable Scan Log Mobile',version:VERSION,settings:{fields:defaultFields(),name:'',sendTo:'',sound:true,vibrate:true,keyboard:true,autoSave:true,camera:false,template:null,dupScope:'today'},records:[],activity:[],retired:{}};}
 function normalize(d){
   var b=baseData();
   if(!d||typeof d!=='object') return b;
@@ -958,7 +979,7 @@ function openSend(){
 
 /* ---------------- settings ---------------- */
 function fieldsChanged(why,rebuildEditor){
-  log('FIELDS CHANGED',why); persist(); renderForm(); if(rebuildEditor) renderFieldsEditor();
+  log('FIELDS CHANGED',why); persist(); renderForm(); if(rebuildEditor) renderFieldsEditor(); renderTemplateLine();
 }
 function renderFieldsEditor(){
   var box=$('fieldsEditor'); box.textContent=''; var fs=fields();
@@ -986,7 +1007,7 @@ function renderFieldsEditor(){
     arrows.append(el('button',{type:'button',class:'small',text:'↓ Later',onclick:function(){ if(i<fs.length-1){ fs.splice(i+1,0,fs.splice(i,1)[0]); fieldsChanged('moved '+f.label,true);} }}));
     arrows.append(el('button',{type:'button',class:'small danger',text:'Remove',onclick:async function(){
       if(fs.length<=1){ dialog({title:'Cannot remove',body:'At least one box is needed.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
-      var ok=await dialog({title:'Remove “'+f.label+'”?',kind:'danger',body:'Old records keep their data for this box and it still shows in saved files as “'+f.label+' (old)”.',focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Remove box',value:true,cls:'danger'}]});
+      var ok=await dialog({title:'Remove “'+f.label+'”?',kind:'danger',body:'Old records keep their data for this box and it is still saved in the files as a column named “'+f.label+'”. The Records screen marks it “(old)”.',focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Remove box',value:true,cls:'danger'}]});
       if(!ok) return;
       if(S.records.some(function(r){return r.values[f.id]!=null;})) S.retired[f.id]=f.label;
       fs.splice(i,1); fieldsChanged('removed '+f.label,true);
@@ -1009,7 +1030,7 @@ function renderStatusLines(){
 function renderSettings(){
   $('setName').value=S.settings.name||''; $('setSendTo').value=S.settings.sendTo||'';
   $('optKb').checked=!!S.settings.keyboard; $('optAuto').checked=!!S.settings.autoSave; $('optCam').checked=!!S.settings.camera; renderCamSupport(); $('optSound').checked=!!S.settings.sound; $('optVib').checked=!!S.settings.vibrate; $('optDup').value=S.settings.dupScope;
-  renderFieldsEditor(); renderStatusLines();
+  renderFieldsEditor(); renderTemplateLine(); renderStatusLines();
 }
 function backupName(){ return 'Cable_Scan_Log_Mobile_v'+VERSION+'_Backup_'+stamp()+'.json'; }
 function downloadBackup(){ var f=makeFile([JSON.stringify(S,null,1)],backupName(),'application/json'); log('BACKUP SAVED',S.records.length+' records'); persist(); saveOrShare(f,'Cable scan log backup'); }
@@ -1336,6 +1357,215 @@ function camAccept(code){
   cam.target=nxt; camPrompt();
 }
 
+/* ---------------- box templates ---------------- */
+/* A template is a small .json file in the templates/ folder next to the app, named in templates/index.json.
+   It sets the scan boxes only. It holds no records, no name and no email address. */
+var TPL_DIR='templates/';
+var TPL_FORMAT='cable-scan-log-template';
+var TPL_BOX_KEYS=['name','type','required','warnDuplicate','keepValue','stripPrefix','addSuffix','choices'];
+function tplFail(msg){ return {ok:false,error:msg}; }
+/* Check a template read from a file. Gives {ok:true,name,description,boxes} (boxes shaped like the app's own boxes, without ids)
+   or {ok:false,error} with a plain sentence saying what to fix. Keys that start with _ are ignored, so notes can be left in a file. */
+function checkTemplate(o){
+  if(!o||typeof o!=='object'||Array.isArray(o)) return tplFail('this is not a template file (it should be a JSON object in curly brackets).');
+  if(o.format!==TPL_FORMAT) return tplFail('"format" should be "'+TPL_FORMAT+'".');
+  if(o.version!==1) return tplFail('"version" should be 1.');
+  if(typeof o.name!=='string'||!o.name.trim()||o.name.trim().length>40) return tplFail('"name" should be text, 1 to 40 characters.');
+  var desc=o.description==null?'':o.description;
+  if(typeof desc!=='string'||desc.length>120) return tplFail('"description" should be text, up to 120 characters.');
+  if(!Array.isArray(o.boxes)||!o.boxes.length) return tplFail('"boxes" should be a list with at least one box.');
+  if(o.boxes.length>20) return tplFail('a template can have at most 20 boxes.');
+  var out=[], seen={};
+  for(var i=0;i<o.boxes.length;i++){
+    var b=o.boxes[i], n='Box '+(i+1);
+    if(!b||typeof b!=='object'||Array.isArray(b)) return tplFail(n+' should be an object in curly brackets.');
+    if(typeof b.name!=='string'||!b.name.trim()||b.name.trim().length>40) return tplFail(n+': "name" should be text, 1 to 40 characters.');
+    n+=' ('+b.name.trim()+')';
+    for(var k in b){ if(Object.prototype.hasOwnProperty.call(b,k)&&k.charAt(0)!=='_'&&TPL_BOX_KEYS.indexOf(k)<0) return tplFail(n+': unknown setting "'+k+'". The settings are: '+TPL_BOX_KEYS.join(', ')+'.'); }
+    var low=b.name.trim().toLowerCase();
+    if(seen[low]) return tplFail(n+': two boxes have the same name.');
+    seen[low]=1;
+    var ty=b.type==null?'text':b.type;
+    if(ty!=='text'&&ty!=='number'&&ty!=='list') return tplFail(n+': "type" should be "text", "number" or "list".');
+    var flags={};
+    var fl=['required','warnDuplicate','keepValue'];
+    for(var j=0;j<fl.length;j++){ var v=b[fl[j]]; if(v!=null&&typeof v!=='boolean') return tplFail(n+': "'+fl[j]+'" should be true or false (no quotes).'); flags[fl[j]]=v===true; }
+    var pf='',sf='',ch=[];
+    if(ty==='list'){
+      if(b.stripPrefix!=null&&b.stripPrefix!=='') return tplFail(n+': "stripPrefix" is only for text and number boxes.');
+      if(b.addSuffix!=null&&b.addSuffix!=='') return tplFail(n+': "addSuffix" is only for text and number boxes.');
+      if(!Array.isArray(b.choices)||!b.choices.length) return tplFail(n+': a list box needs "choices", for example ["Tested","Cleaned"].');
+      if(b.choices.length>50) return tplFail(n+': at most 50 choices.');
+      for(var c=0;c<b.choices.length;c++){
+        var x=b.choices[c];
+        if(typeof x!=='string'||!x.trim()||x.trim().length>60) return tplFail(n+': each choice should be text, 1 to 60 characters.');
+        if(/[;\n\r]/.test(x)) return tplFail(n+': a choice cannot contain a semicolon or a line break.');
+        ch.push(x.trim());
+      }
+    } else {
+      if(b.choices!=null&&!(Array.isArray(b.choices)&&!b.choices.length)) return tplFail(n+': "choices" is only for "list" boxes.');
+      if(b.stripPrefix!=null){ if(typeof b.stripPrefix!=='string'||b.stripPrefix.length>20) return tplFail(n+': "stripPrefix" should be text, up to 20 characters.'); pf=b.stripPrefix; }
+      if(b.addSuffix!=null){ if(typeof b.addSuffix!=='string'||b.addSuffix.length>20) return tplFail(n+': "addSuffix" should be text, up to 20 characters.'); sf=b.addSuffix; }
+    }
+    out.push({label:b.name.trim(),type:ty==='list'?'select':ty,required:flags.required,dup:flags.warnDuplicate,keep:flags.keepValue,prefix:pf,suffix:sf,choices:ch.join('\n')});
+  }
+  return {ok:true,name:o.name.trim(),description:desc.trim(),boxes:out};
+}
+/* What the boxes are, without their ids: used to tell whether they were changed after a template was loaded. */
+function tplSig(fs){
+  return JSON.stringify(fs.map(function(f){ var sel=f.type==='select';
+    return [String(f.label).trim(),f.type,!!f.required,!!f.dup,!!f.keep,sel?'':String(f.prefix||''),sel?'':String(f.suffix||''),sel?parseChoices(f.choices):[]]; }));
+}
+function templateFileText(name,desc){
+  var fs=fields(), lines=['{','  "format": "'+TPL_FORMAT+'",','  "version": 1,','  "name": '+JSON.stringify(name)+',','  "description": '+JSON.stringify(desc)+',','  "boxes": ['];
+  fs.forEach(function(f,i){
+    var o={name:f.label,type:f.type==='select'?'list':f.type,required:!!f.required,warnDuplicate:!!f.dup,keepValue:!!f.keep};
+    if(f.type==='select') o.choices=parseChoices(f.choices); else { o.stripPrefix=String(f.prefix||''); o.addSuffix=String(f.suffix||''); }
+    lines.push('    '+JSON.stringify(o)+(i<fs.length-1?',':''));
+  });
+  lines.push('  ]','}');
+  return lines.join('\n')+'\n';
+}
+function templateSlug(name){ return (String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'template').slice(0,40); }
+
+function fetchJson(url,ms){
+  return new Promise(function(res,rej){
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var t=setTimeout(function(){ if(ctl) ctl.abort(); rej(new Error('no answer in '+Math.round((ms||10000)/1000)+' seconds')); },ms||10000);
+    fetch(url,{cache:'no-cache',signal:ctl?ctl.signal:undefined}).then(function(r){
+      if(!r.ok) throw new Error(r.status===404?'not found':'error '+r.status);
+      return r.text();
+    }).then(function(txt){
+      clearTimeout(t);
+      try{ res(JSON.parse(txt)); }catch(e){ rej(new Error('not valid JSON: '+e.message)); }
+    }).catch(function(e){ clearTimeout(t); rej(e); });
+  });
+}
+/* Reads templates/index.json, then every file it names. Gives a list of {file,ok,name,description,boxes} or {file,ok:false,error}. */
+function loadTemplateList(){
+  return fetchJson(TPL_DIR+'index.json').then(function(ix){
+    var files=ix&&typeof ix==='object'&&Array.isArray(ix.templates)?ix.templates:null;
+    if(!files) throw new Error('templates/index.json should look like {"templates": ["cable-scan.json"]}');
+    return Promise.all(files.slice(0,30).map(function(f){
+      if(typeof f!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._ -]{0,80}\.json$/.test(f)||f==='index.json'){
+        return {file:String(f),ok:false,error:'the file name is not allowed (letters, numbers, spaces, - _ . and ending in .json).'};
+      }
+      return fetchJson(TPL_DIR+encodeURIComponent(f)).then(function(o){ var c=checkTemplate(o); c.file=f; return c; },
+        function(e){ return {file:f,ok:false,error:'could not be read ('+e.message+').'}; });
+    }));
+  });
+}
+function boxNote(b){
+  var p=[]; p.push(b.type==='number'?'number':b.type==='select'?'pick from a list':'scan / text');
+  if(b.required) p.push('required');
+  if(b.type!=='select'&&b.suffix) p.push('adds “'+b.suffix+'”');
+  if(b.type!=='select'&&b.prefix) p.push('strips “'+b.prefix+'”');
+  return p.join(', ');
+}
+function freshFieldId(taken){
+  var id; do{ id='f_'+uid().slice(-7); }while(taken[id]||S.retired[id]);
+  taken[id]=1; return id;
+}
+/* Put a template's boxes on this phone. A template box takes over the existing box with the same name (so its old records line up),
+   or a box with that name that was removed earlier (it comes back and its old data lines up again).
+   Existing boxes with records that the template does not have are kept as extra columns in saved files, the same as Remove does. */
+function applyTemplate(t){
+  var old=fields(), taken={}, used={}, revived=[];
+  old.forEach(function(f){ taken[f.id]=1; });
+  var nf=t.boxes.map(function(b){
+    var low=b.label.toLowerCase();
+    var m=old.filter(function(o){ return !used[o.id]&&String(o.label).trim().toLowerCase()===low; })[0];
+    var id;
+    if(m){ id=m.id; used[id]=1; }
+    else {
+      var rid=Object.keys(S.retired).filter(function(k){ return !used[k]&&String(S.retired[k]).trim().toLowerCase()===low; })[0];
+      if(rid){ id=rid; used[id]=1; revived.push(rid); } else id=freshFieldId(taken);
+    }
+    return {id:id,label:b.label,type:b.type,required:b.required,dup:b.dup,keep:b.keep,prefix:b.prefix,suffix:b.suffix,choices:b.choices};
+  });
+  revived.forEach(function(k){ delete S.retired[k]; });
+  var retired=[];
+  old.forEach(function(o){
+    if(used[o.id]) return;
+    if(S.records.some(function(r){return r.values[o.id]!=null;})){ S.retired[o.id]=o.label; retired.push(o.label); }
+  });
+  S.settings.fields=nf;
+  S.settings.template={name:t.name,file:t.file||'',sig:tplSig(nf),at:Date.now()};
+  log('TEMPLATE LOADED',t.name+(t.file?' ('+t.file+')':'')+', '+nf.length+' boxes'+(retired.length?'; old boxes kept as extra columns: '+retired.join(', '):''));
+  persist(); renderForm(); renderSettings();
+  return retired;
+}
+function renderTemplateLine(){
+  var box=$('tplLine'); if(!box) return; box.textContent='';
+  var t=S.settings.template;
+  if(!t){ box.append('No template loaded. The boxes below were set by hand.'); return; }
+  var same=t.sig===tplSig(fields());
+  box.append('Boxes from the template ',el('b',{text:t.name}),same?'.':', changed by hand since.');
+}
+async function openTemplates(){
+  $('toast').hidden=true;
+  if(location.protocol==='file:'){
+    dialog({title:'Templates need the web address',body:'Templates are read from the app’s web address. This copy was opened from a saved file, so it cannot reach them. Open the app from its web address, or set the boxes by hand in Settings.',buttons:[{label:'OK',value:1,esc:true}]});
+    return;
+  }
+  var chosen=null;
+  var status=el('p',{class:'muted',text:'Loading the list…'}), list=el('div',{class:'tpllist'}), body=el('div',null,status,list);
+  var p=dialog({title:'Choose a template',body:body,buttons:[{label:'Cancel',value:null,esc:true}]});
+  loadTemplateList().then(function(items){
+    if(!document.body.contains(body)) return;
+    status.textContent=items.length?'Tap a template to see what it sets up.':'The list is empty. Add a template file and its name in templates/index.json.';
+    items.forEach(function(t){
+      if(!t.ok){ list.append(el('p',{class:'tplbad',text:'⚠ '+t.file+': '+t.error})); return; }
+      list.append(el('button',{type:'button',class:'tplitem',onclick:function(){ chosen=t; var b=document.querySelector('#overlay .btnrow button'); if(b) b.click(); }},
+        el('b',{text:t.name}),el('span',{class:'muted',text:(t.description?t.description+' · ':'')+t.boxes.length+' boxes: '+t.boxes.map(function(x){return x.label;}).join(', ')})));
+    });
+  },function(e){
+    if(!document.body.contains(body)) return;
+    status.textContent='Could not load the list ('+e.message+'). It needs a signal the first time; after that the last list is kept on the phone.';
+  });
+  await p;
+  if(!chosen) return;
+  var t=chosen;
+  var ul=el('ul',{class:'tplboxes'}); t.boxes.forEach(function(b){ ul.append(el('li',null,el('b',{text:b.label}),' — '+boxNote(b))); });
+  var typed=fields().some(hasVal);
+  var cb=el('div',null,t.description?el('p',{text:t.description}):null,ul,
+    el('p',{class:'muted',text:'This replaces the boxes on the Scan screen. Records you have already saved keep their data. You can still change any box afterwards.'+(typed?' Anything typed in the boxes now will be cleared.':'')}));
+  var ok=await dialog({title:'Use “'+t.name+'”?',body:cb,focus:1,buttons:[{label:'Cancel',value:false,esc:true},{label:'Use this template',value:true,cls:'primary'}]});
+  if(!ok) return;
+  var retired=applyTemplate(t);
+  toast('Boxes set from “'+t.name+'”.'+(retired.length?' Old boxes that have records are kept as extra columns in saved files.':''),6000);
+}
+async function exportTemplate(){
+  $('toast').hidden=true;
+  var nm=el('input',{type:'text',placeholder:'e.g. Cable scan',maxlength:'40',autocapitalize:'sentences','aria-label':'Template name'});
+  nm.value=(S.settings.template&&S.settings.template.name)||'';
+  var ds=el('input',{type:'text',placeholder:'One line about what it is for',maxlength:'120','aria-label':'Description'});
+  var body=el('div',null,
+    el('p',{class:'muted',text:'Saves the boxes as they are now in a small file: names, order, type, required, duplicate warning, keep value, strip prefix, add suffix and choices. It holds no records.'}),
+    el('label',{text:'Template name'}),nm,el('label',{text:'Short description (optional)',style:'display:block;margin-top:8px'}),ds);
+  var saved=null;
+  var ok=await dialog({title:'Save these boxes as a template',body:body,focusEl:nm,buttons:[
+    {label:'Cancel',value:false,esc:true},
+    {label:'Save template file',value:true,cls:'primary',check:function(){
+      var name=nm.value.trim().replace(/\s+/g,' ');
+      if(!name){ nm.style.borderColor='#c0392b'; nm.focus(); return false; }
+      var file=templateSlug(name)+'.json';
+      var f=makeFile([templateFileText(name,ds.value.trim())],file,'application/json');
+      log('TEMPLATE EXPORTED',name+' ('+file+'), '+fields().length+' boxes'); persist();
+      saved={name:name,file:file}; saveOrShare(f,'Box template '+name);
+      return true;
+    }}]});
+  if(!ok||!saved) return;
+  $('toast').hidden=true;
+  dialog({title:'Template file saved',body:el('div',null,
+    el('p',null,'The file is ',el('b',{text:saved.file}),'. To put it on every phone’s list:'),
+    el('ol',null,
+      el('li',null,'Upload the file to the ',el('b',{text:'templates'}),' folder next to the app on GitHub.'),
+      el('li',null,'Add its name to ',el('b',{text:'templates/index.json'}),', for example ',el('code',{text:'"'+saved.file+'"'}),'.')),
+    el('p',{class:'muted',text:'After that it shows under Load template.'})),
+    buttons:[{label:'OK',value:1,esc:true,cls:'primary'}]});
+}
+
 /* ---------------- wiring ---------------- */
 function showTab(t){
   currentTab=t;
@@ -1374,6 +1604,8 @@ function wire(){
     fieldsChanged('added a box',true);
     var rows=document.querySelectorAll('#fieldsEditor .frow'); var last=rows[rows.length-1]; if(last){ last.scrollIntoView({block:'center'}); }
   });
+  $('tplLoadBtn').addEventListener('click',openTemplates);
+  $('tplExportBtn').addEventListener('click',exportTemplate);
   $('optAuto').addEventListener('change',function(){ S.settings.autoSave=$('optAuto').checked; log('OPTION','autoSave='+S.settings.autoSave); persist(); });
   $('optSound').addEventListener('change',function(){ S.settings.sound=$('optSound').checked; persist(); if(S.settings.sound) beep('ok'); });
   $('optVib').addEventListener('change',function(){ S.settings.vibrate=$('optVib').checked; persist(); if(S.settings.vibrate&&navigator.vibrate) navigator.vibrate(60); });
@@ -1416,7 +1648,7 @@ function init(){
   if(!who()) askName(true);
 }
 init();
-window.__CSL={S:function(){return S;},toCSV:toCSV,mailtoUrl:mailtoUrl,bodyText:bodyText,csvFile:csvFile,decodeImageData:decodeImageData,decodeLine:decodeLine};
+window.__CSL={S:function(){return S;},toCSV:toCSV,mailtoUrl:mailtoUrl,bodyText:bodyText,csvFile:csvFile,decodeImageData:decodeImageData,decodeLine:decodeLine,checkTemplate:checkTemplate,tplSig:tplSig,templateFileText:templateFileText};
 })();
 </script>
 </body>

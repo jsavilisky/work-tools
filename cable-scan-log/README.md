@@ -4,12 +4,12 @@
 
 A barcode-scanner entry log for the cables people worked on. Scan the cable ID, the serial number, the fiber length and the fiber count; each scan fills the next box, and when the last box is filled the record saves itself and the boxes clear for the next cable. The date, time and the person's name are added automatically.
 
-There are two programs. Each is **a single `.html` file** that works with no server and no signal.
+There are two programs. Each is **a single `.html` file**.
 
 | Program | Version | For | What it does |
 |---|---|---|---|
 | [Cable Scan Log](#desktop-version) | **v1.1** | One shared Windows or Mac computer, with a USB or Bluetooth scanner | Everyone at one station picks their name and scans. Saves in the browser, optionally also to a CSV file on the computer. Exports Excel or CSV. |
-| [Cable Scan Log Mobile](#phone-version) | **v1.1** | iPhones, iPads and Android phones, each person on their own device | The same log on a phone. Scan with a Bluetooth scanner or, if turned on, the phone's **camera**. Sends the log by email in a few taps. Works with no signal. |
+| [Cable Scan Log Mobile](#phone-version) | **v1.2** | iPhones, iPads and Android phones, each person on their own device | The same log on a phone. Scan with a Bluetooth scanner or, if turned on, the phone's **camera**. **Box templates** set up the boxes in one tap. Sends the log by email in a few taps. Works with no signal. **On an iPhone it has to be opened from a web address** (see [below](#getting-it-onto-each-phone)). |
 
 The programs are in [`programs/`](programs/). The version is in the file name, the page title, the page header and the top of every log file.
 
@@ -22,6 +22,7 @@ The programs are in [`programs/`](programs/). The version is in the file name, t
 - [What the two versions have in common](#what-the-two-versions-have-in-common)
 - [Desktop version](#desktop-version)
 - [Phone version](#phone-version)
+- [Box templates (phone version)](#box-templates-phone-version)
 - [Sending the log by email (phone version)](#sending-the-log-by-email-phone-version)
 - [Camera scanning (phone version)](#camera-scanning-phone-version)
 - [Using a Bluetooth scanner](#using-a-bluetooth-scanner)
@@ -63,20 +64,34 @@ The scanner must be in **keyboard (HID) mode** and send **Enter** after each sca
 
 ## Phone version
 
-**File:** [`programs/mobile/Cable_Scan_Log_Mobile_v1.1.html`](programs/mobile/Cable_Scan_Log_Mobile_v1.1.html)
+**File:** [`programs/mobile/Cable_Scan_Log_Mobile_v1.2.html`](programs/mobile/Cable_Scan_Log_Mobile_v1.2.html)
 
-This one file is the whole app. It needs no website, no server and no account. The other files in [`programs/mobile/`](programs/mobile/) (`manifest.webmanifest`, `sw.js`, `icon-*.png`) only matter if the app is put on a web server later, so it can be installed to the Home screen. The front page has two downloads: a zip with just the `.html` file (use this one), and a zip of the whole folder for a possible web server.
+The app is that one file. Beside it in [`programs/mobile/`](programs/mobile/) are `manifest.webmanifest`, `sw.js` and `icon-*.png` (they let a phone keep an offline copy and add an icon to the Home screen when the app is on a web address) and the [`templates/`](programs/mobile/templates/) folder.
 
 ### Getting it onto each phone
 
-1. Send the `.html` file to the phone any way you like (email attachment, a shared drive, a message, AirDrop, a USB cable).
-2. Save it to the phone: **Files** on an iPhone or iPad, **Files** or **Downloads** on Android.
-3. Open it from there. On Android, tap it and choose **Chrome**. On an iPhone, open it from Files (see the [iPhone warning](#limits-and-known-issues)).
-4. Enter your name once, and type the **email address to send to** in **Settings**.
+**Use a web address. This is required on an iPhone or iPad.** When an `.html` file is opened from the Files app on an iPhone, iOS only shows a preview of the page. The preview does not run the page's program, so the app appears as a still picture and does nothing. (This is what was seen on a real iPhone.) Others report that iOS does not offer to open a saved `.html` file in Safari either. The same page works when it is opened from a web address.
 
-**Open it the same way every time** (the same app, the same saved file). The records are kept inside the browser that opened the file, so opening a different copy, or a different browser, starts with an empty log. Use **Settings → Backup** now and then, and send the log often.
+**GitHub Pages is a free way to get a web address** for a public repository, with no server of your own:
 
-Opening the file shows *Running from a saved file on this phone. It works with no signal.* in Settings.
+1. In the repository on GitHub: **Settings → Pages**. Under the source, choose to deploy from the **main** branch, folder **/ (root)**, and save.
+2. After a minute or two GitHub shows the site's address at the top of that page. The app is at that address followed by `/cable-scan-log/programs/mobile/Cable_Scan_Log_Mobile_v1.2.html`. For this repository that should be `https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/Cable_Scan_Log_Mobile_v1.2.html`.
+3. Send that link to each phone (a text or email is fine).
+
+The page is public, because the repository is public: anyone with the link can open the app. The app holds no data. The scan records stay on each phone and never go to GitHub.
+
+**On each phone:**
+
+1. Open the link in **Safari** (iPhone, iPad) or **Chrome** (Android).
+2. **Add it to the Home screen before the first scan.** iPhone: Share, then *Add to Home Screen*. Android: the ⋮ menu, then *Install app* (or the button in Settings). On an iPhone the Home screen icon keeps its own storage, separate from a Safari tab, so records scanned in a Safari tab are not seen by it. Pick one way and use it every time.
+3. Open it from the Home screen, enter your name once, and type the **email address to send to** in Settings.
+4. Open it once with a signal so the phone keeps a copy. Settings then shows *Offline mode: ready*, and the app opens with no signal. Load a [box template](#box-templates-phone-version) while you have a signal.
+
+**Android: a saved file may also work** (not checked on a real phone). Save the `.html` file to the phone (Files or Downloads) and open it with Chrome. Box templates cannot load this way, and on some phones the share menu and the camera are not offered. The web address is the better way for everyone.
+
+### Updating the app
+
+Each version has its own file name, so a new version has a new address. The old address keeps working but does not change. Send the new link, and have people add it to the Home screen again. **Records belong to the icon or browser they were saved in, and on an iPhone a new Home screen icon may start with an empty log.** Send the log (or use Backup) before switching. The box templates are in one folder shared by all versions. If you want one fixed address that always opens the newest version, that is a small change that has not been made.
 
 ### Scanning on the phone
 
@@ -86,9 +101,15 @@ Opening the file shows *Running from a saved file on this phone. It works with n
 - The big status bar at the top says what to scan next and turns amber if no box is selected.
 - Screens: **Scan**, **Records** (filter, search, export, delete), **Settings**, **Help**.
 
-### If it is put on a web server later
+## Box templates (phone version)
 
-Not needed today. If the page is ever served from an **https** address, a phone can also **add it to the Home screen** (iPhone: Share, then *Add to Home Screen*; Android: *Install app*) and keep an offline copy, and the share menu is more likely to be available. On an iPhone, the Home screen app keeps its own storage, separate from a Safari tab, so pick one and use it.
+A template sets up the scan boxes in one tap, so every phone uses the same ones. **Settings → Box templates → Load template** shows the list. Tap one to see the boxes it sets up, then **Use this template**. Techs can still rename, move, add or remove boxes afterwards, and Settings says when the boxes were changed after a template was loaded.
+
+- A template sets **only the boxes** (names, order, type, required, duplicate warning, keep value, strip prefix, add suffix, list choices). It never changes the person's name, the email address, the records or the other options.
+- **Records are kept.** A template box with the same name as a current box takes it over, so its old records stay lined up. Current boxes with records that the template does not have stay in the saved files as extra columns. Nothing is deleted.
+- **Needs a web address.** The templates are files in [`programs/mobile/templates/`](programs/mobile/templates/) and are read from the app's own address. The first time needs a signal; after that the phone keeps the last list it saw and it opens with no signal. A saved-file copy cannot load them.
+- **You make the templates.** Set the boxes up in the app, then **Export template**, upload the file to the `templates` folder on GitHub and add its name to `templates/index.json`. The folder has a [how-to](programs/mobile/templates/README.md) with the file format. A sample, [`cable-scan.json`](programs/mobile/templates/cable-scan.json), has Cable ID, S/N, Fiber length (adds `m`) and Fiber count (adds `f`).
+- **Mistakes are caught.** Every file is checked. A wrong one is listed with its name and a plain sentence on what to fix, and the others still work.
 
 ## Sending the log by email (phone version)
 
@@ -96,7 +117,7 @@ A web page cannot attach a file to an email by itself, and it cannot see inside 
 
 **If the phone offers its share menu** (it needs an https page and a browser that supports it), the screen shows one **Share by email** button. It opens the share menu with the log attached as a **CSV file**; pick Mail, Gmail, Outlook or any other email app.
 
-**Otherwise (which is the normal case for a file opened from the phone)**, the screen shows three steps:
+**Otherwise**, the screen shows three steps:
 
 1. **Save the file.** Saves the CSV on the phone.
 2. **Open the email.** Opens a new email in the phone's email app with the address, subject and the first records in the body already filled in. Attach the saved file to it and send.
@@ -138,22 +159,22 @@ Limits: a **blurry, out-of-focus or very small** barcode will not read (the read
 
 ## The columns in the saved files
 
-`Date, Time, Operator, <your scan boxes in order>, Record ID` in the CSV (the phone Excel file leaves out *Record ID*). A box that was removed in Settings still appears as a column for records that have data in it, so nothing is lost. The *Record ID* is a unique code for each record, so files from several phones can be told apart and later merged.
+`Date, Time, Operator, <your scan boxes in order>, Record ID` in the CSV (the phone Excel file leaves out *Record ID*). A box that was removed in Settings, or left out by a template, still appears as a column at the end, under its own name, for records that have data in it, so nothing is lost. The *Record ID* is a unique code for each record, so files from several phones can be told apart and later merged.
 
 ## Limits and known issues
 
-- **Not tested on real phones.** All testing used Chromium on a computer, pretending to be an iPhone 13 and a Pixel 7. See [Testing](#testing). Try one iPhone and one Android phone before handing it out.
-- **iPhone and iPad: opening a saved `.html` file is the biggest unknown.** iOS is stricter than Android about running a web page from a file. The page may open read-only, may not keep its records, or may not offer the camera. If it does not work, the page needs to be on a web server (https), which was not available when this was built.
-- **Camera on a saved file.** Browsers often allow the camera only on an https page. Chrome treats a local file as allowed; whether an iPhone or Android phone does has not been checked.
-- **The share menu is usually not available from a saved file**, so expect the three-step send. It is a manual step by design: the web page cannot attach a file or watch the email app.
+- **Not tested on a real iPhone or Android phone with the web address.** All automated testing used Chromium on a computer, pretending to be an iPhone 13 and a Pixel 7. See [Testing](#testing). The one real-phone finding so far: opening the saved `.html` file on an iPhone shows a still picture (see [Getting it onto each phone](#getting-it-onto-each-phone)). Try one iPhone and one Android phone on the web address before handing it out.
+- **GitHub Pages has not been tried with this app.** Everything was tested on a local web server. The app's offline copy and the templates folder depend on the files being served from the same folder, which they are in this repository.
+- **Camera and share menu** are more likely to work on the web address (https), but they have not been seen on a real phone.
 - **Shared does not mean delivered.** See above.
-- **Records live in the phone's browser.** Clearing Safari or Chrome website data, or using a private tab, loses them. Send often and keep a backup. iPhones may also remove website data for sites not used for a while. The page asks the browser to protect its storage, and Settings says whether it did.
+- **Records live in the phone's browser**, for one web address. Clearing Safari or Chrome website data, or using a private tab, loses them. Send often and keep a backup. iPhones may also remove website data for sites not used for a while. The page asks the browser to protect its storage, and Settings says whether it did.
+- **Every page on the same GitHub Pages address shares one browser storage.** The app keeps its records under its own name, so other pages do not collide, but any other page on that address could read them. Only an issue if other pages are added there.
 - **No automatic sync.** Nothing is sent by itself, and there is no server.
 - **QR and non-Code-128/39 barcodes** are read only where the browser has its own barcode reader (Chrome on Android).
 - **Vibrate** works on Android only.
 - **Records tab** shows the newest 200 matches. Saving or sending always includes all of them.
 - **Desktop version:** the *linked save file* needs Chrome or Edge, and the file cannot be written if the browser has lost permission (click **Reconnect**).
-- **Data is separate** between the desktop and phone versions, and between different copies or browsers on the same phone.
+- **Data is separate** between the desktop and phone versions, and between different web addresses, copies or browsers on the same phone.
 
 ## Testing
 
@@ -168,6 +189,20 @@ All of these run in Chromium from a computer. None of them replaces trying real 
 - the Excel file opens with real dates, times and numbers, and the CSV starts with the byte-order mark Excel needs;
 - Records filter, search and delete; backup and restore; removing a box keeps its data in exports;
 - the page opened **straight from its file** (`file://`) on an emulated Pixel 7: scanning, saving, the Send screen and the status line. It also notes that Chromium opens a local file as a secure page but has no share menu there.
+
+**Box templates** ([`tests/t_templates.js`](tests/t_templates.js)): starts its own small web server for the app folder and opens the app from it.
+
+- the checker accepts the sample and refuses 15 kinds of mistake (wrong format or version, missing name, no boxes, too many boxes, misspelled setting, duplicate names, bad type, a text where true/false is needed, list without choices, suffix on a list, choices on a text box, a semicolon in a choice, too-long values, blank names) with a sentence that says what to fix; keys starting with `_` are ignored;
+- the list shows name and boxes; Cancel changes nothing; applying sets the boxes, suffixes and the "from the template" line, and logs it; the next scan saves `1500m` and `12f`;
+- boxes with the same name keep their old data lined up; a different template keeps the other old boxes as columns, loses no record and reuses no id; going back to the first template brings its boxes back with their data and leaves no two columns with the same name;
+- "changed by hand since" shows after an edit and after a reload;
+- a broken file, a misspelled setting, an unsafe file name (`../secret.json`) and a missing file are each named in the list with the reason while the good template still loads; no list, a broken list, a wrong-shaped list and an empty list give plain messages;
+- half-typed values trigger a "will be cleared" warning;
+- **Export template**: right file name, one box per line, passes the checker, an empty name is refused, the next steps are shown, and loading the exported file on a fresh phone gives identical boxes;
+- a saved-file copy explains why it cannot load templates;
+- **offline after one visit:** with the network switched off the list and the template still load from the phone;
+- a phone with **v1.1 records and settings** opens v1.2 with all of them kept;
+- the screens fit an iPhone-sized window.
 
 **Camera** ([`tests/t_camera.js`](tests/t_camera.js)): Chromium plays a video of four barcode labels as if it were the phone's camera, and the page is opened from its file.
 
@@ -185,7 +220,7 @@ All of these run in Chromium from a computer. None of them replaces trying real 
 
 The code tables were checked against an independent barcode library (ReportLab), which also drew the test pictures.
 
-**What was not tested:** real iOS Safari or WebKit, real Android Chrome, a real phone camera (focus, glare, motion blur), the real share menu and the real Mail or Gmail apps, whether the `mailto:` link opens an email app (the test browser has none), a Bluetooth scanner paired to a phone, Home screen installs, and https hosting.
+**What was not tested:** a real iPhone or Android phone running the app from a web address, GitHub Pages itself, a real phone camera (focus, glare, motion blur), the real share menu and the real Mail or Gmail apps, whether the `mailto:` link opens an email app (the test browser has none), a Bluetooth scanner paired to a phone, Home screen installs, and a real weak-signal connection.
 
 **Desktop version:** tested during development with Chromium (scanning, suffixes, duplicates, exports opened in Excel-compatible readers, upgrade from v1.0 with data kept). Those scripts are not in this repository because they point at files on the build machine.
 
@@ -195,13 +230,14 @@ The code tables were checked against an independent barcode library (ReportLab),
 python3 cable-scan-log/tests/make_barcodes.py                       # test pictures and video, written to the temp folder
 node cable-scan-log/tests/t_decoder.js                              # reader on the 24 hand-made cases
 node cable-scan-log/tests/t_camera.js                               # fake camera, end to end
+node cable-scan-log/tests/t_templates.js                            # box templates (starts its own server)
 python3 -m http.server 8765 --directory cable-scan-log/programs/mobile &
 node cable-scan-log/tests/t_mobile.js                               # phone screens and sending
 python3 cable-scan-log/tests/stress_random.py && node cable-scan-log/tests/t_decoder.js /tmp/csl-random
 python3 cable-scan-log/tests/stress_negative.py && node cable-scan-log/tests/t_decoder.js /tmp/csl-negative
 ```
 
-The test pictures and the camera video are made on the fly and are not stored in the repository (the video alone is over 100 MB).
+The test pictures and the camera video are made on the fly and are not stored in the repository (the video alone is over 100 MB). The tests find whichever app version is in `programs/mobile`.
 
 ## Repository layout
 
@@ -212,12 +248,17 @@ cable-scan-log/
   programs/
     Cable_Scan_Log_v1.1.html            desktop version
     mobile/
-      Cable_Scan_Log_Mobile_v1.1.html   phone version (the whole app)
-      manifest.webmanifest              install details (only if hosted)
-      sw.js                             offline copy (only if hosted)
+      Cable_Scan_Log_Mobile_v1.2.html   phone version (the whole app)
+      manifest.webmanifest              install details (used on a web address)
+      sw.js                             offline copy (used on a web address)
       icon-180.png, icon-192.png, icon-512.png
+      templates/
+        README.md                       how to add and write templates
+        index.json                      the list of templates
+        cable-scan.json                 sample template
   tests/
     t_mobile.js                         phone screens and sending
+    t_templates.js                      box templates
     t_camera.js                         camera, end to end
     t_decoder.js                        barcode reader on pictures
     make_barcodes.py                    makes the test pictures and the camera video
@@ -231,6 +272,7 @@ Downloads for the front page are rebuilt by `tools/make_downloads.py`.
 
 Not built, and not started until asked for:
 
+- **A fixed address** that always opens the newest phone version, so people do not need a new link or Home screen icon after an update.
 - **Import phone CSV files into the desktop version**, merged by *Record ID* so a file sent twice does not make duplicates.
 - **QR codes on iPhones** (a built-in QR reader, since Safari has none).
-- **Sync to a server** (a container on an on-site server), with a write-only drop box in the cloud for people off site. Needs somewhere to host it, which is not available at the moment.
+- **Sync to a server** (a container on an on-site server), with a write-only drop box in the cloud for people off site. Needs somewhere to host it.

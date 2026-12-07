@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files.  Version 1.7
+"""Rebuild the downloads folder from the current program files.  Version 1.8
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 """
@@ -60,13 +60,16 @@ def main():
     write_zip(os.path.join(OUT, "Office-Tools_v2.0.zip"),
               [(p, "OfficeTools/" + os.path.basename(p)) for p in html_files(OFFICE)])
 
-    # the phone version: one page plus a few small files. The page works alone when opened from the phone;
-    # the other files only matter if it is ever put on a web server, so they travel together
-    mobile = sorted(p for p in glob.glob(os.path.join(CABLE_MOBILE, "*")) if os.path.isfile(p))
+    # the phone version: the page, its install files and the templates folder, kept in the same layout
+    mobile = []
+    for root, _dirs, names in os.walk(CABLE_MOBILE):
+        for n in sorted(names):
+            full = os.path.join(root, n)
+            mobile.append((full, "CableScanLogMobile/" + os.path.relpath(full, CABLE_MOBILE).replace(os.sep, "/")))
+    mobile.sort(key=lambda x: x[1])
     if not mobile:
         raise SystemExit("No programs found in " + CABLE_MOBILE)
-    write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.1.zip"),
-              [(p, "CableScanLogMobile/" + os.path.basename(p)) for p in mobile])
+    write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.2.zip"), mobile)
 
     for p in html_files(OFFICE) + html_files(FOLDER) + html_files(OTDR) + html_files(CABLE) + html_files(CABLE_MOBILE):
         name = os.path.basename(p)

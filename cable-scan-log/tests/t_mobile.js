@@ -7,7 +7,8 @@
 const { chromium, devices } = require('playwright');
 const assert = require('assert');
 const fs = require('fs');
-const URL = 'http://localhost:8765/Cable_Scan_Log_Mobile_v1.1.html';
+const PAGEFILE = fs.readdirSync(require('path').resolve(__dirname, '../programs/mobile')).filter(f => /^Cable_Scan_Log_Mobile_v[\d.]+\.html$/.test(f))[0];   // whichever version is in the folder
+const URL = 'http://localhost:8765/' + PAGEFILE;
 const path = require('path'), os = require('os');
 const OUT = path.join(os.tmpdir(), 'csl-mobile-shots') + path.sep;
 fs.mkdirSync(OUT, { recursive: true });
@@ -284,7 +285,7 @@ async function overflowCheck(page, label) {
   const ctx3 = await browser.newContext({ ...dev('Pixel 7'), acceptDownloads: true });
   const p3 = await ctx3.newPage();
   p3.on('pageerror', e => errors.push('file:// PAGEERR ' + e.message));
-  await p3.goto('file://' + path.resolve(__dirname, '../programs/mobile/Cable_Scan_Log_Mobile_v1.1.html'));
+  await p3.goto('file://' + path.resolve(__dirname, '../programs/mobile/' + PAGEFILE));
   await p3.keyboard.type('File Tech'); await p3.keyboard.press('Enter');
   await p3.tap('#in_f_cable');
   for (const t of ['CBL-5', 'SN-5', '10', '2']) { await p3.keyboard.type(t, { delay: 2 }); await p3.keyboard.press('Enter'); }

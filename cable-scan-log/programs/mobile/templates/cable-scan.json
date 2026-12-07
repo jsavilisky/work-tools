@@ -1,0 +1,12 @@
+{
+  "format": "cable-scan-log-template",
+  "version": 1,
+  "name": "Cable scan",
+  "description": "Cable ID, S/N, fiber length (m) and fiber count (f)",
+  "boxes": [
+    {"name":"Cable ID","type":"text","required":true,"warnDuplicate":true,"keepValue":false,"stripPrefix":"","addSuffix":""},
+    {"name":"S/N","type":"text","required":true,"warnDuplicate":true,"keepValue":false,"stripPrefix":"","addSuffix":""},
+    {"name":"Fiber length","type":"number","required":true,"warnDuplicate":false,"keepValue":false,"stripPrefix":"","addSuffix":"m"},
+    {"name":"Fiber count","type":"number","required":true,"warnDuplicate":false,"keepValue":false,"stripPrefix":"","addSuffix":"f"}
+  ]
+}

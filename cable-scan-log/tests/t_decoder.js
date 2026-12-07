@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
 const DIR = process.argv[2] || path.join(os.tmpdir(), 'csl-barcodes');
-const PAGE = process.argv[3] || 'file://' + path.resolve(__dirname, '../programs/mobile/Cable_Scan_Log_Mobile_v1.1.html');
+const PAGE = process.argv[3] || 'file://' + path.resolve(__dirname, '../programs/mobile', fs.readdirSync(path.resolve(__dirname, '../programs/mobile')).filter(f => /^Cable_Scan_Log_Mobile_v[\d.]+\.html$/.test(f))[0]);
 (async () => {
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });
   const page = await (await browser.newContext()).newPage();

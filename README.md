@@ -25,7 +25,7 @@
 | [**Label Maker**](downloads/single/Label_Maker_v1.0.zip?raw=true) | 1.0 | Labels with barcodes or QR codes from an Excel list |
 | [**Date Folder Creator**](downloads/single/Date_Folder_Creator_v2.0.zip?raw=true) | 2.0 | Make year, month, week and day folders for a date range, in any mix |
 | [**Cable Scan Log**](downloads/single/Cable_Scan_Log_v1.1.zip?raw=true) | 1.1 | Barcode-scanner log for cables worked on (cable ID, S/N, fiber length, fiber count), one shared computer. Exports Excel or CSV |
-| [**Cable Scan Log Mobile**](downloads/single/Cable_Scan_Log_Mobile_v1.1.zip?raw=true) | 1.1 | The same log for iPhones and Android phones. One `.html` file that opens from the phone, works with no signal, sends the log by email in three taps, and has an optional **camera scanner** (off by default). Unzip it, then send the file to each phone. See its [instructions](cable-scan-log/README.md#phone-version). [Folder version with the web-server install files](downloads/Cable-Scan-Log-Mobile_v1.1.zip?raw=true), only needed if it is ever hosted |
+| [**Cable Scan Log Mobile**](downloads/single/Cable_Scan_Log_Mobile_v1.2.zip?raw=true) | 1.2 | The same log for iPhones and Android phones, with box templates that set up the scan boxes in one tap, an optional **camera scanner** (off by default), and a three-step email send. Works with no signal. **On an iPhone it must be opened from a web address** (GitHub Pages), not from a saved file. See its [instructions](cable-scan-log/README.md#phone-version). [Folder version with the templates](downloads/Cable-Scan-Log-Mobile_v1.2.zip?raw=true) |
 
 ### What is in File Toolkit
 
