@@ -65,7 +65,7 @@ The scanner must be in **keyboard (HID) mode** and send **Enter** after each sca
 
 **File:** [`programs/mobile/Cable_Scan_Log_Mobile_v1.1.html`](programs/mobile/Cable_Scan_Log_Mobile_v1.1.html)
 
-This one file is the whole app. It needs no website, no server and no account. The other files in [`programs/mobile/`](programs/mobile/) (`manifest.webmanifest`, `sw.js`, `icon-*.png`) only matter if the app is put on a web server later, so it can be installed to the Home screen. The front-page download includes them; the app works without them.
+This one file is the whole app. It needs no website, no server and no account. The other files in [`programs/mobile/`](programs/mobile/) (`manifest.webmanifest`, `sw.js`, `icon-*.png`) only matter if the app is put on a web server later, so it can be installed to the Home screen. The front page has two downloads: a zip with just the `.html` file (use this one), and a zip of the whole folder for a possible web server.
 
 ### Getting it onto each phone
 
