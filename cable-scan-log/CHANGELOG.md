@@ -2,6 +2,27 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Cable Scan Log Mobile v1.1 - 2026-12-07
+
+For use **with no website or server**: the phone opens the saved `.html` file. Sending by email is now an honest three-step hand-off, and there is an optional camera scanner, **off by default**.
+
+**New**
+
+- **Camera scanning.** Settings → *Camera scanning* (off by default) adds a **Scan with camera** button. It fills the boxes in order, saves the record after the last one, then closes the camera and puts the keyboard away. Reads **Code 128** and **Code 39** with a reader built into the page (nothing to download). Where the browser has its own barcode reader (Chrome on Android) it also reads QR codes and other types. A code must be seen twice before it counts, the same label is taken once, and a number box that gets letters is refused with a message. Torch button where the phone allows it. The camera stops on Close or when the app is switched away.
+- **Send by email, three steps.** When the phone does not offer its share menu (the usual case for a saved file), Send shows: **1 Save the file**, **2 Open the email** (address, subject and first records pre-filled), **3 I attached it and sent it**. Records are marked shared only after step 3. Where the share menu is available there is still the one-tap **Share by email**.
+- Each send step is written to the activity log.
+- Settings shows *Running from a saved file on this phone. It works with no signal.* when opened that way.
+- Help rewritten for sending, the camera, Bluetooth scanners and where records are stored.
+
+**Changed**
+
+- The old "needs hosting" wording is gone. The extra files (`manifest.webmanifest`, `sw.js`, icons) are only for a possible future web server; the page works alone.
+- Download renamed `Cable-Scan-Log-Mobile_v1.1.zip`.
+
+**Not changed:** the saved record format, so v1.0 phone records are kept when v1.1 opens (as long as it is opened from the same place).
+
+**Tested** in Chromium (iPhone 13 and Pixel 7 emulation, the page opened from its file, Chromium's fake camera playing a video of four labels). Barcode reader: 24 of 24 hand-made cases; 300 harder random barcodes with 0 wrong reads and 33 no-reads (mostly very blurry); 200 pictures with no barcode all read as nothing. **Not tested** on a real iPhone or Android phone, a real camera, or the real share menu and email apps. **Known risk:** how iOS runs a saved `.html` file. QR codes are not read on iPhones. See the [README](README.md#limits-and-known-issues).
+
 ## Cable Scan Log Mobile v1.0 - 2026-12-07
 
 First phone version. It is the desktop v1.1 log laid out for iPhones, iPads and Android phones, with a way to email the log. Each person uses their own phone and their own copy of the records.

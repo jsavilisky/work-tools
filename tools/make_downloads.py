@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files.  Version 1.5
+"""Rebuild the downloads folder from the current program files.  Version 1.6
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 """
@@ -60,11 +60,12 @@ def main():
     write_zip(os.path.join(OUT, "Office-Tools_v2.0.zip"),
               [(p, "OfficeTools/" + os.path.basename(p)) for p in html_files(OFFICE)])
 
-    # the phone version is a small folder (page, install files, offline copy) that must stay together
+    # the phone version: one page plus a few small files. The page works alone when opened from the phone;
+    # the other files only matter if it is ever put on a web server, so they travel together
     mobile = sorted(p for p in glob.glob(os.path.join(CABLE_MOBILE, "*")) if os.path.isfile(p))
     if not mobile:
         raise SystemExit("No programs found in " + CABLE_MOBILE)
-    write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.0.zip"),
+    write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.1.zip"),
               [(p, "CableScanLogMobile/" + os.path.basename(p)) for p in mobile])
 
     for p in html_files(OFFICE) + html_files(FOLDER) + html_files(OTDR) + html_files(CABLE):

@@ -1,12 +1,13 @@
 /* Cable Scan Log Mobile - browser test (Playwright, Chromium emulating an iPhone 13 and a Pixel 7).
    Serve the mobile folder first:   python3 -m http.server 8765 --directory cable-scan-log/programs/mobile
    Then run:                        node cable-scan-log/tests/t_mobile.js
+   It also opens the page straight from the file (file://), the way it will be used with no hosting.
    The phone share sheet is MOCKED (Chromium has none), so this proves the app calls it correctly, not that
    iOS Mail or Gmail accept the file. Set executablePath below to your own Chrome. Screenshots go to the temp folder. */
 const { chromium, devices } = require('playwright');
 const assert = require('assert');
 const fs = require('fs');
-const URL = 'http://localhost:8765/Cable_Scan_Log_Mobile_v1.0.html';
+const URL = 'http://localhost:8765/Cable_Scan_Log_Mobile_v1.1.html';
 const path = require('path'), os = require('os');
 const OUT = path.join(os.tmpdir(), 'csl-mobile-shots') + path.sep;
 fs.mkdirSync(OUT, { recursive: true });
@@ -141,19 +142,35 @@ async function overflowCheck(page, label) {
   assert.strictEqual((await recs()).filter(r => !r.shared).length, 1, 'cancel = not marked shared');
   log('share cancel: record stays unshared');
 
-  // ---- SHARE: error -> download + mailto fallback ----
+  // ---- SHARE: error -> the three steps appear; nothing is saved or opened until a step is tapped ----
   assert.ok(await page.$('#shareGo'), 'send dialog stays open after cancel so the tech can retry');
   await page.evaluate(() => { window.__shareMode = 'fail'; });
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#shareGo')]);
-  log('fallback downloaded: ' + dl.suggestedFilename());
+  await page.click('#shareGo');
+  await page.waitForSelector('#stepSave');
+  assert.ok((await page.textContent('.dlg')).includes('could not open'), 'says why the share menu failed');
+  assert.ok(await page.$eval('#stepMail', e => e.disabled) && await page.$eval('#stepDone', e => e.disabled), 'steps 2 and 3 wait for step 1');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#stepSave')]);
+  log('step 1 saved: ' + dl.suggestedFilename());
   assert.ok(dl.suggestedFilename().endsWith('.csv'));
-  assert.strictEqual((await recs()).filter(r => !r.shared).length, 1, 'fallback does not mark shared');
+  assert.ok((await page.textContent('.dlg')).includes(dl.suggestedFilename()), 'names the saved file');
+  assert.ok(!(await page.$eval('#stepMail', e => e.disabled)) && await page.$eval('#stepDone', e => e.disabled), 'step 2 unlocks, step 3 still locked');
+  assert.strictEqual((await recs()).filter(r => !r.shared).length, 1, 'saving the file does not mark shared');
   const mailto = await page.evaluate(() => { const rs = window.__CSL.S().records.filter(r => !r.shared); return window.__CSL.mailtoUrl(rs, 'x.csv'); });
   assert.ok(mailto.startsWith('mailto:results@example.com?subject='), 'mailto prefilled with address');
   const body = decodeURIComponent(mailto.split('&body=')[1]);
-  assert.ok(body.includes('CBL-010') && body.includes('x.csv'), 'mailto body has rows + attach note');
+  assert.ok(body.includes('CBL-010') && body.includes('x.csv') && body.includes('Attach the file x.csv'), 'mailto body has rows + attach note');
   assert.ok(mailto.length < 2600, 'mailto length ' + mailto.length);
-  log('mailto: len ' + mailto.length + ', prefilled to + subject + rows');
+  log('mailto: len ' + mailto.length + ', prefilled to + subject + rows + attach note');
+  await page.click('#stepMail');
+  assert.ok(!(await page.$eval('#stepDone', e => e.disabled)), 'step 3 unlocks after step 2');
+  await page.check('#sc_all');
+  assert.ok(await page.$eval('#stepMail', e => e.disabled) && await page.$eval('#stepDone', e => e.disabled), 'changing what to send resets the steps');
+  await page.check('#sc_unshared');
+  await Promise.all([page.waitForEvent('download'), page.click('#stepSave')]);
+  await page.click('#stepMail'); await page.click('#stepDone');
+  await page.waitForSelector('#overlay[hidden]', { state: 'attached' });
+  assert.strictEqual((await recs()).filter(r => !r.shared).length, 0, 'step 3 marks the records shared');
+  log('three steps: save, open email, confirm -> marked shared');
 
   // mailto length cap with many records
   const big = await page.evaluate(() => {
@@ -164,15 +181,20 @@ async function overflowCheck(page, label) {
   assert.ok(big < 4000, 'long list is shortened: ' + big);
   log('mailto with 400 records: ' + big + ' chars (shortened)');
 
-  // ---- SHARE: no share support at all ----
+  // ---- SHARE: no share support at all -> steps straight away ----
   await page.evaluate(() => { delete navigator.share; delete navigator.canShare; });
   await page.click('#sendBtn2');
-  assert.ok((await page.textContent('.dlg')).includes('no share menu'), 'explains missing share menu');
-  const [dl2] = await Promise.all([page.waitForEvent('download'), page.click('#shareGo')]);
-  assert.ok(dl2.suggestedFilename().endsWith('.csv')); log('no share API: falls back to download ok');
-  await page.waitForTimeout(900);
+  assert.ok((await page.textContent('.dlg')).includes('three taps'), 'explains the three steps');
+  assert.ok(!(await page.$('#shareGo')), 'no Share button when the phone cannot share');
+  const [dl2] = await Promise.all([page.waitForEvent('download'), page.click('#stepSave')]);
+  assert.ok(dl2.suggestedFilename().endsWith('.csv')); log('no share API: three steps shown, file saved ok');
+  await page.click('#stepMail'); await page.click('#stepDone');
+  await page.waitForSelector('#overlay[hidden]', { state: 'attached' });
+  await page.click('#sendBtn2'); await page.click('.dlg button:has-text("Email as text")');
+  await page.waitForTimeout(300);
   const act = await page.evaluate(() => window.__CSL.S().activity.map(a => a.a));
-  assert.ok(act.includes('SEND FALLBACK') && act.includes('SHARED'), 'activity log has SHARED + SEND FALLBACK');
+  for (const k of ['SHARED', 'SEND FILE SAVED', 'SEND EMAIL OPENED', 'EMAIL AS TEXT', 'SHARE FAILED']) assert.ok(act.includes(k), 'activity log has ' + k);
+  log('activity log has the send steps');
 
   // Records tab, export, delete
   await page.click('.bottom button[data-tab=records]');
@@ -257,6 +279,24 @@ async function overflowCheck(page, label) {
   await p2.click('.dlg button:has-text("Replace with backup")');
   assert.strictEqual((await p2.evaluate(() => window.__CSL.S().records)).length, 1);
   log('backup + restore round trip ok');
+
+  /* ============ opened from a saved file (file://), no mocks: how the techs will really open it ============ */
+  const ctx3 = await browser.newContext({ ...dev('Pixel 7'), acceptDownloads: true });
+  const p3 = await ctx3.newPage();
+  p3.on('pageerror', e => errors.push('file:// PAGEERR ' + e.message));
+  await p3.goto('file://' + path.resolve(__dirname, '../programs/mobile/Cable_Scan_Log_Mobile_v1.1.html'));
+  await p3.keyboard.type('File Tech'); await p3.keyboard.press('Enter');
+  await p3.tap('#in_f_cable');
+  for (const t of ['CBL-5', 'SN-5', '10', '2']) { await p3.keyboard.type(t, { delay: 2 }); await p3.keyboard.press('Enter'); }
+  assert.strictEqual((await p3.evaluate(() => window.__CSL.S().records)).length, 1, 'scans and saves from a file:// page');
+  const env = await p3.evaluate(() => ({ secure: window.isSecureContext, share: typeof navigator.share, can: !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.csv', { type: 'text/csv' })] })) }));
+  log('file:// in Chromium: isSecureContext=' + env.secure + ', navigator.share=' + env.share + ', can share a CSV=' + env.can);
+  await p3.click('#sendTop');
+  assert.ok(await p3.$(env.can ? '#shareGo' : '#stepSave'), 'Send dialog matches what the page can do');
+  await p3.click('.dlg button:has-text("Cancel")');
+  await p3.click('.bottom button[data-tab=settings]');
+  assert.ok((await p3.textContent('#statusLines')).includes('Running from a saved file'), 'status line for a saved file');
+  log('file:// page: scans, saves, Send dialog and status line ok');
 
   await browser.close();
   console.log(errors.length ? 'CONSOLE ERRORS:\n' + errors.join('\n') : 'no console errors');

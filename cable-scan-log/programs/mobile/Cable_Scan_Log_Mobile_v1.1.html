@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Cable Scan Log Mobile v1.0</title>
+<title>Cable Scan Log Mobile v1.1</title>
 <style>
 :root{--bg:#f2f4f7;--card:#fff;--ink:#17212b;--mut:#5b6b7b;--line:#d6dde5;--blue:#1f5fbf;--blue-d:#174a96;--green:#16803a;--green-l:#e3f4e8;--red:#c62828;--red-l:#fdeaea;--amber:#9a5b00;--amber-l:#fff3dc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -111,12 +111,28 @@ body.kb main{padding-bottom:16px}
 .help h3{color:var(--blue);margin:16px 0 4px;font-size:16px}
 .help ol,.help ul{margin:4px 0 4px 20px;padding:0}
 .help li{margin:4px 0}
+button.big{width:100%;min-height:56px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+button.big svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.camrow{margin-bottom:14px}
+#camView{position:fixed;inset:0;z-index:70;background:#000;color:#fff;display:flex;flex-direction:column}
+#camView[hidden]{display:none}
+.cam-top{padding:calc(10px + env(safe-area-inset-top)) 16px 10px;text-align:center}
+#camPrompt{font-size:22px;font-weight:700}
+#camStep{font-size:14px;opacity:.8}
+.cam-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#111}
+#camVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam-reticle{position:absolute;left:8%;right:8%;top:50%;height:30%;transform:translateY(-50%);border:3px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+.cam-reticle i{position:absolute;left:4%;right:4%;top:50%;height:3px;margin-top:-1px;background:#ff3b30;opacity:.9}
+.cam-msg{min-height:48px;padding:8px 16px;text-align:center;font-size:18px;font-weight:700}
+.cam-msg.ok{color:#7be495}.cam-msg.err{color:#ff8a80}
+.cam-btns{display:flex;gap:10px;padding:8px 16px calc(14px + env(safe-area-inset-bottom))}
+.cam-btns button{flex:1}
 @media (min-width:700px){#overlay{align-items:center}.dlg{border-radius:20px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Cable Scan Log <small>Mobile v1.0</small></h1>
+  <h1>Cable Scan Log <small>Mobile v1.1</small></h1>
   <button id="whoBtn" type="button" title="Change name">Name?</button>
   <button id="sendTop" type="button" class="primary">Send</button>
 </header>
@@ -126,6 +142,7 @@ body.kb main{padding-bottom:16px}
     <div id="statusPill" class="pill ok">Loading…</div>
     <div id="storageWarn" class="warnbar" hidden></div>
     <div class="card" id="entryCard">
+      <div id="camRow" class="camrow" hidden><button id="camBtn" type="button" class="primary big"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan with camera</button></div>
       <div id="fieldsGrid"></div>
       <div id="msg" class="msg" role="alert"></div>
       <div class="btnrow">
@@ -185,6 +202,8 @@ body.kb main{padding-bottom:16px}
       <h3>Scanning</h3>
       <div class="row"><input type="checkbox" id="optKb"><label for="optKb">On-screen keyboard<br><span class="muted">Off = the keyboard stays hidden and a Bluetooth scanner types into the box.</span></label></div>
       <div class="row"><input type="checkbox" id="optAuto"><label for="optAuto">Save automatically when the last required box is filled</label></div>
+      <div class="row"><input type="checkbox" id="optCam"><label for="optCam">Camera scanning<br><span class="muted">Adds a <b>Scan with camera</b> button to the Scan screen. Off by default.</span></label></div>
+      <p id="camSupport" class="muted" style="margin:0 0 4px"></p>
       <div class="row"><input type="checkbox" id="optSound"><label for="optSound">Beeps</label></div>
       <div class="row"><input type="checkbox" id="optVib"><label for="optVib">Vibrate on save <span class="muted">(Android only; iPhones ignore it)</span></label></div>
       <h4>Duplicate warning looks at</h4>
@@ -219,18 +238,31 @@ body.kb main{padding-bottom:16px}
       <h3>Quick start</h3>
       <ol>
         <li>Enter your name the first time. It is saved with every record.</li>
-        <li>Scan or type into the boxes. The green bar says what comes next, and the cursor jumps along by itself.</li>
+        <li>Scan or type into the boxes. The bar at the top says what comes next, and the cursor jumps along by itself.</li>
         <li>When the last required box is filled, the record saves, beeps and clears for the next cable. The date and time are added for you.</li>
-        <li>At the end of the day (or whenever you have signal) tap <b>Send</b>, then <b>Share by email</b>.</li>
+        <li>At the end of the day tap <b>Send</b> and email the log.</li>
       </ol>
       <h3>Sending by email</h3>
       <ul>
-        <li>Pick which records to send. <b>Not shared yet</b> is the usual choice.</li>
-        <li>The phone’s share menu opens. Choose <b>Mail</b>, <b>Gmail</b>, <b>Outlook</b> or any other email app. The log is attached as a CSV file that opens in Excel.</li>
-        <li>Type the address (the Send screen shows it, with a <b>Copy</b> button) and press send in your email app.</li>
-        <li>“Shared” means the share menu was completed. It cannot tell whether the email actually went out, so look in your email app’s Sent folder. Nothing is ever deleted from the phone by sending.</li>
+        <li>Tap <b>Send</b> and pick which records to send. <b>Not shared yet</b> is the usual choice. The address from Settings is shown with a <b>Copy</b> button.</li>
+        <li><b>If your phone can open its share menu</b> the button says <b>Share by email</b>. Pick Mail, Gmail, Outlook or any email app and the log goes along as a CSV file that opens in Excel.</li>
+        <li><b>If not</b> (usual when this page is opened from a saved file), there are three steps:
+          <ol>
+            <li><b>Save the file.</b> It goes into your Downloads (Android) or the Files app (iPhone, iPad).</li>
+            <li><b>Open the email.</b> The address and subject are filled in. Tap the paperclip, choose the saved file, and send.</li>
+            <li><b>I attached it and sent it.</b> Tap this only after sending. It marks those records as shared.</li>
+          </ol></li>
+        <li>“Shared” only means you finished the steps. The app cannot see whether the email really went out, so look in your email app’s Sent folder. Nothing is ever deleted from the phone by sending.</li>
         <li>You can send with no signal: the email app keeps it and sends when the phone is back online.</li>
-        <li>If your phone cannot open the share menu, the app saves the file and opens a plain email; attach the saved file to it. <b>Email as text</b> puts the records in the message instead.</li>
+        <li><b>Email as text</b> puts the first records in the message itself, with no file. It cuts off after roughly 25 to 40 records.</li>
+      </ul>
+      <h3>Scanning with the camera</h3>
+      <ul>
+        <li>Turn it on in <b>Settings → Scanning → Camera scanning</b>. It is off until you do.</li>
+        <li>Tap <b>Scan with camera</b> on the Scan screen and allow the camera if the phone asks. Hold each barcode in the middle of the picture. The app fills the boxes in order and saves the record when the last one is read. The same label is only taken once; look away before scanning an identical one again.</li>
+        <li>It reads <b>Code 128</b> and <b>Code 39</b>. Chrome on Android also reads QR codes and other types. If a number box gets a code that is not a number, it asks for another scan.</li>
+        <li>Use <b>Light</b> (when shown) in dim places. Bars that are damaged, glossy or very small are hard to read; move closer or tilt away from glare.</li>
+        <li>Some browsers only allow the camera on pages opened from an https web address. If it will not open, use the keyboard or a Bluetooth scanner.</li>
       </ul>
       <h3>Using a Bluetooth scanner</h3>
       <ul>
@@ -247,18 +279,16 @@ body.kb main{padding-bottom:16px}
         <li>Older records: <b>Records</b> tab, then <b>Delete</b>. Deletes are written to the activity log.</li>
         <li>A duplicate cable ID or S/N asks before saving. Cancel to fix it, or Save anyway for real repeat work.</li>
       </ul>
-      <h3>Add it to your Home screen</h3>
-      <ul>
-        <li><b>iPhone / iPad:</b> open the page in <b>Safari</b>, tap Share, then <b>Add to Home Screen</b>.</li>
-        <li><b>Android:</b> open the page in Chrome, tap the ⋮ menu, then <b>Install app</b> or <b>Add to Home screen</b> (or use the button in Settings).</li>
-        <li>Do this <b>before your first scan</b>. On iPhones the Home screen app keeps its own storage, so it will not see records that were scanned in a Safari tab.</li>
-        <li>On the Home screen it opens full screen and keeps working with no signal, once it has been opened online one time.</li>
-      </ul>
       <h3>Keeping your records safe</h3>
       <ul>
-        <li>Records live in this phone’s browser. Do not clear Safari/Chrome website data, and avoid private tabs.</li>
-        <li>On iPhones, installing to the Home screen also protects the data from being cleaned up after a week of not using the page in Safari.</li>
-        <li>Send often. Settings has a full backup you can save or share.</li>
+        <li>Records live in the browser that opened this page. Do not clear that browser’s website data, avoid private tabs, and open the page in the same browser each time. Another browser starts with an empty log.</li>
+        <li>Send often. Settings has a full backup you can save.</li>
+      </ul>
+      <h3>If this page is hosted at a web address</h3>
+      <ul>
+        <li><b>iPhone / iPad:</b> open it in <b>Safari</b>, tap Share, then <b>Add to Home Screen</b>. <b>Android:</b> open it in Chrome, tap ⋮, then <b>Install app</b>.</li>
+        <li>Do this <b>before your first scan</b>. On iPhones the Home screen app keeps its own storage, so it will not see records that were scanned in a Safari tab.</li>
+        <li>After one visit with signal it opens with no signal, and the share menu is more likely to be available.</li>
       </ul>
     </div>
   </section>
@@ -273,11 +303,17 @@ body.kb main{padding-bottom:16px}
 
 <div id="overlay" hidden></div>
 <div id="toast" hidden></div>
+<div id="camView" hidden role="dialog" aria-label="Camera scanner">
+  <div class="cam-top"><div id="camPrompt">Scan</div><div id="camStep"></div></div>
+  <div class="cam-stage"><video id="camVideo" playsinline muted autoplay></video><div class="cam-reticle"><i></i></div></div>
+  <div id="camMsg" class="cam-msg" aria-live="polite"></div>
+  <div class="cam-btns"><button id="camTorch" type="button" hidden>Light</button><button id="camClose" type="button" class="primary">Close camera</button></div>
+</div>
 
 <script>
 (function(){
 'use strict';
-var VERSION='1.0';
+var VERSION='1.1';
 var LS_KEY='cableScanLog.mobile.data';
 var pad=function(n){return String(n).padStart(2,'0');};
 var dstr=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
@@ -306,7 +342,7 @@ function defaultFields(){return [
   {id:'f_len',label:'Fiber length',type:'number',required:true,dup:false,keep:false,prefix:'',suffix:'',choices:''},
   {id:'f_cnt',label:'Fiber count',type:'number',required:true,dup:false,keep:false,prefix:'',suffix:'',choices:''}
 ];}
-function baseData(){return {app:'Cable Scan Log Mobile',version:VERSION,settings:{fields:defaultFields(),name:'',sendTo:'',sound:true,vibrate:true,keyboard:true,autoSave:true,dupScope:'today'},records:[],activity:[],retired:{}};}
+function baseData(){return {app:'Cable Scan Log Mobile',version:VERSION,settings:{fields:defaultFields(),name:'',sendTo:'',sound:true,vibrate:true,keyboard:true,autoSave:true,camera:false,dupScope:'today'},records:[],activity:[],retired:{}};}
 function normalize(d){
   var b=baseData();
   if(!d||typeof d!=='object') return b;
@@ -502,7 +538,7 @@ function focusField(id){ var i=inputs[id]; if(i&&!i.disabled) i.focus(); }
 function nextEmptyField(){ var fs=fields(); return fs.filter(function(f){return f.required&&!hasVal(f);})[0]||fs.filter(function(f){return !hasVal(f);})[0]||fs[0]; }
 function inGrid(a){ return !!(a&&a.closest&&a.closest('#fieldsGrid')); }
 function focusCurrent(force){
-  if(!who()) return;
+  if(!who()||cam.open) return;
   if(!force&&inGrid(document.activeElement)) return;
   var f=nextEmptyField(); if(f) focusField(f.id);
 }
@@ -533,7 +569,7 @@ function findDups(vals,raw){
   });
   return out;
 }
-async function attemptSave(force){
+async function attemptSave(force,fromCamera){
   if(saving) return;
   if(!who()){ askName(true); return; }
   var vals={}, raw={}, fs=fields(), i;
@@ -565,7 +601,7 @@ async function attemptSave(force){
   persist();
   showLast(rec); beep('ok');
   clearForm(true); renderScanSide();
-  focusCurrent(true);
+  if(!fromCamera) focusCurrent(true);
 }
 function showLast(rec){
   var b=$('lastBody'); b.textContent=''; b.className='kv2';
@@ -817,7 +853,7 @@ function dateSpan(recs){
 function shareText(recs){ return 'Cable scan log from '+(who()||'tech')+': '+recs.length+' record'+(recs.length===1?'':'s')+' ('+dateSpan(recs)+'). The records are in the attached file.'; }
 function bodyText(recs,attachNote){
   var head='Cable scan log from '+(who()||'tech')+'\n'+recs.length+' record'+(recs.length===1?'':'s')+', '+dateSpan(recs)+'\n';
-  if(attachNote) head+='\nThe file '+attachNote+' was saved on this phone. Please attach it to this email.\n';
+  if(attachNote) head+='\nAttach the file '+attachNote+' to this email before sending it. It was saved on this phone (Downloads on Android, the Files app on iPhone and iPad).\n';
   head+='\n';
   var lines=toCSV(recs,false).split('\r\n').filter(Boolean);
   var out=head, used=0, n=0;
@@ -832,36 +868,24 @@ function mailtoUrl(recs,attachNote){
   return 'mailto:'+to+'?subject='+encodeURIComponent(subjectFor(recs))+'&body='+encodeURIComponent(bodyText(recs,attachNote));
 }
 function openMail(url){ window.location.href=url; }
-function markShared(recs){ var t=Date.now(); recs.forEach(function(r){r.shared=t;}); log('SHARED',recs.length+' records via share menu'); persist(); renderScanSide(); if(currentTab==='records') renderRecords(); }
-function shareSupportNote(){
-  if(!window.isSecureContext) return 'Sharing needs this page opened from its https web address. It will save a file and open a plain email instead.';
-  if(!navigator.share) return 'This browser has no share menu. It will save a file and open a plain email instead.';
-  return '';
+function markShared(recs,how){ var t=Date.now(); recs.forEach(function(r){r.shared=t;}); log('SHARED',recs.length+' records via '+(how||'share menu')); persist(); renderScanSide(); if(currentTab==='records') renderRecords(); }
+function canShareFile(){
+  try{ return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.csv',{type:'text/csv'})]})); }catch(e){ return false; }
 }
 /* runs inside the Share button's tap */
-function doShare(recs){
+function doShare(recs,onFail){
   var file=csvFile(recs);
   var data={files:[file],title:subjectFor(recs),text:shareText(recs)};
   var can=false; try{ can=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})); }catch(e){}
-  if(can){
-    navigator.share(data).then(function(){
-      closeOverlay(); markShared(recs);
-      toast('Shared '+recs.length+' record(s). Finish sending in your email app.',7000);
-    }).catch(function(e){
-      if(e&&e.name==='AbortError'){ toast('Cancelled. Nothing was marked as shared.'); return; }
-      fallbackMail(recs,file,'The share menu could not open.');
-    });
-    return;
-  }
-  fallbackMail(recs,file,'');
-}
-function fallbackMail(recs,file,why){
-  closeOverlay();
-  download(file);
-  toast((why?why+' ':'')+'The file was saved on this phone. Attach it to the email that opens.',9000);
-  log('SEND FALLBACK',recs.length+' records, '+file.name+(why?' ('+why+')':''));
-  persist();
-  setTimeout(function(){ openMail(mailtoUrl(recs,file.name)); },700);
+  if(!can){ onFail('The share menu is not available on this page.'); return; }
+  navigator.share(data).then(function(){
+    closeOverlay(); markShared(recs,'share menu');
+    toast('Shared '+recs.length+' record(s). Finish sending in your email app.',7000);
+  }).catch(function(e){
+    if(e&&e.name==='AbortError'){ toast('Cancelled. Nothing was marked as shared.'); return; }
+    log('SHARE FAILED',(e&&e.name)||'error'); persist();
+    onFail('The share menu could not open ('+((e&&e.name)||'error')+').');
+  });
 }
 function openSend(){
   if(!who()){ askName(true); return; }
@@ -870,9 +894,12 @@ function openSend(){
   var box=el('div',{class:'dlg',role:'dialog'});
   box.append(el('h2',{text:'Send by email'}));
   var def=un.length?'unshared':today.length?'today':'all';
+  var st={mode:canShareFile()?'share':'steps',saved:null,opened:false,why:''};
+  var info=el('p',{class:'muted'}), actions=el('div');
   var opts=[['unshared','Not shared yet',un],['today','Today’s records',today],['all','Everything on this phone',all]];
   opts.forEach(function(o){
     var rb=el('input',{type:'radio',name:'scope',value:o[0],id:'sc_'+o[0]}); if(o[0]===def) rb.checked=true; if(!o[2].length) rb.disabled=true;
+    rb.addEventListener('change',function(){ st.saved=null; st.opened=false; renderActions(); });
     box.append(el('label',{class:'opt'+(o[2].length?'':' dis'),for:'sc_'+o[0]},rb,el('span',null,el('b',{text:o[1]}),' ('+o[2].length+')')));
   });
   var to=(S.settings.sendTo||'').trim();
@@ -882,15 +909,51 @@ function openSend(){
       try{ navigator.clipboard.writeText(to).then(function(){toast('Address copied.',2500);},function(){toast('Could not copy. Long-press the address.',3500);}); }catch(e){ toast('Could not copy. Long-press the address.',3500); }
     }}));
   } else toRow.append('Tip: add the address in Settings and it will show here to copy.');
-  box.append(toRow);
-  var note=shareSupportNote(); if(note) box.append(el('p',{class:'muted',text:note}));
-  var pick=function(){ var s=box.querySelector('input[name=scope]:checked'); var v=s?s.value:def; return v==='unshared'?un:v==='today'?today:all; };
-  var row=el('div',{class:'btnrow'});
-  row.append(el('button',{type:'button',class:'primary',id:'shareGo',text:'Share by email',onclick:function(){ var r=pick(); if(!r.length){ toast('Nothing to send.'); return; } doShare(r); }}));
-  row.append(el('button',{type:'button',text:'Email as text (no attachment)',onclick:function(){ var r=pick(); if(!r.length){ toast('Nothing to send.'); return; } closeOverlay(); log('EMAIL AS TEXT',r.length+' records'); persist(); openMail(mailtoUrl(r,'')); }}));
-  row.append(el('button',{type:'button',text:'Cancel',onclick:function(){ closeOverlay(); }}));
-  box.append(row);
+  box.append(toRow,info,actions);
   ov.append(box);
+  function pick(){ var s=box.querySelector('input[name=scope]:checked'); var v=s?s.value:def; return v==='unshared'?un:v==='today'?today:all; }
+  function stepBtn(label,id,primary,disabled,fn){
+    return el('div',{style:'margin:8px 0'},el('button',{type:'button',id:id,class:'big'+(primary?' primary':''),text:label,disabled:disabled,onclick:fn}));
+  }
+  function textMail(){
+    var r=pick(); if(!r.length){ toast('Nothing to send.'); return; }
+    closeOverlay(); log('EMAIL AS TEXT',r.length+' records'); persist(); openMail(mailtoUrl(r,''));
+  }
+  function renderActions(){
+    actions.textContent='';
+    var row;
+    if(st.mode==='share'){
+      info.textContent='';
+      row=el('div',{class:'btnrow'});
+      row.append(el('button',{type:'button',class:'primary',id:'shareGo',text:'Share by email',onclick:function(){
+        var r=pick(); if(!r.length){ toast('Nothing to send.'); return; }
+        doShare(r,function(why){ st.mode='steps'; st.why=why+' Use the three steps instead.'; renderActions(); });
+      }}));
+      row.append(el('button',{type:'button',text:'Email as text (no attachment)',onclick:textMail}));
+      row.append(el('button',{type:'button',text:'Cancel',onclick:closeOverlay}));
+      actions.append(row); return;
+    }
+    info.textContent=st.why||'This page can’t open the phone’s share menu, so sending takes three taps. Nothing is lost if you stop part way.';
+    actions.append(stepBtn('1. Save the file','stepSave',!st.saved,false,function(){
+      var r=pick(); if(!r.length){ toast('Nothing to send.'); return; }
+      var f=csvFile(r); download(f); st.saved={recs:r,file:f}; st.opened=false;
+      log('SEND FILE SAVED',r.length+' records, '+f.name); persist(); renderActions();
+    }));
+    if(st.saved) actions.append(el('p',{class:'muted',style:'margin:0 0 4px'},'Saved as ',el('b',{text:st.saved.file.name}),'. Find it in Downloads (Android) or in the Files app (iPhone, iPad).'));
+    actions.append(stepBtn('2. Open the email','stepMail',!!st.saved&&!st.opened,!st.saved,function(){
+      log('SEND EMAIL OPENED',st.saved.recs.length+' records, '+st.saved.file.name); persist();
+      st.opened=true; renderActions(); openMail(mailtoUrl(st.saved.recs,st.saved.file.name));
+    }));
+    if(st.opened) actions.append(el('p',{class:'muted',style:'margin:0 0 4px'},'In the email, tap the paperclip (attach) button, choose the file above, then send. Come back here afterwards.'));
+    actions.append(stepBtn('3. I attached it and sent it','stepDone',!!st.opened,!st.opened,function(){
+      var r=st.saved.recs; closeOverlay(); markShared(r,'saved file and email'); toast('Marked '+r.length+' record(s) as shared.',6000);
+    }));
+    row=el('div',{class:'btnrow'});
+    row.append(el('button',{type:'button',text:'Email as text (no attachment)',onclick:textMail}));
+    row.append(el('button',{type:'button',text:'Cancel',onclick:closeOverlay}));
+    actions.append(row);
+  }
+  renderActions();
 }
 
 /* ---------------- settings ---------------- */
@@ -935,7 +998,8 @@ function renderFieldsEditor(){
 function renderStatusLines(){
   var lines=[];
   var sw=('serviceWorker' in navigator)&&/^https?:$/.test(location.protocol);
-  if(!sw) lines.push('Offline mode: not available (this page was opened as a file, not from its web address).');
+  if(location.protocol==='file:') lines.push('Running from a saved file on this phone. It works with no signal.');
+  else if(!sw) lines.push('Offline copy: not available in this browser.');
   else if(navigator.serviceWorker.controller) lines.push('Offline mode: ready. The app opens with no signal.');
   else lines.push('Offline mode: setting up. Open the app once more while online.');
   lines.push('Storage protected from cleanup: '+(storagePersisted===true?'yes':storagePersisted===false?'not guaranteed':'unknown')+'.');
@@ -944,7 +1008,7 @@ function renderStatusLines(){
 }
 function renderSettings(){
   $('setName').value=S.settings.name||''; $('setSendTo').value=S.settings.sendTo||'';
-  $('optKb').checked=!!S.settings.keyboard; $('optAuto').checked=!!S.settings.autoSave; $('optSound').checked=!!S.settings.sound; $('optVib').checked=!!S.settings.vibrate; $('optDup').value=S.settings.dupScope;
+  $('optKb').checked=!!S.settings.keyboard; $('optAuto').checked=!!S.settings.autoSave; $('optCam').checked=!!S.settings.camera; renderCamSupport(); $('optSound').checked=!!S.settings.sound; $('optVib').checked=!!S.settings.vibrate; $('optDup').value=S.settings.dupScope;
   renderFieldsEditor(); renderStatusLines();
 }
 function backupName(){ return 'Cable_Scan_Log_Mobile_v'+VERSION+'_Backup_'+stamp()+'.json'; }
@@ -964,7 +1028,7 @@ function restoreFrom(file){
     var keepName=S.settings.name, keepTo=S.settings.sendTo;
     S=normalize(d); if(!S.settings.name) S.settings.name=keepName; if(!S.settings.sendTo) S.settings.sendTo=keepTo;
     log('RESTORED BACKUP',S.records.length+' records from '+file.name); persist();
-    renderHeader(); renderForm(); applyKeyboardMode(); renderScanSide(); renderSettings();
+    renderHeader(); renderForm(); applyKeyboardMode(); applyCameraOption(); renderScanSide(); renderSettings();
   };
   rd.readAsText(file);
 }
@@ -985,6 +1049,291 @@ function setupOffline(){
     navigator.serviceWorker.register('sw.js').then(function(){ setTimeout(renderStatusLines,1500); }).catch(function(){});
   }
   try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().then(function(p){ storagePersisted=p; renderStatusLines(); }).catch(function(){}); }catch(e){}
+}
+
+/* ---------------- camera scanning (off by default) ---------------- */
+/* Reads Code 128 and Code 39 itself. Where the browser has a BarcodeDetector (Chrome on Android) it is used first, which also reads QR and other types. */
+var C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+var C39={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn','$':'nwnwnwnnn','/':'nwnwnnnwn','+':'nwnnnwnwn','%':'nnnwnwnwn'};
+var P128=C128.map(function(s){return s.split('').map(Number);});
+var P_STOP=[2,3,3,1,1,1,2];
+var C39R={}; Object.keys(C39).forEach(function(k){ C39R[C39[k]]=k; });
+var WANT_FORMATS=['code_128','code_39','code_93','codabar','ean_13','ean_8','upc_a','upc_e','itf','qr_code','data_matrix','pdf417','aztec'];
+
+function patVar(counters,pattern){
+  var total=0,plen=0,i;
+  for(i=0;i<counters.length;i++){ total+=counters[i]; plen+=pattern[i]; }
+  if(total<plen) return Infinity;
+  var unit=total/plen, maxInd=0.7*unit, tv=0;
+  for(i=0;i<counters.length;i++){ var d=Math.abs(counters[i]-pattern[i]*unit); if(d>maxInd) return Infinity; tv+=d; }
+  return tv/total;
+}
+function bestSym(c){ var best=-1,bv=0.25,i; for(i=0;i<106;i++){ var v=patVar(c,P128[i]); if(v<bv){ bv=v; best=i; } } return best; }
+function text128(codes){
+  var set=codes[0]===103?'A':codes[0]===104?'B':'C', out='', shift=false, i;
+  for(i=1;i<codes.length;i++){
+    var v=codes[i], cs=set;
+    if(shift){ cs=set==='A'?'B':'A'; shift=false; }
+    if(cs==='C'){
+      if(v<100) out+=(v<10?'0':'')+v; else if(v===100) set='B'; else if(v===101) set='A';
+    } else {
+      if(v<96){ var c=cs==='A'?(v<64?v+32:v-64):v+32; if(c>=32&&c<127) out+=String.fromCharCode(c); }
+      else if(v===98) shift=true; else if(v===99) set='C';
+      else if(v===100&&cs==='A') set='B'; else if(v===101&&cs==='B') set='A';
+    }
+  }
+  return out;
+}
+function dec128(R){
+  var L=R.lens, n=L.length, s, i;
+  for(s=R.dark0?0:1; s+6<=n; s+=2){
+    if(s===0) continue;
+    var u=(L[s]+L[s+1]+L[s+2]+L[s+3]+L[s+4]+L[s+5])/11;
+    if(u<1.2||L[s-1]<u*3) continue;
+    var sc=bestSym(L.slice(s,s+6)); if(sc<103||sc>105) continue;
+    var codes=[sc], pos=s+6, done=false, ok=true;
+    while(true){
+      if(codes.length>=3&&pos+7<=n&&patVar(L.slice(pos,pos+7),P_STOP)<0.25){ done=true; break; }
+      if(pos+6>n||codes.length>90){ ok=false; break; }
+      var sym=bestSym(L.slice(pos,pos+6)); if(sym<0){ ok=false; break; }
+      codes.push(sym); pos+=6;
+    }
+    if(!done||!ok) continue;
+    var after=pos+7; if(after<n&&L[after]<u*3) continue;
+    var chk=codes.pop(), sum=codes[0];
+    for(i=1;i<codes.length;i++) sum+=codes[i]*i;
+    if(sum%103!==chk) continue;
+    var txt=text128(codes); if(txt) return txt;
+  }
+  return null;
+}
+function c39at(L,s){
+  var a=L.slice(s,s+9), sorted=a.slice().sort(function(x,y){return y-x;});
+  if(sorted[2]<sorted[3]*1.15) return null;
+  var th=(sorted[2]+sorted[3])/2, key='', i;
+  for(i=0;i<9;i++) key+=a[i]>th?'w':'n';
+  return C39R[key]||null;
+}
+function dec39(R){
+  var L=R.lens, n=L.length, s, i;
+  for(s=R.dark0?0:1; s+9<=n; s+=2){
+    if(s===0||c39at(L,s)!=='*') continue;
+    var a=L.slice(s,s+9).sort(function(x,y){return x-y;}), nu=(a[0]+a[1]+a[2]+a[3]+a[4]+a[5])/6;
+    if(nu<1.0||L[s-1]<nu*4) continue;
+    var out='', pos=s+10, ok=false;
+    if(L[s+9]>nu*5) continue;
+    while(pos+9<=n){
+      var c=c39at(L,pos); if(c===null) break;
+      if(c==='*'){ ok=true; pos+=9; break; }
+      out+=c; if(out.length>60) break;
+      if(pos+9>=n||L[pos+9]>nu*5) break;
+      pos+=10;
+    }
+    if(!ok||!out.length) continue;
+    if(pos<n&&L[pos]<nu*4) continue;
+    return out;
+  }
+  return null;
+}
+function runsOf(bin){
+  var lens=[], cur=bin[0], c=0, i;
+  for(i=0;i<bin.length;i++){ if(bin[i]===cur) c++; else { lens.push(c); cur=bin[i]; c=1; } }
+  lens.push(c);
+  return {dark0:bin[0]===1,lens:lens};
+}
+function revRuns(R){ var n=R.lens.length; return {dark0:R.dark0?(n%2===1):(n%2===0),lens:R.lens.slice().reverse()}; }
+function binarize(line,mode){
+  var n=line.length, i, sm=new Float32Array(n), bin=new Uint8Array(n);
+  sm[0]=line[0]; sm[n-1]=line[n-1];
+  for(i=1;i<n-1;i++) sm[i]=(line[i-1]+2*line[i]+line[i+1])/4;
+  var mn=255, mx=0;
+  for(i=0;i<n;i++){ if(sm[i]<mn) mn=sm[i]; if(sm[i]>mx) mx=sm[i]; }
+  if(mx-mn<40) return null;
+  if(mode===0){ var mid=(mn+mx)/2; for(i=0;i<n;i++) bin[i]=sm[i]<mid?1:0; }
+  else if(mode===2){
+    /* sharpen the raw line (helps a soft, out-of-focus picture), then cut at the middle */
+    var sh=new Float32Array(n), a2=1e9, b2=-1e9;
+    sh[0]=line[0]; sh[n-1]=line[n-1];
+    for(i=1;i<n-1;i++) sh[i]=(line[i]*4-line[i-1]-line[i+1])/2;
+    for(i=0;i<n;i++){ if(sh[i]<a2) a2=sh[i]; if(sh[i]>b2) b2=sh[i]; }
+    var mid2=(a2+b2)/2; for(i=0;i<n;i++) bin[i]=sh[i]<mid2?1:0;
+  } else {
+    var w=Math.max(15,(n/8)|0)|1, half=w>>1, ps=new Float64Array(n+1), off=0.05*(mx-mn);
+    for(i=0;i<n;i++) ps[i+1]=ps[i]+sm[i];
+    for(i=0;i<n;i++){ var a=Math.max(0,i-half), b=Math.min(n,i+half+1); bin[i]=sm[i]<(ps[b]-ps[a])/(b-a)-off?1:0; }
+  }
+  return bin;
+}
+function decodeLine(line){
+  for(var m=0;m<3;m++){
+    var b=binarize(line,m); if(!b) return null;
+    var R=runsOf(b); if(R.lens.length<20) continue;
+    var r=dec128(R)||dec128(revRuns(R))||dec39(R)||dec39(revRuns(R));
+    if(r) return r;
+  }
+  return null;
+}
+/* img: ImageData of one whole camera frame. Scans 15 rows through the middle and 15 columns, so barcodes held either way up are read. */
+function decodeImageData(img){
+  var w=img.width, h=img.height, d=img.data, votes={}, k, x, y;
+  function vote(c){ if(c) votes[c]=(votes[c]||0)+1; }
+  var x0=Math.round(w*0.02), x1=Math.round(w*0.98), y0=Math.round(h*0.06), y1=Math.round(h*0.94);
+  for(k=0;k<15;k++){
+    y=Math.round(h*(0.28+0.44*k/14));
+    var row=new Float32Array(x1-x0);
+    for(x=x0;x<x1;x++){ var o=(y*w+x)*4; row[x-x0]=(d[o]*77+d[o+1]*150+d[o+2]*29)>>8; }
+    vote(decodeLine(row));
+  }
+  for(k=0;k<15;k++){
+    x=Math.round(w*(0.25+0.5*k/14));
+    var col=new Float32Array(y1-y0);
+    for(y=y0;y<y1;y++){ var o2=(y*w+x)*4; col[y-y0]=(d[o2]*77+d[o2+1]*150+d[o2+2]*29)>>8; }
+    vote(decodeLine(col));
+  }
+  var best=null, bc=0;
+  Object.keys(votes).forEach(function(c){ if(votes[c]>bc){ bc=votes[c]; best=c; } });
+  return best?{code:best,count:bc}:null;
+}
+
+var cam={open:false,stream:null,timer:0,det:null,builtin:true,target:null,seen:{},accepted:{},pending:null,pendingT:0,torch:false,canvas:null,ctx:null,gen:0};
+function applyCameraOption(){ $('camRow').hidden=!S.settings.camera; if(!S.settings.camera&&cam.open) closeCamera(); }
+function renderCamSupport(){
+  var p=$('camSupport'); if(!p) return;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+    p.textContent='This browser is not offering the camera to this page (some browsers only do that for pages opened from an https web address). Camera scanning will not work here; the keyboard and Bluetooth scanners still do.'; return;
+  }
+  var base='The camera is available. This app reads Code 128 and Code 39 barcodes itself.';
+  p.textContent=base;
+  if('BarcodeDetector' in window&&window.BarcodeDetector.getSupportedFormats){
+    window.BarcodeDetector.getSupportedFormats().then(function(f){
+      var extra=f.filter(function(x){return x!=='code_128'&&x!=='code_39'&&WANT_FORMATS.indexOf(x)>=0;});
+      if(extra.length) p.textContent=base+' This browser can also read: '+extra.join(', ').replace(/_/g,' ')+'.';
+      else p.textContent=base+' QR codes and other types are not read here.';
+    }).catch(function(){ p.textContent=base+' QR codes and other types are not read here.'; });
+  } else p.textContent=base+' QR codes and other types are not read in this browser.';
+}
+function camSay(t,kind){ var m=$('camMsg'); m.textContent=t; m.className='cam-msg '+(kind||''); }
+function camPrompt(){
+  var f=cam.target, req=fields().filter(function(x){return x.required;}), done=req.filter(function(x){return hasVal(x);}).length;
+  $('camPrompt').textContent='Scan '+f.label;
+  $('camStep').textContent=(req.length?'box '+Math.min(done+1,req.length)+' of '+req.length+' · ':'')+'hold the barcode in the middle';
+}
+function camErrorText(e){
+  var n=e&&e.name;
+  if(!window.isSecureContext||n==='SecurityError') return 'This browser only allows the camera on pages opened from an https web address. Use the keyboard or a Bluetooth scanner instead.';
+  if(n==='NotAllowedError'||n==='PermissionDeniedError') return 'The camera was blocked. Allow the camera for this page in the browser’s site settings, then try again.';
+  if(n==='NotFoundError'||n==='OverconstrainedError'||n==='DevicesNotFoundError') return 'No camera was found on this device.';
+  if(n==='NotReadableError') return 'The camera is being used by another app. Close that app and try again.';
+  return 'The camera could not start ('+(n||'error')+').';
+}
+async function openCamera(){
+  if(cam.open) return;
+  if(!who()){ askName(true); return; }
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+    dialog({title:'Camera not available',body:camErrorText({name:'SecurityError'}),buttons:[{label:'OK',value:1,esc:true}]}); return;
+  }
+  var f=nextEmptyField();
+  if(!f||f.type==='select'){ toast('Pick '+(f?f.label:'the box')+' from the list first, then use the camera for the rest.'); return; }
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){}
+  var gen=++cam.gen;
+  cam.open=true; cam.target=f; cam.seen={}; cam.accepted={}; cam.pending=null; cam.torch=false;
+  $('camView').hidden=false; $('camTorch').hidden=true; camPrompt(); camSay('Starting the camera…','');
+  var stream;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  }catch(e){
+    if(gen===cam.gen){ closeCamera(); dialog({title:'Camera not available',body:camErrorText(e),buttons:[{label:'OK',value:1,esc:true}]}); }
+    return;
+  }
+  if(!cam.open||gen!==cam.gen){ stream.getTracks().forEach(function(t){t.stop();}); return; }
+  cam.stream=stream;
+  var v=$('camVideo'); v.muted=true; v.setAttribute('playsinline',''); v.srcObject=stream;
+  try{ await v.play(); }catch(e){}
+  try{ var tr=stream.getVideoTracks()[0], caps=tr&&tr.getCapabilities?tr.getCapabilities():null; if(caps&&caps.torch) $('camTorch').hidden=false; }catch(e){}
+  cam.det=null; cam.builtin=true;
+  if('BarcodeDetector' in window){
+    try{
+      var fm=(await window.BarcodeDetector.getSupportedFormats()).filter(function(x){return WANT_FORMATS.indexOf(x)>=0;});
+      if(fm.length){ cam.det=new window.BarcodeDetector({formats:fm}); cam.builtin=!(fm.indexOf('code_128')>=0&&fm.indexOf('code_39')>=0); }
+    }catch(e){ cam.det=null; cam.builtin=true; }
+  }
+  if(!cam.open||gen!==cam.gen) return;
+  camSay('Point the camera at the barcode.','');
+  camTick(gen);
+}
+function closeCamera(){
+  cam.gen++; var was=cam.open; cam.open=false; clearTimeout(cam.timer);
+  if(cam.stream){ try{ cam.stream.getTracks().forEach(function(t){t.stop();}); }catch(e){} cam.stream=null; }
+  var v=$('camVideo'); if(v){ try{ v.pause(); }catch(e){} v.srcObject=null; }
+  $('camView').hidden=true;
+  if(was) setTimeout(focusCurrentIfScan,50);
+}
+function toggleTorch(){
+  try{ var tr=cam.stream.getVideoTracks()[0]; cam.torch=!cam.torch; tr.applyConstraints({advanced:[{torch:cam.torch}]}).catch(function(){}); $('camTorch').textContent=cam.torch?'Light off':'Light'; }catch(e){}
+}
+function builtinRead(v){
+  var cw=Math.min(v.videoWidth,1280), ch=Math.round(v.videoHeight*cw/v.videoWidth);
+  if(!cam.canvas||cam.canvas.width!==cw||cam.canvas.height!==ch){ cam.canvas=document.createElement('canvas'); cam.canvas.width=cw; cam.canvas.height=ch; cam.ctx=cam.canvas.getContext('2d',{willReadFrequently:true}); }
+  cam.ctx.drawImage(v,0,0,cw,ch);
+  var res=decodeImageData(cam.ctx.getImageData(0,0,cw,ch));
+  if(!res){ return null; }
+  var now=Date.now();
+  if(res.count>=2) return res.code;
+  if(cam.pending===res.code&&now-cam.pendingT<1200) return res.code;
+  cam.pending=res.code; cam.pendingT=now; return null;
+}
+async function camTick(gen){
+  if(!cam.open||gen!==cam.gen) return;
+  var t0=Date.now();
+  try{
+    var v=$('camVideo'), code=null;
+    if(v.readyState>=2&&v.videoWidth){
+      if(cam.det){
+        try{
+          var found=await cam.det.detect(v);
+          for(var i=0;i<found.length&&!code;i++){
+            var b=found[i], bb=b.boundingBox;
+            if(bb){ var cx=(bb.x+bb.width/2)/v.videoWidth, cy=(bb.y+bb.height/2)/v.videoHeight; if(cx<0.05||cx>0.95||cy<0.15||cy>0.85) continue; }
+            if(b.rawValue) code=b.rawValue;
+          }
+        }catch(e){}
+      }
+      if(!code&&cam.builtin) code=builtinRead(v);
+      if(code&&cam.open&&gen===cam.gen) camRead(code);
+    }
+  }catch(e){}
+  if(cam.open&&gen===cam.gen) cam.timer=setTimeout(function(){ camTick(gen); },Math.max(40,130-(Date.now()-t0)));
+}
+/* the same label stays in view for a second or two: take it once, and only take it again after the camera has looked away */
+function camRead(code){
+  var now=Date.now(), prev=cam.seen[code]||0;
+  cam.seen[code]=now;
+  if(cam.accepted[code]&&now-prev<900) return;
+  cam.accepted[code]=now;
+  camAccept(code);
+}
+function nextCamTarget(f){
+  var fs=fields(), idx=fs.indexOf(f), j;
+  for(j=idx+1;j<fs.length;j++) if(fs[j].required&&!hasVal(fs[j])) return fs[j];
+  for(j=0;j<idx;j++) if(fs[j].required&&!hasVal(fs[j])) return fs[j];
+  return null;
+}
+function camAccept(code){
+  var f=cam.target; if(!f) return;
+  var inp=inputs[f.id], wrap=inp.closest('.field');
+  inp.value=code; inp.dataset.clean='';
+  var r=validateField(f);
+  if(!r.ok){ inp.value=''; wrap.classList.remove('done'); camSay(r.msg,'err'); beep('err'); return; }
+  inp.value=r.v; inp.dataset.clean='1'; wrap.classList.remove('bad'); wrap.classList.add('done');
+  beep('ok'); camSay('✓ '+f.label+': '+r.v,'ok'); updateStatus();
+  var nxt=nextCamTarget(f);
+  if(!nxt){
+    closeCamera();
+    if(S.settings.autoSave) attemptSave(false,true); else toast('All boxes are filled. Tap Save record.');
+    return;
+  }
+  if(nxt.type==='select'){ closeCamera(); toast('Pick '+nxt.label+' from the list.'); return; }
+  cam.target=nxt; camPrompt();
 }
 
 /* ---------------- wiring ---------------- */
@@ -1035,6 +1384,11 @@ function wire(){
   $('restoreFile').addEventListener('change',function(){ var f=$('restoreFile').files[0]; if(f) restoreFrom(f); $('restoreFile').value=''; });
   $('clearAllBtn').addEventListener('click',clearAll);
   $('installBtn').addEventListener('click',function(){ if(deferredInstall){ deferredInstall.prompt(); } });
+  $('optCam').addEventListener('change',function(){ S.settings.camera=$('optCam').checked; log('OPTION','camera='+S.settings.camera); persist(); applyCameraOption(); });
+  $('camBtn').addEventListener('click',openCamera);
+  $('camClose').addEventListener('click',closeCamera);
+  $('camTorch').addEventListener('click',toggleTorch);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') closeCamera(); });
 
   /* scanner mode: tapping empty space or coming back to the app puts the cursor back in a box */
   document.addEventListener('click',function(e){
@@ -1057,12 +1411,12 @@ function wire(){
 }
 function init(){
   testStorage(); renderStorageWarn();
-  renderHeader(); renderForm(); applyKeyboardMode(); wire(); renderScanSide(); renderSettings();
+  renderHeader(); renderForm(); applyKeyboardMode(); wire(); applyCameraOption(); renderScanSide(); renderSettings();
   showTab('scan'); updateStatus(); checkKb(); setupOffline();
   if(!who()) askName(true);
 }
 init();
-window.__CSL={S:function(){return S;},toCSV:toCSV,mailtoUrl:mailtoUrl,bodyText:bodyText,csvFile:csvFile};
+window.__CSL={S:function(){return S;},toCSV:toCSV,mailtoUrl:mailtoUrl,bodyText:bodyText,csvFile:csvFile,decodeImageData:decodeImageData,decodeLine:decodeLine};
 })();
 </script>
 </body>
