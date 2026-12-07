@@ -1,0 +1,12 @@
+{
+  "format": "cable-scan-log-template",
+  "version": 1,
+  "name": "CID-SN-P#-CONNTYPE",
+  "description": "Cable ID, S/N, Clearfield Part #, Connector Type",
+  "boxes": [
+    {"name":"Cable ID","type":"text","required":true,"warnDuplicate":true,"keepValue":false,"stripPrefix":"","addSuffix":""},
+    {"name":"S/N","type":"text","required":true,"warnDuplicate":true,"keepValue":false,"stripPrefix":"","addSuffix":""},
+    {"name":"Clearfield Part #","type":"number","required":true,"warnDuplicate":false,"keepValue":false,"stripPrefix":"","addSuffix":""},
+    {"name":"Connector Tye","type":"list","required":true,"warnDuplicate":false,"keepValue":false,"choices":["LC-LC","LC-MMC16","LC-MPO8","MMC16-MMC16","MPO8-MMC16"]}
+  ]
+}
