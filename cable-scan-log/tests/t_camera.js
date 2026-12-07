@@ -8,8 +8,9 @@
 const { chromium, devices } = require('playwright');
 const assert = require('assert');
 const path = require('path');
-const os = require('os');
-const PAGE = 'file://' + path.resolve(__dirname, '../programs/mobile/Cable_Scan_Log_Mobile_v1.1.html');
+const os = require('os'), fs = require('fs');
+const PAGEFILE = fs.readdirSync(path.resolve(__dirname, '../programs/mobile')).filter(f => /^Cable_Scan_Log_Mobile_v[\d.]+\.html$/.test(f))[0];   // whichever version is in the folder
+const PAGE = 'file://' + path.resolve(__dirname, '../programs/mobile', PAGEFILE);
 const VIDEO = path.resolve(process.argv[2] || path.join(os.tmpdir(), 'csl-barcodes'), 'labels.y4m');
 const dev = (n) => { const d = Object.assign({}, devices[n]); delete d.defaultBrowserType; return d; };
 const log = (m) => console.log(m);
