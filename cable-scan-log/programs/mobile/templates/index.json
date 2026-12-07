@@ -1,5 +1,6 @@
 {
   "templates": [
-    "cable-scan.json"
+    "cable-scan.json",
+    "cid-sn-p-conntype.json"
   ]
 }
