@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files.  Version 1.6
+"""Rebuild the downloads folder from the current program files.  Version 1.7
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 """
@@ -68,7 +68,7 @@ def main():
     write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.1.zip"),
               [(p, "CableScanLogMobile/" + os.path.basename(p)) for p in mobile])
 
-    for p in html_files(OFFICE) + html_files(FOLDER) + html_files(OTDR) + html_files(CABLE):
+    for p in html_files(OFFICE) + html_files(FOLDER) + html_files(OTDR) + html_files(CABLE) + html_files(CABLE_MOBILE):
         name = os.path.basename(p)
         write_zip(os.path.join(OUT, "single", name[:-5] + ".zip"), [(p, name)])
     print("Downloads rebuilt in", OUT)
