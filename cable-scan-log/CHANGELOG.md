@@ -2,6 +2,34 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Cable Scan Log v1.2 (desktop) - 2026-12-07
+
+The desktop version can now **import the files the phones send**, and it can **import and export box templates** (the same template files the phone app uses).
+
+**New**
+
+- **Import phone files.** *Records tab → Import phone files…* takes one or several `.csv` files from the phone app's *Send* button. A preview shows, for each file and in total, how many records are **new**, how many were **already imported** and how many have a **problem** (with the row numbers and the reason), and nothing is added until you click *Import*.
+- **Columns are matched to the boxes by name.** A column that is not a box here is listed with a choice: **add as a new box** (the default), **put in** a box you pick, or **skip**. Two columns cannot go into the same box (the Import button turns off and says so).
+- **A file sent twice does not double up.** Each phone record has a *Record ID*; it is kept on the imported record, so the same file (or the same record in two files) is imported once. It still works after a backup and restore. If you delete an imported record and import its file again, it comes back.
+- Each record keeps the **date, time and name** from the phone. New names are added to the *Scanning as* list. Values are imported **exactly as the phone saved them** (a suffix such as `m` is not added a second time).
+- **Repeated cable IDs or S/Ns are imported without asking.** The preview and the result only say how many there were.
+- One line is written to the activity log for each import (`PHONE FILES IMPORTED`).
+- A file that cannot be imported is named with the reason: no *Record ID* column (the phone's Excel export and files exported from this program have none), an Excel workbook, an empty file, or a file that is not from the phone app. The other files in the same import still go in.
+- Files that were opened and saved again in Excel are read where the date or time was rewritten (`12/7/2026`, `2:05 PM`), and `;` or tab separators are accepted. A day-first date is read as such only when the first number is over 12.
+- **Box templates (Settings).** *Export template…* saves the current boxes as a `.json` file (name, description, one box per line); *Import template…* reads one, lists the boxes it sets up, and replaces the boxes after you confirm. It is the same file format as the phone app, so a template made here loads on the phones (upload it to the phone app's `templates` folder and add it to `templates/index.json`), and a template exported on a phone loads here. Settings says which template the boxes came from and whether they were changed by hand since.
+- Records are kept when a template is imported, the same as on the phone: a box with the same name keeps its data, a removed box with that name comes back with its data, and boxes with records that the template leaves out stay as extra columns in saved files.
+- Every template file is checked first; a mistake is explained in a sentence and nothing is changed.
+- How-to text for both, in the Help panel.
+- Windows are kept inside the screen: long dialogs scroll, and their buttons stay at the bottom.
+
+**Fixed**
+
+- The Remove-field message said saved files show a removed box as "label (old)". Saved files show it under its own name (the Records screen shows "(old)"). The message now says that.
+
+**Not changed:** how records are saved, so records from v1.1 are kept when v1.2 opens in the same browser (tested).
+
+**Tested** in Chromium with files made by the real phone app (see the [README](README.md#testing)). **Not tested:** files from a real phone's email, files saved again by a real Excel, the linked save file's browser file picker, Edge, or Safari. There is no *undo import*; to take an import back, restore a backup made before it.
+
 ## Cable Scan Log Mobile v1.2 - 2026-12-07
 
 Box templates, and a change of plan for iPhones: **the app must be opened from a web address.** On a real iPhone the saved `.html` file showed only a still page, because iOS previews a saved file without running its program. The simplest free web address is GitHub Pages (see the [README](README.md#getting-it-onto-each-phone)).

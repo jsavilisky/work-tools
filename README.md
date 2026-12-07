@@ -24,7 +24,7 @@
 | [**PDF Merge and Split**](downloads/single/PDF_Merge_and_Split_v1.0.zip?raw=true) | 1.0 | Join PDFs, or cut one apart by page |
 | [**Label Maker**](downloads/single/Label_Maker_v1.0.zip?raw=true) | 1.0 | Labels with barcodes or QR codes from an Excel list |
 | [**Date Folder Creator**](downloads/single/Date_Folder_Creator_v2.0.zip?raw=true) | 2.0 | Make year, month, week and day folders for a date range, in any mix |
-| [**Cable Scan Log**](downloads/single/Cable_Scan_Log_v1.1.zip?raw=true) | 1.1 | Barcode-scanner log for cables worked on (cable ID, S/N, fiber length, fiber count), one shared computer. Exports Excel or CSV |
+| [**Cable Scan Log**](downloads/single/Cable_Scan_Log_v1.2.zip?raw=true) | 1.2 | Barcode-scanner log for cables worked on (cable ID, S/N, fiber length, fiber count), one shared computer. Exports Excel or CSV. **Imports the CSV files the phones send**, and imports and exports box templates |
 | [**Cable Scan Log Mobile**](downloads/single/Cable_Scan_Log_Mobile_v1.2.zip?raw=true) | 1.2 | The same log for iPhones and Android phones, with box templates that set up the scan boxes in one tap, an optional **camera scanner** (off by default), and a three-step email send. Works with no signal. **On an iPhone it must be opened from a web address** (GitHub Pages), not from a saved file. See its [instructions](cable-scan-log/README.md#phone-version). [Folder version with the templates](downloads/Cable-Scan-Log-Mobile_v1.2.zip?raw=true) |
 
 ### What is in File Toolkit
