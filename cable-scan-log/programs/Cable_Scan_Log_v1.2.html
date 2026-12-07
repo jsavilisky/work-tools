@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cable Scan Log v1.1</title>
+<title>Cable Scan Log v1.2</title>
 <style>
 :root{--bg:#f2f4f7;--card:#fff;--ink:#17212b;--mut:#5b6b7b;--line:#d6dde5;--blue:#1f5fbf;--blue-d:#174a96;--green:#16803a;--green-l:#e3f4e8;--red:#c62828;--red-l:#fdeaea;--amber:#9a5b00;--amber-l:#fff3dc}
 *{box-sizing:border-box}
@@ -88,12 +88,26 @@ td.empty{text-align:center;color:var(--mut);padding:18px}
 .dlg h2{margin:0 0 8px;font-size:22px}
 .dlg .dbody{font-size:16px;margin-bottom:6px}
 .dlg .dbody p{margin:6px 0}
+.dlg{max-height:92vh;overflow:auto}
+.dlg.wide{max-width:780px}
+.dlg .btnrow{position:sticky;bottom:-22px;background:#fff;padding:10px 0 2px}
+.dlg h4{margin:12px 0 4px;font-size:16px}
+.impfile{margin:8px 0;padding:8px 10px;background:#f4f7fb;border-radius:8px}
+.impbad{margin:4px 0 0;padding-left:20px;font-size:13px;color:var(--red)}
+.impbadline{color:var(--red);font-size:14px;margin-top:2px}
+.imptot{margin:10px 0 4px}
+.imperr{color:var(--red);font-weight:600}
+.impcol{justify-content:space-between;margin:4px 0}
+.impcol select{max-width:60%}
+.tplboxes{margin:6px 0;padding-left:20px}
+.tplboxes li{margin:3px 0}
+#tplLine{margin:6px 0}
 @media (max-width:1100px){.body{flex-direction:column}aside#howto{position:static;width:100%;max-height:none}}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Cable Scan Log <span class="ver">v1.1</span></h1>
+  <h1>Cable Scan Log <span class="ver">v1.2</span></h1>
   <div class="opbox">
     <label for="opSel">Scanning as:</label>
     <select id="opSel"></select>
@@ -166,6 +180,8 @@ td.empty{text-align:center;color:var(--mut);padding:18px}
         <div class="btnrow" style="margin:0">
           <button id="expXlsx" type="button" class="primary">Export Excel (.xlsx)</button>
           <button id="expCsv" type="button">Export CSV</button>
+          <button id="importBtn" type="button">Import phone files…</button>
+          <input type="file" id="importFile" accept=".csv,.txt,text/csv,text/plain,.xls,.xlsx" multiple hidden>
         </div>
       </div>
       <p id="recSummary" class="muted" style="margin:10px 0 8px"></p>
@@ -186,6 +202,17 @@ td.empty{text-align:center;color:var(--mut);padding:18px}
       <p class="muted" style="margin-top:0">These are the boxes on the Scan tab, in the order they are scanned. Date, time and the person’s name are added automatically.</p>
       <div id="fieldsEditor"></div>
       <div class="btnrow"><button id="addFieldBtn" type="button" class="primary">+ Add a field</button></div>
+    </div>
+
+    <div class="card">
+      <h3>Box templates</h3>
+      <p class="muted" style="margin-top:0">A template is a small file that sets the scan boxes. It is the same file the phone app uses, so a template made here can go on the phones, and the other way round. It holds no records.</p>
+      <div id="tplLine"></div>
+      <div class="btnrow">
+        <button id="tplImportBtn" type="button">Import template…</button>
+        <button id="tplExportBtn" type="button">Export template…</button>
+        <input type="file" id="tplFile" accept=".json,application/json" hidden>
+      </div>
     </div>
 
     <div class="card">
@@ -243,6 +270,24 @@ td.empty{text-align:center;color:var(--mut);padding:18px}
     <li>Fields set to <b>Number</b> arrive as real numbers.</li>
   </ul>
 
+  <h3>Importing files from the phones</h3>
+  <ul>
+    <li>A tech shares the <b>.csv</b> from the phone app’s <b>Send</b> button. Save it somewhere on this computer.</li>
+    <li><b>Records</b> tab → <b>Import phone files…</b> → pick one or several files. A preview shows how many records are new, how many were already imported and how many have a problem. Nothing is added until you click <b>Import</b>.</li>
+    <li>Columns are matched to the boxes by name. A column that is not a box here can be added as a new box, put in a box you pick, or skipped.</li>
+    <li>Importing the same file twice does not double anything up. Each record keeps its phone Record ID for that. If you delete an imported record and import the file again, it comes back.</li>
+    <li>Each record keeps the date, time and name from the phone, and the name is added to the “Scanning as” list.</li>
+    <li>Repeated cable IDs or S/Ns are imported without asking. The preview and the result say how many there were.</li>
+    <li>Use the .csv from <b>Send</b>. The phone’s Excel export has no Record ID, and a file exported from this program cannot be imported.</li>
+  </ul>
+
+  <h3>Box templates</h3>
+  <ul>
+    <li><b>Settings → Box templates → Export template…</b> saves the boxes as a small .json file.</li>
+    <li><b>Import template…</b> reads a .json file from this program or from the phone app, shows what it sets up, and replaces the boxes after you confirm. Records already saved keep their data.</li>
+    <li>To put a template on the phones, upload it to the <b>templates</b> folder of the phone app on GitHub and add its name to <b>templates/index.json</b>.</li>
+  </ul>
+
   <h3>Where is my data?</h3>
   <ul>
     <li>In this browser on this computer, saved after every scan. Do <b>not</b> clear “site data / cookies” for this page and do not use a private/incognito window.</li>
@@ -285,7 +330,7 @@ td.empty{text-align:center;color:var(--mut);padding:18px}
 <script>
 (function(){
 'use strict';
-var VERSION='1.1';
+var VERSION='1.2';
 var LS_KEY='cableScanLog.data';
 var pad=function(n){return String(n).padStart(2,'0');};
 var dstr=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
@@ -862,13 +907,13 @@ function renderSettings(){
       S.settings.people=S.settings.people.filter(function(x){return x!==p;}); log('PERSON REMOVED',p); persist(); renderOperators(); renderSettings(); updateStatus();
     }})));
   });
-  renderFieldsEditor();
+  renderFieldsEditor(); renderTemplateLine();
   $('optAuto').checked=!!S.settings.autoSave; $('optSound').checked=!!S.settings.sound; $('optDup').value=S.settings.dupScope;
   $('soundBtn').textContent='Sound: '+(S.settings.sound?'ON':'OFF');
   renderLink();
 }
 function fieldsChanged(why,rebuildEditor){
-  log('FIELDS CHANGED',why); persist(); renderForm(); if(rebuildEditor) renderFieldsEditor();
+  log('FIELDS CHANGED',why); persist(); renderForm(); if(rebuildEditor) renderFieldsEditor(); renderTemplateLine();
 }
 function renderFieldsEditor(){
   var box=$('fieldsEditor'); box.textContent=''; var fs=fields();
@@ -883,7 +928,7 @@ function renderFieldsEditor(){
     var dn=el('button',{type:'button',class:'tiny',text:'↓',title:'Move later',onclick:function(){ if(i<fs.length-1){ fs.splice(i+1,0,fs.splice(i,1)[0]); fieldsChanged('moved '+f.label,true);} }});
     var del=el('button',{type:'button',class:'tiny danger',text:'Remove field',onclick:async function(){
       if(fs.length<=1){ dialog({title:'Cannot remove',body:'At least one field is needed.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
-      var ok=await dialog({title:'Remove field “'+f.label+'”?',kind:'danger',body:'Old records keep their data for this field and it still appears in exports as “'+f.label+' (old)”.',focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Remove field',value:true,cls:'danger'}]});
+      var ok=await dialog({title:'Remove field “'+f.label+'”?',kind:'danger',body:'Old records keep their data for this field. It is saved in exports under its own name, “'+f.label+'”, and the Records screen marks it “(old)”.',focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Remove field',value:true,cls:'danger'}]});
       if(!ok) return;
       if(S.records.some(function(r){return r.values[f.id]!=null;})) S.retired[f.id]=f.label;
       fs.splice(i,1); fieldsChanged('removed '+f.label,true);
@@ -910,6 +955,459 @@ function renderFieldsEditor(){
     }
     box.append(row);
   });
+}
+
+/* ---------------- import files from phones ---------------- */
+/* Reads the .csv a tech shares with the phone app's Send button. Each record has a Record ID, kept on the imported record,
+   so the same file (or the same record in two files) is never added twice. Values are taken exactly as the phone saved them. */
+function readText(file){
+  return new Promise(function(res,rej){
+    var rd=new FileReader();
+    rd.onload=function(){ res(String(rd.result)); };
+    rd.onerror=function(){ rej(new Error('could not read the file')); };
+    rd.readAsText(file);
+  });
+}
+/* Plain CSV reader: quotes, doubled quotes, line breaks inside quotes, a byte-order mark, and , ; or tab as the separator. */
+function parseCsv(text){
+  if(text.charCodeAt(0)===0xFEFF) text=text.slice(1);
+  var delim=null, m=/^sep=(.)\r?\n/i.exec(text);
+  if(m){ delim=m[1]; text=text.slice(m[0].length); }
+  if(!delim){
+    var cnt={',':0,';':0,'\t':0}, q0=false;
+    for(var k=0;k<text.length;k++){
+      var ch=text.charAt(k);
+      if(ch==='"') q0=!q0;
+      else if(!q0){ if(ch==='\n'||ch==='\r') break; if(cnt[ch]!=null) cnt[ch]++; }
+    }
+    delim=','; if(cnt[';']>cnt[delim]) delim=';'; if(cnt['\t']>cnt[delim]) delim='\t';
+  }
+  var rows=[], row=[], f='', q=false, i=0, n=text.length;
+  while(i<n){
+    var c=text.charAt(i);
+    if(q){
+      if(c==='"'){ if(text.charAt(i+1)==='"'){ f+='"'; i+=2; continue; } q=false; i++; continue; }
+      f+=c; i++; continue;
+    }
+    if(c==='"'&&f===''){ q=true; i++; continue; }
+    if(c===delim){ row.push(f); f=''; i++; continue; }
+    if(c==='\r'||c==='\n'){ if(c==='\r'&&text.charAt(i+1)==='\n') i++; row.push(f); rows.push(row); row=[]; f=''; i++; continue; }
+    f+=c; i++;
+  }
+  if(f!==''||row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+/* The phone writes 2026-12-07 and 14:05:09. A file that was opened and saved again in Excel may have 12/7/2026 and 2:05 PM instead. */
+function parseImpDate(s){
+  s=String(s).trim(); var m, y, mo, d;
+  if((m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))){ y=+m[1]; mo=+m[2]; d=+m[3]; }
+  else if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(s))){
+    y=+m[3]; if(m[3].length===2) y+=2000;
+    mo=+m[1]; d=+m[2]; if(mo>12&&d<=12){ var t=mo; mo=d; d=t; }
+  } else return null;
+  var dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d) return null;
+  return y+'-'+pad(mo)+'-'+pad(d);
+}
+function parseImpTime(s){
+  var m=/^(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*([AaPp][Mm])?$/.exec(String(s).trim());
+  if(!m) return null;
+  var h=+m[1], mi=+m[2], se=m[3]?+m[3]:0;
+  if(m[4]){ var pm=m[4].toLowerCase()==='pm'; if(h<1||h>12) return null; h=h%12+(pm?12:0); }
+  if(h>23||mi>59||se>59) return null;
+  return pad(h)+':'+pad(mi)+':'+pad(se);
+}
+function impKey(s){ return String(s).trim().replace(/\s+/g,' ').toLowerCase(); }
+
+/* One file -> {name, error} or {name, cols:[{key,name,idx}], rows:[{rn,rid,date,time,ts,op,vals:{key:text}} or {rn,bad:'why'}]} */
+function analyzeCsv(name,text){
+  var info={name:name,error:'',cols:[],rows:[]};
+  var all=parseCsv(text), data=[];
+  all.forEach(function(r,i){ if(r.some(function(x){return String(x).trim()!=='';})) data.push({cells:r,rn:i+1}); });
+  if(!data.length){ info.error='the file is empty.'; return info; }
+  var head=data[0].cells.map(function(h){return String(h).trim();});
+  var pos={date:-1,time:-1,operator:-1,rid:-1};
+  head.forEach(function(h,i){
+    var k=impKey(h);
+    if(k==='date'&&pos.date<0) pos.date=i; else if(k==='time'&&pos.time<0) pos.time=i;
+    else if(k==='operator'&&pos.operator<0) pos.operator=i; else if(k==='record id'&&pos.rid<0) pos.rid=i;
+  });
+  if(pos.date<0||pos.time<0||pos.operator<0){ info.error='this does not look like a file from the phone app (it needs Date, Time and Operator columns).'; return info; }
+  if(pos.rid<0){ info.error='it has no “Record ID” column, so it cannot be checked for repeats. Use the file from the phone’s Send button (not the Excel export, and not a file exported from this program).'; return info; }
+  var used={}, keyOf=[];
+  head.forEach(function(h,i){
+    if(i===pos.date||i===pos.time||i===pos.operator||i===pos.rid||!h) return;
+    var key=impKey(h), nm=h, again=false;
+    if(used[key]){ again=true; key=key+'\u0000'+(++used[key]); nm=h+' (another column with the same name)'; } else used[key]=1;
+    info.cols.push({key:key,name:nm,idx:i,again:again});
+  });
+  data.slice(1).forEach(function(d){
+    var c=d.cells, get=function(i){ return String(i<c.length?c[i]:'').trim(); };
+    var date=parseImpDate(get(pos.date)), time=parseImpTime(get(pos.time)), rid=get(pos.rid);
+    if(!rid){ info.rows.push({rn:d.rn,bad:'no Record ID'}); return; }
+    if(!date){ info.rows.push({rn:d.rn,bad:'the date “'+get(pos.date)+'” is not understood'}); return; }
+    if(!time){ info.rows.push({rn:d.rn,bad:'the time “'+get(pos.time)+'” is not understood'}); return; }
+    var vals={}, any=false;
+    info.cols.forEach(function(col){ var v=get(col.idx); if(v!==''){ vals[col.key]=v; any=true; } });
+    if(!any){ info.rows.push({rn:d.rn,bad:'nothing was scanned in this row'}); return; }
+    var p=date.split('-'), t=time.split(':');
+    info.rows.push({rn:d.rn,rid:rid,date:date,time:time,ts:new Date(+p[0],+p[1]-1,+p[2],+t[0],+t[1],+t[2]).getTime(),op:get(pos.operator),vals:vals});
+  });
+  return info;
+}
+
+/* Work out what an import would do, without changing anything.
+   choice[key] is 'new' (default), 'skip' or 'box:<id>' for a column whose name is not one of this program's boxes. */
+function buildImportPlan(files,choice){
+  var fs=fields(), byLabel={}, retiredBy={};
+  fs.forEach(function(f){ var k=impKey(f.label); if(!byLabel[k]) byLabel[k]=f.id; });
+  Object.keys(S.retired).forEach(function(id){ var k=impKey(S.retired[id]); if(!retiredBy[k]) retiredBy[k]=id; });
+  var known={}; S.records.forEach(function(r){ if(r.phoneId) known[r.phoneId]=1; });
+  /* every distinct column name across the files, in the order first seen */
+  var cols=[], seenKey={};
+  files.forEach(function(f){ if(f.error) return; f.cols.forEach(function(c){
+    if(seenKey[c.key]) return; seenKey[c.key]=1;
+    var id=c.again?null:byLabel[c.key];
+    cols.push({key:c.key,name:c.name,again:c.again,matched:id||null});
+  }); });
+  var target={}, takenBy={}, conflicts=[], newBoxes=[];
+  cols.forEach(function(c){
+    var t;
+    if(c.matched) t={kind:'box',id:c.matched};
+    else {
+      var ch=choice[c.key]||(c.again?'skip':'new');
+      if(ch==='skip') t={kind:'skip'};
+      else if(ch.indexOf('box:')===0&&fs.some(function(f){return f.id===ch.slice(4);})) t={kind:'box',id:ch.slice(4)};
+      else { t={kind:'new',label:c.name,key:c.key,revive:c.again?null:(retiredBy[c.key]||null)}; newBoxes.push(t); }
+    }
+    target[c.key]=t;
+    if(t.kind==='box'){
+      if(takenBy[t.id]&&conflicts.indexOf(t.id)<0) conflicts.push(t.id);
+      takenBy[t.id]=1;
+    }
+  });
+  /* keep box names unique */
+  var labels={}; fs.forEach(function(f){ labels[impKey(f.label)]=1; });
+  newBoxes.forEach(function(b){
+    var lab=b.label, n=1;
+    while(labels[impKey(lab)]){ n++; lab=b.label+' ('+n+')'; }
+    labels[impKey(lab)]=1; b.label=lab;
+  });
+  var plan={files:[],recs:[],cols:cols,target:target,newBoxes:newBoxes,conflicts:conflicts,people:[],repeats:0,
+            nNew:0,nAlready:0,nBad:0};
+  var peopleSeen={}; S.settings.people.forEach(function(p){ peopleSeen[impKey(p)]=1; });
+  files.forEach(function(f){
+    var pf={name:f.name,error:f.error,nNew:0,nAlready:0,bad:[]};
+    plan.files.push(pf);
+    if(f.error) return;
+    f.rows.forEach(function(r){
+      if(r.bad){ pf.bad.push({rn:r.rn,why:r.bad}); return; }
+      if(known[r.rid]){ pf.nAlready++; return; }
+      var vals={}, any=false;
+      Object.keys(r.vals).forEach(function(k){
+        var t=target[k]; if(!t||t.kind==='skip') return;
+        var slot=t.kind==='box'?t.id:'new:'+t.key;
+        vals[slot]=r.vals[k]; any=true;
+      });
+      if(!any){ pf.bad.push({rn:r.rn,why:'every column with something in it was skipped'}); return; }
+      known[r.rid]=1; pf.nNew++;
+      plan.recs.push({rid:r.rid,date:r.date,time:r.time,ts:r.ts,op:r.op,vals:vals});
+    });
+    plan.nNew+=pf.nNew; plan.nAlready+=pf.nAlready; plan.nBad+=pf.bad.length;
+  });
+  plan.recs.sort(function(a,b){return a.ts-b.ts;});
+  plan.recs.forEach(function(r){ if(r.op&&!peopleSeen[impKey(r.op)]){ peopleSeen[impKey(r.op)]=1; plan.people.push(r.op); } });
+  /* repeated cable IDs / S/Ns: counted and reported, still imported */
+  var seen={};
+  S.records.forEach(function(r){ fs.forEach(function(f){ if(!f.dup) return; var v=r.values[f.id]; if(v) seen[f.id+'\u0000'+String(v).toLowerCase()]=1; }); });
+  plan.recs.forEach(function(r){
+    var rep=false;
+    fs.forEach(function(f){
+      if(!f.dup) return; var v=r.vals[f.id]; if(!v) return;
+      var k=f.id+'\u0000'+String(v).toLowerCase(); if(seen[k]) rep=true; seen[k]=1;
+    });
+    if(rep) plan.repeats++;
+  });
+  return plan;
+}
+
+function plural(n,one,many){ return n+' '+(n===1?one:many||one+'s'); }
+
+async function openImport(){
+  var fl=$('importFile'), picked=Array.prototype.slice.call(fl.files||[]); fl.value='';
+  if(!picked.length) return;
+  var files=[];
+  for(var i=0;i<picked.length;i++){
+    var f=picked[i];
+    if(/\.xlsx?$/i.test(f.name)){ files.push({name:f.name,error:'this is an Excel file. Import the .csv that the phone’s Send button makes (the Excel export has no Record ID).',cols:[],rows:[]}); continue; }
+    try{ files.push(analyzeCsv(f.name,await readText(f))); }
+    catch(e){ files.push({name:f.name,error:'could not be read ('+e.message+').',cols:[],rows:[]}); }
+  }
+  var choice={};
+  var summary=el('div',null), colsBox=el('div',null), noteBox=el('div',null);
+  var body=el('div',null,summary,colsBox,noteBox);
+  var plan=null;
+  function badList(pf){
+    var ul=el('ul',{class:'impbad'});
+    pf.bad.slice(0,6).forEach(function(b){ ul.append(el('li',{text:'Row '+b.rn+': '+b.why+'.'})); });
+    if(pf.bad.length>6) ul.append(el('li',{text:'…and '+(pf.bad.length-6)+' more.'}));
+    return ul;
+  }
+  function refresh(){
+    plan=buildImportPlan(files,choice);
+    summary.textContent='';
+    plan.files.forEach(function(pf){
+      var line=el('div',{class:'impfile'});
+      line.append(el('b',{text:pf.name}));
+      if(pf.error){ line.append(el('div',{class:'impbadline',text:'⚠ Cannot be imported: '+pf.error})); }
+      else {
+        line.append(el('div',{class:'muted',text:plural(pf.nNew,'new record')+' · '+pf.nAlready+' already imported · '+plural(pf.bad.length,'problem')}));
+        if(pf.bad.length) line.append(badList(pf));
+      }
+      summary.append(line);
+    });
+    var tot=el('p',{class:'imptot'},el('b',{text:plural(plan.nNew,'new record')}),' to add, '+plan.nAlready+' already imported, '+plural(plan.nBad,'problem')+'.');
+    summary.append(tot);
+    noteBox.textContent='';
+    if(plan.nNew){
+      if(plan.repeats) noteBox.append(el('p',{class:'muted',text:plural(plan.repeats,'new record')+' repeat'+(plan.repeats===1?'s':'')+' a cable ID or S/N that was already logged. They are imported anyway.'}));
+      if(plan.people.length) noteBox.append(el('p',{class:'muted',text:'Names added to the “Scanning as” list: '+plan.people.join(', ')+'.'}));
+      noteBox.append(el('p',{class:'muted',text:'Each record keeps the date, time and name from the phone. Values are imported exactly as the phone saved them.'}));
+    }
+    if(plan.conflicts.length){
+      noteBox.append(el('p',{class:'imperr',text:'Two columns are going into the same box ('+plan.conflicts.map(labelOf).join(', ')+'). Change one of them above.'}));
+    }
+    var btn=document.querySelectorAll('#overlay .btnrow button')[1];
+    if(btn){ btn.textContent='Import '+plural(plan.nNew,'record'); btn.disabled=!plan.nNew||plan.conflicts.length>0; }
+  }
+  /* columns that are not boxes in this program: one choice each */
+  var pre=buildImportPlan(files,{});
+  var loose=pre.cols.filter(function(c){return !c.matched;});
+  if(pre.cols.length){
+    colsBox.append(el('h4',{text:'Columns'}));
+    var matched=pre.cols.filter(function(c){return c.matched;});
+    if(matched.length) colsBox.append(el('p',{class:'muted',text:'Matched by name: '+matched.map(function(c){return c.name;}).join(', ')+'.'}));
+    if(loose.length){
+      colsBox.append(el('p',{class:'muted',text:'These columns are not boxes in this program. Choose what to do with each:'}));
+      loose.forEach(function(c){
+        var sel=el('select',{'aria-label':'What to do with the column '+c.name});
+        sel.append(el('option',{value:'new',text:'Add as a new box'}));
+        sel.append(el('option',{value:'skip',text:'Skip this column'}));
+        fields().forEach(function(f){ sel.append(el('option',{value:'box:'+f.id,text:'Put in the box “'+f.label+'”'})); });
+        sel.value=c.again?'skip':'new'; choice[c.key]=sel.value;
+        sel.addEventListener('change',function(){ choice[c.key]=sel.value; refresh(); });
+        colsBox.append(el('div',{class:'row impcol'},el('b',{text:c.name}),sel));
+      });
+    }
+  }
+  var p=dialog({title:'Import phone files',kind:'wide',body:body,focus:0,buttons:[
+    {label:'Cancel',value:false,esc:true},
+    {label:'Import',value:true,cls:'primary',check:function(){ return !!plan&&plan.nNew>0&&!plan.conflicts.length; }}]});
+  refresh();
+  var go=await p;
+  if(!go||!plan||!plan.nNew) return;
+  doImport(plan,files);
+}
+
+function doImport(plan,files){
+  var fs=fields(), taken={}, ids={}, added=[];
+  fs.forEach(function(f){ taken[f.id]=1; });
+  plan.newBoxes.forEach(function(b){
+    var id;
+    if(b.revive&&S.retired[b.revive]&&!taken[b.revive]){ id=b.revive; delete S.retired[id]; taken[id]=1; }
+    else { do{ id='f_'+uid().slice(-7); }while(taken[id]||S.retired[id]); taken[id]=1; }
+    fs.push({id:id,label:b.label,type:'text',required:false,dup:false,keep:false,prefix:'',suffix:'',choices:''});
+    ids['new:'+b.key]=id; added.push(b.label);
+  });
+  var stamp=Date.now();
+  plan.recs.forEach(function(r){
+    var values={};
+    Object.keys(r.vals).forEach(function(k){ values[ids[k]||k]=r.vals[k]; });
+    S.records.push({id:uid(),ts:r.ts,date:r.date,time:r.time,operator:r.op,values:values,phoneId:r.rid,importedAt:stamp});
+  });
+  S.records.sort(function(a,b){return a.ts-b.ts;});
+  plan.people.forEach(function(n){ S.settings.people.push(n); });
+  S.settings.people.sort(function(a,b){return a.localeCompare(b);});
+  var names=plan.files.filter(function(f){return !f.error;}).map(function(f){return f.name;}).join(', ');
+  log('PHONE FILES IMPORTED',plan.nNew+' new records ('+plan.nAlready+' already imported, '+plan.nBad+' problems) from '+names+
+      (added.length?'; new boxes: '+added.join(', '):'')+(plan.people.length?'; names added: '+plan.people.join(', '):'')+(plan.repeats?'; '+plan.repeats+' repeat a cable ID or S/N':''));
+  persist(); queueFileWrite();
+  renderOperators(); renderForm(); renderScanSide(); renderSettings(); if(currentTab==='records') renderRecords(); updateStatus();
+  var msg=el('div',null,el('p',null,el('b',{text:plural(plan.nNew,'record')}),' imported.'));
+  if(added.length) msg.append(el('p',{text:'New boxes added on the Scan screen: '+added.join(', ')+'.'}));
+  if(plan.people.length) msg.append(el('p',{text:'Names added to the “Scanning as” list: '+plan.people.join(', ')+'.'}));
+  if(plan.repeats) msg.append(el('p',{text:plural(plan.repeats,'imported record')+' repeat'+(plan.repeats===1?'s':'')+' a cable ID or S/N that was already logged.'}));
+  if(plan.nAlready||plan.nBad) msg.append(el('p',{class:'muted',text:plan.nAlready+' already imported earlier (left out), '+plural(plan.nBad,'problem row')+' (left out).'}));
+  dialog({title:'Import finished',body:msg,focus:0,buttons:[{label:'OK',value:1,esc:true,cls:'primary'}]});
+}
+
+/* ---------------- box templates ---------------- */
+/* A template is a small .json file that sets the scan boxes only. It holds no records, no names and no email address.
+   It is the same file format the phone app uses, so a template made here can go on the phones and the other way round. */
+var TPL_FORMAT='cable-scan-log-template';
+var TPL_BOX_KEYS=['name','type','required','warnDuplicate','keepValue','stripPrefix','addSuffix','choices'];
+function tplFail(msg){ return {ok:false,error:msg}; }
+/* Check a template read from a file. Gives {ok:true,name,description,boxes} (boxes shaped like this program's own boxes, without ids)
+   or {ok:false,error} with a plain sentence saying what to fix. Keys that start with _ are ignored, so notes can be left in a file. */
+function checkTemplate(o){
+  if(!o||typeof o!=='object'||Array.isArray(o)) return tplFail('this is not a template file (it should be a JSON object in curly brackets).');
+  if(o.format!==TPL_FORMAT) return tplFail('"format" should be "'+TPL_FORMAT+'".');
+  if(o.version!==1) return tplFail('"version" should be 1.');
+  if(typeof o.name!=='string'||!o.name.trim()||o.name.trim().length>40) return tplFail('"name" should be text, 1 to 40 characters.');
+  var desc=o.description==null?'':o.description;
+  if(typeof desc!=='string'||desc.length>120) return tplFail('"description" should be text, up to 120 characters.');
+  if(!Array.isArray(o.boxes)||!o.boxes.length) return tplFail('"boxes" should be a list with at least one box.');
+  if(o.boxes.length>20) return tplFail('a template can have at most 20 boxes.');
+  var out=[], seen={};
+  for(var i=0;i<o.boxes.length;i++){
+    var b=o.boxes[i], n='Box '+(i+1);
+    if(!b||typeof b!=='object'||Array.isArray(b)) return tplFail(n+' should be an object in curly brackets.');
+    if(typeof b.name!=='string'||!b.name.trim()||b.name.trim().length>40) return tplFail(n+': "name" should be text, 1 to 40 characters.');
+    n+=' ('+b.name.trim()+')';
+    for(var k in b){ if(Object.prototype.hasOwnProperty.call(b,k)&&k.charAt(0)!=='_'&&TPL_BOX_KEYS.indexOf(k)<0) return tplFail(n+': unknown setting "'+k+'". The settings are: '+TPL_BOX_KEYS.join(', ')+'.'); }
+    var low=b.name.trim().toLowerCase();
+    if(seen[low]) return tplFail(n+': two boxes have the same name.');
+    seen[low]=1;
+    var ty=b.type==null?'text':b.type;
+    if(ty!=='text'&&ty!=='number'&&ty!=='list') return tplFail(n+': "type" should be "text", "number" or "list".');
+    var flags={};
+    var fl=['required','warnDuplicate','keepValue'];
+    for(var j=0;j<fl.length;j++){ var v=b[fl[j]]; if(v!=null&&typeof v!=='boolean') return tplFail(n+': "'+fl[j]+'" should be true or false (no quotes).'); flags[fl[j]]=v===true; }
+    var pf='',sf='',ch=[];
+    if(ty==='list'){
+      if(b.stripPrefix!=null&&b.stripPrefix!=='') return tplFail(n+': "stripPrefix" is only for text and number boxes.');
+      if(b.addSuffix!=null&&b.addSuffix!=='') return tplFail(n+': "addSuffix" is only for text and number boxes.');
+      if(!Array.isArray(b.choices)||!b.choices.length) return tplFail(n+': a list box needs "choices", for example ["Tested","Cleaned"].');
+      if(b.choices.length>50) return tplFail(n+': at most 50 choices.');
+      for(var c=0;c<b.choices.length;c++){
+        var x=b.choices[c];
+        if(typeof x!=='string'||!x.trim()||x.trim().length>60) return tplFail(n+': each choice should be text, 1 to 60 characters.');
+        if(/[;\n\r]/.test(x)) return tplFail(n+': a choice cannot contain a semicolon or a line break.');
+        ch.push(x.trim());
+      }
+    } else {
+      if(b.choices!=null&&!(Array.isArray(b.choices)&&!b.choices.length)) return tplFail(n+': "choices" is only for "list" boxes.');
+      if(b.stripPrefix!=null){ if(typeof b.stripPrefix!=='string'||b.stripPrefix.length>20) return tplFail(n+': "stripPrefix" should be text, up to 20 characters.'); pf=b.stripPrefix; }
+      if(b.addSuffix!=null){ if(typeof b.addSuffix!=='string'||b.addSuffix.length>20) return tplFail(n+': "addSuffix" should be text, up to 20 characters.'); sf=b.addSuffix; }
+    }
+    out.push({label:b.name.trim(),type:ty==='list'?'select':ty,required:flags.required,dup:flags.warnDuplicate,keep:flags.keepValue,prefix:pf,suffix:sf,choices:ch.join('\n')});
+  }
+  return {ok:true,name:o.name.trim(),description:desc.trim(),boxes:out};
+}
+/* What the boxes are, without their ids: used to tell whether they were changed after a template was loaded. */
+function tplSig(fs){
+  return JSON.stringify(fs.map(function(f){ var sel=f.type==='select';
+    return [String(f.label).trim(),f.type,!!f.required,!!f.dup,!!f.keep,sel?'':String(f.prefix||''),sel?'':String(f.suffix||''),sel?parseChoices(f.choices):[]]; }));
+}
+function templateFileText(name,desc){
+  var fs=fields(), lines=['{','  "format": "'+TPL_FORMAT+'",','  "version": 1,','  "name": '+JSON.stringify(name)+',','  "description": '+JSON.stringify(desc)+',','  "boxes": ['];
+  fs.forEach(function(f,i){
+    var o={name:f.label,type:f.type==='select'?'list':f.type,required:!!f.required,warnDuplicate:!!f.dup,keepValue:!!f.keep};
+    if(f.type==='select') o.choices=parseChoices(f.choices); else { o.stripPrefix=String(f.prefix||''); o.addSuffix=String(f.suffix||''); }
+    lines.push('    '+JSON.stringify(o)+(i<fs.length-1?',':''));
+  });
+  lines.push('  ]','}');
+  return lines.join('\n')+'\n';
+}
+function templateSlug(name){ return (String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'template').slice(0,40); }
+function boxNote(b){
+  var p=[]; p.push(b.type==='number'?'number':b.type==='select'?'pick from a list':'scan / text');
+  if(b.required) p.push('required');
+  if(b.type!=='select'&&b.suffix) p.push('adds “'+b.suffix+'”');
+  if(b.type!=='select'&&b.prefix) p.push('strips “'+b.prefix+'”');
+  return p.join(', ');
+}
+function freshFieldId(taken){
+  var id; do{ id='f_'+uid().slice(-7); }while(taken[id]||S.retired[id]);
+  taken[id]=1; return id;
+}
+/* Put a template's boxes on the Scan screen. A template box takes over the existing box with the same name (so its old records line up),
+   or a box with that name that was removed earlier (it comes back and its old data lines up again).
+   Existing boxes with records that the template does not have are kept as extra columns in saved files, the same as Remove does. */
+function applyTemplate(t){
+  var old=fields(), taken={}, used={}, revived=[];
+  old.forEach(function(f){ taken[f.id]=1; });
+  var nf=t.boxes.map(function(b){
+    var low=b.label.toLowerCase();
+    var m=old.filter(function(o){ return !used[o.id]&&String(o.label).trim().toLowerCase()===low; })[0];
+    var id;
+    if(m){ id=m.id; used[id]=1; }
+    else {
+      var rid=Object.keys(S.retired).filter(function(k){ return !used[k]&&String(S.retired[k]).trim().toLowerCase()===low; })[0];
+      if(rid){ id=rid; used[id]=1; revived.push(rid); } else id=freshFieldId(taken);
+    }
+    return {id:id,label:b.label,type:b.type,required:b.required,dup:b.dup,keep:b.keep,prefix:b.prefix,suffix:b.suffix,choices:b.choices};
+  });
+  revived.forEach(function(k){ delete S.retired[k]; });
+  var retired=[];
+  old.forEach(function(o){
+    if(used[o.id]) return;
+    if(S.records.some(function(r){return r.values[o.id]!=null;})){ S.retired[o.id]=o.label; retired.push(o.label); }
+  });
+  S.settings.fields=nf;
+  S.settings.template={name:t.name,file:t.file||'',sig:tplSig(nf),at:Date.now()};
+  log('TEMPLATE LOADED',t.name+(t.file?' ('+t.file+')':'')+', '+nf.length+' boxes'+(retired.length?'; old boxes kept as extra columns: '+retired.join(', '):''));
+  persist(); queueFileWrite(); renderForm(); renderSettings();
+  return retired;
+}
+function renderTemplateLine(){
+  var box=$('tplLine'); if(!box) return; box.textContent='';
+  var t=S.settings.template;
+  if(!t){ box.append('No template loaded. The boxes below were set by hand.'); return; }
+  var same=t.sig===tplSig(fields());
+  box.append('Boxes from the template ',el('b',{text:t.name}),same?'.':', changed by hand since.');
+}
+/* Import: choose a template .json file, see what it sets up, then use it. */
+async function importTemplateFrom(file){
+  var text;
+  try{ text=await readText(file); }catch(e){ dialog({title:'Could not read the file',body:'“'+file.name+'” could not be read.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
+  var o;
+  try{ o=JSON.parse(String(text).replace(/^﻿/,'')); }
+  catch(e){ dialog({title:'Not a template file',kind:'danger',body:'“'+file.name+'” is not valid JSON ('+e.message+'). Check for a missing comma, quote or bracket.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
+  var t=checkTemplate(o);
+  if(!t.ok){ dialog({title:'This template has a problem',kind:'danger',body:el('div',null,el('p',null,el('b',{text:file.name}),': '+t.error),el('p',{class:'muted',text:'Nothing was changed.'})),buttons:[{label:'OK',value:1,esc:true}]}); return; }
+  t.file=file.name;
+  var ul=el('ul',{class:'tplboxes'}); t.boxes.forEach(function(b){ ul.append(el('li',null,el('b',{text:b.label}),' — '+boxNote(b))); });
+  var typed=fields().some(hasVal);
+  var cb=el('div',null,t.description?el('p',{text:t.description}):null,ul,
+    el('p',{class:'muted',text:'This replaces the boxes on the Scan tab. Records you have already saved keep their data. You can still change any box afterwards.'+(typed?' Anything typed in the boxes now will be cleared.':'')}));
+  var ok=await dialog({title:'Use “'+t.name+'”?',body:cb,focus:1,buttons:[{label:'Cancel',value:false,esc:true},{label:'Use this template',value:true,cls:'primary'}]});
+  if(!ok) return;
+  var retired=applyTemplate(t);
+  var msg=el('div',null,el('p',null,'The boxes are now set from ',el('b',{text:t.name}),'.'));
+  if(retired.length) msg.append(el('p',{class:'muted',text:'Old boxes that have records are kept as extra columns in saved files: '+retired.join(', ')+'.'}));
+  dialog({title:'Template loaded',body:msg,focus:0,buttons:[{label:'OK',value:1,esc:true,cls:'primary'}]});
+}
+async function exportTemplate(){
+  var nm=el('input',{type:'text',placeholder:'e.g. Cable scan',maxlength:'40','aria-label':'Template name'});
+  nm.value=(S.settings.template&&S.settings.template.name)||'';
+  var ds=el('input',{type:'text',placeholder:'One line about what it is for',maxlength:'120','aria-label':'Description'});
+  var body=el('div',null,
+    el('p',{class:'muted',text:'Saves the boxes as they are now in a small file: names, order, type, required, duplicate warning, keep value, strip prefix, add suffix and choices. It holds no records.'}),
+    el('label',{text:'Template name'}),nm,el('label',{text:'Short description (optional)',style:'display:block;margin-top:8px'}),ds);
+  var saved=null;
+  var p=dialog({title:'Save these boxes as a template',body:body,buttons:[
+    {label:'Cancel',value:false,esc:true},
+    {label:'Save template file',value:true,cls:'primary',check:function(){
+      var name=nm.value.trim().replace(/\s+/g,' ');
+      if(!name){ nm.style.borderColor='#c0392b'; nm.focus(); return false; }
+      var file=templateSlug(name)+'.json';
+      download(new Blob([templateFileText(name,ds.value.trim())],{type:'application/json'}),file);
+      log('TEMPLATE EXPORTED',name+' ('+file+'), '+fields().length+' boxes'); persist();
+      saved={name:name,file:file};
+      return true;
+    }}]});
+  nm.focus(); nm.select();
+  var ok=await p;
+  if(!ok||!saved) return;
+  dialog({title:'Template file saved',body:el('div',null,
+    el('p',null,'The file is ',el('b',{text:saved.file}),', in your Downloads folder. To use it on this computer later, choose ',el('b',{text:'Import template…'}),'.'),
+    el('p',null,'To put it on the phones’ list:'),
+    el('ol',null,
+      el('li',null,'Upload the file to the ',el('b',{text:'templates'}),' folder next to the phone app on GitHub.'),
+      el('li',null,'Add its name to ',el('b',{text:'templates/index.json'}),', for example ',el('code',{text:'"'+saved.file+'"'}),'.')),
+    el('p',{class:'muted',text:'After that it shows under Load template on the phone.'})),
+    focus:0,buttons:[{label:'OK',value:1,esc:true,cls:'primary'}]});
 }
 
 /* ---------------- backup / restore / clear ---------------- */
@@ -978,6 +1476,11 @@ function wire(){
   $('restoreBtn').addEventListener('click',function(){ $('restoreFile').click(); });
   $('restoreFile').addEventListener('change',function(){ var f=$('restoreFile').files[0]; if(f) restoreFrom(f); $('restoreFile').value=''; });
   $('clearAllBtn').addEventListener('click',clearAll);
+  $('importBtn').addEventListener('click',function(){ $('importFile').click(); });
+  $('importFile').addEventListener('change',openImport);
+  $('tplImportBtn').addEventListener('click',function(){ $('tplFile').click(); });
+  $('tplFile').addEventListener('change',function(){ var f=$('tplFile').files[0]; $('tplFile').value=''; if(f) importTemplateFrom(f); });
+  $('tplExportBtn').addEventListener('click',exportTemplate);
 
   document.addEventListener('keydown',function(e){
     if(dialogOpen||currentTab!=='scan') return;
@@ -1013,7 +1516,7 @@ function init(){
   showTab('scan'); updateStatus(); initLink();
 }
 init();
-window.__CSL={S:function(){return S;},exportModel:exportModel,toCSV:toCSV};
+window.__CSL={S:function(){return S;},exportModel:exportModel,toCSV:toCSV,checkTemplate:checkTemplate,tplSig:tplSig,templateFileText:templateFileText,parseCsv:parseCsv,analyzeCsv:analyzeCsv,buildImportPlan:buildImportPlan,VERSION:VERSION};
 })();
 </script>
 </body>

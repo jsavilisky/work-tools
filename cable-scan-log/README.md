@@ -8,12 +8,12 @@ There are two programs. Each is **a single `.html` file**.
 
 | Program | Version | For | What it does |
 |---|---|---|---|
-| [Cable Scan Log](#desktop-version) | **v1.1** | One shared Windows or Mac computer, with a USB or Bluetooth scanner | Everyone at one station picks their name and scans. Saves in the browser, optionally also to a CSV file on the computer. Exports Excel or CSV. |
+| [Cable Scan Log](#desktop-version) | **v1.2** | One shared Windows or Mac computer, with a USB or Bluetooth scanner | Everyone at one station picks their name and scans. Saves in the browser, optionally also to a CSV file on the computer. Exports Excel or CSV. **Imports the CSV files the phones send**, and imports and exports box templates. |
 | [Cable Scan Log Mobile](#phone-version) | **v1.2** | iPhones, iPads and Android phones, each person on their own device | The same log on a phone. Scan with a Bluetooth scanner or, if turned on, the phone's **camera**. **Box templates** set up the boxes in one tap. Sends the log by email in a few taps. Works with no signal. **On an iPhone it has to be opened from a web address** (see [below](#getting-it-onto-each-phone)). |
 
 The programs are in [`programs/`](programs/). The version is in the file name, the page title, the page header and the top of every log file.
 
-**The two versions do not share data.** Each keeps its own records in its own browser. There is no import of phone files into the desktop version yet (see [Ideas for later](#ideas-for-later)); today the phone's CSV opens in Excel and can be pasted into the main sheet.
+**The two versions do not share data by themselves.** Each keeps its own records in its own browser. To bring phone records into the desktop version, import the CSV a tech sends (see [Importing phone files](#importing-phone-files-desktop-version)).
 
 ---
 
@@ -22,7 +22,9 @@ The programs are in [`programs/`](programs/). The version is in the file name, t
 - [What the two versions have in common](#what-the-two-versions-have-in-common)
 - [Desktop version](#desktop-version)
 - [Phone version](#phone-version)
+- [Importing phone files (desktop version)](#importing-phone-files-desktop-version)
 - [Box templates (phone version)](#box-templates-phone-version)
+- [Box templates on the desktop](#box-templates-on-the-desktop)
 - [Sending the log by email (phone version)](#sending-the-log-by-email-phone-version)
 - [Camera scanning (phone version)](#camera-scanning-phone-version)
 - [Using a Bluetooth scanner](#using-a-bluetooth-scanner)
@@ -49,7 +51,7 @@ The programs are in [`programs/`](programs/). The version is in the file name, t
 
 ## Desktop version
 
-**File:** [`programs/Cable_Scan_Log_v1.1.html`](programs/Cable_Scan_Log_v1.1.html)
+**File:** [`programs/Cable_Scan_Log_v1.2.html`](programs/Cable_Scan_Log_v1.2.html)
 
 1. Copy the file to the computer and double-click it. It opens in Chrome or Edge.
 2. Pick your name from the list at the top, or **+ Add name**. The scan boxes stay locked until a name is picked, so every record carries a person.
@@ -59,6 +61,8 @@ The programs are in [`programs/`](programs/). The version is in the file name, t
 The scanner must be in **keyboard (HID) mode** and send **Enter** after each scan (a Tab also works).
 
 **Where records live.** Every scan is saved in the browser right away. For a second copy, go to **Settings → Saving and backups → Link a save file**, pick a place once, and every scan rewrites that CSV (Chrome or Edge only; after a browser restart click **Reconnect** once). Do not clear the browser's site data for this file.
+
+**Added in v1.2:** [import of the CSV files the phones send](#importing-phone-files-desktop-version), and [import and export of box templates](#box-templates-on-the-desktop).
 
 **Added in v1.1:** the *Add suffix* setting, and a fix for a scan being split across two boxes when the cursor was moved by the program in the middle of a scan.
 
@@ -111,6 +115,36 @@ A template sets up the scan boxes in one tap, so every phone uses the same ones.
 - **You make the templates.** Set the boxes up in the app, then **Export template**, upload the file to the `templates` folder on GitHub and add its name to `templates/index.json`. The folder has a [how-to](programs/mobile/templates/README.md) with the file format. A sample, [`cable-scan.json`](programs/mobile/templates/cable-scan.json), has Cable ID, S/N, Fiber length (adds `m`) and Fiber count (adds `f`).
 - **Mistakes are caught.** Every file is checked. A wrong one is listed with its name and a plain sentence on what to fix, and the others still work.
 
+## Importing phone files (desktop version)
+
+A tech sends the log from the phone app (**Send**). The email has a `.csv` file attached. Save it somewhere on the desktop computer, then:
+
+1. **Records tab → Import phone files…** and pick one file, or several at once.
+2. Read the preview. For each file and in total it says how many records are **new**, how many were **already imported** and how many have a **problem**, with the row numbers and reasons. **Nothing is added until you click Import.**
+3. Columns are matched to this program's boxes **by name**. A column that is not one of the boxes is listed with a choice: **Add as a new box** (the default), **Put in the box…** (pick one), or **Skip this column**. Two columns cannot go into the same box.
+4. Click **Import**. The result says how many records went in, which boxes and names were added, and how many repeated a cable ID or S/N.
+
+What it does:
+
+- **A file sent twice does not double up.** Each phone record has a *Record ID*. It is kept on the imported record, so the same record is never added twice, whether it comes in the same file again, another file, or after a backup and restore. (If you delete an imported record and import its file again, it comes back, because its Record ID went with it.)
+- Each record keeps the **date, time and person's name** from the phone. New names are added to the *Scanning as* list.
+- Values are imported **exactly as the phone saved them**. A suffix such as `m` was added on the phone and is not added again.
+- **Repeated cable IDs or S/Ns are imported without asking**; the preview and the result only say how many there were.
+- Records are put in date and time order with the ones already here.
+- The import is written to the activity log (`PHONE FILES IMPORTED`) with the file names and counts.
+- A file that cannot be imported is named with the reason, and the other files still go in. That includes a file with no *Record ID* column (so **the phone's Excel export and a CSV exported from the desktop version cannot be imported**), an Excel workbook, an empty file and a file that is not from the phone app.
+- A file that was opened and saved again in Excel is read where Excel changed the date or time (`12/7/2026`, `2:05 PM`), and files that use `;` or tab between columns are accepted. Excel may also have dropped leading zeros (`00123` becomes `123`); that cannot be undone, so import the file as the phone sent it.
+- **There is no undo for an import.** Download a backup first if you want a way back (*Settings → Saving and backups*).
+
+## Box templates on the desktop
+
+The desktop version reads and writes the same template files as the phone app (see [Box templates (phone version)](#box-templates-phone-version) and the [file format](programs/mobile/templates/README.md)). In **Settings → Box templates**:
+
+- **Export template…** saves the boxes as they are now (names, order, type, required, duplicate warning, keep value, strip prefix, add suffix, list choices) in a `.json` file. It holds no records. To put it on the phones, upload it to the phone app's `templates` folder on GitHub and add its name to `templates/index.json`.
+- **Import template…** reads a template `.json` file made on the desktop or the phone, lists the boxes it sets up, and replaces the boxes after you confirm. A mistake in the file is explained in a sentence and nothing is changed.
+- The line above the buttons says which template the boxes came from, and *changed by hand since* when they were edited afterwards.
+- **Records are kept**, as on the phone: a template box with the same name takes over the current box (its old data stays lined up), a removed box with that name comes back with its data, and current boxes with records that the template leaves out stay in saved files as extra columns.
+
 ## Sending the log by email (phone version)
 
 A web page cannot attach a file to an email by itself, and it cannot see inside the email app. So sending is a short, honest hand-off. Tap **Send** (top right) or **Send by email** on the Scan screen and choose what to send: *Not shared yet*, *Today's records* or *Everything*.
@@ -159,7 +193,7 @@ Limits: a **blurry, out-of-focus or very small** barcode will not read (the read
 
 ## The columns in the saved files
 
-`Date, Time, Operator, <your scan boxes in order>, Record ID` in the CSV (the phone Excel file leaves out *Record ID*). A box that was removed in Settings, or left out by a template, still appears as a column at the end, under its own name, for records that have data in it, so nothing is lost. The *Record ID* is a unique code for each record, so files from several phones can be told apart and later merged.
+The phone's CSV (the one the **Send** button makes) is `Date, Time, Operator, <your scan boxes in order>, <removed boxes that still have data>, Record ID`. The phone Excel file leaves out *Record ID*. The desktop version's exports are `Date, Time, Operator, <boxes in order>, <removed boxes that still have data>` with no *Record ID*. A box that was removed in Settings, or left out by a template, still appears as a column after the boxes, under its own name, for records that have data in it, so nothing is lost. The *Record ID* is a unique code for each phone record. The desktop version uses it when importing phone files, so a file sent twice is not added twice.
 
 ## Limits and known issues
 
@@ -174,7 +208,8 @@ Limits: a **blurry, out-of-focus or very small** barcode will not read (the read
 - **Vibrate** works on Android only.
 - **Records tab** shows the newest 200 matches. Saving or sending always includes all of them.
 - **Desktop version:** the *linked save file* needs Chrome or Edge, and the file cannot be written if the browser has lost permission (click **Reconnect**).
-- **Data is separate** between the desktop and phone versions, and between different web addresses, copies or browsers on the same phone.
+- **Data is separate** between the desktop and phone versions (until you import a phone's CSV into the desktop version), and between different web addresses, copies or browsers on the same phone. Nothing goes from the desktop to the phones except template files.
+- **Importing phone files:** only the `.csv` from the phone's **Send** button works. There is no undo for an import, and a record imported from a file has its Record ID only while the record exists. Only month-first (US) dates are read when Excel rewrote a date, apart from an obvious day-first date. The desktop version cannot send records to a phone.
 
 ## Testing
 
@@ -222,7 +257,18 @@ The code tables were checked against an independent barcode library (ReportLab),
 
 **What was not tested:** a real iPhone or Android phone running the app from a web address, GitHub Pages itself, a real phone camera (focus, glare, motion blur), the real share menu and the real Mail or Gmail apps, whether the `mailto:` link opens an email app (the test browser has none), a Bluetooth scanner paired to a phone, Home screen installs, and a real weak-signal connection.
 
-**Desktop version:** tested during development with Chromium (scanning, suffixes, duplicates, exports opened in Excel-compatible readers, upgrade from v1.0 with data kept). Those scripts are not in this repository because they point at files on the build machine.
+**Desktop version** ([`tests/t_desktop.js`](tests/t_desktop.js)): opens the desktop page from its file in Chromium. The phone files it imports are **made by the real phone app** (an emulated iPhone 13 using its own Send button), so the two programs are tested against each other.
+
+- **Import:** a first import of 3 records (values, dates, times, names, a comma and quotes inside a value, the activity-log line, the Records tab, the name list); the same file again, after a reload, under another file name, and together with other files (nothing doubled); two files at once; unmatched columns as new boxes, put in a chosen box, skipped, and two columns into one box (refused); a repeat of a cable ID counted but imported; the Excel export of imported records;
+- **Odd files:** a missing Record ID, a bad date, a bad time, an empty row, a short row, a Record ID twice in one file, Excel-style dates and times (`12/8/2026`, `2:05 PM`, `12 AM`, two-digit years, day-first), a line break and a comma inside quotes, a byte-order mark, `;`, tab, LF and CR files, a `sep=` line, differently capitalised headers;
+- **Files that cannot be imported** are named with a reason while the good file in the same import still goes in: the desktop's own CSV, an empty file, a file not from the phone app, a missing Date column, an Excel workbook;
+- the CSV reader against **400 random files** (commas, quotes, line breaks, byte-order mark, both line endings) with the exact cells back each time, and a **6,000-record** file (about 0.2 s to preview and 0.15 s to import in the test);
+- Record IDs kept through **backup and restore**; deleting an imported record and importing again; data saved by v1.1 opens, scans and imports in v1.2;
+- **Templates:** export (file name, contents, passes the phone's checker, next steps shown); importing both sample templates; boxes with the same name keep their data; other boxes kept as extra columns; going back revives them with no repeated column names; "changed by hand since"; six kinds of bad file explained, each changing nothing; Cancel changing nothing; the template line kept after a reload and in a backup;
+- **both ways:** a template made on the desktop (with a list, a suffix and a prefix) loads on the phone with identical boxes, and a template exported on the phone loads on the desktop with identical boxes;
+- the import window stays inside the screen at 1280×800 and 1024×620, and ordinary scanning, the duplicate warning and undo still work.
+
+Not tested: a file from a real phone's email app, a file saved again by a real Excel, the *linked save file* (the browser's file picker cannot be driven by the test), Edge, Safari.
 
 **To run the tests yourself:** install Playwright (`npm i -g playwright`) and have Chrome installed (the tests use `/usr/bin/google-chrome`; change `executablePath` at the top of each script if yours is elsewhere), then from the repository folder:
 
@@ -231,13 +277,14 @@ python3 cable-scan-log/tests/make_barcodes.py                       # test pictu
 node cable-scan-log/tests/t_decoder.js                              # reader on the 24 hand-made cases
 node cable-scan-log/tests/t_camera.js                               # fake camera, end to end
 node cable-scan-log/tests/t_templates.js                            # box templates (starts its own server)
+node cable-scan-log/tests/t_desktop.js                              # desktop: import of phone files, templates (starts its own server)
 python3 -m http.server 8765 --directory cable-scan-log/programs/mobile &
 node cable-scan-log/tests/t_mobile.js                               # phone screens and sending
 python3 cable-scan-log/tests/stress_random.py && node cable-scan-log/tests/t_decoder.js /tmp/csl-random
 python3 cable-scan-log/tests/stress_negative.py && node cable-scan-log/tests/t_decoder.js /tmp/csl-negative
 ```
 
-The test pictures and the camera video are made on the fly and are not stored in the repository (the video alone is over 100 MB). The tests find whichever app version is in `programs/mobile`.
+The test pictures and the camera video are made on the fly and are not stored in the repository (the video alone is over 100 MB). The tests find whichever app version is in `programs` and `programs/mobile`.
 
 ## Repository layout
 
@@ -246,7 +293,7 @@ cable-scan-log/
   README.md
   CHANGELOG.md
   programs/
-    Cable_Scan_Log_v1.1.html            desktop version
+    Cable_Scan_Log_v1.2.html            desktop version
     mobile/
       Cable_Scan_Log_Mobile_v1.2.html   phone version (the whole app)
       manifest.webmanifest              install details (used on a web address)
@@ -256,9 +303,11 @@ cable-scan-log/
         README.md                       how to add and write templates
         index.json                      the list of templates
         cable-scan.json                 sample template
+        cid-sn-p-conntype.json          sample template (cable ID, S/N, part number, connector type)
   tests/
     t_mobile.js                         phone screens and sending
-    t_templates.js                      box templates
+    t_templates.js                      box templates (phone)
+    t_desktop.js                        desktop: import of phone files, templates
     t_camera.js                         camera, end to end
     t_decoder.js                        barcode reader on pictures
     make_barcodes.py                    makes the test pictures and the camera video
@@ -273,6 +322,7 @@ Downloads for the front page are rebuilt by `tools/make_downloads.py`.
 Not built, and not started until asked for:
 
 - **A fixed address** that always opens the newest phone version, so people do not need a new link or Home screen icon after an update.
-- **Import phone CSV files into the desktop version**, merged by *Record ID* so a file sent twice does not make duplicates.
+- **Undo an import** on the desktop version.
+- **Import the phone's Excel file** (it has no *Record ID* today, so it cannot be told apart from records already imported).
 - **QR codes on iPhones** (a built-in QR reader, since Safari has none).
 - **Sync to a server** (a container on an on-site server), with a write-only drop box in the cloud for people off site. Needs somewhere to host it.

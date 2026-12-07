@@ -13,7 +13,7 @@ A template sets **only the boxes**: names, order, type, required, duplicate warn
 
 ## Add a template
 
-The easy way: set the boxes up the way you want in the app, then **Settings → Box templates → Export template**, give it a name, and save the file.
+The easy way: set the boxes up the way you want in the app, then **Settings → Box templates → Export template**, give it a name, and save the file. The desktop version (v1.2 and later) has the same buttons under **Settings → Box templates** and makes and reads the same files, which is easier to do on a computer.
 
 1. Upload that file to this folder (`cable-scan-log/programs/mobile/templates/`) on GitHub.
 2. Open `index.json` and add the file name on its own line, with a comma between names:
