@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cable Scan Log v1.1</title>
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#17212b;--mut:#5b6b7b;--line:#d6dde5;--blue:#1f5fbf;--blue-d:#174a96;--green:#16803a;--green-l:#e3f4e8;--red:#c62828;--red-l:#fdeaea;--amber:#9a5b00;--amber-l:#fff3dc}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:15px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:7px}
+button:hover{background:#eef2f7}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button.primary:hover{background:var(--blue-d)}
+button.danger{color:var(--red);border-color:#e3b4b4}
+button.danger:hover{background:var(--red-l)}
+button.tiny{padding:2px 8px;font-size:13px}
+input[type=text],input[type=date],select,textarea{font:inherit;padding:8px 10px;border:1px solid #b9c4d0;border-radius:7px;background:#fff;color:var(--ink);max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #9cc0f5;outline-offset:0}
+.top{display:flex;align-items:center;gap:18px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top h1{font-size:20px;margin:0}
+.ver{font-size:12px;font-weight:600;background:#e6edf8;color:var(--blue);padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
+.opbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opbox label{font-weight:600}
+#opSel{min-width:210px;font-weight:600;font-size:16px}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs button{border-radius:7px 7px 0 0;border-bottom:3px solid transparent;background:transparent;border-color:transparent}
+.tabs button.on{background:#e6edf8;color:var(--blue);font-weight:700;border-bottom-color:var(--blue)}
+.body{display:flex;gap:16px;padding:16px 18px;align-items:flex-start}
+main{flex:1;min-width:0}
+aside#howto{width:360px;flex:none;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 16px 14px;font-size:14px}
+aside#howto h2{font-size:16px;margin:14px 0 4px}
+aside#howto h3{font-size:14px;margin:12px 0 2px;color:var(--blue)}
+aside#howto ol,aside#howto ul{margin:4px 0 4px 18px;padding:0}
+aside#howto li{margin:3px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:16px}
+.card h4{margin:14px 0 6px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.muted{color:var(--mut);font-size:13px}
+.pill{border-radius:10px;padding:14px 18px;font-size:20px;margin-bottom:14px;border:2px solid transparent}
+.pill small{font-size:14px;opacity:.8}
+.pill.ok{background:var(--green-l);border-color:#a8d9b8;color:#0e5a27}
+.pill.ready{background:#e4eefc;border-color:#a9c6ef;color:#123f82}
+.pill.warn{background:var(--amber-l);border-color:#efc77c;color:var(--amber)}
+.pill.bad{background:var(--red-l);border-color:#e9a7a7;color:var(--red)}
+.warnbar{background:var(--amber-l);border:1px solid #efc77c;color:var(--amber);padding:8px 12px;border-radius:8px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.field label{display:block;font-weight:600;margin-bottom:4px}
+.field input,.field select{width:100%;font-size:20px;padding:10px 12px}
+.field .hint{font-size:12px;color:var(--mut);margin-top:3px}
+.field.active input,.field.active select{border-color:var(--blue);box-shadow:0 0 0 3px #bcd3f6}
+.field.done input,.field.done select{border-color:#4fae6c;background:#f4fbf6}
+.field.bad input,.field.bad select{border-color:var(--red);background:var(--red-l)}
+.msg{min-height:24px;margin:10px 0 2px;font-weight:600}
+.msg.err{color:var(--red)}
+.msg.info{color:var(--mut);font-weight:400}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#lastBody{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:18px}
+#lastBody .kv span{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+#lastBody .kv b{font-size:22px}
+#lastCard.flash{animation:flash 1.1s ease-out}
+@keyframes flash{0%{background:#b8ecc8}100%{background:#fff}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chip{background:#eef2f7;border-radius:99px;padding:3px 12px;font-size:14px}
+.tableWrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid #e6ebf0;text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#eaf0f8;z-index:1}
+td.empty{text-align:center;color:var(--mut);padding:18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.filters label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.frow{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:10px;background:#fafbfd}
+.frow .line{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:6px}
+.frow .line:last-child{margin-bottom:0}
+.frow label.cb{display:flex;align-items:center;gap:5px;font-size:14px}
+.frow textarea{width:100%;min-height:54px}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.person{display:flex;align-items:center;gap:6px;background:#eef2f7;border-radius:99px;padding:3px 6px 3px 12px}
+.person button{border:none;background:transparent;padding:0 6px;font-size:16px;color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+#overlay{position:fixed;inset:0;background:rgba(15,25,40,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+#overlay[hidden]{display:none}
+.dlg{background:#fff;border-radius:12px;padding:22px 26px;max-width:560px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35);border-top:8px solid var(--blue)}
+.dlg.danger{border-top-color:var(--red)}
+.dlg.warn{border-top-color:#e39a00}
+.dlg h2{margin:0 0 8px;font-size:22px}
+.dlg .dbody{font-size:16px;margin-bottom:6px}
+.dlg .dbody p{margin:6px 0}
+@media (max-width:1100px){.body{flex-direction:column}aside#howto{position:static;width:100%;max-height:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Cable Scan Log <span class="ver">v1.1</span></h1>
+  <div class="opbox">
+    <label for="opSel">Scanning as:</label>
+    <select id="opSel"></select>
+    <button id="opAdd" type="button">+ Add name</button>
+    <span id="opAddBox" hidden>
+      <input type="text" id="opNew" placeholder="First and last name" autocomplete="off" size="20">
+      <button id="opNewOk" type="button" class="primary">Add</button>
+      <button id="opNewCancel" type="button">Cancel</button>
+    </span>
+  </div>
+  <nav class="tabs">
+    <button type="button" data-tab="scan" class="on">Scan</button>
+    <button type="button" data-tab="records">Records</button>
+    <button type="button" data-tab="settings">Settings</button>
+  </nav>
+  <button id="soundBtn" type="button" title="Turn the scan beeps on or off">Sound: ON</button>
+</header>
+
+<div class="body">
+<main>
+
+  <section id="tab-scan" class="tab">
+    <div id="statusPill" class="pill ok">Loading…</div>
+    <div id="storageWarn" class="warnbar" hidden></div>
+    <div id="linkBar" class="warnbar" hidden></div>
+
+    <div class="card" id="entryCard">
+      <div id="fieldsGrid" class="grid"></div>
+      <div id="msg" class="msg" role="alert"></div>
+      <div class="btnrow">
+        <button id="saveBtn" type="button" class="primary">Save record (F2)</button>
+        <button id="clearBtn" type="button">Clear form (Esc)</button>
+        <button id="undoBtn" type="button" class="danger">Undo last saved</button>
+      </div>
+    </div>
+
+    <div class="card" id="lastCard">
+      <h3>Last saved</h3>
+      <div id="lastBody" class="muted">Nothing saved yet since this page was opened.</div>
+    </div>
+
+    <div class="card">
+      <h3>Today: <span id="todayCount">0</span> cable(s) logged</h3>
+      <div id="opChips" class="chips"></div>
+      <div class="tableWrap"><table id="latestTbl"></table></div>
+      <div class="btnrow"><button id="exportTodayBtn" type="button">Export today to Excel</button></div>
+    </div>
+  </section>
+
+  <section id="tab-records" class="tab" hidden>
+    <div class="card">
+      <h3>Records</h3>
+      <div class="filters">
+        <div><label for="fRange">Show</label>
+          <select id="fRange">
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="week">This week (Mon–today)</option>
+            <option value="last7">Last 7 days</option>
+            <option value="month">This month</option>
+            <option value="all">Everything</option>
+            <option value="custom">Custom dates…</option>
+          </select></div>
+        <div id="customDates" hidden>
+          <label for="fFrom">From</label><input type="date" id="fFrom">
+          <label for="fTo" style="display:inline;margin-left:6px">To</label><input type="date" id="fTo">
+        </div>
+        <div><label for="fOp">Person</label><select id="fOp"></select></div>
+        <div><label for="fSearch">Search</label><input type="text" id="fSearch" placeholder="any cable ID, S/N…" autocomplete="off"></div>
+        <div class="btnrow" style="margin:0">
+          <button id="expXlsx" type="button" class="primary">Export Excel (.xlsx)</button>
+          <button id="expCsv" type="button">Export CSV</button>
+        </div>
+      </div>
+      <p id="recSummary" class="muted" style="margin:10px 0 8px"></p>
+      <div class="tableWrap"><table id="recTbl"></table></div>
+    </div>
+  </section>
+
+  <section id="tab-settings" class="tab" hidden>
+    <div class="card">
+      <h3>People</h3>
+      <p class="muted" style="margin-top:0">Names that show up in the “Scanning as” list. Removing a name does not change old records.</p>
+      <div id="peopleList" class="people"></div>
+      <div class="row"><input type="text" id="setPerson" placeholder="Add a name" autocomplete="off"><button id="setPersonAdd" type="button">Add</button></div>
+    </div>
+
+    <div class="card">
+      <h3>Scan fields</h3>
+      <p class="muted" style="margin-top:0">These are the boxes on the Scan tab, in the order they are scanned. Date, time and the person’s name are added automatically.</p>
+      <div id="fieldsEditor"></div>
+      <div class="btnrow"><button id="addFieldBtn" type="button" class="primary">+ Add a field</button></div>
+    </div>
+
+    <div class="card">
+      <h3>Options</h3>
+      <div class="row"><label><input type="checkbox" id="optAuto"> Save automatically when the last required field is scanned</label></div>
+      <div class="row"><label><input type="checkbox" id="optSound"> Beeps (good scan / duplicate / error)</label></div>
+      <div class="row"><label for="optDup">Duplicate warning looks at:</label>
+        <select id="optDup"><option value="today">records from today</option><option value="all">all records ever</option></select></div>
+    </div>
+
+    <div class="card">
+      <h3>Saving and backups</h3>
+      <p class="muted" style="margin-top:0">Every scan is saved in this browser right away. A linked save file is a second copy written to a file you choose (Chrome or Edge only).</p>
+      <div id="linkSettings" class="row"></div>
+      <h4>Backup</h4>
+      <div class="row">
+        <button id="backupBtn" type="button">Download full backup (.json)</button>
+        <button id="restoreBtn" type="button">Restore from backup…</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+        <button id="logBtn" type="button">Download activity log (.txt)</button>
+      </div>
+      <h4>Start over</h4>
+      <div class="row"><button id="clearAllBtn" type="button" class="danger">Delete ALL records…</button></div>
+    </div>
+  </section>
+
+</main>
+
+<aside id="howto">
+  <h2>How to use this</h2>
+  <h3>Quick start</h3>
+  <ol>
+    <li>Open this file in <b>Chrome or Edge</b> and use the same browser every time.</li>
+    <li>Pick <b>your name</b> at the top. If you are not listed, click <b>+ Add name</b>.</li>
+    <li>Scan the barcodes. The box that is waiting is outlined in blue and the green bar tells you what to scan next.</li>
+    <li>After each scan the cursor jumps to the next box on its own. When the last required box is scanned the record saves itself, beeps, and clears for the next cable.</li>
+    <li>The date and time come from this computer’s clock. You never type them.</li>
+  </ol>
+
+  <h3>Duplicates</h3>
+  <p>If a cable ID or S/N was already logged (today, or ever — see Settings), a warning box asks what to do. <b>Cancel</b> keeps your scans on screen so you can fix them; <b>Save anyway</b> is for real repeat work, and it is noted in the activity log.</p>
+
+  <h3>Mistakes</h3>
+  <ul>
+    <li>Bad scan in a box: it turns red, the beep is low, and the box is selected — just scan again.</li>
+    <li>Wrong record just saved: <b>Undo last saved</b>.</li>
+    <li>Older record: <b>Records</b> tab, find it, <b>Delete</b>. Deletes are written to the activity log with who did it.</li>
+    <li><b>Esc</b> clears the boxes you have scanned so far (not saved records).</li>
+  </ul>
+
+  <h3>Excel</h3>
+  <ul>
+    <li><b>Records</b> tab → pick the days/person → <b>Export Excel</b>. The file has Date, Time, Operator, then one column per field.</li>
+    <li>Prefer .xlsx over CSV: Excel keeps text like 00123 as-is in .xlsx but may drop the zeros when opening a CSV.</li>
+    <li>Fields set to <b>Number</b> arrive as real numbers.</li>
+  </ul>
+
+  <h3>Where is my data?</h3>
+  <ul>
+    <li>In this browser on this computer, saved after every scan. Do <b>not</b> clear “site data / cookies” for this page and do not use a private/incognito window.</li>
+    <li>For a second copy, go to <b>Settings → Saving and backups → Link a save file</b>. Pick a spot once; every scan then rewrites that CSV. After the browser is restarted you click <b>Reconnect</b> once.</li>
+    <li>Download a <b>full backup (.json)</b> now and then. It restores everything, including your field setup.</li>
+  </ul>
+
+  <h3>Adding fields</h3>
+  <p><b>Settings → Scan fields → + Add a field.</b> Choose a name, then:</p>
+  <ul>
+    <li><b>Scan / text</b>: anything (cable IDs, S/N).</li>
+    <li><b>Number</b>: only digits and a decimal point are accepted (commas are removed).</li>
+    <li><b>Pick from a list</b>: for things like the type of work done; type the choices one per line.</li>
+    <li><b>Required</b>: must be filled before saving. Optional boxes are skipped when scanning; click one first if you want to fill it.</li>
+    <li><b>Warn on duplicate</b>: flags a value that was already logged.</li>
+    <li><b>Keep value after save</b>: the box is not cleared, handy for a batch with the same length or work type.</li>
+    <li><b>Strip prefix</b>: if a barcode starts with extra text, e.g. “SN:”, type it here and it is removed.</li>
+    <li><b>Add suffix</b>: text added to the end of every saved value, e.g. <b>m</b> turns 1500 into 1500m, or <b>f</b> turns 12 into 12f. Nothing is added automatically between the value and the suffix, so type a space first (like “ ft”) if you want one. It is not added twice if the barcode already ends with it.</li>
+  </ul>
+
+  <h3>Scanner setup</h3>
+  <ul>
+    <li>Use a USB (or paired Bluetooth) scanner in <b>keyboard / HID mode</b>. It simply types what it scans.</li>
+    <li>It must send <b>Enter</b> after each scan (most do by default). Tab also works.</li>
+    <li>Test it in Notepad first. If the characters look wrong, the scanner’s keyboard language setting does not match Windows.</li>
+  </ul>
+
+  <h3>If something looks wrong</h3>
+  <ul>
+    <li><b>Red bar “Scanner is not active”</b>: the page lost focus. Click anywhere on it.</li>
+    <li><b>“must be a number”</b>: the barcode has letters or units in it. Change that field to Scan / text, or use Strip prefix.</li>
+    <li><b>Orange “browser is blocking saved data”</b>: you are in a private window. Use a normal window and link a save file.</li>
+    <li>Scans go nowhere: make sure your name is picked at the top.</li>
+  </ul>
+</aside>
+</div>
+
+<div id="overlay" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var VERSION='1.1';
+var LS_KEY='cableScanLog.data';
+var pad=function(n){return String(n).padStart(2,'0');};
+var dstr=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+var tstr=function(d){return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());};
+var $=function(id){return document.getElementById(id);};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);};
+
+function el(tag,attrs){
+  var e=document.createElement(tag);
+  if(attrs){ Object.keys(attrs).forEach(function(k){
+    var v=attrs[k];
+    if(k==='class') e.className=v;
+    else if(k==='text') e.textContent=v;
+    else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2),v);
+    else if(v===true) e.setAttribute(k,'');
+    else if(v!==false&&v!=null) e.setAttribute(k,v);
+  }); }
+  for(var i=2;i<arguments.length;i++){ var c=arguments[i]; if(c==null) continue; e.append(c.nodeType?c:document.createTextNode(c)); }
+  return e;
+}
+
+/* ---------------- data ---------------- */
+function defaultFields(){return [
+  {id:'f_cable',label:'Cable ID',type:'text',required:true,dup:true,keep:false,prefix:'',suffix:'',choices:''},
+  {id:'f_sn',label:'S/N',type:'text',required:true,dup:true,keep:false,prefix:'',suffix:'',choices:''},
+  {id:'f_len',label:'Fiber length',type:'number',required:true,dup:false,keep:false,prefix:'',suffix:'',choices:''},
+  {id:'f_cnt',label:'Fiber count',type:'number',required:true,dup:false,keep:false,prefix:'',suffix:'',choices:''}
+];}
+function baseData(){return {version:VERSION,settings:{fields:defaultFields(),people:[],sound:true,autoSave:true,dupScope:'today'},records:[],activity:[],retired:{}};}
+function load(){
+  var d=null;
+  try{ d=JSON.parse(localStorage.getItem(LS_KEY)||'null'); }catch(e){}
+  var b=baseData();
+  if(!d||typeof d!=='object') return b;
+  d.settings=Object.assign(b.settings,d.settings||{});
+  if(!Array.isArray(d.settings.fields)||!d.settings.fields.length) d.settings.fields=defaultFields();
+  if(!Array.isArray(d.settings.people)) d.settings.people=[];
+  d.records=Array.isArray(d.records)?d.records:[];
+  d.activity=Array.isArray(d.activity)?d.activity:[];
+  d.retired=d.retired&&typeof d.retired==='object'?d.retired:{};
+  return d;
+}
+var S=load();
+var storageOK=true;
+function persist(){
+  try{ S.version=VERSION; localStorage.setItem(LS_KEY,JSON.stringify(S)); storageOK=true; }
+  catch(e){ storageOK=false; }
+  renderStorageWarn();
+}
+function testStorage(){ try{ localStorage.setItem('csl.test','1'); localStorage.removeItem('csl.test'); storageOK=true; }catch(e){ storageOK=false; } }
+function renderStorageWarn(){
+  var w=$('storageWarn');
+  if(storageOK){ w.hidden=true; return; }
+  w.hidden=false;
+  w.textContent='This browser is blocking saved data (a private window?). Records will be lost when the page closes — link a save file in Settings and export often.';
+}
+var operator='';
+try{ operator=sessionStorage.getItem('csl.op')||''; }catch(e){}
+function log(action,detail){
+  S.activity.push({t:Date.now(),who:operator||'-',a:action,d:detail||''});
+  if(S.activity.length>5000) S.activity.splice(0,S.activity.length-5000);
+}
+function fields(){return S.settings.fields;}
+function parseChoices(t){return String(t||'').split(/[\n;]+/).map(function(s){return s.trim();}).filter(Boolean);}
+
+/* ---------------- sound ---------------- */
+var ac=null;
+function beep(kind){
+  if(!S.settings.sound) return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended') ac.resume();
+    var seq=kind==='ok'?[[880,0.09]]:kind==='warn'?[[520,0.14],[390,0.14],[520,0.14]]:[[220,0.18],[170,0.26]];
+    var t=ac.currentTime;
+    seq.forEach(function(s){
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type=kind==='ok'?'sine':'square'; o.frequency.value=s[0];
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.16,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+s[1]);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+s[1]+0.03); t+=s[1]+0.05;
+    });
+  }catch(e){}
+}
+
+/* ---------------- dialogs ---------------- */
+var dialogOpen=false;
+function dialog(o){
+  return new Promise(function(res){
+    var ov=$('overlay'); ov.textContent=''; ov.hidden=false; dialogOpen=true;
+    var box=el('div',{class:'dlg '+(o.kind||''),role:'alertdialog'});
+    box.append(el('h2',{text:o.title}));
+    var b=el('div',{class:'dbody'});
+    if(typeof o.body==='string') b.textContent=o.body; else if(o.body) b.append(o.body);
+    box.append(b);
+    var row=el('div',{class:'btnrow'});
+    function done(v){ ov.hidden=true; ov.textContent=''; dialogOpen=false; document.removeEventListener('keydown',onKey,true); focusCurrentIfScan(); res(v); setTimeout(focusCurrentIfScan,30); }
+    function onKey(e){ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); var esc=o.buttons.filter(function(x){return x.esc;})[0]; done(esc?esc.value:null); } }
+    o.buttons.forEach(function(bt){
+      row.append(el('button',{type:'button',class:bt.cls||'',text:bt.label,onclick:function(){ if(bt.check&&!bt.check()) return; done(bt.value); }}));
+    });
+    box.append(row); ov.append(box);
+    document.addEventListener('keydown',onKey,true);
+    var f=row.children[o.focus||0]; if(f) f.focus();
+  });
+}
+
+/* ---------------- operator ---------------- */
+var opFocusTime=0;
+function renderOperators(){
+  var sel=$('opSel'); sel.textContent='';
+  sel.append(el('option',{value:'',text:'— choose your name —'}));
+  S.settings.people.forEach(function(p){ sel.append(el('option',{value:p,text:p})); });
+  if(operator && S.settings.people.indexOf(operator)<0){ operator=''; try{sessionStorage.removeItem('csl.op');}catch(e){} }
+  sel.value=operator;
+}
+function setOperator(name){
+  operator=name||'';
+  try{ if(operator) sessionStorage.setItem('csl.op',operator); else sessionStorage.removeItem('csl.op'); }catch(e){}
+  $('opSel').value=operator;
+  applyLock(); updateStatus();
+}
+function addPerson(name){
+  name=(name||'').trim().replace(/\s+/g,' ');
+  if(!name) return false;
+  var exists=S.settings.people.filter(function(p){return p.toLowerCase()===name.toLowerCase();})[0];
+  if(exists) return exists;
+  S.settings.people.push(name);
+  S.settings.people.sort(function(a,b){return a.localeCompare(b);});
+  log('PERSON ADDED',name); persist(); renderOperators();
+  return name;
+}
+
+/* ---------------- form ---------------- */
+var inputs={};
+function hintFor(f){
+  var p=[]; if(f.required) p.push('required'); else p.push('optional');
+  if(f.type==='number') p.push('number'); if(f.type==='select') p.push('pick one'); if(f.dup) p.push('duplicates flagged');
+  if(f.suffix&&f.type!=='select'&&String(f.suffix).trim()) p.push('adds \u201c'+String(f.suffix).trim()+'\u201d');
+  return p.join(' · ');
+}
+var mouseUsed=false;
+function renderForm(){
+  var grid=$('fieldsGrid'); grid.textContent=''; inputs={};
+  fields().forEach(function(f){
+    var wrap=el('div',{class:'field','data-fid':f.id});
+    wrap.append(el('label',{for:'in_'+f.id,text:f.label+(f.required?' *':'')}));
+    var inp;
+    if(f.type==='select'){
+      inp=el('select',{id:'in_'+f.id});
+      inp.append(el('option',{value:'',text:'— choose —'}));
+      parseChoices(f.choices).forEach(function(c){ inp.append(el('option',{value:c,text:c})); });
+      inp.addEventListener('pointerdown',function(){mouseUsed=true;});
+      inp.addEventListener('change',function(){
+        wrap.classList.remove('bad'); wrap.classList.toggle('done',!!inp.value); inp.dataset.clean='1';
+        if(mouseUsed){ mouseUsed=false; if(inp.value) advanceFrom(f); }
+        updateStatus();
+      });
+    } else {
+      inp=el('input',{id:'in_'+f.id,type:'text',autocomplete:'off',spellcheck:'false',autocapitalize:'off'});
+      inp.addEventListener('input',function(){ wrap.classList.remove('done','bad'); inp.dataset.clean=''; updateStatus(); });
+    }
+    inp.dataset.fid=f.id; inputs[f.id]=inp;
+    wrap.append(inp); wrap.append(el('div',{class:'hint',text:hintFor(f)}));
+    grid.append(wrap);
+    inp.addEventListener('focus',function(){ markActive(f.id); if(inp.tagName==='INPUT') inp.select(); });
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey)){
+        e.preventDefault(); if(commitField(f)) advanceFrom(f);
+      }
+    });
+  });
+  applyLock(); updateStatus();
+}
+function markActive(fid){ document.querySelectorAll('#fieldsGrid .field').forEach(function(w){ w.classList.toggle('active',w.dataset.fid===fid); }); }
+function applyLock(){
+  Object.keys(inputs).forEach(function(k){ inputs[k].disabled=!operator; });
+  $('saveBtn').disabled=!operator;
+}
+function hasVal(f){ var i=inputs[f.id]; return !!i && String(i.value||'').trim()!==''; }
+function cleanValue(f){
+  var inp=inputs[f.id]; var v=String(inp.value||'').trim();
+  if(f.type!=='select'){
+    if(inp.dataset.clean!=='1' && f.prefix && v.toLowerCase().indexOf(f.prefix.toLowerCase())===0) v=v.slice(f.prefix.length).trim();
+    if(f.type==='number') v=v.replace(/,/g,'');
+  }
+  return v;
+}
+function withSuffix(f,v){
+  var sfx=f.suffix||'';
+  if(!v||!sfx||f.type==='select') return v;
+  if(f.type!=='number'&&v.toLowerCase().slice(-sfx.length)===sfx.toLowerCase()) return v;   /* barcode already ends with it */
+  return v+sfx;
+}
+function validateField(f){
+  var v=cleanValue(f);
+  if(!v) return f.required?{ok:false,msg:f.label+' is required.'}:{ok:true,v:''};
+  if(f.type==='number'&&!/^-?\d+(\.\d+)?$/.test(v)) return {ok:false,msg:f.label+' must be a number — got "'+v+'". Scan it again.'};
+  return {ok:true,v:v};
+}
+function commitField(f){
+  var r=validateField(f), inp=inputs[f.id], wrap=inp.closest('.field');
+  if(!r.ok){ wrap.classList.remove('done'); wrap.classList.add('bad'); showMsg(r.msg,'err'); beep('err'); if(inp.select) inp.select(); return false; }
+  inp.value=r.v; inp.dataset.clean='1'; wrap.classList.remove('bad'); wrap.classList.toggle('done',!!r.v);
+  clearMsg(); updateStatus(); return true;
+}
+function advanceFrom(f){
+  var fs=fields(), idx=fs.indexOf(f), target=null, j;
+  for(j=idx+1;j<fs.length;j++){ if(fs[j].required&&!hasVal(fs[j])){ target=fs[j]; break; } }
+  if(!target) for(j=0;j<idx;j++){ if(fs[j].required&&!hasVal(fs[j])){ target=fs[j]; break; } }
+  if(target){ focusField(target.id); return; }
+  if(S.settings.autoSave) attemptSave(false);
+  else { $('saveBtn').focus(); updateStatus(); }
+}
+function focusField(id){ var i=inputs[id]; if(i&&!i.disabled) i.focus(); }
+function nextEmptyField(){ var fs=fields(); return fs.filter(function(f){return f.required&&!hasVal(f);})[0]||fs.filter(function(f){return !hasVal(f);})[0]||fs[0]; }
+function focusCurrent(force){
+  if(!operator){ $('opSel').focus(); return; }
+  var a=document.activeElement;
+  if(!force&&a&&a.closest&&a.closest('#fieldsGrid')) return;   /* never yank the cursor out of a box that is being scanned into */
+  var f=nextEmptyField(); if(f) focusField(f.id);
+}
+function focusCurrentIfScan(){ if(currentTab==='scan'&&!dialogOpen) focusCurrent(false); }
+function clearForm(keepKept){
+  fields().forEach(function(f){
+    if(keepKept&&f.keep) return;
+    var i=inputs[f.id]; i.value=''; i.dataset.clean=''; i.closest('.field').classList.remove('done','bad');
+  });
+  clearMsg(); updateStatus();
+}
+function showMsg(t,kind){ var m=$('msg'); m.textContent=t; m.className='msg '+(kind||'info'); }
+function clearMsg(){ showMsg('',''); }
+
+/* ---------------- save ---------------- */
+var saving=false;
+function findDups(vals,raw){
+  var today=dstr(new Date()), out=[];
+  fields().forEach(function(f){
+    if(!f.dup) return; var v=vals[f.id]; if(!v) return; var key=v.toLowerCase(), key2=String((raw&&raw[f.id])||'').toLowerCase();
+    for(var i=S.records.length-1;i>=0;i--){
+      var r=S.records[i];
+      if(S.settings.dupScope==='today'&&r.date!==today) continue;
+      var rv=r.values[f.id], rl=rv?String(rv).toLowerCase():''; if(rl&&(rl===key||(key2&&rl===key2))){ out.push({f:f,v:v,rec:r}); break; }
+    }
+  });
+  return out;
+}
+async function attemptSave(force){
+  if(saving) return;
+  if(!operator){ showMsg('Pick your name at the top first.','err'); beep('err'); $('opSel').focus(); return; }
+  var vals={}, raw={}, fs=fields(), i;
+  for(i=0;i<fs.length;i++){
+    var r=validateField(fs[i]);
+    if(!r.ok){ var w=inputs[fs[i].id].closest('.field'); w.classList.add('bad'); showMsg(r.msg,'err'); beep('err'); focusField(fs[i].id); return; }
+    raw[fs[i].id]=r.v; vals[fs[i].id]=withSuffix(fs[i],r.v);
+  }
+  var dupNote='';
+  if(!force){
+    var dups=findDups(vals,raw);
+    if(dups.length){
+      saving=true; updateStatus(); beep('warn');
+      var body=el('div',null);
+      dups.forEach(function(d){
+        body.append(el('p',null,el('b',{text:d.f.label+' “'+d.v+'”'}),' was already logged at '+d.rec.time+' on '+d.rec.date+' by '+d.rec.operator+'.'));
+      });
+      body.append(el('p',{class:'muted',text:'Real repeat work? Save anyway. Scanned the wrong thing? Cancel and fix it.'}));
+      var go=await dialog({title:'Duplicate — already logged',kind:'warn',body:body,focus:0,buttons:[{label:'Cancel — fix it',value:false,esc:true},{label:'Save anyway',value:true,cls:'danger'}]});
+      saving=false; updateStatus();
+      if(!go){ var first=inputs[dups[0].f.id]; clearMsg(); showMsg('Not saved. Fix the scans (or press Esc to clear all) and scan again.','err'); first.focus(); return; }
+      dupNote=dups.map(function(d){return d.f.label+'='+d.v;}).join('; ');
+    }
+  }
+  var now=new Date();
+  var rec={id:uid(),ts:now.getTime(),date:dstr(now),time:tstr(now),operator:operator,values:vals};
+  S.records.push(rec);
+  if(dupNote) log('SAVED DESPITE DUPLICATE',dupNote);
+  persist(); queueFileWrite();
+  showLast(rec); beep('ok');
+  clearForm(true); renderScanSide();
+  focusCurrent(true);
+}
+function showLast(rec){
+  var b=$('lastBody'); b.textContent=''; b.className='';
+  var add=function(k,v){ b.append(el('div',{class:'kv'},el('span',{text:k}),el('b',{text:v}))); };
+  add('Time',rec.time); add('Operator',rec.operator);
+  fields().forEach(function(f){ if(rec.values[f.id]) add(f.label,rec.values[f.id]); });
+  var c=$('lastCard'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+}
+async function undoLast(){
+  if(!S.records.length){ showMsg('Nothing to undo.','err'); return; }
+  var r=S.records[S.records.length-1];
+  var ok=await dialog({title:'Undo the last saved record?',kind:'danger',body:describeRec(r),focus:0,buttons:[{label:'No, keep it',value:false,esc:true},{label:'Yes, delete it',value:true,cls:'danger'}]});
+  if(ok) removeRecord(r,'UNDO');
+}
+function describeRec(r){
+  var d=el('div',null);
+  d.append(el('p',{text:r.date+' '+r.time+' — '+r.operator}));
+  d.append(el('p',null,el('b',{text:fields().map(function(f){return f.label+': '+(r.values[f.id]||'');}).join('   ')})));
+  return d;
+}
+function removeRecord(r,why){
+  var i=S.records.indexOf(r); if(i<0) return;
+  S.records.splice(i,1);
+  log(why||'DELETE',r.date+' '+r.time+' by '+r.operator+' | '+Object.keys(r.values).map(function(k){return (labelOf(k))+'='+r.values[k];}).join('; '));
+  persist(); queueFileWrite(); renderScanSide(); if(currentTab==='records') renderRecords();
+}
+function labelOf(id){ var f=fields().filter(function(x){return x.id===id;})[0]; return f?f.label:(S.retired[id]||id); }
+
+/* ---------------- status ---------------- */
+var currentTab='scan';
+function updateStatus(){
+  var pill=$('statusPill'), cls='ok', html='';
+  var fs=fields();
+  if(!operator){ cls='warn'; html='Pick <b>your name</b> at the top to start scanning.'; }
+  else if(saving){ cls='warn'; html='<b>Duplicate found</b> — choose <b>Cancel</b> or <b>Save anyway</b>.'; }
+  else if(!document.hasFocus()){ cls='bad'; html='<b>Scanner is not active</b> — click anywhere on this page.'; }
+  else {
+    var missing=fs.filter(function(f){return f.required&&!hasVal(f);});
+    var reqTotal=fs.filter(function(f){return f.required;}).length;
+    if(!missing.length){ cls='ready'; html=S.settings.autoSave?'Saving…':'All required boxes are filled — press <b>Enter</b> or click <b>Save</b>.'; }
+    else { var step=reqTotal-missing.length+1; html='Scan <b>'+esc(missing[0].label)+'</b> <small>(step '+step+' of '+reqTotal+') · scanning as '+esc(operator)+'</small>'; }
+  }
+  pill.className='pill '+cls; pill.innerHTML=html;
+}
+
+/* ---------------- scan tab side panels ---------------- */
+function recordsToday(){ var t=dstr(new Date()); return S.records.filter(function(r){return r.date===t;}); }
+function renderScanSide(){
+  var today=recordsToday();
+  $('todayCount').textContent=today.length;
+  var counts={}; today.forEach(function(r){counts[r.operator]=(counts[r.operator]||0)+1;});
+  var chips=$('opChips'); chips.textContent='';
+  Object.keys(counts).sort().forEach(function(n){ chips.append(el('span',{class:'chip',text:n+': '+counts[n]})); });
+  var latest=S.records.slice(-12).reverse();
+  renderTable($('latestTbl'),latest,{withDate:true,del:false});
+}
+function retiredCols(recs){
+  var seen={}; recs.forEach(function(r){ Object.keys(r.values).forEach(function(k){seen[k]=1;}); });
+  var cur={}; fields().forEach(function(f){cur[f.id]=1;});
+  return Object.keys(S.retired).filter(function(k){return seen[k]&&!cur[k];}).map(function(k){return {id:k,label:S.retired[k]};});
+}
+function renderTable(tbl,recs,opt){
+  tbl.textContent='';
+  var fs=fields(), ret=retiredCols(recs), heads=[];
+  if(opt.withDate) heads.push('Date'); heads.push('Time','Operator');
+  fs.forEach(function(f){heads.push(f.label);}); ret.forEach(function(r){heads.push(r.label+' (old)');});
+  if(opt.del) heads.push('');
+  var hr=el('tr'); heads.forEach(function(h){hr.append(el('th',{text:h}));});
+  tbl.append(el('thead',null,hr));
+  var tb=el('tbody');
+  recs.forEach(function(r){
+    var tr=el('tr');
+    if(opt.withDate) tr.append(el('td',{text:r.date}));
+    tr.append(el('td',{text:r.time}),el('td',{text:r.operator}));
+    fs.forEach(function(f){ tr.append(el('td',{text:r.values[f.id]==null?'':r.values[f.id]})); });
+    ret.forEach(function(x){ tr.append(el('td',{text:r.values[x.id]==null?'':r.values[x.id]})); });
+    if(opt.del) tr.append(el('td',null,el('button',{type:'button',class:'tiny danger',text:'Delete',onclick:function(){deleteRecord(r);}})));
+    tb.append(tr);
+  });
+  if(!recs.length){ var tr=el('tr'); tr.append(el('td',{colspan:heads.length,class:'empty',text:'No records yet.'})); tb.append(tr); }
+  tbl.append(tb);
+}
+async function deleteRecord(r){
+  var ok=await dialog({title:'Delete this record?',kind:'danger',body:describeRec(r),focus:0,buttons:[{label:'No, keep it',value:false,esc:true},{label:'Yes, delete it',value:true,cls:'danger'}]});
+  if(ok) removeRecord(r,'DELETE');
+}
+
+/* ---------------- records tab ---------------- */
+function rangeBounds(){
+  var v=$('fRange').value, now=new Date(), today=dstr(now), d;
+  var shift=function(n){ var x=new Date(now); x.setDate(x.getDate()+n); return dstr(x); };
+  switch(v){
+    case 'today': return [today,today];
+    case 'yesterday': return [shift(-1),shift(-1)];
+    case 'week': d=(now.getDay()+6)%7; return [shift(-d),today];
+    case 'last7': return [shift(-6),today];
+    case 'month': return [today.slice(0,8)+'01',today];
+    case 'custom': return [$('fFrom').value||null,$('fTo').value||null];
+    default: return [null,null];
+  }
+}
+function filteredRecords(){
+  var b=rangeBounds(), op=$('fOp').value, q=$('fSearch').value.trim().toLowerCase();
+  return S.records.filter(function(r){
+    if(b[0]&&r.date<b[0]) return false; if(b[1]&&r.date>b[1]) return false;
+    if(op&&r.operator!==op) return false;
+    if(q){ var hay=(r.operator+' '+Object.keys(r.values).map(function(k){return r.values[k];}).join(' ')).toLowerCase(); if(hay.indexOf(q)<0) return false; }
+    return true;
+  });
+}
+function renderRecordOps(){
+  var sel=$('fOp'), cur=sel.value; sel.textContent=''; sel.append(el('option',{value:'',text:'Everyone'}));
+  var names={}; S.settings.people.forEach(function(p){names[p]=1;}); S.records.forEach(function(r){names[r.operator]=1;});
+  Object.keys(names).sort().forEach(function(n){ sel.append(el('option',{value:n,text:n})); });
+  sel.value=cur;
+}
+var MAXROWS=1500;
+function renderRecords(){
+  renderRecordOps();
+  $('customDates').hidden=$('fRange').value!=='custom';
+  var recs=filteredRecords();
+  var shown=recs.slice().sort(function(a,b){return b.ts-a.ts;}).slice(0,MAXROWS);
+  var counts={}; recs.forEach(function(r){counts[r.operator]=(counts[r.operator]||0)+1;});
+  var by=Object.keys(counts).sort().map(function(n){return n+' '+counts[n];}).join(' · ');
+  $('recSummary').textContent=recs.length+' record(s) match'+(by?'  —  '+by:'')+(recs.length>MAXROWS?'.  Showing the newest '+MAXROWS+'; exports include all '+recs.length+'.':'');
+  renderTable($('recTbl'),shown,{withDate:true,del:true});
+}
+
+/* ---------------- export ---------------- */
+function exportModel(recs){
+  var fs=fields(), ret=retiredCols(recs);
+  var sorted=recs.slice().sort(function(a,b){return a.ts-b.ts;});
+  var cols=[{h:'Date',k:'date'},{h:'Time',k:'time'},{h:'Operator',k:'op'}];
+  fs.forEach(function(f){cols.push({h:f.label,k:'f',id:f.id,num:f.type==='number'});});
+  ret.forEach(function(r){cols.push({h:r.label,k:'f',id:r.id,num:false});});
+  var rows=sorted.map(function(r){ return cols.map(function(c){
+    return c.k==='date'?r.date:c.k==='time'?r.time:c.k==='op'?r.operator:(r.values[c.id]==null?'':r.values[c.id]);
+  }); });
+  return {cols:cols,rows:rows};
+}
+function toCSV(recs){
+  var m=exportModel(recs);
+  var q=function(v){ v=String(v); return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  var lines=[m.cols.map(function(c){return q(c.h);}).join(',')];
+  m.rows.forEach(function(r){lines.push(r.map(q).join(','));});
+  return lines.join('\r\n')+'\r\n';
+}
+var CRC_T=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipStore(files){
+  var enc=new TextEncoder(), chunks=[], cds=[], off=0, dt=new Date();
+  var dosTime=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1);
+  var dosDate=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
+  files.forEach(function(f){
+    var name=enc.encode(f.name), data=enc.encode(f.data), crc=crc32(data);
+    var lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true);
+    lh.setUint16(10,dosTime,true); lh.setUint16(12,dosDate,true); lh.setUint32(14,crc,true);
+    lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,name.length,true); lh.setUint16(28,0,true);
+    chunks.push(new Uint8Array(lh.buffer),name,data);
+    var ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true);
+    ch.setUint16(12,dosTime,true); ch.setUint16(14,dosDate,true); ch.setUint32(16,crc,true);
+    ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,name.length,true);
+    ch.setUint16(30,0,true); ch.setUint16(32,0,true); ch.setUint16(34,0,true); ch.setUint16(36,0,true); ch.setUint32(38,0,true); ch.setUint32(42,off,true);
+    cds.push(new Uint8Array(ch.buffer),name);
+    off+=30+name.length+data.length;
+  });
+  var cdSize=0; cds.forEach(function(c){cdSize+=c.length;});
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(4,0,true); end.setUint16(6,0,true);
+  end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,cdSize,true); end.setUint32(16,off,true); end.setUint16(20,0,true);
+  return new Blob(chunks.concat(cds,[new Uint8Array(end.buffer)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function colName(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function xesc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');}
+function toXlsx(recs){
+  var m=exportModel(recs), rows=[], r, c;
+  var head='';
+  m.cols.forEach(function(col,ci){ head+='<c r="'+colName(ci)+'1" s="1" t="inlineStr"><is><t>'+xesc(col.h)+'</t></is></c>'; });
+  rows.push('<row r="1">'+head+'</row>');
+  var widths=m.cols.map(function(c){return Math.max(String(c.h).length,10);});
+  m.rows.forEach(function(row,ri){
+    var rn=ri+2, cells='';
+    row.forEach(function(v,ci){
+      var col=m.cols[ci], ref=colName(ci)+rn, sv=String(v);
+      widths[ci]=Math.min(45,Math.max(widths[ci],sv.length+2));
+      if(sv==='') return;
+      if(col.k==='date'){
+        var p=sv.split('-').map(Number); var serial=Math.round((Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(1899,11,30))/86400000);
+        cells+='<c r="'+ref+'" s="2"><v>'+serial+'</v></c>';
+      } else if(col.k==='time'){
+        var t=sv.split(':').map(Number); var frac=(t[0]*3600+t[1]*60+(t[2]||0))/86400;
+        cells+='<c r="'+ref+'" s="3"><v>'+frac.toFixed(10)+'</v></c>';
+      } else if(col.num&&/^-?\d+(\.\d+)?$/.test(sv)){
+        cells+='<c r="'+ref+'"><v>'+sv+'</v></c>';
+      } else {
+        cells+='<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(sv)+'</t></is></c>';
+      }
+    });
+    rows.push('<row r="'+rn+'">'+cells+'</row>');
+  });
+  var colsXml='<cols>'+widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';}).join('')+'</cols>';
+  var lastRef=colName(m.cols.length-1)+Math.max(1,m.rows.length+1);
+  var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>'+colsXml+'<sheetData>'+rows.join('')+'</sheetData><autoFilter ref="A1:'+lastRef+'"/></worksheet>';
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/><numFmt numFmtId="165" formatCode="hh:mm:ss"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDE8F7"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Scan Log" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  var wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  return zipStore([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'xl/workbook.xml',data:wb},{name:'xl/_rels/workbook.xml.rels',data:wbRels},{name:'xl/styles.xml',data:styles},{name:'xl/worksheets/sheet1.xml',data:sheet}]);
+}
+function download(blob,name){
+  var a=el('a',{href:URL.createObjectURL(blob),download:name});
+  document.body.append(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},1500);
+}
+function rangeLabel(){
+  var b=rangeBounds(); var t=dstr(new Date());
+  if(b[0]&&b[0]===b[1]) return b[0];
+  if(b[0]||b[1]) return (b[0]||'start')+'_to_'+(b[1]||t);
+  return 'all_'+t;
+}
+function exportXlsx(recs,label){
+  if(!recs.length){ showMsg('No records to export for that selection.','err'); alertNone(); return; }
+  download(toXlsx(recs),'Cable_Scan_Log_'+label+'.xlsx'); log('EXPORT XLSX',recs.length+' records, '+label);persist();
+}
+function exportCsv(recs,label){
+  if(!recs.length){ alertNone(); return; }
+  download(new Blob(['﻿'+toCSV(recs)],{type:'text/csv'}),'Cable_Scan_Log_'+label+'.csv'); log('EXPORT CSV',recs.length+' records, '+label);persist();
+}
+function alertNone(){ dialog({title:'Nothing to export',body:'No records match the selection.',buttons:[{label:'OK',value:true,esc:true}]}); }
+
+/* ---------------- linked save file ---------------- */
+var link={handle:null,name:'',state:'none',err:'',last:null,chain:Promise.resolve()};
+function idb(){ return new Promise(function(res,rej){ var r=indexedDB.open('cableScanLog',1); r.onupgradeneeded=function(){r.result.createObjectStore('kv');}; r.onsuccess=function(){res(r.result);}; r.onerror=function(){rej(r.error);}; }); }
+function idbGet(k){ return idb().then(function(db){ return new Promise(function(res,rej){ var q=db.transaction('kv').objectStore('kv').get(k); q.onsuccess=function(){res(q.result);}; q.onerror=function(){rej(q.error);}; }); }); }
+function idbSet(k,v){ return idb().then(function(db){ return new Promise(function(res,rej){ var t=db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=function(){res();}; t.onerror=function(){rej(t.error);}; }); }); }
+function idbDel(k){ return idb().then(function(db){ return new Promise(function(res,rej){ var t=db.transaction('kv','readwrite'); t.objectStore('kv').delete(k); t.oncomplete=function(){res();}; t.onerror=function(){rej(t.error);}; }); }); }
+async function initLink(){
+  if(!window.showSaveFilePicker){ link.state='unsupported'; renderLink(); return; }
+  try{
+    var h=await idbGet('handle');
+    if(h){ link.handle=h; link.name=h.name; var p=await h.queryPermission({mode:'readwrite'}); link.state=p==='granted'?'ok':'needs'; if(link.state==='ok') queueFileWrite(); }
+  }catch(e){ link.state='none'; }
+  renderLink();
+}
+async function linkNew(){
+  try{
+    var h=await window.showSaveFilePicker({suggestedName:'Cable_Scan_Log_'+dstr(new Date())+'.csv',types:[{description:'CSV file',accept:{'text/csv':['.csv']}}]});
+    link.handle=h; link.name=h.name; link.state='ok';
+    try{ await idbSet('handle',h); }catch(e){}
+    log('SAVE FILE LINKED',h.name); persist(); await writeNow(); renderLink();
+  }catch(e){ if(e&&e.name!=='AbortError') showMsg('Could not link a save file: '+(e.message||e),'err'); }
+}
+async function linkReconnect(){
+  try{ var p=await link.handle.requestPermission({mode:'readwrite'}); link.state=p==='granted'?'ok':'needs'; if(link.state==='ok') await writeNow(); }
+  catch(e){ link.state='error'; link.err=e.message||String(e); }
+  renderLink(); focusCurrentIfScan();
+}
+async function unlink(){ link.handle=null; link.name=''; link.state='none'; try{await idbDel('handle');}catch(e){} log('SAVE FILE UNLINKED',''); persist(); renderLink(); }
+function queueFileWrite(){ if(link.handle&&(link.state==='ok'||link.state==='error')) link.chain=link.chain.then(writeNow); }
+async function writeNow(){
+  try{ var w=await link.handle.createWritable(); await w.write('﻿'+toCSV(S.records)); await w.close(); link.state='ok'; link.err=''; link.last=new Date(); }
+  catch(e){ link.state='error'; link.err=e.message||String(e); }
+  renderLink();
+}
+function renderLink(){
+  var bar=$('linkBar'), box=$('linkSettings'); box.textContent='';
+  var msg='', showBar=false, btns=[];
+  if(link.state==='unsupported'){ box.append(el('span',{class:'muted',text:'This browser cannot write a save file. Use Chrome or Edge, or rely on the backup button.'})); }
+  else if(link.state==='none'){ btns.push(el('button',{type:'button',class:'primary',text:'Link a save file…',onclick:linkNew})); box.append.apply(box,btns); }
+  else if(link.state==='needs'){
+    msg='Save file “'+link.name+'” is not connected yet. Click Reconnect (one time after the browser was restarted).'; showBar=true;
+    box.append(el('span',{text:'Save file: '+link.name+' — not connected.'}),el('button',{type:'button',class:'primary',text:'Reconnect',onclick:linkReconnect}),el('button',{type:'button',text:'Unlink',onclick:unlink}));
+  } else if(link.state==='error'){
+    msg='The linked save file could not be written ('+link.err+'). Records are still saved in the browser. Try Reconnect.'; showBar=true;
+    box.append(el('span',{text:'Save file: '+link.name+' — error.'}),el('button',{type:'button',class:'primary',text:'Reconnect',onclick:linkReconnect}),el('button',{type:'button',text:'Unlink',onclick:unlink}));
+  } else {
+    box.append(el('span',{text:'Save file: '+link.name+' — auto-saving'+(link.last?' (last written '+tstr(link.last)+')':'')+'.'}),el('button',{type:'button',text:'Choose a different file…',onclick:linkNew}),el('button',{type:'button',text:'Unlink',onclick:unlink}));
+  }
+  bar.hidden=!showBar;
+  bar.textContent='';
+  if(showBar){ bar.append(msg+' '); bar.append(el('button',{type:'button',class:'tiny',text:'Reconnect',onclick:linkReconnect})); }
+}
+
+/* ---------------- settings tab ---------------- */
+function renderSettings(){
+  var pl=$('peopleList'); pl.textContent='';
+  if(!S.settings.people.length) pl.append(el('span',{class:'muted',text:'No names yet.'}));
+  S.settings.people.forEach(function(p){
+    pl.append(el('span',{class:'person'},p,el('button',{type:'button',title:'Remove',text:'×',onclick:async function(){
+      var ok=await dialog({title:'Remove “'+p+'”?',body:'Old records keep this name. They just will not be in the list any more.',focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Remove',value:true,cls:'danger'}]});
+      if(!ok) return;
+      S.settings.people=S.settings.people.filter(function(x){return x!==p;}); log('PERSON REMOVED',p); persist(); renderOperators(); renderSettings(); updateStatus();
+    }})));
+  });
+  renderFieldsEditor();
+  $('optAuto').checked=!!S.settings.autoSave; $('optSound').checked=!!S.settings.sound; $('optDup').value=S.settings.dupScope;
+  $('soundBtn').textContent='Sound: '+(S.settings.sound?'ON':'OFF');
+  renderLink();
+}
+function fieldsChanged(why,rebuildEditor){
+  log('FIELDS CHANGED',why); persist(); renderForm(); if(rebuildEditor) renderFieldsEditor();
+}
+function renderFieldsEditor(){
+  var box=$('fieldsEditor'); box.textContent=''; var fs=fields();
+  fs.forEach(function(f,i){
+    var row=el('div',{class:'frow'});
+    var l1=el('div',{class:'line'});
+    var nm=el('input',{type:'text',size:'22'}); nm.value=f.label; nm.setAttribute('aria-label','Field name');
+    nm.addEventListener('change',function(){ var old=f.label; f.label=nm.value.trim()||old; nm.value=f.label; fieldsChanged('renamed "'+old+'" to "'+f.label+'"',false); });
+    var ty=el('select'); [['text','Scan / text'],['number','Number'],['select','Pick from a list']].forEach(function(o){ty.append(el('option',{value:o[0],text:o[1]}));}); ty.value=f.type;
+    ty.addEventListener('change',function(){ f.type=ty.value; fieldsChanged(f.label+' type set to '+f.type,true); });
+    var up=el('button',{type:'button',class:'tiny',text:'↑',title:'Move earlier',onclick:function(){ if(i>0){ fs.splice(i-1,0,fs.splice(i,1)[0]); fieldsChanged('moved '+f.label,true);} }});
+    var dn=el('button',{type:'button',class:'tiny',text:'↓',title:'Move later',onclick:function(){ if(i<fs.length-1){ fs.splice(i+1,0,fs.splice(i,1)[0]); fieldsChanged('moved '+f.label,true);} }});
+    var del=el('button',{type:'button',class:'tiny danger',text:'Remove field',onclick:async function(){
+      if(fs.length<=1){ dialog({title:'Cannot remove',body:'At least one field is needed.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
+      var ok=await dialog({title:'Remove field “'+f.label+'”?',kind:'danger',body:'Old records keep their data for this field and it still appears in exports as “'+f.label+' (old)”.',focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Remove field',value:true,cls:'danger'}]});
+      if(!ok) return;
+      if(S.records.some(function(r){return r.values[f.id]!=null;})) S.retired[f.id]=f.label;
+      fs.splice(i,1); fieldsChanged('removed '+f.label,true);
+    }});
+    l1.append(el('b',{text:(i+1)+'.'}),nm,ty,up,dn,del);
+    row.append(l1);
+    var l2=el('div',{class:'line'});
+    var cb=function(key,text){ var c=el('input',{type:'checkbox'}); c.checked=!!f[key]; c.addEventListener('change',function(){ f[key]=c.checked; fieldsChanged(f.label+' '+key+'='+c.checked,false); }); return el('label',{class:'cb'},c,text); };
+    l2.append(cb('required','Required'),cb('dup','Warn on duplicate'),cb('keep','Keep value after save'));
+    if(f.type!=='select'){
+      var pf=el('input',{type:'text',size:'8',placeholder:'e.g. SN:'}); pf.value=f.prefix||''; pf.addEventListener('change',function(){ f.prefix=pf.value; fieldsChanged(f.label+' prefix set',false); });
+      l2.append(el('label',{class:'cb'},'Strip prefix ',pf));
+      var sf=el('input',{type:'text',size:'8',placeholder:'e.g. m'}); sf.value=f.suffix||''; sf.setAttribute('aria-label','Add suffix');
+      sf.addEventListener('change',function(){ f.suffix=sf.value; fieldsChanged(f.label+' suffix set to "'+f.suffix+'"',false); });
+      l2.append(el('label',{class:'cb'},'Add suffix ',sf));
+    }
+    row.append(l2);
+    if(f.type==='select'){
+      var l3=el('div',{class:'line'});
+      var ta=el('textarea',{placeholder:'One choice per line, e.g.\nTested\nCleaned\nRepaired'}); ta.value=f.choices||'';
+      ta.addEventListener('change',function(){ f.choices=ta.value; fieldsChanged(f.label+' choices updated',false); });
+      l3.append(el('label',{class:'cb',style:'width:100%;flex-direction:column;align-items:flex-start'},'Choices (one per line)',ta));
+      row.append(l3);
+    }
+    box.append(row);
+  });
+}
+
+/* ---------------- backup / restore / clear ---------------- */
+function backupName(){ var n=new Date(); return 'Cable_Scan_Log_v'+VERSION+'_Backup_'+dstr(n)+'_'+pad(n.getHours())+pad(n.getMinutes())+'.json'; }
+function downloadBackup(){ download(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),backupName()); log('BACKUP DOWNLOADED',S.records.length+' records'); persist(); }
+function downloadActivity(){
+  var lines=['Cable Scan Log v'+VERSION+' — activity log','Generated: '+dstr(new Date())+' '+tstr(new Date()),'Records stored: '+S.records.length,''];
+  S.activity.forEach(function(a){ var d=new Date(a.t); lines.push(dstr(d)+' '+tstr(d)+' | '+a.who+' | '+a.a+(a.d?' | '+a.d:'')); });
+  download(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/plain'}),'Cable_Scan_Log_v'+VERSION+'_ActivityLog_'+dstr(new Date())+'.txt');
+}
+function restoreFrom(file){
+  var rd=new FileReader();
+  rd.onload=async function(){
+    var d; try{ d=JSON.parse(rd.result); }catch(e){ d=null; }
+    if(!d||!Array.isArray(d.records)||!d.settings||!Array.isArray(d.settings.fields)){ dialog({title:'Not a valid backup',body:'That file is not a Cable Scan Log backup.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
+    var ok=await dialog({title:'Replace everything with this backup?',kind:'danger',body:'The backup has '+d.records.length+' record(s). Everything currently in this browser ('+S.records.length+' record(s)) will be replaced. Download a backup first if you are not sure.',focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Replace with backup',value:true,cls:'danger'}]});
+    if(!ok) return;
+    var b=baseData(); S=Object.assign(b,d); S.settings=Object.assign(b.settings,d.settings); S.activity=Array.isArray(d.activity)?d.activity:[]; S.retired=d.retired||{};
+    log('RESTORED BACKUP',S.records.length+' records from '+file.name); persist(); queueFileWrite();
+    renderOperators(); renderForm(); renderScanSide(); renderSettings();
+  };
+  rd.readAsText(file);
+}
+async function clearAll(){
+  var inp=el('input',{type:'text',placeholder:'type DELETE',autocomplete:'off'});
+  var body=el('div',null,el('p',{text:'This removes all '+S.records.length+' record(s) from this browser. A backup file is downloaded first. Type DELETE to confirm.'}),inp);
+  var ok=await dialog({title:'Delete ALL records?',kind:'danger',body:body,focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Delete everything',value:true,cls:'danger',check:function(){return inp.value==='DELETE';}}]});
+  if(!ok) return;
+  downloadBackup();
+  var n=S.records.length; S.records=[]; log('ALL RECORDS DELETED',n+' records (backup downloaded)'); persist(); queueFileWrite(); renderScanSide(); renderSettings();
+}
+
+/* ---------------- wiring ---------------- */
+function wire(){
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ showTab(b.dataset.tab); }); });
+  $('opSel').addEventListener('focus',function(){opFocusTime=Date.now();});
+  $('opSel').addEventListener('keydown',function(e){ if(e.key.length===1&&!e.ctrlKey&&!e.metaKey) e.preventDefault(); });
+  $('opSel').addEventListener('change',function(){ setOperator($('opSel').value); if(operator){ $('opSel').blur(); focusCurrent(true); } });
+  $('opAdd').addEventListener('click',function(){ $('opAddBox').hidden=false; $('opAdd').hidden=true; $('opNew').value=''; $('opNew').focus(); });
+  var closeAdd=function(){ $('opAddBox').hidden=true; $('opAdd').hidden=false; };
+  var doAdd=function(){ var n=addPerson($('opNew').value); if(n){ closeAdd(); setOperator(n); focusCurrent(true); } };
+  $('opNewOk').addEventListener('click',doAdd);
+  $('opNewCancel').addEventListener('click',function(){ closeAdd(); focusCurrentIfScan(); });
+  $('opNew').addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();doAdd();} if(e.key==='Escape'){closeAdd();} });
+  $('soundBtn').addEventListener('click',function(){ S.settings.sound=!S.settings.sound; persist(); $('soundBtn').textContent='Sound: '+(S.settings.sound?'ON':'OFF'); $('optSound').checked=S.settings.sound; if(S.settings.sound) beep('ok'); focusCurrentIfScan(); });
+  $('saveBtn').addEventListener('click',function(){ attemptSave(false); });
+  $('clearBtn').addEventListener('click',function(){ clearForm(false); focusCurrent(true); });
+  $('undoBtn').addEventListener('click',undoLast);
+  $('exportTodayBtn').addEventListener('click',function(){ exportXlsx(recordsToday(),dstr(new Date())); });
+  ['fRange','fFrom','fTo','fOp'].forEach(function(id){ $(id).addEventListener('change',renderRecords); });
+  $('fSearch').addEventListener('input',renderRecords);
+  $('expXlsx').addEventListener('click',function(){ exportXlsx(filteredRecords(),rangeLabel()); });
+  $('expCsv').addEventListener('click',function(){ exportCsv(filteredRecords(),rangeLabel()); });
+  $('setPersonAdd').addEventListener('click',function(){ if(addPerson($('setPerson').value)){ $('setPerson').value=''; renderSettings(); } });
+  $('setPerson').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); $('setPersonAdd').click(); } });
+  $('addFieldBtn').addEventListener('click',function(){
+    fields().push({id:'f_'+uid().slice(-7),label:'New field',type:'text',required:false,dup:false,keep:false,prefix:'',suffix:'',choices:''});
+    fieldsChanged('added a field',true);
+    var rows=document.querySelectorAll('#fieldsEditor .frow'); var last=rows[rows.length-1]; if(last){ var i=last.querySelector('input[type=text]'); i.focus(); i.select(); last.scrollIntoView({block:'center'}); }
+  });
+  $('optAuto').addEventListener('change',function(){ S.settings.autoSave=$('optAuto').checked; log('OPTION','autoSave='+S.settings.autoSave); persist(); });
+  $('optSound').addEventListener('change',function(){ S.settings.sound=$('optSound').checked; persist(); $('soundBtn').textContent='Sound: '+(S.settings.sound?'ON':'OFF'); });
+  $('optDup').addEventListener('change',function(){ S.settings.dupScope=$('optDup').value; log('OPTION','dupScope='+S.settings.dupScope); persist(); });
+  $('backupBtn').addEventListener('click',downloadBackup);
+  $('logBtn').addEventListener('click',downloadActivity);
+  $('restoreBtn').addEventListener('click',function(){ $('restoreFile').click(); });
+  $('restoreFile').addEventListener('change',function(){ var f=$('restoreFile').files[0]; if(f) restoreFrom(f); $('restoreFile').value=''; });
+  $('clearAllBtn').addEventListener('click',clearAll);
+
+  document.addEventListener('keydown',function(e){
+    if(dialogOpen||currentTab!=='scan') return;
+    if(e.key==='F2'){ e.preventDefault(); attemptSave(false); }
+    else if(e.key==='Escape'){ e.preventDefault(); clearForm(false); focusCurrent(true); }
+  });
+  document.addEventListener('click',function(e){
+    if(currentTab!=='scan'||dialogOpen) return;
+    if(e.target.closest('input,select,textarea,button,a,label,aside,.tableWrap,header')) return;
+    focusCurrent();
+  });
+  window.addEventListener('focus',function(){ updateStatus(); focusCurrentIfScan(); });
+  window.addEventListener('blur',updateStatus);
+  setInterval(function(){
+    updateStatus();
+    if(currentTab!=='scan'||dialogOpen||!operator) return;
+    var a=document.activeElement;
+    if(!a||a===document.body||(a.id==='opSel'&&Date.now()-opFocusTime>3000)) focusCurrent();
+  },500);
+}
+function showTab(t){
+  currentTab=t;
+  document.querySelectorAll('.tab').forEach(function(s){ s.hidden=(s.id!=='tab-'+t); });
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.tab===t); });
+  if(t==='scan'){ renderScanSide(); focusCurrent(true); }
+  if(t==='records') renderRecords();
+  if(t==='settings') renderSettings();
+}
+function init(){
+  testStorage(); renderStorageWarn();
+  renderOperators(); renderForm(); wire(); renderScanSide(); renderLink();
+  $('soundBtn').textContent='Sound: '+(S.settings.sound?'ON':'OFF');
+  showTab('scan'); updateStatus(); initLink();
+}
+init();
+window.__CSL={S:function(){return S;},exportModel:exportModel,toCSV:toCSV};
+})();
+</script>
+</body>
+</html>

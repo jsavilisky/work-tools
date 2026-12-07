@@ -24,6 +24,8 @@
 | [**PDF Merge and Split**](downloads/single/PDF_Merge_and_Split_v1.0.zip?raw=true) | 1.0 | Join PDFs, or cut one apart by page |
 | [**Label Maker**](downloads/single/Label_Maker_v1.0.zip?raw=true) | 1.0 | Labels with barcodes or QR codes from an Excel list |
 | [**Date Folder Creator**](downloads/single/Date_Folder_Creator_v2.0.zip?raw=true) | 2.0 | Make year, month, week and day folders for a date range, in any mix |
+| [**Cable Scan Log**](downloads/single/Cable_Scan_Log_v1.1.zip?raw=true) | 1.1 | Barcode-scanner log for cables worked on (cable ID, S/N, fiber length, fiber count), one shared computer. Exports Excel or CSV |
+| [**Cable Scan Log Mobile**](downloads/Cable-Scan-Log-Mobile_v1.1.zip?raw=true) | 1.1 | The same log for iPhones and Android phones. One `.html` file that opens from the phone, works with no signal, sends the log by email in three taps, and has an optional **camera scanner** (off by default). The other files in the zip are only needed if it is ever put on a web server. See its [instructions](cable-scan-log/README.md#phone-version) |
 
 ### What is in File Toolkit
 
@@ -80,6 +82,7 @@ The other EXFO tools (jobs sheet maker, tester FTP copy), PowerShell scripts, Fl
 - [OTDR Trace Tools instructions](otdr-trace-tools/README.md)
 - [Office tools instructions](office-tools/README.md)
 - [Folder tools instructions (Date Folder Creator)](folder-tools/README.md)
+- [Cable Scan Log instructions (desktop and phone)](cable-scan-log/README.md)
 - [Notes: safety, version numbers, adding files](docs/notes.md)
 - [Retired programs](retired/README.md)
 - [Home projects, including Cook Itinerary](https://github.com/jsavilisky/Home-projects)
