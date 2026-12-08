@@ -18,6 +18,7 @@
 |---|---|---|
 | [**File Toolkit**](downloads/File-Toolkit-AllInOne_v2.1.zip?raw=true) | 2.1 | Files and folders: see the tabs below |
 | [**OTDR Trace Tools**](downloads/single/OTDR_Trace_Tools_v2.0.zip?raw=true) | 2.0 | Sort `.sor`, `.trc` and PDF reports by cable ID, read their fields into Excel or CSV, and rename them |
+| [**EXFO Exchange Job Builder**](downloads/single/EXFO_Exchange_Job_Builder_v1.0.zip?raw=true) | 1.0 | Build the job file EXFO Exchange imports: jobs, cables, connectors, fibers and test types. Exports Excel and CSV |
 | [**List Compare**](downloads/single/List_Compare_v2.0.zip?raw=true) | 2.0 | Compare two lists, or check a list of IDs against the files in a folder (Expected vs Actual) |
 | [**Excel Cleanup**](downloads/single/Excel_Cleanup_v1.0.zip?raw=true) | 1.0 | Trim, fix case, remove duplicates, split and combine columns |
 | [**Workbook Merge and Split**](downloads/single/Workbook_Merge_and_Split_v1.0.zip?raw=true) | 1.0 | Combine workbooks, or cut one sheet into many files |
@@ -74,12 +75,13 @@ Programs that did similar jobs have been combined. The old files are kept in [re
 
 ## Not added yet
 
-The other EXFO tools (jobs sheet maker, tester FTP copy), PowerShell scripts, Flatten by Type, the two-file Excel lookup and same-sheet match, and the inventory and checkout spreadsheets. See the [notes](docs/notes.md).
+The other EXFO tool (tester FTP copy), PowerShell scripts, Flatten by Type, the two-file Excel lookup and same-sheet match, and the inventory and checkout spreadsheets. See the [notes](docs/notes.md).
 
 ## Help and other projects
 
 - [File Toolkit instructions](file-toolkit/docs/TOOLS.md)
 - [OTDR Trace Tools instructions](otdr-trace-tools/README.md)
+- [EXFO Exchange Job Builder instructions](exfo-tools/README.md)
 - [Office tools instructions](office-tools/README.md)
 - [Folder tools instructions (Date Folder Creator)](folder-tools/README.md)
 - [Cable Scan Log instructions (desktop and phone)](cable-scan-log/README.md)

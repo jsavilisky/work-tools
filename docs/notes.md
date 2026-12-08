@@ -13,7 +13,6 @@
 
 | Tool | Planned folder | Type | Version |
 |---|---|---|---|
-| EXFO Exchange Jobs Sheet Maker | `exfo-tools/` | HTML | TBD |
 | Tester FTP Copy | `exfo-tools/` | Script (no .exe) | TBD |
 | Test Time Averages | `exfo-tools/` | HTML / Excel | TBD |
 | File Organizer | `powershell-scripts/` | PowerShell | TBD |
@@ -28,19 +27,7 @@
 
 Reading and renaming OTDR reports and traces is done: see [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
-### Jobs Sheet Maker
-
-Builds job sheets for EXFO Exchange and exports **Excel** and **CSV**.
-
-- Job form with a test point grid and generator, for multiple jobs.
-- Multiple cables per job, with multiple ports or connectors and multiple fibers per connector (for example, 864 fibers at 16 per connector).
-- Paste boxes for cable names (`testPointName`) and cable IDs (`identifier_Cable ID`).
-- Dropdowns for test types and subtypes.
-- Adjustable columns. Blank fields stay as blank columns in the export.
-- Due date exported as a real Excel date.
-- Lists for assignees, customers, company and custom job property values.
-- Save jobs and reopen them later. **Clear all jobs** button.
-- Beginner how-to with pictures and examples.
+The jobs sheet maker is done too: see the [EXFO Exchange Job Builder](../exfo-tools/README.md).
 
 ### Tester FTP Copy
 
