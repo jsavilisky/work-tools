@@ -9,7 +9,7 @@ There are two programs. Each is **a single `.html` file**.
 | Program | Version | For | What it does |
 |---|---|---|---|
 | [Cable Scan Log](#desktop-version) | **v1.3** | One shared Windows or Mac computer, with a USB or Bluetooth scanner | Everyone at one station picks their name and scans. Saves in the browser, optionally also to a CSV file on the computer. Exports Excel or CSV. Has everything the phone version has: **imports the CSV files** other programs send, **box templates**, **sends the log by email**, and an optional **camera scanner**. |
-| [Cable Scan Log Mobile](#phone-version) | **v1.3** | iPhones, iPads and Android phones, each person on their own device | The same log on a phone, with the same functions as the desktop version: a Bluetooth scanner or, if turned on, the phone's **camera**; **box templates**; sends the log by email in a few taps; and **imports the CSV files** other programs send. Works with no signal. **On an iPhone it has to be opened from a web address** (see [below](#getting-it-onto-each-phone)). |
+| [Cable Scan Log Mobile](#phone-version) | **v1.3** | iPhones, iPads and Android phones, each person on their own device | The same log on a phone, with the same functions as the desktop version: a Bluetooth scanner or, if turned on, the phone's **camera**; **box templates**; sends the log by email in a few taps; and **imports the CSV files** other programs send. Works with no signal. **On an iPhone it has to be opened from a web address**, and it has one that never changes: [`https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/`](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/) or the [QR code](#the-qr-code). |
 
 The programs are in [`programs/`](programs/). The version is in the file name, the page title, the page header and the top of every log file.
 
@@ -87,11 +87,13 @@ The scanner must be in **keyboard (HID) mode** and send **Enter** after each sca
 
 ## Phone version
 
-**File:** [`programs/mobile/Cable_Scan_Log_Mobile_v1.3.html`](programs/mobile/Cable_Scan_Log_Mobile_v1.3.html)
+**Open it:** [`https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/`](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/) (the same address after every update), or scan the [QR code](#the-qr-code).
 
-**Added in v1.3:** [import of CSV files](#importing-files-both-versions) (the ones other phones or the desktop version send), **Import template file…** under [box templates](#box-templates-both-versions), and the Records filters *This week* and *Custom dates…*. It has a new file name, so it has a **new web address**: send the new link and add it to the Home screen again (see *Updating the app*).
+**File:** [`programs/mobile/Cable_Scan_Log_Mobile_v1.3.html`](programs/mobile/Cable_Scan_Log_Mobile_v1.3.html). The same page is also saved as [`programs/mobile/index.html`](programs/mobile/index.html), which is what that address opens.
 
-The app is that one file. Beside it in [`programs/mobile/`](programs/mobile/) are `manifest.webmanifest`, `sw.js` and `icon-*.png` (they let a phone keep an offline copy and add an icon to the Home screen when the app is on a web address) and the [`templates/`](programs/mobile/templates/) folder.
+**Added in v1.3:** [import of CSV files](#importing-files-both-versions) (the ones other phones or the desktop version send), **Import template file…** under [box templates](#box-templates-both-versions), and the Records filters *This week* and *Custom dates…*. Its own file name is new, but people no longer need it: the app is now opened from a [fixed address](#updating-the-app) that does not change (this is how it is handed out, not a change to the app, so it is still v1.3).
+
+The app is that one page. Beside it in [`programs/mobile/`](programs/mobile/) are `index.html` (a copy of it), `manifest.webmanifest`, `sw.js` and `icon-*.png` (they let a phone keep an offline copy and add an icon to the Home screen when the app is on a web address) and the [`templates/`](programs/mobile/templates/) folder.
 
 ### Getting it onto each phone
 
@@ -100,8 +102,8 @@ The app is that one file. Beside it in [`programs/mobile/`](programs/mobile/) ar
 **GitHub Pages is a free way to get a web address** for a public repository, with no server of your own:
 
 1. In the repository on GitHub: **Settings → Pages**. Under the source, choose to deploy from the **main** branch, folder **/ (root)**, and save.
-2. After a minute or two GitHub shows the site's address at the top of that page. The app is at that address followed by `/cable-scan-log/programs/mobile/Cable_Scan_Log_Mobile_v1.3.html`. For this repository that should be `https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/Cable_Scan_Log_Mobile_v1.3.html`.
-3. Send that link to each phone (a text or email is fine).
+2. After a minute or two GitHub shows the site's address at the top of that page. The app is at that address followed by `/cable-scan-log/programs/mobile/` (with no file name). For this repository that is `https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/`.
+3. Send that link to each phone (a text or email is fine), or let people scan the [QR code](#the-qr-code).
 
 The page is public, because the repository is public: anyone with the link can open the app. The app holds no data. The scan records stay on each phone and never go to GitHub.
 
@@ -114,9 +116,35 @@ The page is public, because the repository is public: anyone with the link can o
 
 **Android: a saved file may also work** (not checked on a real phone). Save the `.html` file to the phone (Files or Downloads) and open it with Chrome. Box templates cannot load this way, and on some phones the share menu and the camera are not offered. The web address is the better way for everyone.
 
+### The QR code
+
+A QR code for the address is in [`qr/`](qr/):
+
+| File | Use it for |
+|---|---|
+| [`Cable_Scan_Log_QR_Sheet.pdf`](qr/Cable_Scan_Log_QR_Sheet.pdf) | **Print this.** One page: the code, the address as text, and three steps each for iPhone/iPad and Android |
+| [`Cable_Scan_Log_QR.png`](qr/Cable_Scan_Log_QR.png) | An email, a chat message, a slide or a sign |
+| [`Cable_Scan_Log_QR.svg`](qr/Cable_Scan_Log_QR.svg) | A poster or label printed at any size |
+
+**On a phone:** point the Camera app at the code and tap the link that appears. Open it in **Safari** (iPhone, iPad) or **Chrome** (Android) and then add it to the Home screen **before the first scan** (steps above). The code holds the folder address, so it never needs reprinting when the app is updated.
+
+The code is made by [`tools/make_qr.py`](../tools/make_qr.py) (needs the `reportlab` and `Pillow` packages). Only if the web address ever changes (a renamed repository or account), edit `ADDRESS` at the top of that file, run it again, and commit the new files in `qr/`. Errors in the printout are tolerated up to about a quarter of the code (error correction level Q). When printed, keep a white border of at least four modules (the sheet does).
+
 ### Updating the app
 
-Each version has its own file name, so a new version has a new address. The old address keeps working but does not change. Send the new link, and have people add it to the Home screen again. **Records belong to the icon or browser they were saved in, and on an iPhone a new Home screen icon may start with an empty log.** Send the log (or use Backup) before switching. The box templates are in one folder shared by all versions. If you want one fixed address that always opens the newest version, that is a small change that has not been made.
+**The address does not change.** [`programs/mobile/index.html`](programs/mobile/index.html) is a copy of the newest `Cable_Scan_Log_Mobile_v<n>.html`, and the folder address opens it. To release a new phone version:
+
+1. Put the new `Cable_Scan_Log_Mobile_v<n>.html` in `programs/mobile/` (and remove the old one, if you like).
+2. Run `py tools\make_downloads.py`. It copies the newest page to `index.html`, writes that version and a stamp of the page into `sw.js`, and rebuilds the downloads. (`py tools\make_downloads.py --check` only checks, and stops with an error if `index.html` or `sw.js` is out of step; run it before every commit.)
+3. Commit `index.html`, `sw.js` and the downloads together with the new page, and update the front page's table.
+
+The stamp matters. A phone only installs a new version when `sw.js` has changed, so a page that changes without it would not reach phones that already have the app; the release step always sets it.
+
+**What a phone does:** it checks for a newer copy when the app is opened with a signal (the browser decides when; it may wait up to about a day between checks), and shows the new version **the next time the app is opened after that**. The records stay, because the address is the same. Everyone is moved to the new version at about the same time; there is no way to keep a phone on an old one, and nothing in the app announces an update. How soon real phones update has **not been checked**; the test asks the browser to check right away.
+
+**Older addresses:** a link to `Cable_Scan_Log_Mobile_v<n>.html` still opens the app, and on a phone that already has the offline copy it opens the newest version. A phone that never opened the app opens that file itself, so keep an old file in the folder if links to it are still out there. Records belong to the browser or Home screen icon they were saved in and to its web address, so a Safari tab and a Home screen icon on an iPhone do not see each other's records, and **an iPhone icon made from an old address may be a different log from one made from the fixed address**. Send the log (or use Backup) before replacing an icon; v1.3 can import the CSV it sent. Moving to the fixed address in Safari or Chrome on a phone shows the same records as the old address, because they share one browser storage.
+
+The box templates are in one folder shared by all versions.
 
 ### Scanning on the phone
 
@@ -215,7 +243,9 @@ The CSV that a **Send** button makes (on the phone or the desktop) is `Date, Tim
 ## Limits and known issues
 
 - **Not tested on a real iPhone or Android phone with the web address, or with a real webcam or share menu on a computer.** All automated testing used Chromium on a computer, pretending to be an iPhone 13 and a Pixel 7, with a stand-in share menu and a video file playing as the camera. See [Testing](#testing). The one real-phone finding so far: opening the saved `.html` file on an iPhone shows a still picture (see [Getting it onto each phone](#getting-it-onto-each-phone)). Try one iPhone and one Android phone on the web address before handing it out.
-- **GitHub Pages has not been tried with this app.** Everything was tested on a local web server. The app's offline copy and the templates folder depend on the files being served from the same folder, which they are in this repository.
+- **The app's offline copy, updates and templates have not been tried on GitHub Pages.** Everything was tested on a local web server (which was set to let browsers keep files for 10 minutes, as GitHub Pages does). The fixed address only exists once this change is merged and Pages has rebuilt the site (a minute or two): open it once to check. The offline copy and the templates folder depend on the files being served from the same folder, which they are in this repository.
+- **Updates and the QR code on real phones are unchecked.** How soon an iPhone or Android phone notices a new version, whether the Home screen icon made from the fixed address keeps the app offline, and whether a real phone camera reads the printed code have not been seen. The code was read back by a computer program from the PNG, a 150 dpi picture of the PDF, the SVG, and a small, blurred, tilted, noisy copy. Try it on one iPhone and one Android phone before printing a pile.
+- **No update notice and no way to hold a phone back.** The new version simply appears the next time the app is opened after the phone has fetched it, for everyone at once.
 - **Camera and share menu** are more likely to work on the web address (https), but they have not been seen on a real phone. On the desktop version they have not been seen on a real webcam or a real computer share menu either; if either is missing, the screen says so and the keyboard, a scanner and the three-step email still work.
 - **Shared does not mean delivered.** See above.
 - **Records live in the phone's browser**, for one web address. Clearing Safari or Chrome website data, or using a private tab, loses them. Send often and keep a backup. iPhones may also remove website data for sites not used for a while. The page asks the browser to protect its storage, and Settings says whether it did.
@@ -258,6 +288,17 @@ All of these run in Chromium from a computer. None of them replaces trying real 
 - a phone with **v1.1 records and settings** opens v1.3 with all of them kept;
 - the screens fit an iPhone-sized window.
 
+**Fixed address and QR code** ([`tests/t_fixed.js`](tests/t_fixed.js), [`tests/t_qr.py`](tests/t_qr.py)): `t_fixed.js` serves a copy of the phone folder from a small web server that tells browsers to keep every file for 10 minutes (like GitHub Pages) and uses the real service worker.
+
+- the folder address opens the app, the offline copy is ready, and the manifest starts at that address;
+- after one visit it opens with the network off from the folder address, from `index.html` and from the versioned address, scanning works offline, and all three show the same records;
+- a **new version put at the same address** (v9.9 in the test) reaches a phone that had v1.3, the old offline copy is removed, and the 2 records are still there;
+- a page changed **without a new version number** still arrives when the release step has changed the stamp in `sw.js`, and, as a control, does **not** arrive when it has not;
+- the versioned address opens the newest app, online and offline, on a phone that has the offline copy; records scanned at the versioned address are there at the folder address;
+- the release step (in a copy of the repository): picks v1.10 as newer than v1.9, sets the version and stamp, can be run twice with no change, and `--check` stops with a message after a hand-edited `index.html` or a manifest that starts anywhere but the folder address; the real repository passes `--check`; no download is made from `index.html`.
+
+`t_qr.py` reads the PNG (also at a quarter size and with extra white around it), a 150 dpi picture of the PDF sheet (one page, with the address printed as text) and the SVG back with OpenCV, checks that each gives the exact address, and checks that both READMEs show the same address.
+
 **Camera** ([`tests/t_camera.js`](tests/t_camera.js)): Chromium plays a video of four barcode labels as if it were the phone's camera, and the page is opened from its file.
 
 - the camera is **off by default** (button hidden, setting off);
@@ -274,7 +315,7 @@ All of these run in Chromium from a computer. None of them replaces trying real 
 
 The code tables were checked against an independent barcode library (ReportLab), which also drew the test pictures.
 
-**What was not tested:** a real iPhone or Android phone running the app from a web address, GitHub Pages itself, a real phone camera (focus, glare, motion blur), the real share menu and the real Mail or Gmail apps, whether the `mailto:` link opens an email app (the test browser has none), a Bluetooth scanner paired to a phone, Home screen installs, and a real weak-signal connection.
+**What was not tested:** a real iPhone or Android phone running the app from a web address, GitHub Pages itself (so also the fixed address there, and how soon real phones notice a new version), a real phone camera reading the printed QR code, a real phone camera (focus, glare, motion blur), the real share menu and the real Mail or Gmail apps, whether the `mailto:` link opens an email app (the test browser has none), a Bluetooth scanner paired to a phone, Home screen installs, and a real weak-signal connection.
 
 **Desktop version** ([`tests/t_desktop.js`](tests/t_desktop.js)): opens the desktop page from its file in Chromium. The phone files it imports are **made by the real phone app** (an emulated iPhone 13 using its own Send button), so the two programs are tested against each other.
 
@@ -312,6 +353,9 @@ node cable-scan-log/tests/t_camera.js                               # fake camer
 node cable-scan-log/tests/t_templates.js                            # box templates (starts its own server)
 node cable-scan-log/tests/t_desktop.js                              # desktop: import of phone files, templates
 node cable-scan-log/tests/t_parity.js                               # both together: import, camera, send, templates (starts its own server; needs the camera video)
+node cable-scan-log/tests/t_fixed.js                                # the fixed address: first visit, offline, updates, release step (starts its own server)
+python3 cable-scan-log/tests/t_qr.py                                # reads the QR files back (needs cv2, numpy, pdftoppm; ImageMagick for the SVG)
+python3 tools/make_downloads.py --check                              # the fixed address is in step with the newest phone page
 python3 -m http.server 8765 --directory cable-scan-log/programs/mobile &
 node cable-scan-log/tests/t_mobile.js                               # phone screens and sending
 python3 cable-scan-log/tests/stress_random.py && node cable-scan-log/tests/t_decoder.js /tmp/csl-random
@@ -330,6 +374,7 @@ cable-scan-log/
     Cable_Scan_Log_v1.3.html            desktop version
     mobile/
       Cable_Scan_Log_Mobile_v1.3.html   phone version (the whole app)
+      index.html                        a copy of the newest phone version (what the fixed address opens)
       manifest.webmanifest              install details (used on a web address)
       sw.js                             offline copy (used on a web address)
       icon-180.png, icon-192.png, icon-512.png
@@ -338,11 +383,16 @@ cable-scan-log/
         index.json                      the list of templates
         cable-scan.json                 sample template
         cid-sn-p-conntype.json          sample template (cable ID, S/N, part number, connector type)
+  qr/
+    Cable_Scan_Log_QR_Sheet.pdf         printable page with the code and steps
+    Cable_Scan_Log_QR.png, .svg         the code for the fixed address
   tests/
     t_mobile.js                         phone screens and sending
     t_templates.js                      box templates (phone)
     t_desktop.js                        desktop: import of phone files, templates
     t_parity.js                         both versions together: import, camera, send, templates, same results
+    t_fixed.js                          the fixed address: first visit, offline, updates, release step
+    t_qr.py                             reads the QR files back
     t_camera.js                         camera, end to end
     t_decoder.js                        barcode reader on pictures
     make_barcodes.py                    makes the test pictures and the camera video
@@ -350,13 +400,12 @@ cable-scan-log/
     stress_negative.py                  200 pictures with no barcode
 ```
 
-Downloads for the front page are rebuilt by `tools/make_downloads.py`.
+Downloads for the front page, and the fixed address (`index.html` and `sw.js`), are rebuilt by `tools/make_downloads.py`. The QR files are made by `tools/make_qr.py`.
 
 ## Ideas for later
 
 Not built, and not started until asked for:
 
-- **A fixed address** that always opens the newest phone version, so people do not need a new link or Home screen icon after an update.
 - **Undo an import** (in either version).
 - **Import the phone's Excel file** (it has no *Record ID* today, so it cannot be told apart from records already imported).
 - **QR codes on iPhones** (a built-in QR reader, since Safari has none).

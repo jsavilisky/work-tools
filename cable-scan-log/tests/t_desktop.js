@@ -407,11 +407,13 @@ const F = (id, label, extra) => Object.assign({ id: id, label: label, type: 'tex
     await page.waitForSelector('.dlg h2:has-text("Use “CID-SN-P#-CONNTYPE”?")'); t = await useTpl(page);
     assert.ok(t.includes('kept as extra columns') && t.includes('Fiber length') && t.includes('Fiber count'), t); await closeDlg(page);
     S = await DS(page);
-    assert.deepStrictEqual(S.settings.fields.map(f => f.label), ['Cable ID', 'S/N', 'Clearfield Part #', 'Connector Type']);
-    assert.deepStrictEqual(S.settings.fields[3].choices.split('\n'), CONN.boxes[3].choices);
+    /* the boxes come from the sample file in the repository, which can be edited by hand, so the expected boxes are read from it */
+    assert.deepStrictEqual(S.settings.fields.map(f => f.label), CONN.boxes.map(b => b.name));
+    const li = CONN.boxes.findIndex(b => b.type === 'list');
+    assert.deepStrictEqual(S.settings.fields[li].choices.split('\n'), CONN.boxes[li].choices);
     assert.strictEqual(S.retired.f_len, 'Fiber length'); assert.strictEqual(S.retired.f_cnt, 'Fiber count');
-    assert.strictEqual(await page.locator('#fieldsEditor .frow').count(), 4);
-    let c2 = await page.evaluate(() => window.__CSL.toCSV(window.__CSL.S().records)); assert.strictEqual(c2.split('\r\n')[0], 'Date,Time,Operator,Cable ID,S/N,Clearfield Part #,Connector Type,Fiber length,Fiber count');
+    assert.strictEqual(await page.locator('#fieldsEditor .frow').count(), CONN.boxes.length);
+    let c2 = await page.evaluate(() => window.__CSL.toCSV(window.__CSL.S().records)); assert.strictEqual(c2.split('\r\n')[0], 'Date,Time,Operator,' + CONN.boxes.map(b => b.name).join(',') + ',Fiber length,Fiber count');
     /* going back brings the old boxes back with their data, no duplicate columns */
     await impTpl(path.join(MOB_DIR, 'templates', 'cable-scan.json')); await useTpl(page); await closeDlg(page);
     S = await DS(page); assert.ok(!S.retired.f_len && S.settings.fields[2].id === 'f_len', 'revived the removed box');
