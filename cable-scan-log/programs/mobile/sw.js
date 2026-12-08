@@ -1,6 +1,6 @@
-/* Cable Scan Log Mobile v1.2 - offline cache. Cache name changes with each version so old copies are replaced. */
-var CACHE='csl-mobile-v1.2';
-var PAGE='Cable_Scan_Log_Mobile_v1.2.html';
+/* Cable Scan Log Mobile v1.3 - offline cache. Cache name changes with each version so old copies are replaced. */
+var CACHE='csl-mobile-v1.3';
+var PAGE='Cable_Scan_Log_Mobile_v1.3.html';
 var SHELL=[PAGE,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));

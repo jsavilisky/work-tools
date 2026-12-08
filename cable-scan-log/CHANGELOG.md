@@ -2,6 +2,36 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Cable Scan Log v1.3 (desktop) and Cable Scan Log Mobile v1.3 - 2026-12-07
+
+**Both versions now do the same things.** Each had features the other lacked; v1.3 closes every gap. (From now on a feature added to one version is added to the other.)
+
+**Desktop v1.3 gets what the phone had**
+
+- **Camera scanning**, off by default (*Settings → Options → Camera scanning*). A **Scan with camera** button on the Scan tab fills the boxes in order from a webcam, saves the record after the last one and closes the camera. Same reader as the phone: Code 128 and Code 39 built in, more types where the browser offers them, a code must be seen twice, the same label is taken once, a non-number is refused for a number box. **Esc** or **Close camera** stops it. The keyboard and USB or Bluetooth scanners work as before.
+- **Send by email**, with a **Send** button at the top and a card on the Scan tab. The share menu where the browser has one, otherwise three steps (save the file to Downloads, open the email, confirm). *Email as text* for a short list. A **send-to address** setting (*Settings → Sending by email*). Records sent are tagged **shared**, and the Records tab has **Not shared yet**. The CSV has a **Record ID** column, so it imports into the phone app or this one without doubling anything.
+- **Load template** from the `templates` folder (it reads `mobile/templates/` next to the desktop file, so it needs the page opened from a web address; from a saved file it says so and points to **Import template file…**).
+- The two template buttons are renamed to match the phone: **Import template file…** and **Export template**.
+- Records imported from a file in v1.2 are marked **shared** when v1.3 first opens, so *Not shared yet* only counts the computer's own records. The camera is off and the send-to address is empty until set.
+
+**Phone v1.3 gets what the desktop had**
+
+- **Import files.** *Records tab → Import files…* takes one or several `.csv` files made by a **Send** button (from another phone or from the desktop version). Same preview as the desktop (new, already imported, problems with row numbers, who the file is from), columns matched to boxes by name with *add as a new box / put in a box / skip*, a file sent twice never doubles, odd Excel dates and times are read, and each import is written to the activity log. The Record ID becomes the record's id, so the phone's next Send carries it unchanged. Imported records count as shared.
+- **Import template file…** under *Settings → Box templates*: reads a template `.json` from the phone (made on the phone or the desktop), shows the boxes, and replaces the boxes after you confirm. It works with no web address.
+- **Records filters:** *This week (Mon–today)* and *Custom dates…* (a from and a to date), as on the desktop.
+
+**Both**
+
+- The import preview now names **who each file is from**. The import wording says "file", not "phone file", since either program can send one.
+- A template file written with no description is still valid JSON (it used to write an invalid file if the description was missing; the apps always passed one, so this could not happen from the buttons).
+- Help text for each addition, in both programs.
+
+**New file names and addresses:** `Cable_Scan_Log_v1.3.html` and `Cable_Scan_Log_Mobile_v1.3.html`. The phone app has a **new web address**, so send the new link and add it to the Home screen again; on an iPhone a new Home screen icon may start with an empty log, so *Send* or back up before switching. The records themselves are not changed: data saved by v1.1 and v1.2 opens in v1.3 (tested). The old files are no longer in the repository.
+
+**Differences that stay, because of the device:** the desktop has a *Scanning as* name list and a linked save file; the phone has one name, the offline copy and Home screen icon, the on-screen keyboard setting and vibration. See the [README](README.md#where-the-two-versions-differ-by-design).
+
+**Tested** in Chromium with files made by the real programs: the older phone, template, camera, decoder and desktop test suites all pass on v1.3, plus a new test that runs both programs together (see the [README](README.md#testing)): each program imports the other's Send file, the same three files give identical boxes and records in both, the same template gives identical boxes in both, the desktop camera reads a fake camera video, and the desktop send flow runs with a stand-in share menu. **Not tested:** a real iPhone or Android phone, a real webcam, a real share menu or email app, GitHub Pages itself, files saved again by real Excel, the linked save file's picker, Edge and Safari. There is still no *undo import*.
+
 ## Cable Scan Log v1.2 (desktop) - 2026-12-07
 
 The desktop version can now **import the files the phones send**, and it can **import and export box templates** (the same template files the phone app uses).

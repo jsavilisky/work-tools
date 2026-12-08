@@ -1,6 +1,6 @@
-# Box templates for Cable Scan Log Mobile
+# Box templates for Cable Scan Log (phone and desktop)
 
-A template sets up the scan boxes on a phone in one tap (Settings → Box templates → Load template). The app reads this folder from its own web address, so templates work when the app is opened from GitHub Pages or any other web address, not from a saved file.
+A template sets up the scan boxes in one tap (Settings → Box templates → Load template). The phone app and the desktop version (v1.3 and later) both read this folder from the web address they are opened from, so **Load template** works when the app is opened from GitHub Pages or any other web address, not from a saved file. (From a saved file, use **Import template file…**, which reads a template `.json` from the device.) The desktop version looks for the folder at `mobile/templates/` next to its own file, which is how this repository is laid out.
 
 A template sets **only the boxes**: names, order, type, required, duplicate warning, keep value, strip prefix, add suffix and list choices. It never touches a person's name, the email address, the records or the other options. Techs can still change their boxes afterwards.
 
@@ -13,7 +13,7 @@ A template sets **only the boxes**: names, order, type, required, duplicate warn
 
 ## Add a template
 
-The easy way: set the boxes up the way you want in the app, then **Settings → Box templates → Export template**, give it a name, and save the file. The desktop version (v1.2 and later) has the same buttons under **Settings → Box templates** and makes and reads the same files, which is easier to do on a computer.
+The easy way: set the boxes up the way you want in the app, then **Settings → Box templates → Export template**, give it a name, and save the file. The desktop version has the same buttons under **Settings → Box templates** (**Load template**, **Import template file…**, **Export template**) and makes and reads the same files, which is easier to do on a computer.
 
 1. Upload that file to this folder (`cable-scan-log/programs/mobile/templates/`) on GitHub.
 2. Open `index.json` and add the file name on its own line, with a comma between names:
@@ -27,7 +27,7 @@ The easy way: set the boxes up the way you want in the app, then **Settings → 
 }
 ```
 
-Phones show the new template the next time they open the list with a signal. If a phone has no signal, it shows the last list it saw.
+Phones show the new template the next time they open the list with a signal. If a phone has no signal, it shows the last list it saw. The desktop version reads the list each time it is opened.
 
 To change a template, edit its file here and save. Phones that load it again get the new version. Phones that already loaded it keep their boxes until they load it again.
 

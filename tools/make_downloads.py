@@ -70,7 +70,7 @@ def main():
     mobile.sort(key=lambda x: x[1])
     if not mobile:
         raise SystemExit("No programs found in " + CABLE_MOBILE)
-    write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.2.zip"), mobile)
+    write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v1.3.zip"), mobile)
 
     for p in html_files(OFFICE) + html_files(FOLDER) + html_files(EXFO) + html_files(OTDR) + html_files(CABLE) + html_files(CABLE_MOBILE):
         name = os.path.basename(p)
