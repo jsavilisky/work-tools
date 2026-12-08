@@ -1,9 +1,23 @@
-/* Cable Scan Log Mobile v1.3 - offline cache. Cache name changes with each version so old copies are replaced. */
+/* Cable Scan Log Mobile - offline copy. The app lives at the fixed address (index.html), so this file is what brings a new version to a phone.
+   tools/make_downloads.py keeps the two lines below in step with the newest app version and its content, so this file changes whenever the page does. */
 var CACHE='csl-mobile-v1.3';
-var PAGE='Cable_Scan_Log_Mobile_v1.3.html';
-var SHELL=[PAGE,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+var BUILD='33184ff0';
+var PAGE='index.html';
+var SHELL=['./',PAGE,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+/* Ask the network for a fresh copy (not the browser's own cache, which can hold a page that is minutes old). */
+function fresh(c,u){
+  return fetch(new Request(u,{cache:'reload'})).then(function(res){
+    if(!res.ok) throw new Error(u+' '+res.status);
+    return c.put(u,res);
+  });
+}
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    /* the page must arrive, or this version is not installed and the phone keeps the one it has; the rest is best effort */
+    return fresh(c,PAGE).then(function(){
+      return Promise.all(SHELL.filter(function(u){return u!==PAGE;}).map(function(u){return fresh(c,u).catch(function(){});}));
+    });
+  }).then(function(){return self.skipWaiting();}));
 });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
@@ -26,7 +40,13 @@ function templateFetch(r){
 self.addEventListener('fetch',function(e){
   var r=e.request;
   if(r.method!=='GET') return;
-  if(new URL(r.url).pathname.indexOf('/templates/')!==-1){ e.respondWith(templateFetch(r)); return; }
+  var path=new URL(r.url).pathname;
+  if(path.indexOf('/templates/')!==-1){ e.respondWith(templateFetch(r)); return; }
+  /* an older address with a version in its name (a Home screen icon made from it) opens the newest app */
+  if(r.mode==='navigate'&&/\/Cable_Scan_Log_Mobile_v[\d.]+\.html$/.test(path)){
+    e.respondWith(caches.match(PAGE).then(function(hit){ return hit||fetch(r); }));
+    return;
+  }
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(function(hit){
     if(hit) return hit;
     return fetch(r).catch(function(){

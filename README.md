@@ -2,7 +2,17 @@
 
 **Tap a program name to download it.** Then unzip it (on Windows: right-click, **Extract All**) and open the `.html` file in Chrome or Edge. Try it on a copy of your files first.
 
-[Everything at once](#get-a-full-set) · [Single programs](#single-programs) · [Where did the old tool go?](#where-did-the-old-tool-go)
+[Cable Scan Log on a phone](#cable-scan-log-on-a-phone) · [Everything at once](#get-a-full-set) · [Single programs](#single-programs) · [Where did the old tool go?](#where-did-the-old-tool-go)
+
+## Cable Scan Log on a phone
+
+**Nothing to download.** Open the scanner from this address on an iPhone, iPad or Android phone, or point the phone's camera at the code:
+
+**[https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/)**
+
+<img src="cable-scan-log/qr/Cable_Scan_Log_QR.png" width="220" alt="QR code for the Cable Scan Log phone address">
+
+The address stays the same when the app is updated. Open it once with a signal and the phone keeps a copy that works with no signal. Add it to the Home screen **before the first scan**. [Steps for iPhone and Android](cable-scan-log/README.md#getting-it-onto-each-phone) · [Printable sheet with the code](cable-scan-log/qr/Cable_Scan_Log_QR_Sheet.pdf?raw=true) · [QR as a picture (PNG)](cable-scan-log/qr/Cable_Scan_Log_QR.png?raw=true) · [QR as SVG](cable-scan-log/qr/Cable_Scan_Log_QR.svg?raw=true)
 
 ## Get a full set
 
@@ -26,7 +36,7 @@
 | [**Label Maker**](downloads/single/Label_Maker_v1.0.zip?raw=true) | 1.0 | Labels with barcodes or QR codes from an Excel list |
 | [**Date Folder Creator**](downloads/single/Date_Folder_Creator_v2.0.zip?raw=true) | 2.0 | Make year, month, week and day folders for a date range, in any mix |
 | [**Cable Scan Log**](downloads/single/Cable_Scan_Log_v1.3.zip?raw=true) | 1.3 | Barcode-scanner log for cables worked on (cable ID, S/N, fiber length, fiber count), one shared computer. Exports Excel or CSV. Same functions as the phone version: **imports the CSV files** others send, box templates, **sends the log by email**, and an optional **camera scanner** (off by default) |
-| [**Cable Scan Log Mobile**](downloads/single/Cable_Scan_Log_Mobile_v1.3.zip?raw=true) | 1.3 | The same log for iPhones and Android phones, with the same functions as the desktop version: box templates, an optional **camera scanner** (off by default), email sending, and **import of the CSV files** others send. Works with no signal. **On an iPhone it must be opened from a web address** (GitHub Pages), not from a saved file. See its [instructions](cable-scan-log/README.md#phone-version). [Folder version with the templates](downloads/Cable-Scan-Log-Mobile_v1.3.zip?raw=true) |
+| [**Cable Scan Log Mobile**](downloads/single/Cable_Scan_Log_Mobile_v1.3.zip?raw=true) | 1.3 | The same log for iPhones and Android phones, with the same functions as the desktop version: box templates, an optional **camera scanner** (off by default), email sending, and **import of the CSV files** others send. Works with no signal. **On an iPhone it must be opened from a web address**, not from a saved file: **[open it here](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/)** (or [scan the code](#cable-scan-log-on-a-phone)). See its [instructions](cable-scan-log/README.md#phone-version). [Folder version with the templates](downloads/Cable-Scan-Log-Mobile_v1.3.zip?raw=true) |
 
 ### What is in File Toolkit
 

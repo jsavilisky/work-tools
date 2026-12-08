@@ -2,6 +2,20 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## A fixed address and a QR code for the phone app (still Mobile v1.3) - 2026-12-08
+
+**The app is unchanged (still v1.3).** What changed is how people reach it.
+
+- **One address that never changes:** `https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/`. It opens `programs/mobile/index.html`, a copy of the newest `Cable_Scan_Log_Mobile_v<n>.html`. After an update people keep the same link, the same Home screen icon and the same records. No more sending a new link and adding a new icon for every version.
+- **A QR code** for that address, in `qr/`: a printable one-page sheet (the code, the address, and three steps each for iPhone/iPad and Android), a PNG, and an SVG. It never needs reprinting while the address stays. The front page of the repository now has the address and the code at the top.
+- **Updates reach phones that already have the app.** The release step (`tools/make_downloads.py`, now v2.0) copies the newest phone page to `index.html` and writes the version and a stamp of the page into `sw.js`, because a phone only fetches a new version when `sw.js` changed. The offline copy is fetched past the browser's 10-minute file cache (what GitHub Pages sets). `make_downloads.py --check` stops with an error if `index.html` or `sw.js` is out of step with the newest page, or the manifest does not start at the folder address. The new version is shown the next time the app is opened after the phone has fetched it.
+- **Old addresses keep working:** a link to `Cable_Scan_Log_Mobile_v<n>.html` opens the newest app on a phone that already has the offline copy. (A phone that never had it opens that file itself.)
+- The manifest starts at the folder address (`start_url` and `id` are `./`), so a Home screen icon added from the fixed address is tied to it, not to a version.
+- **New:** `tools/make_qr.py` (makes the QR files), `tests/t_fixed.js` (first visit, offline, updates with a 10-minute file cache, a changed page with the same version number, old addresses, the release step) and `tests/t_qr.py` (reads the QR files back).
+- The desktop version is not affected: it is one file on one computer and has no address.
+
+**Not checked:** a real iPhone or Android phone (how soon a new version is noticed, the Home screen icon, a camera reading the printed code), and GitHub Pages itself, which can only be tried after this is merged. On an iPhone, a Home screen icon made earlier from a versioned address keeps its own records; **Send or back up before replacing it**.
+
 ## Cable Scan Log v1.3 (desktop) and Cable Scan Log Mobile v1.3 - 2026-12-07
 
 **Both versions now do the same things.** Each had features the other lacked; v1.3 closes every gap. (From now on a feature added to one version is added to the other.)
