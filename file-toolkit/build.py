@@ -4,8 +4,8 @@ Needs only Python 3. The libraries are vendored in src/vendor/."""
 import base64, os, shutil
 ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = ROOT + '/src'; DIST = ROOT + '/dist'
 # ---- version numbers: bump the number of whatever you changed, then rebuild ----
-RELEASE = '2.1'   # the number on the whole bundle; bump it whenever any program changes
-VERSIONS = {'FileToolkit': '2.1', 'Launcher': '1.0'}
+RELEASE = '2.2'   # the number on the whole bundle; bump it whenever any program changes
+VERSIONS = {'FileToolkit': '2.2', 'Launcher': '1.0'}
 def rd(p): return open(p, encoding='utf-8').read()
 def lib(i, f): return f'<script type="text/plain" id="{i}">' + base64.b64encode(open(f'{SRC}/vendor/{f}', 'rb').read()).decode() + '</script>\n'
 def put(path, text):
@@ -13,7 +13,8 @@ def put(path, text):
 shutil.rmtree(DIST, ignore_errors=True)
 out = []
 # File Toolkit: one program, one tab per tool. It needs only the zip library (for Excel files).
-v = VERSIONS['FileToolkit']; h = rd(SRC + '/toolkit.src.html').replace('__VER__', v).replace('__PROG__', 'File Toolkit')
+# shared.js (progress bar, Save-as for the previews) and dupes.js (the Duplicate Finder tab) are put into the page where the /*SHARED*/ and /*DUPES*/ marks are.
+v = VERSIONS['FileToolkit']; h = rd(SRC + '/toolkit.src.html').replace('/*SHARED*/', rd(SRC + '/shared.js')).replace('/*DUPES*/', rd(SRC + '/dupes.js')).replace('__VER__', v).replace('__PROG__', 'File Toolkit')
 h = h.replace('<title>File Toolkit</title>', f'<title>File Toolkit v{v}</title>').replace('<h1>File Toolkit</h1>', f'<h1>File Toolkit <span class="ver">v{v}</span></h1>')
 h = h.replace('<script>', lib('jz', 'jszip.min.js') + '<script>', 1); put(f'{DIST}/FileToolkit_v{v}.html', h); out.append(f'FileToolkit_v{v}.html')
 # the ready-to-copy thumb-drive folder: the Launcher, with File Toolkit in Programs

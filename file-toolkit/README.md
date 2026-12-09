@@ -4,7 +4,7 @@
 
 A browser-based tool for sorting, renaming, checking, copying and cleaning up big piles of files and folders, and for matching Excel lists. Built for work where one folder can hold thousands of files and a silent mistake is costly.
 
-**Release 2.1** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
+**Release 2.2** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
 
 Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
@@ -37,7 +37,7 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.1.html`](dist/FileToolkit_v2.1.html) (also in the thumb-drive `Programs/` folder) | 2.1 | Nine tool tabs, plus About and Settings |
+| **File Toolkit** | [`dist/FileToolkit_v2.2.html`](dist/FileToolkit_v2.2.html) (also in the thumb-drive `Programs/` folder) | 2.2 | Nine tool tabs, plus About and Settings |
 | **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.0.html` | 1.0 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
@@ -53,12 +53,18 @@ The version number is in the file name, the page title, the page header and ever
 | **Folder Check** | Folders with no PDF; empty folders; names that break your rules | No-PDF Check, Empty Folder Cleaner, Name Pattern Checker |
 | **Bulk Renamer** | Serial number to the front; find and replace; add text; remove characters | Bulk Renamer |
 | **Split into Batches** | Folders of N files, or N folders | Split into Batches |
-| **Duplicate Finder** | Find duplicates by contents, name and size, or size; move the extras aside | Duplicate Finder |
+| **Duplicate Finder** | Find files that are identical byte for byte; move the extras aside; save the list | Duplicate Finder |
 | **Excel Match** | Between two workbooks, or inside one sheet | Excel Match |
 
 Full step-by-step instructions are in [`docs/TOOLS.md`](docs/TOOLS.md). They are also in the side panel of each tab.
 
-**Still to be tried on real files:** Duplicate Finder, Excel Match, and three jobs inside other tabs: sorting by a pasted list, the list of every file and the name rules. These came from programs that were never added to File Toolkit 1.0 because they were waiting to be tested.
+**Still to be tried on real files:** Excel Match, and three jobs inside other tabs: sorting by a pasted list, the list of every file and the name rules. These came from programs that were never added to File Toolkit 1.0 because they were waiting to be tested.
+
+## What changed in 2.2
+
+- **Better progress bar on every tool:** what it is doing, "x of y", the percent and about how long is left. It works while folders are being read too, and **Stop** works at any point. The screen is kept awake.
+- **Save the preview as Excel, CSV or text** on every tab that shows a preview or a result list. The file holds every row.
+- **Duplicate Finder** compares every byte (same size, SHA-256 of the whole file, then byte for byte). The two rough modes were removed. A `.pdf`, a `.trc` and a `.sor` with the same information are different files.
 
 ## What changed in 2.0
 
@@ -78,18 +84,18 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.1.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.2.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.1.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.0.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.2.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.0.html` from inside it.
 
 ```
 E:\FileToolkit\
 ├── Launcher_v1.0.html
 ├── Programs\
-│   ├── FileToolkit_v2.1.html
-│   └── OTDR_Trace_Tools_v2.0.html
+│   ├── FileToolkit_v2.2.html
+│   └── OTDR_Trace_Tools_v2.1.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
 
@@ -114,8 +120,9 @@ Click **Connect to my FileToolkit folder…**, pick that folder and allow the pe
 2. Set the options. In Organizer, Gather Files, Folder Report and Folder Check, pick the job first; the options and buttons change to match.
 3. Click **Preview** (or Find, Check, Show, Create). Read what it says. Nothing has changed yet.
 4. Click the button that does the job. Confirm if asked.
-5. Watch the progress bar and the on-screen log. Click **Stop** to cancel.
-6. A log file downloads when the run finishes.
+5. Watch the progress bar: it says what it is doing ("Moving file 1,204 of 6,000"), the percent and about how long is left. Click **Stop** to cancel. The screen is kept awake while a tool works.
+6. To keep a list, choose **Excel, CSV or Text** under **Save the preview as** and click **Download preview**. The file has every row, not only the lines shown on screen. It changes nothing in your folders.
+7. A log file downloads when a run that changed something finishes.
 
 Design rules:
 
@@ -156,7 +163,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.1.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.2.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -180,18 +187,22 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.1.html
+│   ├── FileToolkit_v2.2.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
 │       ├── Launcher_v1.0.html
-│       ├── Programs/FileToolkit_v2.1.html
+│       ├── Programs/FileToolkit_v2.2.html
 │       └── Data/
 ├── src/
-│   ├── toolkit.src.html     source for File Toolkit (one file)
+│   ├── toolkit.src.html     source for File Toolkit (the tabs)
+│   ├── shared.js            progress bar and Save-as, used by every tab
+│   ├── dupes.js             the Duplicate Finder tab and its byte-for-byte engine
 │   ├── launcher.src.html
 │   ├── common.css           look of the Launcher
 │   └── vendor/              JSZip and pdf.js, plus their licences
 ├── docs/
 │   └── TOOLS.md             step-by-step reference, one section per tab
+├── tests/
+│   └── t_toolkit.py         browser test: progress, Stop, saved previews, Duplicate Finder
 └── test-data/
     ├── README.md
     ├── FileToolkit_TestData.zip
@@ -208,7 +219,7 @@ Python 3 is the only requirement.
 python3 build.py
 ```
 
-This rebuilds all of `dist/`. It fills the version placeholders (`__VER__`, `__PROG__`) in `src/toolkit.src.html`, embeds JSZip, writes File Toolkit (and a second copy into the thumb-drive folder), and builds the Launcher.
+This rebuilds all of `dist/`. It fills the version placeholders (`__VER__`, `__PROG__`) in `src/toolkit.src.html`, puts `src/shared.js` and `src/dupes.js` in where the `/*SHARED*/` and `/*DUPES*/` marks are, embeds JSZip, writes File Toolkit (and a second copy into the thumb-drive folder), and builds the Launcher.
 
 The library is embedded as base64 in a `<script type="text/plain">` block and turned into a blob URL at run time, so it works from a plain `file://` page without a server.
 
@@ -219,7 +230,9 @@ All tabs live in `src/toolkit.src.html`, which is written compactly. To add one:
 1. Write `function mytool(el){ ... }`. The helpers are all in the same file:
    - `mk(el, optionsHTML, buttonsHTML, {actionName: fn})` builds the folder picker, options, buttons, progress bar and log. Buttons use `data-a="actionName"`. Pass `1` as a fifth argument for a second folder, and two folder headings as a sixth.
    - `jobs(el)` makes one tab do several jobs: give the menu the class `job`, and put `data-job="value"` on the options and buttons that belong to each choice.
-   - `log(el, text, 'ok'|'bad')` writes to the on-screen log. `run(el, items, fn)` loops with progress, Stop and per-item logging. `note(el, text)` adds a line to the log file.
+   - `log(el, text, 'ok'|'bad')` writes to the on-screen log. `run(el, items, fn, quiet, 'Moving file')` loops with the progress text, Stop and per-item logging. `note(el, text)` adds a line to the log file.
+   - Progress for your own loops: `await tickStep(el, i, n, 'Checking file')` inside a loop (updates the bar, honours Stop, lets the page repaint). The folder helpers (`walk`, `ents`, `tree`, `gather`) already report progress and obey Stop.
+   - Previews: `setPrev(el, 'Preview', ['Column', …], rows)` with **all** the rows turns on **Save the preview as** for the tab. `noPrev(el)` hides it (`clr(el)` does that for you).
    - `tree(dir)`, `ents(dir)`, `copy(handle, dir, name)`, `uniq(dir, name, renameIfTaken)`, `clean(name)` are the file helpers.
    - Set `el.onfolder` to clear saved results when another folder is chosen.
    - The log file downloads when an action called `run` or `note`.
@@ -232,7 +245,9 @@ All tabs live in `src/toolkit.src.html`, which is written compactly. To add one:
 
 `test-data/` has two zips of throw-away files and folders, one folder per job, each with a note that says what to expect. [`test-data/README.md`](test-data/README.md) maps each folder to its tab. Unzip a fresh copy before repeating a test, because most tools change what is in the folder.
 
-**What has been tested for 2.1.** In a headless Chromium browser, with the browser's private file system standing in for Chrome's folder picker:
+**What has been tested for 2.2.** [`tests/t_toolkit.py`](tests/t_toolkit.py) drives every tab in headless Chromium: the progress text, percent and time left, Stop (the job stops, what was done stays done, the buttons come back), and each saved preview as Excel, CSV and text, checked row for row (Excel opened with openpyxl). The Duplicate Finder tab was checked on identical, one-byte-different, same-name-different-bytes and different-format files, on the piece-by-piece path for big files, on moving, and on Stop.
+
+**What was tested for 2.1.** In a headless Chromium browser, with the browser's private file system standing in for Chrome's folder picker:
 
 - Each old single-tool program and the matching job in File Toolkit 2.1 were run on the same files and options, and the results compared: files and folders afterwards, previews, reports, exports and whether a log was written. They matched, apart from the intended changes listed above.
 - The intended changes were checked on their own.
@@ -245,7 +260,8 @@ It has **not** been confirmed on a real Windows Chrome with the real folder pick
 - **Excel:** `.xlsx` and `.xlsm` only; values written as text; the copy is saved to Downloads, not in place.
 - **Moving files** is a copy followed by a delete (or a native rename where the browser allows it), so very large files take longer.
 - **Copy and Compare** checks files by name and size, not byte by byte.
-- **Duplicate content check** reads every file that shares a size with another. Files over 256 MB are compared by size plus the first and last 4 MB.
+- **Duplicate Finder** reads every file that shares a size with another in full, and then reads the extra copies a second time for the byte-for-byte check, so a huge folder takes a while. It always compares every byte, whatever the size.
+- **Saved previews** are built in memory. A list of several hundred thousand rows works but takes a moment to write.
 - **Settings don't travel with the drive** (see roadmap).
 - **No undo.** The logs say what changed, but nothing reverses it for you. Use Copy and test on a copy first.
 - **Browser-only:** needs Chrome or Edge, and the browser's folder rules apply.

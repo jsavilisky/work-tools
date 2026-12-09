@@ -34,7 +34,7 @@ For the jobs that still need trying on real files.
 | Folder | Use with | What it tests |
 |---|---|---|
 | `1_Excel_Match` | **Excel Match** | Both modes: between two workbooks (`two_source.xlsx` into `two_target.xlsx`) and inside one sheet (`same_sheet.xlsx`). Spaces and capitals are ignored. A cell that already has a value is kept and reported. |
-| `2_Duplicate_Finder` | **Duplicate Finder** | One set of duplicates, and two files that only match under "same size only". |
+| `2_Duplicate_Finder` | **Duplicate Finder** | One set of duplicates, and two files with the same size but different contents. In 2.2 those two are **not** duplicates and must not be listed or moved. |
 | `3_Inventory_Export` | **Folder Report**, every file | 6 files; typing `pdf` in the file-types box leaves 3. |
 | `4_Organize_By_List` | **Organizer**, a list of IDs | An ID list with and without folder names; one ID that matches no file. |
 | `5_Name_Pattern_Checker` | **Folder Check**, names | Shape `SN000123_trace1`: expect 3 flagged names. |
