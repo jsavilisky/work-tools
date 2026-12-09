@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OTDR Trace Tools v2.0</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OTDR Trace Tools v2.1</title>
 <style>
 :root{--bg:#f3f5f6;--card:#fff;--ink:#14232b;--mut:#5b6b73;--line:#d5dde0;--acc:#0a7c86;--bad:#b3261e;--ok:#17754a;--hi:#e8f4f5}
 @media(prefers-color-scheme:dark){:root{--bg:#10181c;--card:#18242a;--ink:#e4eef1;--mut:#93a6ae;--line:#2a3a41;--acc:#4cc3cc;--bad:#ff8f86;--ok:#63d39a;--hi:#1c3238}}
@@ -32,7 +32,7 @@ code{font:13px ui-monospace,Consolas,monospace;background:var(--hi);padding:0 4p
 .rep table.wide td,.rep table.wide th{white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}aside code{word-break:break-all}
 
 </style></head><body>
-<header><h1>OTDR Trace Tools <span class="ver">v2.0</span></h1><span class="mut small">PDF · .sor · .trc &nbsp;|&nbsp; runs in Chrome or Edge &nbsp;|&nbsp; nothing is uploaded</span></header><div id="tabs"></div>
+<header><h1>OTDR Trace Tools <span class="ver">v2.1</span></h1><span class="mut small">PDF · .sor · .trc &nbsp;|&nbsp; runs in Chrome or Edge &nbsp;|&nbsp; nothing is uploaded</span></header><div id="tabs"></div>
 <div id="wrap"><main id="main"></main><aside id="help"></aside></div>
 <!--LIBS-->
 
@@ -343,7 +343,7 @@ return api})();
 </script>
 <script>
 /* ===== OTDR Trace Tools: shared helpers (version, files, folders, panels, tables) ===== */
-const VER='2.0';
+const VER='2.1';
 const $=s=>document.querySelector(s),q=(e,s)=>e.querySelector(s),qa=(e,s)=>[...e.querySelectorAll(s)];
 const COLL=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'}),coll=(a,b)=>COLL.compare(a,b);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -424,7 +424,7 @@ function panel(root,body){root.innerHTML=body+`<div class="card"><div class="row
   P.clr=()=>{q(root,'.log').textContent='';const r=q(root,'.rep');if(r)r.innerHTML=''};
   P.phase=()=>{P.t0=performance.now();P.pt=0};
   P.prog=(v,max,t)=>{const now=performance.now();if(v>0&&v<(max||1)&&now-P.pt<120)return;P.pt=now;const p=q(root,'progress');p.max=max||1;p.value=v;
-    let e='';if(P.t0&&max>300&&v>=40&&v<max)e=' · '+left((now-P.t0)/v*(max-v)/1000);q(root,'.stat').textContent=(t||'')+e};
+    let e='';if(max>1&&v>0&&v<max){e=' · '+Math.floor(v/max*100)+'%';if(P.t0&&max>300&&v>=40)e+=' · '+left((now-P.t0)/v*(max-v)/1000)}q(root,'.stat').textContent=(t||'')+e};
   q(root,'.stop').onclick=()=>P.stop=1;
   P.act=(sel,fn)=>q(root,sel).onclick=async()=>{if(P.busy)return;P.busy=1;P.stop=0;P.rec=[];P.phase();let wl=null;qa(root,'button[data-act]').forEach(b=>b.disabled=true);
     try{try{wl=await navigator.wakeLock.request('screen')}catch{}await fn()}catch(e){P.log(e.message||String(e),'bad')}finally{try{wl&&await wl.release()}catch{}P.busy=0;P.t0=0;P.prog(0,1,'');qa(root,'button[data-act]').forEach(b=>b.disabled=false)}};
@@ -448,8 +448,13 @@ async function xlsxBlob(H,R,sheet){const Z=new(await jszip())(),X='<?xml version
   Z.file('xl/worksheets/sheet1.xml',new Blob(parts,{type:'application/xml'}));
   return Z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 const csvText=(H,R)=>new Blob(['﻿',[H,...R].map(r=>r.map(v=>{const s=String(v??'');return/[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\r\n'),'\r\n'],{type:'text/csv'});
+/* plain text: columns lined up, opens in Notepad */
+function textTable(kind,H,R){const w=H.map(h=>String(h).length),cl=v=>String(v??'').replace(/[\r\n\t]+/g,' ');for(const r of R)for(let c=0;c<w.length;c++){const n=cl(r[c]).length;if(n>w[c])w[c]=Math.min(n,50)}
+  const ln=r=>r.map((v,c)=>cl(v).padEnd(w[c])).join('  ').trimEnd(),out=['OTDR TRACE TOOLS v'+VER+' – '+kind.replace(/([a-z])([A-Z])/g,'$1 $2'),'Date: '+new Date().toLocaleString(),pl(R.length,'row')+'.','',ln(H),w.map(x=>'-'.repeat(x)).join('  ')];
+  for(const r of R)out.push(ln(r));return new Blob(['\ufeff',out.join('\r\n'),'\r\n'],{type:'text/plain'})}
+const writeTable=async(fmt,kind,H,R,sheet)=>fmt==='xlsx'?await xlsxBlob(H,R,sheet):fmt==='txt'?textTable(kind,H,R):csvText(H,R);
 /* a table the person can open before anything is changed */
-async function saveTable(P,kind,H,R,fmt){const name=`OTDR_${kind}_${stamp()}.${fmt}`;P.log('Writing '+name+'…');dl(name,fmt==='xlsx'?await xlsxBlob(H,R,kind.replace(/([a-z])([A-Z])/g,'$1 $2')):csvText(H,R),'text/csv');P.log(`Saved ${name}: ${pl(R.length,'row')}. Nothing was changed.`,'ok');return name}
+async function saveTable(P,kind,H,R,fmt){const name=`OTDR_${kind}_${stamp()}.${fmt}`;P.log('Writing '+name+'…');dl(name,await writeTable(fmt,kind,H,R,kind.replace(/([a-z])([A-Z])/g,'$1 $2')),'text/csv');P.log(`Saved ${name}: ${pl(R.length,'row')}. Nothing was changed.`,'ok');return name}
 
 /* ---- "Which files": the whole folder, or only the ones ticked (Read fields and Rename) ---- */
 const scopeHTML=(id,extra='')=>`<div class="card"><b>Which files</b><div class="row"><label class="ck"><input type="radio" name="scope-${id}" class="sAll" value="all" checked> The whole folder (all its subfolders too)</label><label class="ck"><input type="radio" name="scope-${id}" class="sPick" value="pick"> Only the files I tick</label></div>${extra}<div class="sbox" hidden><div class="row"><input class="sflt" placeholder="Type to filter the list (part of a name or ID)" style="flex:1;min-width:220px;margin:0"><button class="sload">Reload list</button><button class="son">Tick all shown</button><button class="soff">Untick all shown</button></div><p class="scount mut small"></p><div class="slist fl"></div></div></div>`;
@@ -479,7 +484,7 @@ const P=panel(root,`
 <label>Files with no usable ID, or that can’t be read<select class="uns"><option value="folder">Put them in Unsorted, in a folder named after the folder they came from<option value="leave">Leave them where they are</select></label>
 <label>Old files that have only a serial number (no cable ID)<select class="join"><option value="keep">Keep them in their own serial-number folder<option value="join">Add them to that serial number’s cable folder when it has just one cable ID</select></label></div>
 <div class="row"><span class="mut small">Look at:</span><label class="ck"><input type="checkbox" class="tPdf" checked> PDF reports</label><label class="ck"><input type="checkbox" class="tSor" checked> .sor files</label><label class="ck"><input type="checkbox" class="tTrc" checked> .trc files</label></div></div>
-<div class="card"><div class="row"><button data-act class="pv">Preview (changes nothing)</button><button data-act class="px">Download plan (Excel)</button><button data-act class="pc">Download plan (CSV)</button><button data-act class="pri go">Sort now</button></div><p class="mut small">The plan lists every file and the folder it would go to. Nothing is changed until you tap Sort now.</p><div class="rep"></div></div>`);
+<div class="card"><div class="row"><button data-act class="pv">Preview (changes nothing)</button><button data-act class="px">Download plan (Excel)</button><button data-act class="pc">Download plan (CSV)</button><button data-act class="pt">Download plan (Text)</button><button data-act class="pri go">Sort now</button></div><p class="mut small">The plan lists every file and the folder it would go to. Nothing is changed until you tap Sort now.</p><div class="rep"></div></div>`);
 P.pick('.pkSrc','src','Source folder');P.pick('.pkDst','dst','Destination folder');
 q(root,'.same').onclick=()=>{if(!P.src)return P.log('Choose the source folder first.','bad');P.dst=P.src;P.R=null;q(root,'.dstName').textContent=P.src.name+' (same as the source)';P.log('Destination: same as the source')};
 const opts=()=>({mv:q(root,'.mode').value==='move',dedupe:q(root,'.dup').value==='move',uns:q(root,'.uns').value==='folder',nfb:q(root,'.nfb').value==='name',join:q(root,'.join').value==='join',
@@ -568,7 +573,7 @@ P.act('.pv',async()=>{const o=need();if(!o)return;P.clr();
   if(await P.dst.isSameEntry(P.src)===false&&await P.dst.resolve(P.src)!==null)P.log('Note: the source folder is inside the destination folder. That works, but check it is what you meant.');
   const A=await analyze(o,await relation(P.src,P.dst));if(!A)return;q(root,'.rep').innerHTML=reportHTML(A,o);
   P.log(`Preview done: ${pl(A.groups.length,'ID folder')}, ${A.uns.length} without an ID, ${pl(A.dups,'exact copy','exact copies')}. Nothing was changed.`,'ok')});
-for(const[b,f]of[['.px','xlsx'],['.pc','csv']])P.act(b,async()=>{const o=need();if(!o)return;P.clr();const rel=await relation(P.src,P.dst),A=await analyze(o,rel);if(!A)return;q(root,'.rep').innerHTML=reportHTML(A,o);
+for(const[b,f]of[['.px','xlsx'],['.pc','csv'],['.pt','txt']])P.act(b,async()=>{const o=need();if(!o)return;P.clr();const rel=await relation(P.src,P.dst),A=await analyze(o,rel);if(!A)return;q(root,'.rep').innerHTML=reportHTML(A,o);
   await saveTable(P,'SortPlan',PLAN_H,planRows(A,o,rel),f)});
 
 P.act('.go',async()=>{const o=need();if(!o)return;P.clr();
@@ -649,7 +654,7 @@ ${scopeHTML('read')}
 <div class="row pdOnly"><button data-act class="pri find">Find fields</button><button class="pall">Select all</button><button class="pnone">Select none</button><span class="pcnt mut small"></span></div><div class="pflds fl pdOnly"></div>
 <div class="grid"><label>Saved column presets<select class="ps"></select></label><label class="trOnly">If a file holds more than one trace<select class="first"><option value="all">One row for every trace<option value="first">Only the first trace</select></label></div>
 <div class="row"><button class="pload">Load preset</button><button class="psave">Save ticked columns as preset…</button><button class="pdel">Delete preset</button></div></div>
-<div class="card"><div class="row"><button data-act class="pv">Preview first 10 files</button><button data-act class="pri xl">Export to Excel (.xlsx)</button><button data-act class="cs">Export to CSV</button></div><div class="rep"></div></div>`);
+<div class="card"><div class="row"><button data-act class="pv">Preview first 10 files</button><button data-act class="pri xl">Export to Excel (.xlsx)</button><button data-act class="cs">Export to CSV</button><button data-act class="tx">Export to text</button></div><div class="rep"></div></div>`);
 P.pick('.pkSrc','src','Folder');
 const isPdf=()=>q(root,'.kind').value==='pdf';
 const types=()=>isPdf()?new Set(['pdf']):new Set([['tSor','sor'],['tTrc','trc']].filter(([c])=>q(root,'.'+c).checked).map(x=>x[1]));
@@ -696,11 +701,11 @@ P.act('.pv',async()=>{const g=await get(10);if(!g)return;const C=g.C;
 const exp=async fmt=>{const g=await get(0);if(!g)return;const C=g.C,R=g.rows.map(r=>C.map(c=>r[c]??'')),name=`OTDR_${g.pdf?'PDFFields':'Fields'}_${stamp()}.${fmt}`;
   g.bad.slice(0,200).forEach(t=>P.log('Could not read: '+t,'bad'));
   if(!R.length)return P.log('None of the files could be read, so nothing was saved.','bad');
-  dl(name,fmt==='xlsx'?await xlsxBlob(C,R,g.pdf?'PDF data':'Trace data'):csvText(C,R),'text/csv');
+  dl(name,await writeTable(fmt,g.pdf?'PDFFields':'Fields',C,R,g.pdf?'PDF data':'Trace data'),'text/csv');
   P.rec=[...(g.pdf?g.read.map(t=>'READ  '+t):g.rows.map(r=>`READ  ${r['Folder']?r['Folder']+'/':''}${r['File name']}${r['Traces in file']>1?`  (trace ${r['Trace no.']} of ${r['Traces in file']})`:''}${r['Notes']?'  – '+r['Notes']:''}`)),...g.bad.map(t=>'UNREADABLE '+t)];
   P.log(`Saved ${name}: ${g.rows.length.toLocaleString('en-US')} rows, ${C.length} columns, ${g.bad.length} files could not be read.`,g.bad.length?'bad':'ok');
   saveLog(P,'Read fields','Export to '+fmt.toUpperCase(),[`Folder: ${P.src.name}`,`Reading: ${g.pdf?'PDF reports':'trace files'}`,`Which files: ${scope.label()}`,`Columns: ${C.join(' | ')}`,`File types: ${[...types()].join(', ')}`,...(g.pdf?[]:[`Traces: ${q(root,'.first').selectedOptions[0].text}`]),...(g.stopped?['Stopped by the user: only the files read before that are in the export']:[]),`Output file: ${name}`])};
-P.act('.xl',()=>exp('xlsx'));P.act('.cs',()=>exp('csv'));
+P.act('.xl',()=>exp('xlsx'));P.act('.cs',()=>exp('csv'));P.act('.tx',()=>exp('txt'));
 return P}
 
 /* ==================== TAB 3: Rename ==================== */
@@ -728,7 +733,7 @@ ${scopeHTML('rename','<div class="row allOnly"><input class="filt" placeholder="
 <label>If the new name is already used<select class="du"><option value="num">Keep both (add (2), (3)…)<option value="skip">Skip the file</select></label>
 <label>IDs<select class="dash"><option value="drop">Drop a dash or space at the end<option value="keep">Keep exactly as stored</select></label></div></div>
 <div class="card cu"><b>Saved recipes</b><div class="grid"><label>Recipes<select class="rc"></select></label></div><div class="row"><button class="rload">Load recipe</button><button class="rsave">Save this as a recipe…</button><button class="rdel">Delete recipe</button></div></div>
-<div class="card"><div class="row"><button data-act class="pv">Preview first 20</button><button data-act class="px">Download plan (Excel)</button><button data-act class="pc">Download plan (CSV)</button><button data-act class="pri go">Rename now</button></div><p class="mut small">The plan lists every file with its old and new name, and why any file would be skipped. Nothing is renamed until you tap Rename now.</p><div class="rep"></div></div>`);
+<div class="card"><div class="row"><button data-act class="pv">Preview first 20</button><button data-act class="px">Download plan (Excel)</button><button data-act class="pc">Download plan (CSV)</button><button data-act class="pt">Download plan (Text)</button><button data-act class="pri go">Rename now</button></div><p class="mut small">The plan lists every file with its old and new name, and why any file would be skipped. Nothing is renamed until you tap Rename now.</p><div class="rep"></div></div>`);
 P.pick('.pkSrc','src','Folder');
 const MODE=()=>q(root,'.rmode').value,conv=()=>MODE()==='conv',isPdf=()=>MODE()==='pdf';
 const types=()=>isPdf()?new Set(['pdf']):new Set((conv()?[['tPdf','pdf'],['tSor','sor'],['tTrc','trc']]:[['tSor','sor'],['tTrc','trc']]).filter(([c])=>q(root,'.'+c).checked).map(x=>x[1]));
@@ -851,7 +856,7 @@ const need=()=>!P.src?(P.log('Choose a folder first.','bad'),0):!types().size?(P
 P.act('.pv',async()=>{if(!need())return;P.clr();const A=await getPlan(20);if(!A)return;ex();
   q(root,'.rep').innerHTML='<table><tr><th>Old name<th>New name</tr>'+A.recs.map(r=>`<tr><td>${esc(r.x.p+r.x.n)}<td>${r.nn&&r.status!=='Skipped'?esc(r.nn):`<span class="mut">(skipped: ${esc(r.note)})</span>`}</tr>`).join('')+`</table><p class="mut">Showing up to 20 files.${conv()&&q(root,'.cbor').value==='yes'?' Parts borrowed from other files of the same cable are only worked out when the whole folder is read: use Download plan.':''} Names that clash with another file are sorted out when you rename.</p>`;
   P.log('Preview done. Nothing was changed.','ok')});
-for(const[b,f]of[['.px','xlsx'],['.pc','csv']])P.act(b,async()=>{if(!need())return;P.clr();const A=await getPlan(0);if(!A)return;ex();
+for(const[b,f]of[['.px','xlsx'],['.pc','csv'],['.pt','txt']])P.act(b,async()=>{if(!need())return;P.clr();const A=await getPlan(0);if(!A)return;ex();
   P.log(`${N(A.R.length)} files would be renamed, ${N(A.same)} already have that name, ${N(A.B.length)} would be skipped.`,A.B.length?'bad':'ok');
   await saveTable(P,'RenamePlan',conv()?H_CONV:H_OWN,A.recs.map(rowOf),f)});
 
@@ -875,7 +880,7 @@ return P}
 
 /* ==================== side panel and tab strip ==================== */
 const HELP={
-sort:`<h3>How to sort by ID</h3><ol><li>Choose the <b>source folder</b>: the pile of tests. All its subfolders are searched.</li><li>Choose the <b>destination folder</b>, or tap <b>Same as the source</b>.</li><li>Pick <b>Copy</b> or <b>Move</b>, and the other settings.</li><li>Tap <b>Preview</b> to see what it would do. Nothing changes.</li><li>Tap <b>Download plan</b> if you want every file and its folder in an Excel or CSV file to look through.</li><li>Tap <b>Sort now</b> and confirm.</li></ol>
+sort:`<h3>How to sort by ID</h3><ol><li>Choose the <b>source folder</b>: the pile of tests. All its subfolders are searched.</li><li>Choose the <b>destination folder</b>, or tap <b>Same as the source</b>.</li><li>Pick <b>Copy</b> or <b>Move</b>, and the other settings.</li><li>Tap <b>Preview</b> to see what it would do. Nothing changes.</li><li>Tap <b>Download plan</b> if you want every file and its folder in an Excel, CSV or text file to look through.</li><li>Tap <b>Sort now</b> and confirm.</li></ol>
 <h4>How the folder name is chosen</h4><p>The Cable ID is read from <b>inside</b> each file (PDF text, .sor, .trc), not from its name. The serial number is the digits at the start (any length). What follows decides the folder:</p>
 <ul><li><code>39260002224-R133-C0022</code> → folder <code>39260002224-R133-C0022</code> (serial number + cable ID, so two cables with the same serial number are kept apart)</li><li><code>39260002224-4</code> → folder <code>39260002224</code>. A dash and a short number after the serial number is the <b>connector</b>, not part of the folder name.</li><li><code>40260000915-</code> → folder <code>40260000915</code> (a dash at the end is dropped)</li><li>Anything after the cable ID, such as <code>_16F_22M</code>, is not part of the folder name.</li></ul>
 <p>Capital letters are ignored when matching, so <code>r133-c0022</code> and <code>R133-C0022</code> are one folder. File names are not changed.</p>
@@ -892,7 +897,7 @@ read:`<h3>How to read fields to Excel or CSV</h3><ol><li>Choose the folder. Its 
 <h4>Where trace values come from</h4><p>A .trc is EXFO’s own format. A .sor holds the standard SOR data and, for EXFO instruments, the same EXFO data again. Values come from the EXFO data when it is there, and from the standard SOR blocks when it isn’t. The <b>Values from</b> column says which. For a .sor the two IDs come from the standard block, and a difference between the two is reported in <b>Notes</b>.</p>
 <h4>Serial number, cable ID, bundle, connector (trace files)</h4><p>Four extra columns split the Cable ID and Fiber ID the same way the Sort tab does: <b>Serial number</b>, <b>Cable ID part</b> (for example <code>R133-C0022</code>), <b>Bundle</b> and <b>Connector</b>. A Fiber ID of <code>connector-18-3</code> gives Bundle 18 and Connector 3; a plain <code>connector3</code> gives no bundle and Connector 3. The connector also comes from the <code>-4</code> after an old serial number. They are not ticked at first.</p>
 <h4>Numbers</h4><p>For trace files, numbers are saved as numbers, rounded the way the PDF report shows them. IDs are saved as text so nothing is lost.</p>${LOGNOTE}`,
-rename:`<h3>How to rename</h3><ol><li>Pick the <b>type of rename</b>.</li><li>Choose the folder, and tick the file types.</li><li>Under <b>Which files</b>, leave <b>The whole folder</b> (you can narrow it by part of a name), or choose <b>Only the files I tick</b>.</li><li><b>Preview</b> shows the first 20.</li><li><b>Download plan</b> reads all the chosen files and gives you an Excel or CSV file of every old and new name, and why any file would be skipped. Nothing is renamed.</li><li><b>Rename now</b> asks before it does anything, and saves a log of every rename.</li></ol>
+rename:`<h3>How to rename</h3><ol><li>Pick the <b>type of rename</b>.</li><li>Choose the folder, and tick the file types.</li><li>Under <b>Which files</b>, leave <b>The whole folder</b> (you can narrow it by part of a name), or choose <b>Only the files I tick</b>.</li><li><b>Preview</b> shows the first 20.</li><li><b>Download plan</b> reads all the chosen files and gives you an Excel, CSV or text file of every old and new name, and why any file would be skipped. Nothing is renamed.</li><li><b>Rename now</b> asks before it does anything, and saves a log of every rename.</li></ol>
 <h4>Your naming convention</h4><p>Builds names like <code>39260002224-R133-C0022_16F_22M_connector1_FB_MP_BE</code> for PDFs, .sor and .trc files.</p>
 <ul><li><b>Serial number and cable ID</b> come from the Cable ID inside the file.</li><li><b>Bundle and connector</b> come from the Fiber ID: <code>connector1</code> is connector 1; <code>connector-18-3</code> is bundle 18, connector 3 and the name keeps it as <code>connector-18-3</code>. Bundle 18 connector 3 and bundle 19 connector 3 are different tests, so they never clash. If the Fiber ID is empty, the <code>-4</code> after an old serial number, or the file name, is used. A file with no connector number is skipped, because every file of a cable needs its connector to tell them apart.</li><li><b>Fibres, length and company codes</b> (<code>16F_22M</code>, <code>FB_MP_BE</code>) are not stored in a trace, so a file only gets them if its Cable ID or its own file name has them. Names written the way techs write them are understood: <code>432 Fiber</code>, <code>432Fiber</code>, <code>432 fibers</code>, <code>432F</code>, <code>24M</code>, <code>24 meters</code> and so on. Company codes are only taken from a file name that has both the fibres and the length. Anything that isn’t clearly labelled is left out. Otherwise you can <b>borrow</b> them from the other files of the same cable that already follow the convention. Borrowing is off at first, only happens when all those files agree, and every borrowed name is marked in the plan with the file it came from.</li><li>Files that can’t be given a full name get the shorter one, for example <code>39260002224_connector4</code>.</li><li>Borrowing and joining old files only look at the files you chose. Use <b>The whole folder</b> to let them see everything.</li></ul>
 <h4>Build my own name from trace fields</h4><p>Pick the field for each spot and the separator after it (.sor and .trc). A time such as 21:07:16 becomes 21-07-16.</p>

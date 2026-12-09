@@ -1,12 +1,12 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.0](../downloads/single/OTDR_Trace_Tools_v2.0.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.1](../downloads/single/OTDR_Trace_Tools_v2.1.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.0
+## OTDR Trace Tools v2.1
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.0.html`](OTDR_Trace_Tools_v2.0.html)
+Program: [`OTDR_Trace_Tools_v2.1.html`](OTDR_Trace_Tools_v2.1.html)
 
 | Tab | What it does | Works on |
 |---|---|---|
@@ -15,6 +15,11 @@ Program: [`OTDR_Trace_Tools_v2.0.html`](OTDR_Trace_Tools_v2.0.html)
 | **Rename** | Your naming convention, or a name you build from fields inside each file. Preview, downloadable plan, saved recipes. | Convention: PDF, `.sor`, `.trc`. Own name: trace files or PDF reports |
 
 Step-by-step instructions are in the panel on the right of each tab.
+
+### What's new in v2.1
+
+- **Download as Text.** Next to *Download plan (Excel)* and *(CSV)* on the Sort and Rename tabs there is now *Download plan (Text)*, and the Read tab has *Export to text*. The text file has the columns lined up, and opens in Notepad. It lists every file, not only the first lines shown in the preview.
+- **Progress shows the percent as well.** The bar now reads like `1,200 of 5,000 files · 24% · about 3 min left`. Stop and the keep-the-screen-awake behaviour are unchanged.
 
 ### What's new in v2.0
 
@@ -33,7 +38,7 @@ How the PDF jobs differ from the old programs:
 | Rename preview did not show name clashes | Preview shows the `(2)` names and the skipped files |
 | The example name did not update when date or empty-field settings changed | It updates |
 | With *keep both*, running Rename again could rename the numbered files again | Files that already carry their number are left alone |
-| No rename plan to download | Download the plan as Excel or CSV |
+| No rename plan to download | Download the plan as Excel, CSV or text |
 
 Presets and recipes saved in the old File Toolkit are stored under the same names, so they show up here when the browser shares storage between the two files. This was checked in a test browser, not on a Windows PC. A preset or recipe only picks fields that the loaded reports have.
 
