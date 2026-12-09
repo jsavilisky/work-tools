@@ -6,12 +6,13 @@ Back to the [front page](../README.md).
 
 ## From File Toolkit
 
-All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.1](../file-toolkit/README.md) unless another program is named.
+All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.2](../file-toolkit/README.md) unless another program is named. File Toolkit v2.1 was retired on 2026-12-09.
 
 | Retired program | Replaced by |
 |---|---|
-| [File Toolkit v2.0](file-toolkit/FileToolkit_v2.0.html?raw=true) | File Toolkit v2.1, which has the same tools without the Snarky How-To tab |
-| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.1, plus OTDR Trace Tools for its two PDF tabs |
+| [File Toolkit v2.1](file-toolkit/FileToolkit_v2.1.html?raw=true) | File Toolkit v2.2: the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte |
+| [File Toolkit v2.0](file-toolkit/FileToolkit_v2.0.html?raw=true) | File Toolkit v2.2 (v2.1 only removed the Snarky How-To tab) |
+| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.2, plus OTDR Trace Tools for its two PDF tabs |
 | [Smart Organizer v1.0](file-toolkit/single-tools/SmartOrganizer_v1.0.html?raw=true) | **Organizer** |
 | [Organize by List v1.0](file-toolkit/single-tools/OrganizeByList_v1.0.html?raw=true) | **Organizer**, *A list of IDs that I paste* |
 | [Flatten Folders v1.0](file-toolkit/single-tools/FlattenFolders_v1.0.html?raw=true) | **Gather Files**, *Flatten folders* |
@@ -40,14 +41,25 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [List Compare v1.0](office-tools/List_Compare_v1.0.html?raw=true) | 2026-12-01 | [List Compare v2.0](../office-tools/README.md), *Compare two lists* |
-| [Expected vs Actual Audit v1.0](office-tools/Expected_vs_Actual_Audit_v1.0.html?raw=true) | 2026-12-01 | List Compare v2.0, *Check a folder against a list* |
+| [List Compare v2.0](office-tools/List_Compare_v2.0.html?raw=true) | 2026-12-09 | [List Compare v2.1](../office-tools/README.md): progress bar and **Save as** for every table |
+| [Excel Cleanup v1.0](office-tools/Excel_Cleanup_v1.0.html?raw=true) | 2026-12-09 | Excel Cleanup v1.1: progress bar and **Save as** for the preview |
+| [Workbook Merge and Split v1.0](office-tools/Workbook_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | Workbook Merge and Split v1.1: progress bar and **Save as** for the preview |
+| [PDF Merge and Split v1.0](office-tools/PDF_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | PDF Merge and Split v1.1: progress bar and **Save as** for the preview |
+| [List Compare v1.0](office-tools/List_Compare_v1.0.html?raw=true) | 2026-12-01 | [List Compare v2.1](../office-tools/README.md), *Compare two lists* |
+| [Expected vs Actual Audit v1.0](office-tools/Expected_vs_Actual_Audit_v1.0.html?raw=true) | 2026-12-01 | List Compare v2.1, *Check a folder against a list* |
+
+## From Folder tools
+
+| Retired program | Retired | Replaced by |
+|---|---|---|
+| [Date Folder Creator v2.0](folder-tools/Date_Folder_Creator_v2.0.html?raw=true) | 2026-12-09 | [Date Folder Creator v2.1](../folder-tools/README.md): better progress bar, and **Save the preview as** Excel, CSV or text |
 
 ## OTDR trace tools
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.0](../otdr-trace-tools/README.md) |
+| [OTDR Trace Tools v2.0](otdr-trace-tools/OTDR_Trace_Tools_v2.0.html?raw=true) | 2026-12-09 | [OTDR Trace Tools v2.1](../otdr-trace-tools/README.md): better progress bar for every job, and a **Save as** choice for each preview |
+| [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.1](../otdr-trace-tools/README.md) |
 
 ## Known problems in the old versions
 
@@ -58,5 +70,6 @@ These were fixed in the replacements, not in the files above.
 | Copy and Verify, and the same tab in File Toolkit v1.0 | Replaces a file in the second folder that has the same name but a different size |
 | PDF Collector, and the same tab in File Toolkit v1.0 | Treats two PDFs with the same name and size as duplicates even when their contents differ |
 | Excel Match | *Inside one sheet* saves the copy but writes no log file |
+| File Toolkit v2.1 and earlier, Duplicate Finder tab | The two quick modes (*same name and size*, *same size only*) can call different files duplicates, and files over 256 MB were compared by size plus their first and last 4 MB only. Version 2.2 compares every byte, and has no quick modes |
 | Duplicate Finder, No-PDF Check, Empty Folder Cleaner | If you scan, then choose a different folder, the move, copy or remove button still acts on the files from the earlier scan |
 | PDF Reader / Export tab in File Toolkit v1.0 | The field tick boxes do not appear after **Find fields** |
