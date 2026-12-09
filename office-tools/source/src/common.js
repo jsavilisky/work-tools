@@ -77,13 +77,18 @@ function showError(e) {
   const msg = (e && e.message) ? e.message : String(e);
   console.error(e);
   let bar = $('#errbar'); if (!bar) return alert(msg);
-  bar.hidden = false; bar.innerHTML = ''; bar.append(h('button', { class: 'small', onclick: () => { bar.hidden = true; } }, 'Close'), '⚠ ' + msg);
+  bar.hidden = false; bar.className = 'errbar'; bar.innerHTML = ''; bar.append(h('button', { class: 'small', onclick: () => { bar.hidden = true; } }, 'Close'), '⚠ ' + msg);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showNote(msg) { // a calm message (not an error), in the same bar
+  const bar = $('#errbar'); if (!bar) return;
+  bar.hidden = false; bar.className = 'errbar note'; bar.innerHTML = ''; bar.append(h('button', { class: 'small', onclick: () => { bar.hidden = true; } }, 'Close'), msg);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function clearError() { const bar = $('#errbar'); if (bar) bar.hidden = true; }
 window.addEventListener('error', ev => showError(ev.error || ev.message));
 window.addEventListener('unhandledrejection', ev => showError(ev.reason));
-function safe(fn) { return async (...a) => { try { clearError(); return await fn(...a); } catch (e) { showError(e); } }; }
+function safe(fn) { return async (...a) => { try { clearError(); return await fn(...a); } catch (e) { Progress.reset(); if (e instanceof Stopped) showNote(e.message); else showError(e); } }; }
 
 /* ====================== downloads & log ====================== */
 function downloadBlob(blob, name) {
@@ -120,11 +125,35 @@ async function copyText(text) {
   try { await navigator.clipboard.writeText(text); }
   catch (e) { const t = h('textarea', { style: 'position:fixed;left:-999px' }); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
 }
+/* Progress: bar + "x of y" text + percent + time left + Stop button; keeps the screen awake while it runs.
+   Stop works by making the next set() throw Stopped; safe() catches it and says nothing was saved. */
+class Stopped extends Error { constructor() { super('Stopped. Nothing was saved or changed.'); this.name = 'Stopped'; } }
+function fmtLeft(s) { s = Math.round(s); return s < 90 ? 'about ' + s + ' s left' : s < 5400 ? 'about ' + Math.round(s / 60) + ' min left' : 'about ' + Math.floor(s / 3600) + ' h ' + Math.round(s % 3600 / 60) + ' min left'; }
 class Progress {
-  constructor(root) { this.txt = h('div', { class: 'muted' }); this.bar = h('div', { class: 'bar' }, h('i')); this.el = h('div', { hidden: true }, this.txt, this.bar); root.append(this.el); }
-  set(frac, text) { this.el.hidden = false; this.bar.firstChild.style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%'; if (text != null) this.txt.textContent = text; }
-  done() { this.el.hidden = true; }
+  constructor(root) {
+    this.txt = h('div', { class: 'muted pg-text' }); this.bar = h('div', { class: 'bar' }, h('i'));
+    this.stopBtn = h('button', { class: 'small pg-stop', type: 'button' }, 'Stop');
+    this.el = h('div', { class: 'pg', hidden: true }, this.txt, h('div', { class: 'pg-row' }, this.bar, this.stopBtn));
+    this.stopped = false; this.t0 = 0; this.wl = null; this.base = '';
+    this.stopBtn.addEventListener('click', () => { this.stopped = true; this.stopBtn.disabled = true; this.txt.textContent = 'Stopping ...'; });
+    root.append(this.el); Progress.all.push(this);
+  }
+  set(frac, text) {
+    if (this.stopped) throw new Stopped();
+    const now = performance.now();
+    if (this.el.hidden) { this.el.hidden = false; this.t0 = now; this.stopBtn.disabled = false; this.hold(); }
+    frac = Math.max(0, Math.min(1, frac)); this.bar.firstChild.style.width = Math.round(frac * 100) + '%';
+    if (text != null) this.base = String(text).replace(/\s*\.{3}$/, '');
+    let t = this.base;
+    if (frac > 0 && frac < 1) { t += ' · ' + Math.floor(frac * 100) + '%'; const el = now - this.t0; if (frac >= 0.02 && el >= 2000) t += ' · ' + fmtLeft(el / frac * (1 - frac) / 1000); }
+    this.txt.textContent = t;
+  }
+  done() { this.el.hidden = true; this.stopped = false; this.release(); }
+  hold() { try { navigator.wakeLock.request('screen').then(l => { if (this.el.hidden) l.release().catch(() => { }); else this.wl = l; }).catch(() => { }); } catch (e) { } }
+  release() { try { this.wl && this.wl.release().catch(() => { }); } catch (e) { } this.wl = null; }
 }
+Progress.all = [];
+Progress.reset = () => Progress.all.forEach(p => p.done());
 function makeTabs(root, defs, onSwitch) {
   const bar = h('div', { class: 'tabs' }); const btns = {};
   defs.forEach(d => { const b = h('button', { onclick: () => sw(d.id) }, d.label); btns[d.id] = b; bar.append(b); });
@@ -147,7 +176,31 @@ function makeDrop({ text, accept, multiple, onFiles, folder }) {
   el.append(input);
   return { el, input };
 }
-function renderTable(root, headers, rows, opts = {}) {
+/* The saved table is the WHOLE table (every row), not only the rows shown on screen. */
+function textTable(headers, rows, title) {
+  const cl = v => cellText(v).replace(/[\r\n\t]+/g, ' ');
+  const w = headers.map(x => cl(x).length);
+  for (const r of rows) for (let c = 0; c < w.length; c++) { const n = cl(r[c]).length; if (n > w[c]) w[c] = Math.min(n, 60); }
+  const ln = r => headers.map((_, c) => cl(r[c]).padEnd(w[c])).join('  ').trimEnd();
+  return [title, 'Date: ' + stamp(), plural(rows.length, 'row') + '.', '', ln(headers), w.map(n => '-'.repeat(n)).join('  '), ...rows.map(ln)].join('\r\n') + '\r\n';
+}
+function saveBar(headers, rows, name) {
+  if (!rows.length) return null;
+  const sel = h('select', { 'aria-label': 'File type' }, h('option', { value: 'xlsx' }, 'Excel (.xlsx)'), h('option', { value: 'csv' }, 'CSV (.csv)'), h('option', { value: 'txt' }, 'Text (.txt)'));
+  const note = h('span', { class: 'muted' });
+  const btn = h('button', { class: 'small', type: 'button' }, 'Download');
+  btn.addEventListener('click', safe(async () => {
+    const f = sel.value, base = safeFileName(APP.name + '_' + name).replace(/\s+/g, '_') + '_' + fileStamp(); btn.disabled = true;
+    try {
+      if (f === 'xlsx') downloadBlob(await writeXlsx([{ name, rows: [headers, ...rows], header: true, freeze: true, filter: true }]), base + '.xlsx');
+      else if (f === 'csv') downloadBlob(csvBlob([headers, ...rows]), base + '.csv');
+      else downloadBlob(new Blob(['﻿' + textTable(headers, rows, APP.name + ' v' + APP.ver + ' - ' + name)], { type: 'text/plain;charset=utf-8' }), base + '.txt');
+    } finally { btn.disabled = false; }
+    note.textContent = 'Saved ' + plural(rows.length, 'row') + ' as ' + base + '.' + f + '. Nothing was changed.';
+  }));
+  return h('div', { class: 'savebar' }, h('label', null, 'Save this table as ', sel), btn, note);
+}
+function renderTable(root, headers, rows, opts = {}) { // opts.save = false (no save bar) or {headers, rows, name} to save something other than what is shown
   const max = opts.max || 1000; const cls = opts.classes || {};
   const shown = rows.slice(0, max);
   let html = '<div class="tbl-wrap"><table class="t"><thead><tr>' + headers.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>';
@@ -156,6 +209,7 @@ function renderTable(root, headers, rows, opts = {}) {
   if (rows.length > max) html += '<div class="muted">Showing the first ' + max.toLocaleString() + ' of ' + rows.length.toLocaleString() + ' rows - the download has everything.</div>';
   if (!rows.length) html = '<div class="muted">Nothing to show.</div>';
   root.innerHTML = html;
+  if (opts.save !== false) { const sv = opts.save || { headers, rows, name: opts.name || 'Table' }; const bar = saveBar(sv.headers, sv.rows, sv.name); if (bar) root.prepend(bar); }
 }
 
 /* ====================== CSV ====================== */

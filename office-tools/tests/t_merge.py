@@ -3,7 +3,7 @@ from pw import *
 with sync_playwright() as p:
     b=launch(p); ctx=b.new_context(accept_downloads=True); pg=ctx.new_page()
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
-    pg.goto(url('Workbook_Merge_and_Split_v1.0.html'))
+    pg.goto(url('Workbook_Merge_and_Split_v1.1.html'))
     pg.locator('#mDropFiles input[type=file]').set_input_files(['data/m1.xlsx','data/m2.xlsx','data/m3.xlsx','data/m4.csv','data/bad.xlsx'])
     pg.wait_for_timeout(300); print(pg.inner_text('#mCount'))
     pg.click('#mRun'); pg.wait_for_timeout(800)

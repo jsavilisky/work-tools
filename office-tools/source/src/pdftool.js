@@ -90,7 +90,7 @@ $('#mRun').addEventListener('click', safe(async () => {
   MRES = { files, log };
   $('#mStats').innerHTML = [[okFiles, 'PDFs combined', 'good'], [failed.length, 'skipped', failed.length ? 'bad' : 'good'], [totalPages, 'pages'], [files.length, files.length === 1 ? 'output file' : 'output files (zip)']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
   $('#mWarn').innerHTML = failed.length ? '<div class="warnbox">' + failed.length + ' PDF(s) could not be used and were left out.</div>' : '';
-  renderTable($('#mTable'), ['Output file', 'PDFs', 'Pages', 'Size'], files.map((f, i) => [f.name, parts[i].files, parts[i].pages, fmtBytes(f.bytes.length)]).concat(failed.map(f => [f[0], '', '', f[2]])), { max: 2000 });
+  renderTable($('#mTable'), ['Output file', 'PDFs', 'Pages', 'Size'], files.map((f, i) => [f.name, parts[i].files, parts[i].pages, fmtBytes(f.bytes.length)]).concat(failed.map(f => [f[0], '', '', f[2]])), { max: 2000, name: 'Merge outputs' });
   $('#mRes').hidden = false; $('#mRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }));
 $('#mDl').addEventListener('click', safe(async () => {
@@ -147,7 +147,7 @@ $('#sRun').addEventListener('click', safe(async () => {
   }
   sProg.done(); logCtl.set(log, 'PDF_Split'); SRES = { outs, log, name0 };
   $('#sStats').innerHTML = [[outs.length, outs.length === 1 ? 'PDF made' : 'PDFs made', 'good'], [n, 'pages in the original'], [outs.reduce((s, o) => s + o.pages, 0), 'pages written']].map(([c, l, k]) => '<div class="stat ' + (k || '') + '"><b>' + c.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
-  renderTable($('#sTable'), ['File', 'Pages', 'Size'], outs.map(o => [o.name, o.pages, fmtBytes(o.bytes.length)]), { max: 2000 });
+  renderTable($('#sTable'), ['File', 'Pages', 'Size'], outs.map(o => [o.name, o.pages, fmtBytes(o.bytes.length)]), { max: 2000, name: 'Split outputs' });
   $('#sRes').hidden = false; $('#sRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }));
 $('#sDl').addEventListener('click', safe(async () => {

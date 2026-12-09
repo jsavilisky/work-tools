@@ -3,7 +3,7 @@ from pw import *
 with sync_playwright() as p:
     b=launch(p); ctx=b.new_context(accept_downloads=True); pg=ctx.new_page()
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
-    pg.goto(url('Excel_Cleanup_v1.0.html'))
+    pg.goto(url('Excel_Cleanup_v1.1.html'))
     pg.locator('#loadSlot input[type=file]').set_input_files('data/clean.xlsx'); pg.wait_for_timeout(600)
     print(pg.inner_text('#loadInfo'), '|', pg.inner_text('#sheetList').replace('\n',' '))
     pg.select_option('#opCase','title'); pg.check('#opNum'); pg.check('#opBlankRows'); pg.check('#opDedup'); pg.fill('#dupCols','A')

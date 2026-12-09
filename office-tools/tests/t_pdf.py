@@ -3,7 +3,7 @@ from pw import *
 with sync_playwright() as p:
     b=launch(p); ctx=b.new_context(accept_downloads=True); pg=ctx.new_page(); errs=[]
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None)
-    pg.goto(url('PDF_Merge_and_Split_v1.0.html'))
+    pg.goto(url('PDF_Merge_and_Split_v1.1.html'))
     pg.locator('#mDropFolder input[type=file]').set_input_files('data/pdfs'); pg.wait_for_timeout(1500)
     print(pg.inner_text('#mCount')); pg.click('#mSortAZ')
     print(pg.locator('#mList .listrow').all_inner_texts())

@@ -6,13 +6,13 @@ Five small desktop-style utilities for everyday office and field-office paperwor
 
 | Program | Version | What it does |
 |---|---|---|
-| [List Compare](#1-list-compare) | **v2.0** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
-| [Excel Cleanup](#2-excel-cleanup) | **v1.0** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
-| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.0** | Combines many workbooks into one sheet, or cuts one sheet into many files |
-| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.0** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
+| [List Compare](#1-list-compare) | **v2.1** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
+| [Excel Cleanup](#2-excel-cleanup) | **v1.1** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
+| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.1** | Combines many workbooks into one sheet, or cuts one sheet into many files |
+| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.1** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
 | [Label Maker](#5-label-maker) | **v1.0** | Prints Avery-style or single-label PDFs with Code 128 barcodes or QR codes from an Excel list |
 
-The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.0.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
+The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.1.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
 
 ---
 
@@ -68,6 +68,8 @@ Developed and tested with Chrome. Edge uses the same engine and is expected to b
 * **Version badge** next to the title, and the version is part of the file name and the browser tab title.
 * **Choose the output file name before downloading.** Every download has a name box so you can decide what the file is called.
 * **Automatic change log.** When you download results, a plain-text log (`<output name>_log.txt`) is downloaded next to them listing what was read, which options were used and what was changed. Untick *"Also download a change log"* if you do not want it, or use *Download log of last run* at any time. Logs are UTF-8 text with Windows line endings, so they open cleanly in Notepad. Programs that produce a `.zip` also include the log inside the zip.
+* **Progress you can read, and a Stop button** (List Compare 2.1, Excel Cleanup 1.1, Workbook Merge and Split 1.1, PDF Merge and Split 1.1). A long job shows what it is on, `x of y`, the percent, and about how long is left, and keeps the screen awake while it runs. **Stop** ends the job; nothing is saved or changed.
+* **Save any results table.** Above each results table, *Save this table as* Excel, CSV or text keeps the **whole** table, not only the rows shown on screen. Saving changes nothing. (Not in Label Maker, which has no results table.)
 * **Friendly errors.** A damaged, password-protected or unsupported file produces a plain message in a red bar at the top, not a blank page. In multi-file jobs, bad files are skipped and listed; the good files still process.
 * **Excel and CSV input.** Anywhere a program asks for a list or table it accepts `.xlsx` and `.csv` (comma, semicolon, tab or pipe separated; the delimiter is detected; a byte-order mark is handled). Old `.xls` files are not supported - the program says so and asks you to *Save As* `.xlsx` first.
 
@@ -334,10 +336,10 @@ office-tools/
 ├── THIRD_PARTY_NOTICES.md        open-source libraries used
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
-│   ├── List_Compare_v2.0.html
-│   ├── Excel_Cleanup_v1.0.html
-│   ├── Workbook_Merge_and_Split_v1.0.html
-│   ├── PDF_Merge_and_Split_v1.0.html
+│   ├── List_Compare_v2.1.html
+│   ├── Excel_Cleanup_v1.1.html
+│   ├── Workbook_Merge_and_Split_v1.1.html
+│   ├── PDF_Merge_and_Split_v1.1.html
 │   └── Label_Maker_v1.0.html
 ├── source/                       what the programs are built from
 │   ├── build.js                  Node script that assembles programs/
@@ -403,8 +405,9 @@ python3 run_all.py              # generates data, then runs every test
 
 Needs: Python 3, `playwright` (with a Chrome/Chromium; set `CHROME_PATH` to point at one if it is not auto-detected), `openpyxl`, `reportlab`, `opencv-python`, `numpy`, `pypdf` and poppler (`pdftoppm`). None of these is needed to *use* the programs.
 
-* Most scripts **print results for a person to read** (a smoke test, not a pass/fail suite) and report any JavaScript errors the page raised.
-* `t_labels_verify.py` is the exception: it renders the label PDFs and **fails if a Code 128 barcode or QR code does not scan back to the expected text**.
+* Most scripts **print results for a person to read** (a smoke test, not a pass/fail suite) and report any JavaScript errors the page raised. (`t_pdf.py` ends with an out-of-range page number on purpose, so its "errors" line shows that one message.)
+* `t_progress_save.py` also asserts (progress text, Stop, and saving tables as Excel, CSV and text with every row).
+* `t_labels_verify.py` is the other exception: it renders the label PDFs and **fails if a Code 128 barcode or QR code does not scan back to the expected text**.
 * Generated data goes to `tests/data/` (git-ignored).
 
 What has **not** been tested: Firefox/Safari, very large inputs (hundreds of thousands of rows or thousands of large PDFs), and printing on real label stock - do the plain-paper test described in [Label Maker](#5-label-maker) once for your printer.

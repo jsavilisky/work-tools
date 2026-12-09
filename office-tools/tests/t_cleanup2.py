@@ -3,7 +3,7 @@ from pw import *
 with sync_playwright() as p:
     b=launch(p); ctx=b.new_context(accept_downloads=True); pg=ctx.new_page(); errs=[]
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(url('Excel_Cleanup_v1.0.html'))
+    pg.goto(url('Excel_Cleanup_v1.1.html'))
     pg.locator('#loadSlot input[type=file]').set_input_files('data/A.xlsx'); pg.wait_for_timeout(500)
     pg.locator('#sheetList input').nth(1).uncheck()
     pg.check('#opNum'); pg.check('#numZeros')

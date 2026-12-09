@@ -63,7 +63,7 @@ function showResults() {
     st(R.onlyA.length, 'only in A', R.onlyA.length ? 'warn' : 'good') + st(R.onlyB.length, 'only in B', R.onlyB.length ? 'warn' : 'good') + st(R.both.length, 'in both', 'good');
   const bar = $('#rtabs'); bar.innerHTML = '';
   TABS.forEach(([id, label]) => { const n = tabData(id).rows.length; const b = h('button', { class: id === curTab ? 'on' : '', onclick: () => { curTab = id; showResults(); } }, label + ' (' + n + ')'); bar.append(b); });
-  const d = tabData(curTab); renderTable($('#resTable'), d.head, d.rows, { max: 2000 });
+  const d = tabData(curTab); renderTable($('#resTable'), d.head, d.rows, { max: 2000, name: (TABS.find(t => t[0] === curTab) || [0, 'Results'])[1] });
   $('#resCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 $('#copyBtn').addEventListener('click', safe(async () => { if (!RES) return; const d = tabData(curTab); await copyText(d.rows.map(r => cellText(r[0])).join('\r\n')); $('#copyBtn').textContent = 'Copied!'; setTimeout(() => $('#copyBtn').textContent = 'Copy this list', 1200); }));
@@ -223,7 +223,7 @@ function showResults() {
   const bar = $('#aRtabs'); bar.innerHTML = '';
   tabs.forEach(([id, label, n]) => bar.append(h('button', { class: id === curTab ? 'on' : '', onclick: () => { curTab = id; showResults(); } }, label + ' (' + n.toLocaleString() + ')')));
   const d = tabData(curTab);
-  renderTable($('#aResTable'), d.head, d.rows, { max: 1500, classes: curTab === 'unmatched' ? {} : { 2: c => c === 'OK' ? 'ok' : (c === 'MISSING' ? 'bad' : 'warn') } });
+  renderTable($('#aResTable'), d.head, d.rows, { max: 1500, name: (tabs.find(t => t[0] === curTab) || [0, 'Results'])[1], classes: curTab === 'unmatched' ? {} : { 2: c => c === 'OK' ? 'ok' : (c === 'MISSING' ? 'bad' : 'warn') } });
   $('#aResCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 $('#aCopyBtn').addEventListener('click', safe(async () => { if (!RES) return; const d = tabData(curTab); await copyText(d.rows.map(r => cellText(r[0])).join('\r\n')); $('#aCopyBtn').textContent = 'Copied!'; setTimeout(() => $('#aCopyBtn').textContent = 'Copy the IDs on this tab', 1200); }));
