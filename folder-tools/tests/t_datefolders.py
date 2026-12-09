@@ -6,7 +6,7 @@ import datetime as dt, itertools, os, re, sys
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'programs', 'Date_Folder_Creator_v2.0.html')
+PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'programs', 'Date_Folder_Creator_v2.1.html')
 HTML = open(PROG, encoding='utf-8').read()
 MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 fails = []
@@ -75,8 +75,8 @@ with sync_playwright() as p:
     D = lambda s: dt.date.fromisoformat(s)
 
     # ---- page basics
-    check('title has version', pg.title() == 'Date Folder Creator v2.0', pg.title())
-    check('header has version', 'v2.0' in pg.inner_text('header'))
+    check('title has version', pg.title() == 'Date Folder Creator v2.1', pg.title())
+    check('header has version', 'v2.1' in pg.inner_text('header'))
     check('no page errors on load', not errs, errs)
 
     # ---- hand-checked case A: all four levels, week crossing a month end, split
@@ -90,7 +90,7 @@ with sync_playwright() as p:
     check('A: year/month/week/day, split at month end', got == want, (got ^ want))
     check('A: no files created', all(x.endswith('/') for x in tree()))
     check('log file name', re.fullmatch(r'DateFolderCreator_\d{4}-\d\d-\d\d_\d{6}\.log\.txt', name) is not None, name)
-    check('log header', log.startswith('DATE FOLDER CREATOR v2.0') and 'Levels: Year > Month > Week > Day' in log and 'Date range: 2026-11-29 to 2026-12-02 (4 days)' in log and 'Weeks start on: Monday' in log, log[:400])
+    check('log header', log.startswith('DATE FOLDER CREATOR v2.1') and 'Levels: Year > Month > Week > Day' in log and 'Date range: 2026-11-29 to 2026-12-02 (4 days)' in log and 'Weeks start on: Monday' in log, log[:400])
     check('log uses Windows line endings so Notepad shows lines', '\r\n' in log and '\n' not in log.replace('\r\n', ''))
     check('log lists every folder', log.count('CREATED  ') == 10 and 'Finished. 10 created, 0 already there, 0 failed.' in log, log[-300:])
 
@@ -186,14 +186,51 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_selector('#lv-y')
     check('choices are remembered after reload', pg.evaluate("[...'ymwd'].map(k=>document.getElementById('lv-'+k).checked).join()") == 'false,true,false,true' and pg.input_value('#sel-m') == 'yyyy-MM')
 
+    # ---- save the preview as Excel / CSV / text (the WHOLE list, not only the lines shown on screen)
+    import csv, io, zipfile, openpyxl
+    def save_prev(fmt):
+        pg.select_option('#sf', fmt)
+        with pg.expect_download(timeout=60000) as dd: pg.click('#svb')
+        return dd.value.suggested_filename, open(dd.value.path(), 'rb').read()
+    pg.evaluate(RESET); ui('ymwd', '2026-11-29', '2026-12-02'); run_create(); made_before = dirs()
+    ui('ymwd', '2026-11-29', '2026-12-04'); pg.click('#pv'); pg.wait_for_function("!document.querySelector('#svbar').hidden")
+    want_all = ref('ymwd', D('2026-11-29'), D('2026-12-04'), 1, True)
+    check('Save-as choice offers Excel, CSV and Text', pg.eval_on_selector_all('#sf option', "o=>o.map(x=>x.value+':'+x.textContent)") == ['x:Excel (.xlsx)', 'c:CSV (.csv)', 't:Text (.txt)'])
+    fn, raw = save_prev('x')
+    check('preview xlsx: name and a valid zip', re.fullmatch(r'DateFolderCreator_v2\.1_preview_\d{4}-\d\d-\d\d_\d{6}\.xlsx', fn) is not None and zipfile.ZipFile(io.BytesIO(raw)).testzip() is None, fn)
+    wb = openpyxl.load_workbook(io.BytesIO(raw)); ws = wb['Preview']; rows = list(ws.iter_rows(values_only=True))
+    check('preview xlsx: sheets Preview and Summary, header row bold, frozen, filter on', wb.sheetnames == ['Preview', 'Summary'] and ws['A1'].font.b and ws.freeze_panes == 'A2' and ws.auto_filter.ref is not None, (wb.sheetnames, ws.freeze_panes))
+    check('preview xlsx: one row per folder, same folders the program would make', rows[0][:4] == ('Level', 'Folder name', 'Path (inside the chosen folder)', 'Status') and {r[2] for r in rows[1:]} == want_all and len(rows) - 1 == len(want_all), (len(rows), len(want_all)))
+    st = {r[2]: r[3] for r in rows[1:]}
+    check('preview xlsx: status says Already there for folders made earlier and Will be made for the rest', all(st[x] == 'Already there' for x in made_before) and all(st[x] == 'Will be made' for x in want_all - made_before) and len(made_before) == 10, (len(made_before), sum(v == 'Already there' for v in st.values())))
+    check('preview xlsx: Level column is Year/Month/Week/Day by depth', all(r[0] == ['Year', 'Month', 'Week', 'Day'][r[2].count('/')] for r in rows[1:]))
+    sm = dict(wb['Summary'].iter_rows(values_only=True)); check('preview xlsx: summary has version, counts, levels', sm['Program'] == 'Date Folder Creator v2.1' and sm['Folders planned'] == len(want_all) and sm['Already there'] == 10 and sm['New folders'] == len(want_all) - 10 and sm['Levels'] == 'Year > Month > Week > Day', sm)
+    fn, raw = save_prev('c'); cs = list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
+    check('preview csv: .csv, header + same rows', fn.endswith('.csv') and cs[0][0] == 'Level' and {r[2] for r in cs[1:]} == want_all and len(cs) == len(rows), (fn, len(cs)))
+    fn, raw = save_prev('t'); tl = raw.decode('utf-8-sig').split('\r\n')
+    check('preview text: .txt, says it is a preview, names the program and the totals', fn.endswith('.txt') and tl[0].startswith('DATE FOLDER CREATOR v2.1') and 'preview' in tl[0] and f'Folders planned: {len(want_all)} (10 already there)' in tl, tl[:8])
+    body = [l for l in tl[7:] if l.strip()]
+    check('preview text: one indented line per folder, "already there" marked', len(body) == len(want_all) and sum('(already there)' in l for l in body) == 10 and body[0].startswith('2026   (already there)') and body[1].startswith('  2026 Nov'), (len(body), len(want_all), body[:3]))
+    # a big preview: the screen shows 600 lines, the saved list has all of them
+    ui('ymwd', '2020-01-01', '2031-12-31'); pg.click('#pv'); pg.wait_for_function("document.querySelector('#tree').textContent.includes('more folders')", timeout=60000)
+    big = ref('ymwd', D('2020-01-01'), D('2031-12-31'), 1, True)
+    fn, raw = save_prev('c'); cs = list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
+    check(f'big preview: screen is cut at 600 lines but the saved list has all {len(big):,} folders', len(big) > 600 and len(cs) - 1 == len(big) and {r[2] for r in cs[1:]} == big, (len(cs), len(big)))
+    fn, raw = save_prev('x'); wb = openpyxl.load_workbook(io.BytesIO(raw)); check('big preview xlsx has them all too', wb['Preview'].max_row - 1 == len(big), wb['Preview'].max_row)
+    ui('d', '2026-11-01', '2026-11-05', pats={'d': 'yyyy-M-d'}); pg.click('#pv'); pg.wait_for_timeout(400)
+    ui('', '2026-11-01', '2026-11-05'); pg.click('#svb'); pg.wait_for_timeout(300)
+    ui('d', '2026-11-01', '2026-11-05', pats={'d': 'yyyy-M-d'})
+
     # ---- Stop button
     pg.evaluate(RESET); ui('ymwd', '2020-01-01', '2031-12-31'); pg.click('#pick')
     with pg.expect_download(timeout=90000) as d:
-        pg.click('#go'); pg.wait_for_function("document.querySelector('#pg').value>40&&!document.querySelector('#pg').hidden", timeout=30000); pg.click('#stop')
+        pg.click('#go'); pg.wait_for_function("document.querySelector('#pg').value>40&&!document.querySelector('#pgrow').hidden", timeout=30000); stat = pg.inner_text('#stat'); pg.click('#stop')
     pg.wait_for_function("busy===false&&/created/.test(document.querySelector('#sum').textContent)", timeout=60000)
     slog = open(d.value.path(), encoding='utf-8-sig').read(); made = slog.count('CREATED  ')
     check('Stop ends the run part-way and the log says so', 'STOPPED by the user' in slog and 0 < made < 5000, (made, slog[-200:]))
     check('what was made before Stop is on disk', len(dirs()) >= made)
+    check('progress text shows count, percent and time left while running', re.fullmatch(r'[\d,]+ of [\d,]+ folders · \d+% · about \d+ (s|min) left', stat) is not None, stat)
+    check('after the run the progress text ends at its last count', re.fullmatch(r'[\d,]+ of [\d,]+ folders · \d+%.*', pg.inner_text('#stat')) is not None, pg.inner_text('#stat'))
 
     check('no page errors in the whole run', not errs, errs)
     b.close()
