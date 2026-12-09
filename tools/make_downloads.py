@@ -128,13 +128,13 @@ def main():
     # the report and trace tools are their own program, so the drive set carries it too
     drive += [(p, "FileToolkit/Programs/" + os.path.basename(p)) for p in html_files(OTDR)]
     drive.append((None, "FileToolkit/Data/"))
-    write_zip(os.path.join(OUT, "File-Toolkit-ThumbDrive_v2.1.zip"), drive)
+    write_zip(os.path.join(OUT, "File-Toolkit-ThumbDrive_v2.2.zip"), drive)
 
-    all_in_one = os.path.join(REPO, "file-toolkit", "dist", "FileToolkit_v2.1.html")
-    write_zip(os.path.join(OUT, "File-Toolkit-AllInOne_v2.1.zip"),
+    all_in_one = os.path.join(REPO, "file-toolkit", "dist", "FileToolkit_v2.2.html")
+    write_zip(os.path.join(OUT, "File-Toolkit-AllInOne_v2.2.zip"),
               [(all_in_one, os.path.basename(all_in_one))])
 
-    write_zip(os.path.join(OUT, "Office-Tools_v2.0.zip"),
+    write_zip(os.path.join(OUT, "Office-Tools_v2.1.zip"),
               [(p, "OfficeTools/" + os.path.basename(p)) for p in html_files(OFFICE)])
 
     # the phone version: the page, its install files and the templates folder, kept in the same layout

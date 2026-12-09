@@ -1,6 +1,6 @@
 # Tool reference
 
-The same instructions you see in the side panel of [File Toolkit v2.1](../README.md), one section per tab. All tabs share the [common workflow](../README.md#how-every-tool-works): choose a folder, preview, run and confirm.
+The same instructions you see in the side panel of [File Toolkit v2.2](../README.md), one section per tab. All tabs share the [common workflow](../README.md#how-every-tool-works): choose a folder, preview, run and confirm. Under the progress bar of every tab, **Save the preview as** downloads the whole preview list as Excel, CSV or text, and the bar shows "x of y", the percent and about how long is left. **Stop** cancels.
 
 Contents: [Organizer](#organizer) · [Gather Files](#gather-files) · [Copy and Compare](#copy-and-compare) · [Folder Report](#folder-report) · [Folder Check](#folder-check) · [Bulk Renamer](#bulk-renamer) · [Split into Batches](#split-into-batches) · [Duplicate Finder](#duplicate-finder) · [Excel Match](#excel-match) · [Settings](#settings)
 
@@ -173,18 +173,19 @@ A folder is empty only if it holds no files, in it or in any folder inside it. H
 
 ## Duplicate Finder
 
-**What it does:** finds files that are the same and can move the extra copies out of the way. It never deletes anything.
+**What it does:** finds files that are really the same and can move the extra copies out of the way. It never deletes anything.
 
 **Steps**
 
 1. Choose the folder. Its subfolders are searched too.
-2. Choose how to decide two files are the same: **same size and contents** (most accurate, a bit slower), **same name and size**, or **same size only** (rough, will give false matches).
-3. Choose which copy stays in place: the first by path, the oldest or the newest.
-4. Click **Find duplicates**. Each set shows the copy that stays (KEEP) and the extras.
-5. Click **Download list** to keep the list as a CSV.
-6. To tidy up, check the folder name and click **Move the extra copies**, then confirm.
+2. Choose which copy stays in place: the one with the cleanest name (no "(2)" or "Copy"), the first by path, the oldest or the newest. You can also look at only some file types and ignore empty files.
+3. Click **Find duplicates**. Each set shows the copy that stays (KEEP) and the extras. This only reads.
+4. Under the progress bar, pick **Excel, CSV or text** and click **Download preview** to keep the whole list.
+5. To tidy up, check the folder name and click **Move the extra copies**, then confirm.
 
-**Watch out for:** the extras are moved into a folder (Duplicates by default), not deleted, so you can look them over first. Files already in that folder are ignored. Comparing contents reads every file that shares a size with another, so a huge folder takes a while. Files over 256 MB are compared by their first and last 4 MB plus size.
+**What "the same" means:** two files are duplicates only when **every byte is the same**. The tool checks (1) the same size, (2) the same SHA-256 fingerprint of the **whole** file, however big, and (3) compares each extra copy with the KEEP copy **byte for byte**. Names and dates play no part. So a `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Files with the same name (apart from "(2)" and the like) and the same size but different bytes are listed as **look alike, not duplicates** and are left alone.
+
+**Watch out for:** the extras are moved into a folder (Duplicates by default), keeping their folder path, not deleted. Files already in that folder are ignored. A file is skipped if it changed after the comparison. Every file that shares a size with another one is read in full, so a huge folder takes a while.
 
 **Log file:** every time this tool changes, copies, renames, removes, saves or exports something, it downloads a log called FileToolkit_(tool)_(date)_(time).log.txt. The log lists the settings used, every file it touched and any problems. Previews don’t make one. Chrome may ask you to allow multiple downloads the first time.
 

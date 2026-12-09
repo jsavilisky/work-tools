@@ -2,6 +2,17 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.2 (2026-12-09)
+
+- **File Toolkit 2.2:**
+  - **Better progress bar on every tool.** The bar now shows what it is doing ("Moving file 1,204 of 6,000"), the percent and about how long is left, as in OTDR Trace Tools. While the tool is still looking through folders and cannot know the total yet, the bar moves back and forth and counts the items found so far. **Stop** works at any point, including while folders are being read. The screen is kept awake while a tool works, so a long job is not cut short by the computer going to sleep.
+  - **Save the preview as Excel, CSV or text.** Every tab that shows a preview, a search or a check (Organizer, Gather Files, Copy and Compare, Folder Report, Folder Check, Bulk Renamer, Split into Batches, Duplicate Finder and Excel Match) now has **Save the preview as** under the progress bar. The file has **every** row, not only the lines shown on screen. The Excel file has a bold, frozen header, filters and a Summary sheet. Saving it changes nothing in your folders. Folder Report's *Every file* export also offers text now.
+  - **Duplicate Finder checks every byte.** The tab now uses the same engine as the new standalone Duplicate Finder 2.1: same size, then a SHA-256 fingerprint of the whole file (any size), then each extra copy is compared with the copy that stays, byte for byte. Files with the same information in a different format (a `.pdf`, a `.trc` and a `.sor`) are different files and are never called duplicates. Files that look like copies of each other but differ are listed as *look alike, not duplicates*. The cleanest name stays by default.
+  - **Removed from the Duplicate Finder tab:** the two quick modes (*same name and size*, *same size only*) could call different files duplicates and move them. The old 256 MB shortcut (first and last 4 MB only) is gone too.
+  - Folder Report's file-name list and Excel Match's preview now save every matched row.
+- Tests: `tests/t_toolkit.py` (new) runs the program in a headless browser and checks the progress text, Stop, and every saved preview in all three formats.
+- **Retired:** File Toolkit 2.1 is in [`retired/`](../retired/README.md).
+
 ## Release 2.1 (2026-12-01)
 
 - **File Toolkit 2.1:** removed the Snarky How-To tab, and the line about it on the About tab. The tools did not change. Tab order and hidden tabs saved in 2.0 carry over.

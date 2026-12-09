@@ -196,10 +196,13 @@ function show(ctx) {
   const s = (n, label, cls) => '<div class="stat ' + (cls || '') + '"><b>' + n.toLocaleString() + '</b><span>' + label + '</span></div>';
   $('#stats').innerHTML = s(st.cells, 'cells changed', st.cells ? 'good' : '') + Object.entries(st.tags).map(([t, n]) => s(n, t)).join('') +
     (R.o.blankRows ? s(st.blankRows, 'blank rows removed') : '') + (R.o.dedup ? s(st.dups, 'duplicate rows removed') : '') + (R.o.blankCols ? s(st.blankCols, 'blank columns removed') : '');
-  renderTable($('#chgTable'), ['Sheet', 'Cell', 'Before', 'After', 'What was done'], ctx.changes);
+  renderTable($('#chgTable'), ['Sheet', 'Cell', 'Before', 'After', 'What was done'], ctx.changes, { name: 'Changes' });
   const first = R.sheets.find(x => !x._unchanged) || R.sheets[0]; const rows = first.rows.slice(0, 15).map(r => r.slice(0, 14));
   const w = rows.reduce((m, r) => Math.max(m, r.length), 0);
-  renderTable($('#preview'), Array.from({ length: w }, (_, j) => colLetter(j)), rows.map(r => { const c = r.slice(); while (c.length < w) c.push(null); return c; }));
+  // the saved copy of this preview is the whole cleaned sheet, not only the 15 rows shown
+  const W = first.rows.reduce((m, r) => Math.max(m, r.length), 0), padRow = r => { const c = r.slice(); while (c.length < W) c.push(null); return c; };
+  const sv = (R.o.hdr && first.rows.length) ? { headers: padRow(first.rows[0]).map((x, j) => isBlank(x) ? 'Column ' + colLetter(j) : x), rows: first.rows.slice(1).map(padRow) } : { headers: Array.from({ length: W }, (_, j) => colLetter(j)), rows: first.rows.map(padRow) };
+  renderTable($('#preview'), Array.from({ length: w }, (_, j) => colLetter(j)), rows.map(r => { const c = r.slice(); while (c.length < w) c.push(null); return c; }), { save: { ...sv, name: 'Cleaned - ' + first.name } });
   $('#resCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 $('#dlBtn').addEventListener('click', safe(async () => {

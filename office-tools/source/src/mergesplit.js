@@ -89,7 +89,7 @@ $('#mRun').addEventListener('click', safe(async () => {
   $('#mStats').innerHTML = [[MFILES.length - failed, 'files merged', 'good'], [failed, 'files failed', failed ? 'bad' : 'good'], [dataRows.length, 'rows combined'], [head.length, 'columns']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
   const warns = report.filter(r => /differs|new column|COULD NOT|No sheet|Empty/.test(r[3]));
   $('#mWarn').innerHTML = warns.length ? '<div class="warnbox">' + warns.length + ' file(s) have something worth a look - see the Notes column.</div>' : '';
-  renderTable($('#mTable'), ['File', 'Sheet', 'Rows added', 'Notes'], report, { max: 2000 });
+  renderTable($('#mTable'), ['File', 'Sheet', 'Rows added', 'Notes'], report, { max: 2000, name: 'Merge report' });
   $('#mRes').hidden = false; $('#mRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }));
 $('#mDl').addEventListener('click', safe(async () => {
@@ -151,7 +151,7 @@ $('#sRun').addEventListener('click', safe(async () => {
   SRES = { blob, fname }; $('#sDl').disabled = false;
   $('#sStats').innerHTML = [[list.length, 'groups made', 'good'], [sh.rows.length - start, 'data rows'], [Math.max(...list.map(g => g.rows.length)), 'rows in the biggest group']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
   $('#sWarn').innerHTML = list.some(g => g.name === '(blank)') ? '<div class="warnbox">Some rows had nothing in the split column - they are in the group called (blank).</div>' : '';
-  renderTable($('#sTable'), [byN ? 'Part' : 'Value', 'Rows'], list.map(g => [g.name, g.rows.length]), { max: 2000 });
+  renderTable($('#sTable'), [byN ? 'Part' : 'Value', 'Rows'], list.map(g => [g.name, g.rows.length]), { max: 2000, name: 'Split groups' });
   $('#sRes').hidden = false; $('#sRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   function prog(f, t) { sProg.set(f, t); }
 }));

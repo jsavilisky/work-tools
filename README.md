@@ -18,27 +18,30 @@ The address stays the same when the app is updated. Open it once with a signal a
 
 | Tap to download | What you get |
 |---|---|
-| [**File Toolkit v2.1**](downloads/File-Toolkit-AllInOne_v2.1.zip?raw=true) | One program for organizing, copying, checking, renaming and matching, as tabs |
-| [**File Toolkit thumb drive v2.1**](downloads/File-Toolkit-ThumbDrive_v2.1.zip?raw=true) | The Launcher menu, File Toolkit and OTDR Trace Tools, ready to copy to a drive |
-| [**Office tools v2.0**](downloads/Office-Tools_v2.0.zip?raw=true) | List Compare, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, Label Maker |
+| [**File Toolkit v2.2**](downloads/File-Toolkit-AllInOne_v2.2.zip?raw=true) | One program for organizing, copying, checking, renaming and matching, as tabs |
+| [**File Toolkit thumb drive v2.2**](downloads/File-Toolkit-ThumbDrive_v2.2.zip?raw=true) | The Launcher menu, File Toolkit and OTDR Trace Tools, ready to copy to a drive |
+| [**Office tools v2.1**](downloads/Office-Tools_v2.1.zip?raw=true) | List Compare, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, Label Maker |
 
 ## Single programs
 
 | Tap to download | Version | What it does |
 |---|---|---|
-| [**File Toolkit**](downloads/File-Toolkit-AllInOne_v2.1.zip?raw=true) | 2.1 | Files and folders: see the tabs below |
-| [**OTDR Trace Tools**](downloads/single/OTDR_Trace_Tools_v2.0.zip?raw=true) | 2.0 | Sort `.sor`, `.trc` and PDF reports by cable ID, read their fields into Excel or CSV, and rename them |
+| [**File Toolkit**](downloads/File-Toolkit-AllInOne_v2.2.zip?raw=true) | 2.2 | Files and folders: see the tabs below |
+| [**OTDR Trace Tools**](downloads/single/OTDR_Trace_Tools_v2.1.zip?raw=true) | 2.1 | Sort `.sor`, `.trc` and PDF reports by cable ID, read their fields into Excel or CSV, and rename them |
 | [**EXFO Exchange Job Builder**](downloads/single/EXFO_Exchange_Job_Builder_v1.0.zip?raw=true) | 1.0 | Build the job file EXFO Exchange imports: jobs, cables, connectors, fibers and test types. Exports Excel and CSV |
-| [**List Compare**](downloads/single/List_Compare_v2.0.zip?raw=true) | 2.0 | Compare two lists, or check a list of IDs against the files in a folder (Expected vs Actual) |
-| [**Excel Cleanup**](downloads/single/Excel_Cleanup_v1.0.zip?raw=true) | 1.0 | Trim, fix case, remove duplicates, split and combine columns |
-| [**Workbook Merge and Split**](downloads/single/Workbook_Merge_and_Split_v1.0.zip?raw=true) | 1.0 | Combine workbooks, or cut one sheet into many files |
-| [**PDF Merge and Split**](downloads/single/PDF_Merge_and_Split_v1.0.zip?raw=true) | 1.0 | Join PDFs, or cut one apart by page |
+| [**List Compare**](downloads/single/List_Compare_v2.1.zip?raw=true) | 2.1 | Compare two lists, or check a list of IDs against the files in a folder (Expected vs Actual) |
+| [**Excel Cleanup**](downloads/single/Excel_Cleanup_v1.1.zip?raw=true) | 1.1 | Trim, fix case, remove duplicates, split and combine columns |
+| [**Workbook Merge and Split**](downloads/single/Workbook_Merge_and_Split_v1.1.zip?raw=true) | 1.1 | Combine workbooks, or cut one sheet into many files |
+| [**PDF Merge and Split**](downloads/single/PDF_Merge_and_Split_v1.1.zip?raw=true) | 1.1 | Join PDFs, or cut one apart by page |
 | [**Label Maker**](downloads/single/Label_Maker_v1.0.zip?raw=true) | 1.0 | Labels with barcodes or QR codes from an Excel list |
-| [**Date Folder Creator**](downloads/single/Date_Folder_Creator_v2.0.zip?raw=true) | 2.0 | Make year, month, week and day folders for a date range, in any mix |
+| [**Date Folder Creator**](downloads/single/Date_Folder_Creator_v2.1.zip?raw=true) | 2.1 | Make year, month, week and day folders for a date range, in any mix |
+| [**Duplicate Finder**](downloads/single/Duplicate_Finder_v2.1.zip?raw=true) | 2.1 | Find files that are identical byte for byte, save the list, and set the extras aside. A `.pdf`, a `.trc` and a `.sor` with the same information are different files |
 | [**Cable Scan Log**](downloads/single/Cable_Scan_Log_v1.3.zip?raw=true) | 1.3 | Barcode-scanner log for cables worked on (cable ID, S/N, fiber length, fiber count), one shared computer. Exports Excel or CSV. Same functions as the phone version: **imports the CSV files** others send, box templates, **sends the log by email**, and an optional **camera scanner** (off by default) |
 | [**Cable Scan Log Mobile**](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/) | 1.3 | The same log for iPhones and Android phones, with the same functions as the desktop version: box templates, an optional **camera scanner** (off by default), email sending, and **import of the CSV files** others send. Works with no signal. **Tap the name or scan the code to open it on a phone** (the address never changes). On an iPhone it must be opened from this web address, not from a saved file. See its [instructions](cable-scan-log/README.md#phone-version). Downloads: [single file](downloads/single/Cable_Scan_Log_Mobile_v1.3.zip?raw=true), [folder version with the templates](downloads/Cable-Scan-Log-Mobile_v1.3.zip?raw=true).<br><img src="cable-scan-log/qr/Cable_Scan_Log_QR.png" width="150" alt="QR code for the Cable Scan Log phone address"> |
 
 ### What is in File Toolkit
+
+Every tab shows a progress bar with "x of y", the percent and about how long is left, and has a **Stop** button. Every tab that shows a preview can save the whole list as Excel, CSV or text.
 
 | Tab | What it does |
 |---|---|
@@ -49,7 +52,7 @@ The address stays the same when the app is updated. Open it once with a signal a
 | **Folder Check** | Folders with no PDF, empty folders, and names that break your rules |
 | **Bulk Renamer** | Move serial numbers to the front, replace or trim text |
 | **Split into Batches** | Split a big folder into smaller ones |
-| **Duplicate Finder** | Find duplicate files and set the extras aside (needs testing) |
+| **Duplicate Finder** | Find files that are identical byte for byte and set the extras aside |
 | **Excel Match** | Match values between workbooks or within one sheet (needs testing) |
 
 Three jobs inside other tabs also still need testing on your own files: sorting by a pasted list (**Organizer**), the list of every file (**Folder Report**) and the name rules (**Folder Check**).

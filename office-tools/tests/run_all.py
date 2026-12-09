@@ -6,7 +6,7 @@ Needs: python3, playwright (+ a Chrome/Chromium), openpyxl, reportlab, opencv-py
 """
 import os, subprocess, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-steps = ['gen_data.py', 't_listcompare.py', 't_audit.py', 't_cleanup.py', 't_cleanup2.py', 't_merge.py', 't_pdf.py', 't_labels.py', 't_labels_verify.py']
+steps = ['gen_data.py', 't_listcompare.py', 't_audit.py', 't_cleanup.py', 't_cleanup2.py', 't_merge.py', 't_pdf.py', 't_progress_save.py', 't_labels.py', 't_labels_verify.py']
 bad = []
 for s in steps:
     print('\n' + '=' * 20, s)

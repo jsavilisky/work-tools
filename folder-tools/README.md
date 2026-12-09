@@ -2,11 +2,25 @@
 
 **Just want to download?** Go to the [front page](../README.md).
 
-## Date Folder Creator v2.0
+- [Date Folder Creator](#date-folder-creator-v21): make year, month, week and day folders for a date range
+- [Duplicate Finder](#duplicate-finder-v21): find files that are identical byte for byte, and set the extras aside
+
+## Duplicate Finder v2.1
+
+Finds files that are the same **byte for byte** (same size, then a SHA-256 of the whole file, then each extra copy compared with the copy that stays), lists them in sets, saves the list as Excel, CSV or text, and can move the extras into a `Duplicates` folder. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted.
+
+Program: [`programs/Duplicate_Finder_v2.1.html`](programs/Duplicate_Finder_v2.1.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
+
+## Date Folder Creator v2.1
 
 Makes a tree of date folders for a date range, so you don't have to type hundreds of folder names. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it makes the folders. No install, no internet, nothing uploaded.
 
-Program: [`programs/Date_Folder_Creator_v2.0.html`](programs/Date_Folder_Creator_v2.0.html)
+Program: [`programs/Date_Folder_Creator_v2.1.html`](programs/Date_Folder_Creator_v2.1.html)
+
+### What's new in v2.1: progress bar and saving the preview
+
+- **Better progress bar** while the folders are made: "1,204 of 6,000 folders · 20% · about 2 min left", with a **Stop** button next to it. The screen is kept awake while it works.
+- **Save the preview as Excel, CSV or text.** After **Preview**, choose a format under the list and click **Download preview**. The file lists **every** folder it would make (its level, name, full path and status: will be made, already there, or blocked by a file), not only the lines shown on screen. It changes nothing in your folders.
 
 ### What's new in v2.0: pick your levels
 
@@ -32,7 +46,7 @@ Any other mix works too. There are quick-pick buttons for the common ones.
 3. Tick the levels you want.
 4. Set the first and last day, or tap *This month*, *This year*, *Next year* or *Next 12 months*.
 5. Pick a naming style for each level (see below). The example lines update as you go.
-6. **Preview** lists every folder it would make and how many are already there. Nothing is made yet.
+6. **Preview** lists every folder it would make and how many are already there. Nothing is made yet. To keep the list, pick **Excel, CSV or Text** and click **Download preview**.
 7. **Create folders**, confirm, and a log downloads when it finishes. **Stop** cancels part-way; what was already made stays.
 
 ### It only adds folders
@@ -103,7 +117,7 @@ Your levels, name styles, week start and week handling are remembered in the bro
 - naming styles, custom patterns and joining words;
 - existing folders, a file blocking a name, running twice, Stop, the log, limits, warnings and remembered choices.
 
-All 44 checks pass. It has **not** been tried with Chrome's real folder picker on Windows, so test on a small range in a throw-away folder first.
+All 58 checks pass. It has **not** been tried with Chrome's real folder picker on Windows, so test on a small range in a throw-away folder first.
 
 To run it: `python3 folder-tools/tests/t_datefolders.py` (needs Python and `playwright` with Chromium; set `CHROME_PATH` to use a specific browser).
 

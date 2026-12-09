@@ -2,6 +2,14 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-09 - progress bar and saving tables
+
+* **List Compare v2.1, Excel Cleanup v1.1, Workbook Merge and Split v1.1 and PDF Merge and Split v1.1** now have a better progress bar, like the one in OTDR Trace Tools: `x of y`, the percent, about how long is left, a **Stop** button, and the screen is kept awake while a job runs. Stop ends the job and saves nothing. Before, there was a bar and a line of text only.
+* **Save this table as Excel, CSV or text.** Every results table (List Compare, the folder check, Cleanup's changes list and cleaned sheet, the merge and split reports, the PDF output lists) has a bar above it. It saves the whole table, not only the rows shown on screen. Excel Cleanup's *cleaned sheet* table saves the whole cleaned sheet.
+* A job that fails now hides its progress bar instead of leaving it on screen.
+* **Label Maker v1.0** did not change (it has no results table). The old versions of the four programs are in [`retired/office-tools/`](../retired/README.md).
+* New test `tests/t_progress_save.py`.
+
 ## 2026-12-01 - List Compare v2.0
 
 * **List Compare v2.0** now holds two tabs: *Compare two lists* and *Check a folder against a list (Expected vs Actual)*. The second is the former Expected vs Actual Audit program; its matching, results, Excel report and log work as before. The log and the report's Summary sheet now name List Compare.

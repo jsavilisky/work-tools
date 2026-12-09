@@ -1,5 +1,10 @@
 # Changelog: OTDR Trace Tools
 
+## 2.1 (2026-12-09)
+
+- **Text download.** *Download plan (Text)* on the Sort and Rename tabs and *Export to text* on the Read tab, next to Excel and CSV. Columns are lined up, one line per file, every file included.
+- **Progress shows the percent** as well as the count and the time left (`1,200 of 5,000 files · 24% · about 3 min left`).
+
 ## 2.0 (2026-12-01)
 
 - Combined with File Toolkit's **PDF Reader / Export** and **PDF Rename by Fields**.

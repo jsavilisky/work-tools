@@ -2,6 +2,24 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Duplicate Finder v2.1 - 2026-12-09
+
+First version in this repository. It builds on the standalone 2.0, which was never added here. It is also the engine behind the **Duplicate Finder** tab in File Toolkit 2.2, and it replaces that tab's two quick modes.
+
+- Duplicates are decided **byte for byte**: same size, then a SHA-256 of the whole file (any size, read piece by piece), then every extra copy compared with the copy that stays. Names, dates and file types play no part, so a `.pdf`, a `.trc` and a `.sor` with the same information are different files.
+- Files with the same name apart from "(2)", "- Copy" and "copy of", and the same size, but different bytes, are listed as *look alike, but not duplicates* and are never moved.
+- **Progress bar:** the step ("Step 3 of 4"), "x of y", the percent and about how long is left. **Stop** works at any time; files already read are remembered. The screen is kept awake.
+- **Save the list as Excel, CSV or text.** Every set is in the file. Excel also has the look-alike groups and a Summary sheet.
+- Which copy stays: cleanest name (default), first by path, oldest or newest. Optional file-type filter and *Ignore empty files*.
+- **Move the extra copies** into `Duplicates` (keeping folder paths), never deleting; a file that changed since the comparison is skipped; a log downloads.
+
+## Date Folder Creator v2.1 - 2026-12-09
+
+- **Better progress bar** while folders are made: "x of y folders", the percent and about how long is left, with **Stop** beside it. The screen is kept awake while it works.
+- **Save the preview as Excel, CSV or text.** The file lists every folder the preview would make, with its level, name, full path and status (will be made, already there, or blocked by a file). Saving changes nothing in your folders.
+- Tests: the preview downloads were added to `tests/t_datefolders.py`. Everything else works as in 2.0.
+- **Retired:** Date Folder Creator 2.0 is in [`retired/`](../retired/README.md).
+
 ## Date Folder Creator v2.0 - 2026-11-30
 
 First version in this repository. It replaces the earlier build of the Date Folder Creator, which was never numbered and was never added here, so this version was written from the description of that tool (nested month, week and day folders, with a selectable date format and date range) and the examples given for it. If the earlier build did something that is missing here, say so.

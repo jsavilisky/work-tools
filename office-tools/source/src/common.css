@@ -79,3 +79,6 @@ td.warn,.pill.warn{color:var(--warn);font-weight:600}
 .logbox{background:var(--soft);border:1px dashed #bdb8ab;border-radius:6px;padding:8px 10px;margin-top:10px}
 svg.prev{border:1px solid #bbb;background:#fff;max-width:100%;height:auto;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 [hidden]{display:none!important}
+.pg-row{display:flex;gap:10px;align-items:center}.pg-row .bar{flex:1}.pg-text{margin-top:6px}
+.errbar.note{background:#e6f1e4;color:#244a1d;border-bottom-color:#b9d6b3}
+.savebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.savebar label{font-size:13px}.savebar .muted{flex-basis:100%}
