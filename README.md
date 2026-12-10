@@ -4,6 +4,8 @@
 
 On this GitHub page, **Open in browser** opens in the same tab (Ctrl-click or middle-click for a new one). **Download** gets a zip: unzip it (on Windows: right-click, **Extract All**) and open the `.html` file in Chrome or Edge. Try it on a copy of your files first.
 
+The **Open in browser** addresses have no version number in them and never change, so you can bookmark them. When a program is updated, the same address opens the new version. Every program has a **Refresh** button that starts only what you are looking at over (in File Toolkit, only the tab you are on). Nothing is uploaded: your files and your saved records stay in your own browser.
+
 [All programs](#all-programs) · [Cable Scan Log on a phone](#cable-scan-log-on-a-phone) · [Full sets](#get-a-full-set) · [Where did the old tool go?](#where-did-the-old-tool-go)
 
 ## Cable Scan Log on a phone
@@ -21,8 +23,8 @@ The address stays the same when the app is updated. Open it once with a signal a
 <!-- tools-sets:start -->
 | Full set | Download | What you get |
 |---|---|---|
-| **File Toolkit thumb drive**<br>Version 2.2 | [Download](downloads/File-Toolkit-ThumbDrive_v2.2.zip?raw=true) | The Launcher menu, File Toolkit and OTDR Trace Tools, ready to copy to a drive. |
-| **Office tools**<br>Version 2.1 | [Download](downloads/Office-Tools_v2.1.zip?raw=true) | List Compare, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, and Label Maker. |
+| **File Toolkit thumb drive**<br>Version 2.3 | [Download](downloads/File-Toolkit-ThumbDrive_v2.3.zip?raw=true) | The Launcher menu, File Toolkit and OTDR Trace Tools, ready to copy to a drive. |
+| **Office tools**<br>Version 2.2 | [Download](downloads/Office-Tools_v2.2.zip?raw=true) | List Compare, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, and Label Maker. |
 <!-- tools-sets:end -->
 
 ## All programs
@@ -30,18 +32,18 @@ The address stays the same when the app is updated. Open it once with a signal a
 <!-- tools-table:start -->
 | Program | Open or download | What it does |
 |---|---|---|
-| **File Toolkit**<br>Version 2.2 | [Open in browser](https://jsavilisky.github.io/work-tools/file-toolkit/dist/FileToolkit_v2.2.html) &nbsp; [Download](downloads/File-Toolkit-AllInOne_v2.2.zip?raw=true) | Organize, copy, check, rename and match files and folders, as tabs in one program. Every tab that shows a preview can save it as Excel, CSV or text. |
-| **OTDR Trace Tools**<br>Version 2.1 | [Open in browser](https://jsavilisky.github.io/work-tools/otdr-trace-tools/OTDR_Trace_Tools_v2.1.html) &nbsp; [Download](downloads/single/OTDR_Trace_Tools_v2.1.zip?raw=true) | Sort .sor, .trc and PDF reports by cable ID, read their fields into Excel or CSV, and rename them. |
-| **EXFO Exchange Job Builder**<br>Version 1.0 | [Open in browser](https://jsavilisky.github.io/work-tools/exfo-tools/programs/EXFO_Exchange_Job_Builder_v1.0.html) &nbsp; [Download](downloads/single/EXFO_Exchange_Job_Builder_v1.0.zip?raw=true) | Build the job file EXFO Exchange imports: jobs, cables, connectors, fibers and test types. Saves Excel and CSV. |
-| **List Compare**<br>Version 2.1 | [Open in browser](https://jsavilisky.github.io/work-tools/office-tools/programs/List_Compare_v2.1.html) &nbsp; [Download](downloads/single/List_Compare_v2.1.zip?raw=true) | Compare two lists, or check a list of IDs against the files in a folder. |
-| **Excel Cleanup**<br>Version 1.1 | [Open in browser](https://jsavilisky.github.io/work-tools/office-tools/programs/Excel_Cleanup_v1.1.html) &nbsp; [Download](downloads/single/Excel_Cleanup_v1.1.zip?raw=true) | Trim, fix case, remove duplicates, and split or combine columns. |
-| **Workbook Merge and Split**<br>Version 1.1 | [Open in browser](https://jsavilisky.github.io/work-tools/office-tools/programs/Workbook_Merge_and_Split_v1.1.html) &nbsp; [Download](downloads/single/Workbook_Merge_and_Split_v1.1.zip?raw=true) | Combine many workbooks into one, or cut one sheet into many files. |
-| **PDF Merge and Split**<br>Version 1.1 | [Open in browser](https://jsavilisky.github.io/work-tools/office-tools/programs/PDF_Merge_and_Split_v1.1.html) &nbsp; [Download](downloads/single/PDF_Merge_and_Split_v1.1.zip?raw=true) | Join PDFs into packets, or cut one apart by page. |
-| **Label Maker**<br>Version 1.0 | [Open in browser](https://jsavilisky.github.io/work-tools/office-tools/programs/Label_Maker_v1.0.html) &nbsp; [Download](downloads/single/Label_Maker_v1.0.zip?raw=true) | Print labels with barcodes or QR codes from an Excel list. |
-| **Date Folder Creator**<br>Version 2.1 | [Open in browser](https://jsavilisky.github.io/work-tools/folder-tools/programs/Date_Folder_Creator_v2.1.html) &nbsp; [Download](downloads/single/Date_Folder_Creator_v2.1.zip?raw=true) | Make year, month, week and day folders for a date range, in any mix. |
-| **Duplicate Finder**<br>Version 2.1 | [Open in browser](https://jsavilisky.github.io/work-tools/folder-tools/programs/Duplicate_Finder_v2.1.html) &nbsp; [Download](downloads/single/Duplicate_Finder_v2.1.zip?raw=true) | Find files that are identical byte for byte, save the list, and set the extras aside. A .pdf, a .trc and a .sor with the same information count as different files. |
-| **Cable Scan Log**<br>Version 1.3 | [Open in browser](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/Cable_Scan_Log_v1.3.html) &nbsp; [Download](downloads/single/Cable_Scan_Log_v1.3.zip?raw=true) | Barcode-scanner log for cables worked on (cable ID, S/N, fiber length and count) on one shared computer. Saves Excel or CSV, imports the CSV files others send, and can send the log by email. |
-| **Cable Scan Log Mobile**<br>Version 1.3 | [Open in browser](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/) &nbsp; [Download](downloads/single/Cable_Scan_Log_Mobile_v1.3.zip?raw=true)<br>[Folder version with the templates](downloads/Cable-Scan-Log-Mobile_v1.3.zip?raw=true) | The same log for iPhone and Android. Works with no signal once it has been opened. Add it to the Home screen before the first scan. |
+| **File Toolkit**<br>Version 2.3 | [Open in browser](https://jsavilisky.github.io/work-tools/open/file-toolkit/) &nbsp; [Download](downloads/File-Toolkit-AllInOne_v2.3.zip?raw=true) | Organize, copy, check, rename and match files and folders, as tabs in one program. Every tab that shows a preview can save it as Excel, CSV or text. |
+| **OTDR Trace Tools**<br>Version 2.2 | [Open in browser](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) &nbsp; [Download](downloads/single/OTDR_Trace_Tools_v2.2.zip?raw=true) | Sort .sor, .trc and PDF reports by cable ID, read their fields into Excel or CSV, and rename them. |
+| **EXFO Exchange Job Builder**<br>Version 1.1 | [Open in browser](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/) &nbsp; [Download](downloads/single/EXFO_Exchange_Job_Builder_v1.1.zip?raw=true) | Build the job file EXFO Exchange imports: jobs, cables, connectors, fibers and test types. Saves Excel and CSV. |
+| **List Compare**<br>Version 2.2 | [Open in browser](https://jsavilisky.github.io/work-tools/open/list-compare/) &nbsp; [Download](downloads/single/List_Compare_v2.2.zip?raw=true) | Compare two lists, or check a list of IDs against the files in a folder. |
+| **Excel Cleanup**<br>Version 1.2 | [Open in browser](https://jsavilisky.github.io/work-tools/open/excel-cleanup/) &nbsp; [Download](downloads/single/Excel_Cleanup_v1.2.zip?raw=true) | Trim, fix case, remove duplicates, and split or combine columns. |
+| **Workbook Merge and Split**<br>Version 1.2 | [Open in browser](https://jsavilisky.github.io/work-tools/open/workbook-merge-split/) &nbsp; [Download](downloads/single/Workbook_Merge_and_Split_v1.2.zip?raw=true) | Combine many workbooks into one, or cut one sheet into many files. |
+| **PDF Merge and Split**<br>Version 1.2 | [Open in browser](https://jsavilisky.github.io/work-tools/open/pdf-merge-split/) &nbsp; [Download](downloads/single/PDF_Merge_and_Split_v1.2.zip?raw=true) | Join PDFs into packets, or cut one apart by page. |
+| **Label Maker**<br>Version 1.1 | [Open in browser](https://jsavilisky.github.io/work-tools/open/label-maker/) &nbsp; [Download](downloads/single/Label_Maker_v1.1.zip?raw=true) | Print labels with barcodes or QR codes from an Excel list. |
+| **Date Folder Creator**<br>Version 2.2 | [Open in browser](https://jsavilisky.github.io/work-tools/open/date-folder-creator/) &nbsp; [Download](downloads/single/Date_Folder_Creator_v2.2.zip?raw=true) | Make year, month, week and day folders for a date range, in any mix. |
+| **Duplicate Finder**<br>Version 2.2 | [Open in browser](https://jsavilisky.github.io/work-tools/open/duplicate-finder/) &nbsp; [Download](downloads/single/Duplicate_Finder_v2.2.zip?raw=true) | Find files that are identical byte for byte, save the list, and set the extras aside. A .pdf, a .trc and a .sor with the same information count as different files. |
+| **Cable Scan Log**<br>Version 1.4 | [Open in browser](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/) &nbsp; [Download](downloads/single/Cable_Scan_Log_v1.4.zip?raw=true) | Barcode-scanner log for cables worked on (cable ID, S/N, fiber length and count) on one shared computer. Saves Excel or CSV, imports the CSV files others send, and can send the log by email. |
+| **Cable Scan Log Mobile**<br>Version 1.4 | [Open in browser](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/) &nbsp; [Download](downloads/single/Cable_Scan_Log_Mobile_v1.4.zip?raw=true)<br>[Folder version with the templates](downloads/Cable-Scan-Log-Mobile_v1.4.zip?raw=true) | The same log for iPhone and Android. Works with no signal once it has been opened. Add it to the Home screen before the first scan. |
 <!-- tools-table:end -->
 
 ### What is in File Toolkit

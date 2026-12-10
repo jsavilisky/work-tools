@@ -3,7 +3,7 @@
 Needs only Python 3. The zip library (for the Excel list) is shared with File Toolkit: ../../file-toolkit/src/vendor/."""
 import base64, os
 ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = ROOT + '/src'; DIST = os.path.abspath(ROOT + '/../programs')
-VERSION = '2.1'   # bump this when the program changes, then rebuild
+VERSION = '2.2'   # bump this when the program changes, then rebuild
 rd = lambda p: open(p, encoding='utf-8').read()
 h = rd(SRC + '/dup.tpl.html')
 h = h.replace('/*CSS*/', rd(SRC + '/style.css') + '\n.res .card{margin-bottom:12px}.res .rep{margin-top:8px}.res table.wide td,.res table.wide th{white-space:normal;max-width:none;overflow:visible;text-overflow:clip;word-break:break-word}.res table.wide td:nth-child(1),.res table.wide th:nth-child(1),.res table.wide td:nth-child(2),.res table.wide th:nth-child(2),.res table.wide td:nth-child(5),.res table.wide th:nth-child(5),.res table.wide td:nth-child(6),.res table.wide th:nth-child(6){white-space:nowrap}.res table.wide td:nth-child(3){min-width:70px}')

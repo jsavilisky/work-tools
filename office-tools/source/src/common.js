@@ -1,4 +1,19 @@
 'use strict';
+/*tt:js*/
+const TT={
+rf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v5h-5"/></svg>',
+/* a Refresh button; onclick is what it does */
+btn(onclick,label,title){const b=document.createElement('button');b.type='button';b.className='tt-refresh';b.innerHTML=TT.rf+'<span>'+(label||'Refresh')+'</span>';if(title)b.title=title;b.onclick=onclick;return b},
+/* asks a question in a box on top of the page; resolves true for the OK button, false for Cancel, Esc or a click outside */
+ask(title,msg,ok){return new Promise(res=>{const d=document.createElement('div');d.className='tt-ask';d.innerHTML='<div class="box" role="alertdialog" aria-modal="true"><h3></h3><p></p><div class="row"><button type="button" class="c">Cancel</button><button type="button" class="pri o"></button></div></div>';
+d.querySelector('h3').textContent=title;d.querySelector('p').textContent=msg;const o=d.querySelector('.o');o.textContent=ok||'OK';
+const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}},done=v=>{document.removeEventListener('keydown',kd,true);d.remove();res(v)};
+d.querySelector('.c').onclick=()=>done(false);o.onclick=()=>done(true);d.onclick=e=>{if(e.target===d)done(false)};
+document.addEventListener('keydown',kd,true);document.body.append(d);d.querySelector('.c').focus()})},
+/* waits (up to ms) until isBusy() says the job has really stopped */
+async stopped(isBusy,ms){for(let t=0;t<(ms||15000)/50&&isBusy();t++)await new Promise(r=>setTimeout(r,50))}
+};
+/*/tt:js*/
 /* ====================== basic helpers ====================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -492,6 +507,31 @@ class ListInput {
 }
 
 /* ====================== page boot ====================== */
+/* ---- Refresh ---- */
+const ttBusy = list => (list || Progress.all).some(p => !p.el.hidden);
+const ttStopAll = list => (list || Progress.all).forEach(p => { if (!p.el.hidden) p.stopBtn.click(); });
+const ttASK = ['Stop and start over?', 'This screen is still working. Refresh stops the job. What it has already done stays done, and everything you picked here is cleared.', 'Stop and refresh'];
+/* a program with one screen: Refresh starts the program over, the way it was when it opened */
+function ttScreen(title) {
+  const host = $('#ttHead'); if (!host) return;
+  host.append(h('h2', null, title), TT.btn(async () => {
+    if (ttBusy()) { if (!await TT.ask(...ttASK)) return; ttStopAll(); await TT.stopped(() => ttBusy()); }
+    location.reload();
+  }, 'Refresh', 'Start this program over, the way it was when you opened it.'));
+}
+/* a tab with its own Refresh: host holds the tab's markup, init() wires it up; Refresh rebuilds only this tab */
+function ttTab(host, name, init) {
+  const tpl = host.innerHTML, body = h('div', { class: 'tt-body' }); let mine = [];
+  const build = () => { const n0 = Progress.all.length; body.innerHTML = tpl; init(); mine = Progress.all.slice(n0); };
+  host.innerHTML = '';
+  host.append(h('div', { class: 'tt-panelhead' }, h('h2', null, name), TT.btn(async () => {
+    if (ttBusy(mine)) { if (!await TT.ask(...ttASK)) return; ttStopAll(mine); await TT.stopped(() => ttBusy(mine)); }
+    mine.forEach(p => { const i = Progress.all.indexOf(p); if (i >= 0) Progress.all.splice(i, 1); p.release(); });
+    clearError(); build();
+  }, 'Refresh', 'Start this tab over. The other tab is not touched.')), body);
+  build();
+}
 function bootCommon() {
   const h1 = $('header.top h1'); if (h1) document.title = h1.textContent + ' v' + (APP && APP.ver);
+  if (APP && APP.screen) ttScreen(APP.screen);
 }

@@ -2,6 +2,16 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.3 (2026-12-10)
+
+- **File Toolkit 2.3:**
+  - **A Refresh button on every tab** (top right of the tab, beside its name). It starts only that tab over; every other tab keeps what it is doing. If the tab is busy it asks first, then stops the job. Files already moved or copied stay done.
+  - **The Tabby Technologies look**, shared with every program in the repository. No tool changed how it works.
+  - Permanent web address with no version number: `open/file-toolkit/` on the project's web page.
+- **Launcher 1.1:** the same look. Nothing else changed.
+- Tests: `tests/t_refresh.py` (new). `tests/t_toolkit.py` now reads the expected version from the file name, so it does not need editing for each release.
+- **Retired:** File Toolkit 2.2 is in [`retired/`](../retired/README.md).
+
 ## Release 2.2 (2026-12-09)
 
 - **File Toolkit 2.2:**

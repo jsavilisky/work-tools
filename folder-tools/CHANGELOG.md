@@ -2,6 +2,13 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Date Folder Creator v2.2 and Duplicate Finder v2.2 - 2026-12-10
+
+- **A Refresh button** at the top right of each program, next to its title. It puts the screen back to how it was when you opened it. If folders are being made (or a scan is running) it asks first, and then stops. Folders already made, and files already moved, stay as they are. Date Folder Creator keeps your remembered choices.
+- **The Tabby Technologies look,** shared with every program in the repository.
+- A permanent web address for each, with no version number in it: `open/date-folder-creator/` and `open/duplicate-finder/` on the project's web page.
+- Tests: Refresh checks added to `tests/t_datefolders.py` and `duplicate-finder/tests/t_dup.py`. The old versions (2.1) are in [`retired/folder-tools/`](../retired/README.md).
+
 ## Duplicate Finder v2.1 - 2026-12-09
 
 First version in this repository. It builds on the standalone 2.0, which was never added here. It is also the engine behind the **Duplicate Finder** tab in File Toolkit 2.2, and it replaces that tab's two quick modes.

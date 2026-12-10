@@ -4,7 +4,7 @@
 
 A browser-based tool for sorting, renaming, checking, copying and cleaning up big piles of files and folders, and for matching Excel lists. Built for work where one folder can hold thousands of files and a silent mistake is costly.
 
-**Release 2.2** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
+**Release 2.3** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
 
 Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
@@ -12,6 +12,7 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ## Contents
 
+- [What is new in 2.3](#what-is-new-in-23)
 - [The programs and their versions](#the-programs-and-their-versions)
 - [What is in each tab](#what-is-in-each-tab)
 - [What changed in 2.0](#what-changed-in-20)
@@ -33,12 +34,21 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ---
 
+## What is new in 2.3
+
+- **A Refresh button on every tab.** It sits at the top right of the tab, next to the tab's name, and starts **only that tab** over: its folders, options, preview and messages go back to how they were when you opened it. Say the Organizer is in the middle of a job and you press Refresh on Excel Match: the Organizer is not touched. If the tab you refresh is working, it asks first, and then stops that job. Files already moved or copied stay where they are.
+- **The Tabby Technologies look.** One look for every program in this repository (the slate header with the cat logo, teal buttons, the cream version badge). Nothing about how the tools work changed.
+- **A permanent web address:** [`open/file-toolkit/`](https://jsavilisky.github.io/work-tools/open/file-toolkit/) on the project's web page. It has no version number, so a bookmark keeps working when the program is updated.
+- **Launcher 1.1:** the same look. Nothing else changed.
+
+Tested by [`tests/t_refresh.py`](tests/t_refresh.py): all 11 tabs have the button; refreshing one tab leaves the others alone; a busy tab asks first (Esc and Cancel change nothing) and *Stop and refresh* stops the job, with the files already moved staying moved.
+
 ## The programs and their versions
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.2.html`](dist/FileToolkit_v2.2.html) (also in the thumb-drive `Programs/` folder) | 2.2 | Nine tool tabs, plus About and Settings |
-| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.0.html` | 1.0 | A menu for the programs on your thumb drive; add, remove, group |
+| **File Toolkit** | [`dist/FileToolkit_v2.3.html`](dist/FileToolkit_v2.3.html) (also in the thumb-drive `Programs/` folder) | 2.3 | Nine tool tabs, plus About and Settings |
+| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.1.html` | 1.1 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
 
@@ -84,18 +94,18 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.2.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.3.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.2.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.0.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.3.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.1.html` from inside it.
 
 ```
 E:\FileToolkit\
-├── Launcher_v1.0.html
+├── Launcher_v1.1.html
 ├── Programs\
-│   ├── FileToolkit_v2.2.html
-│   └── OTDR_Trace_Tools_v2.1.html
+│   ├── FileToolkit_v2.3.html
+│   └── OTDR_Trace_Tools_v2.2.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
 
@@ -163,7 +173,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.2.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.3.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -173,7 +183,7 @@ When something changes:
 2. Bump `RELEASE`.
 3. Add an entry to [`CHANGELOG.md`](CHANGELOG.md).
 4. Run `python3 build.py`.
-5. Update the file names in `tools/make_downloads.py`, run it, and update the links on the front page.
+5. Run `python3 tools/brand.py apply` if the look changed, then `python3 tools/make_downloads.py` and `python3 tools/make_index.py` from the repository folder. They find the new version numbers from the file names and update the zips, the web page, the permanent web address and the front page.
 
 Because the version is part of the file name, a new build never overwrites an old one on a drive. **Remove the old version** or both will sit side by side. The Launcher groups programs by file name, so a newer file arrives as a new, ungrouped entry.
 
@@ -187,10 +197,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.2.html
+│   ├── FileToolkit_v2.3.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
-│       ├── Launcher_v1.0.html
-│       ├── Programs/FileToolkit_v2.2.html
+│       ├── Launcher_v1.1.html
+│       ├── Programs/FileToolkit_v2.3.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (the tabs)
@@ -244,6 +254,8 @@ All tabs live in `src/toolkit.src.html`, which is written compactly. To add one:
 ## Testing
 
 `test-data/` has two zips of throw-away files and folders, one folder per job, each with a note that says what to expect. [`test-data/README.md`](test-data/README.md) maps each folder to its tab. Unzip a fresh copy before repeating a test, because most tools change what is in the folder.
+
+**What has been tested for 2.3.** [`tests/t_refresh.py`](tests/t_refresh.py) checks the Refresh buttons (see *What is new in 2.3*), and `tests/t_toolkit.py` was run again on 2.3 with no failures.
 
 **What has been tested for 2.2.** [`tests/t_toolkit.py`](tests/t_toolkit.py) drives every tab in headless Chromium: the progress text, percent and time left, Stop (the job stops, what was done stays done, the buttons come back), and each saved preview as Excel, CSV and text, checked row for row (Excel opened with openpyxl). The Duplicate Finder tab was checked on identical, one-byte-different, same-name-different-bytes and different-format files, on the piece-by-piece path for big files, on moving, and on Stop.
 

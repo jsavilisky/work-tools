@@ -113,6 +113,7 @@ Keep the blank copy in this repository unchanged. Save a separate working copy f
 - A program that already has a number keeps it. One without a number starts at **1.0**.
 - Raise the second number for fixes and small changes (1.0 to 1.1).
 - Raise the first number for major changes (1.1 to 2.0).
+- If you change how the programs look, change it once in `brand/` and run `py tools\brand.py apply` (then rebuild the programs). `py tools\brand.py check` says if any program is out of date.
 - The front page and the tools page get their links and version numbers from the file names. After a version changes, run `py tools\make_index.py` (see below).
 
 ## Adding or updating a file
@@ -120,5 +121,5 @@ Keep the blank copy in this repository unchanged. Save a separate working copy f
 1. On github.com, select **Add file**, then **Upload files**.
 2. Upload the latest program. For File Toolkit and Office tools, use `file-toolkit/dist/` or `office-tools/programs/`. For OTDR Trace Tools, use `otdr-trace-tools/`. Replaced programs go in `retired/` and get a row in its README. For a tool not added yet, drag in a folder with its planned folder name (from a computer).
 3. Describe the change, including the version, and select **Commit changes**.
-4. To refresh the downloads, run `py tools\make_downloads.py`, or ask Claude to do it. Zip names for the full sets are set inside that script.
-5. To refresh the tools page (`index.html`) and the program tables on the front page, run `py tools\make_index.py` after step 4. It finds the newest version of each program, so no link is left pointing at a retired file. To add a program, add one entry to the list at the top of that script. `py tools\make_index.py --check` says if anything is out of date, and `python tools/t_index.py` tests the page in a browser (new tabs, every link, phone width).
+4. To refresh the downloads, run `py tools\make_downloads.py`, or ask Claude to do it. The zip names (including the full sets) take their version numbers from the program files. It also keeps the phone app's fixed address in step.
+5. To refresh the tools page (`index.html`) and the program tables on the front page, run `py tools\make_index.py` after step 4. It finds the newest version of each program, so no link is left pointing at a retired file. It also makes each program's **permanent web address** (for example `open/file-toolkit/index.html`), a copy of the newest version that has no version number in its address, and with `--check` it stops if a copy is not identical to the newest file. To add a program, add one entry to the list at the top of that script. `py tools\make_index.py --check` says if anything is out of date, and `python tools/t_index.py` tests the page in a browser (new tabs, every link, phone width).

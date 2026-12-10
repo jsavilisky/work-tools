@@ -8,8 +8,8 @@ There are two programs. Each is **a single `.html` file**.
 
 | Program | Version | For | What it does |
 |---|---|---|---|
-| [Cable Scan Log](#desktop-version) | **v1.3** | One shared Windows or Mac computer, with a USB or Bluetooth scanner | Everyone at one station picks their name and scans. Saves in the browser, optionally also to a CSV file on the computer. Exports Excel or CSV. Has everything the phone version has: **imports the CSV files** other programs send, **box templates**, **sends the log by email**, and an optional **camera scanner**. |
-| [Cable Scan Log Mobile](#phone-version) | **v1.3** | iPhones, iPads and Android phones, each person on their own device | The same log on a phone, with the same functions as the desktop version: a Bluetooth scanner or, if turned on, the phone's **camera**; **box templates**; sends the log by email in a few taps; and **imports the CSV files** other programs send. Works with no signal. **On an iPhone it has to be opened from a web address**, and it has one that never changes: [`https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/`](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/) or the [QR code](#the-qr-code). |
+| [Cable Scan Log](#desktop-version) | **v1.4** | One shared Windows or Mac computer, with a USB or Bluetooth scanner | Everyone at one station picks their name and scans. Saves in the browser, optionally also to a CSV file on the computer. Exports Excel or CSV. Has everything the phone version has: **imports the CSV files** other programs send, **box templates**, **sends the log by email**, and an optional **camera scanner**. |
+| [Cable Scan Log Mobile](#phone-version) | **v1.4** | iPhones, iPads and Android phones, each person on their own device | The same log on a phone, with the same functions as the desktop version: a Bluetooth scanner or, if turned on, the phone's **camera**; **box templates**; sends the log by email in a few taps; and **imports the CSV files** other programs send. Works with no signal. **On an iPhone it has to be opened from a web address**, and it has one that never changes: [`https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/`](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/) or the [QR code](#the-qr-code). |
 
 The programs are in [`programs/`](programs/). The version is in the file name, the page title, the page header and the top of every log file.
 
@@ -68,7 +68,7 @@ These come from the device, not from a missing feature:
 
 ## Desktop version
 
-**File:** [`programs/Cable_Scan_Log_v1.3.html`](programs/Cable_Scan_Log_v1.3.html)
+**File:** [`programs/Cable_Scan_Log_v1.4.html`](programs/Cable_Scan_Log_v1.4.html). **In the browser:** [`https://jsavilisky.github.io/work-tools/cable-scan-log/programs/`](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/), an address with no version number that is the same after every update (the page there is a copy of the newest file, and it needs the `mobile/templates/` folder beside it to list the templates)
 
 1. Copy the file to the computer and double-click it. It opens in Chrome or Edge.
 2. Pick your name from the list at the top, or **+ Add name**. The scan boxes stay locked until a name is picked, so every record carries a person.
@@ -78,6 +78,8 @@ These come from the device, not from a missing feature:
 The scanner must be in **keyboard (HID) mode** and send **Enter** after each scan (a Tab also works).
 
 **Where records live.** Every scan is saved in the browser right away. For a second copy, go to **Settings → Saving and backups → Link a save file**, pick a place once, and every scan rewrites that CSV (Chrome or Edge only; after a browser restart click **Reconnect** once). Do not clear the browser's site data for this file.
+
+**Added in v1.4 (desktop):** a **Refresh** button at the top right of the *Scan*, *Records* and *Settings* panels, next to each panel's title, and **the Tabby Technologies look** (a slate header with the logo and teal buttons). **Refresh never deletes data.** On *Scan* it empties the boxes you were typing into (and the message under them) and puts the cursor back in the first box. On *Records* it puts the filters back to *Today* and clears the search box. On *Settings* it clears a name you typed but did not add. The saved records, the names, the settings and the activity log are not touched, and the linked save file is not rewritten. A record that was not finished (some boxes filled in) is only cleared from the screen, the same as pressing **Esc**.
 
 **Added in v1.3:** everything the phone version had that this one lacked: [camera scanning](#camera-scanning-both-versions) (off by default), [sending the log by email](#sending-the-log-by-email-both-versions) with a *Send* button, a *shared* tag and a **Not shared yet** filter, and [loading a template from the templates folder](#box-templates-both-versions). The two import-template buttons are now named **Import template file…** and **Export template**.
 
@@ -89,7 +91,9 @@ The scanner must be in **keyboard (HID) mode** and send **Enter** after each sca
 
 **Open it:** [`https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/`](https://jsavilisky.github.io/work-tools/cable-scan-log/programs/mobile/) (the same address after every update), or scan the [QR code](#the-qr-code).
 
-**File:** [`programs/mobile/Cable_Scan_Log_Mobile_v1.3.html`](programs/mobile/Cable_Scan_Log_Mobile_v1.3.html). The same page is also saved as [`programs/mobile/index.html`](programs/mobile/index.html), which is what that address opens.
+**File:** [`programs/mobile/Cable_Scan_Log_Mobile_v1.4.html`](programs/mobile/Cable_Scan_Log_Mobile_v1.4.html). The same page is also saved as [`programs/mobile/index.html`](programs/mobile/index.html), which is what that address opens.
+
+**Added in v1.4 (phone):** a **Refresh** icon in the header, beside **Send**, and **the Tabby Technologies look** (a slate header with the logo, teal buttons, a new Home screen icon). **Refresh never deletes data.** On *Scan* it empties the boxes and puts the cursor in the first one; on *Records* it puts the filters back to *Today* and clears the search; on *Settings* it just draws the screen again. It then says "Refreshed. Your saved records are untouched." Records, your name, settings and the activity log are not changed. The name of the person using the phone moved into the line under the title (tap it to change it). Home screen icons made before v1.4 keep their old picture until you add the app again; the records stay either way.
 
 **Added in v1.3:** [import of CSV files](#importing-files-both-versions) (the ones other phones or the desktop version send), **Import template file…** under [box templates](#box-templates-both-versions), and the Records filters *This week* and *Custom dates…*. Its own file name is new, but people no longer need it: the app is now opened from a [fixed address](#updating-the-app) that does not change (this is how it is handed out, not a change to the app, so it is still v1.3).
 
@@ -142,7 +146,7 @@ The stamp matters. A phone only installs a new version when `sw.js` has changed,
 
 **What a phone does:** it checks for a newer copy when the app is opened with a signal (the browser decides when; it may wait up to about a day between checks), and shows the new version **the next time the app is opened after that**. The records stay, because the address is the same. Everyone is moved to the new version at about the same time; there is no way to keep a phone on an old one, and nothing in the app announces an update. How soon real phones update has **not been checked**; the test asks the browser to check right away.
 
-**Older addresses:** a link to `Cable_Scan_Log_Mobile_v<n>.html` still opens the app, and on a phone that already has the offline copy it opens the newest version. A phone that never opened the app opens that file itself, so keep an old file in the folder if links to it are still out there. Records belong to the browser or Home screen icon they were saved in and to its web address, so a Safari tab and a Home screen icon on an iPhone do not see each other's records, and **an iPhone icon made from an old address may be a different log from one made from the fixed address**. Send the log (or use Backup) before replacing an icon; v1.3 can import the CSV it sent. Moving to the fixed address in Safari or Chrome on a phone shows the same records as the old address, because they share one browser storage.
+**Older addresses:** a link to `Cable_Scan_Log_Mobile_v<n>.html` still opens the app, and on a phone that already has the offline copy it opens the newest version. A phone that never opened the app opens that file itself, so keep an old file in the folder if links to it are still out there (the old versions are in [`retired/`](../retired/README.md); the retired desktop v1.3 has no `mobile/templates/` folder beside it, so its *Load template from the list* does not work there). Records belong to the browser or Home screen icon they were saved in and to its web address, so a Safari tab and a Home screen icon on an iPhone do not see each other's records, and **an iPhone icon made from an old address may be a different log from one made from the fixed address**. Send the log (or use Backup) before replacing an icon; v1.3 can import the CSV it sent. Moving to the fixed address in Safari or Chrome on a phone shows the same records as the old address, because they share one browser storage.
 
 The box templates are in one folder shared by all versions.
 
@@ -234,7 +238,7 @@ Limits: a **blurry, out-of-focus or very small** barcode will not read (the read
 
 - Pair the scanner in the phone's Bluetooth settings and put it in **keyboard (HID)** mode. Make it send **Enter** after each scan.
 - On **Android**, turn the app's *On-screen keyboard* option off so the keyboard stops opening. On iPhones and iPads, the on-screen keyboard normally hides while a hardware keyboard is connected.
-- Keep a box selected (blue outline). If scans go nowhere, tap the box.
+- Keep a box selected (teal outline). If scans go nowhere, tap the box.
 
 ## The columns in the saved files
 
@@ -285,19 +289,21 @@ All of these run in Chromium from a computer. None of them replaces trying real 
 - **Export template**: right file name, one box per line, passes the checker, an empty name is refused, the next steps are shown, and loading the exported file on a fresh phone gives identical boxes;
 - a saved-file copy explains why it cannot load templates;
 - **offline after one visit:** with the network switched off the list and the template still load from the phone;
-- a phone with **v1.1 records and settings** opens v1.3 with all of them kept;
+- a phone with **v1.1 records and settings** opens the newest version with all of them kept;
 - the screens fit an iPhone-sized window.
 
 **Fixed address and QR code** ([`tests/t_fixed.js`](tests/t_fixed.js), [`tests/t_qr.py`](tests/t_qr.py)): `t_fixed.js` serves a copy of the phone folder from a small web server that tells browsers to keep every file for 10 minutes (like GitHub Pages) and uses the real service worker.
 
 - the folder address opens the app, the offline copy is ready, and the manifest starts at that address;
 - after one visit it opens with the network off from the folder address, from `index.html` and from the versioned address, scanning works offline, and all three show the same records;
-- a **new version put at the same address** (v9.9 in the test) reaches a phone that had v1.3, the old offline copy is removed, and the 2 records are still there;
+- a **new version put at the same address** (v9.9 in the test) reaches a phone that had the current version, the old offline copy is removed, and the 2 records are still there;
 - a page changed **without a new version number** still arrives when the release step has changed the stamp in `sw.js`, and, as a control, does **not** arrive when it has not;
 - the versioned address opens the newest app, online and offline, on a phone that has the offline copy; records scanned at the versioned address are there at the folder address;
 - the release step (in a copy of the repository): picks v1.10 as newer than v1.9, sets the version and stamp, can be run twice with no change, and `--check` stops with a message after a hand-edited `index.html` or a manifest that starts anywhere but the folder address; the real repository passes `--check`; no download is made from `index.html`.
 
 `t_qr.py` reads the PNG (also at a quarter size and with extra white around it), a 150 dpi picture of the PDF sheet (one page, with the address printed as text) and the SVG back with OpenCV, checks that each gives the exact address, and checks that both READMEs show the same address.
+
+**Refresh buttons** ([`tests/t_refresh.js`](tests/t_refresh.js)): fills in boxes on the desktop and on an iPhone 13, presses Refresh on every screen that has one, and checks that the boxes are empty and that the records, the names, the settings and the activity log are **exactly** the same as before (compared as whole saved data, not just counts). It also checks the Records filters and the Settings name box, that scanning still works afterwards, and that the records survive a reload.
 
 **Camera** ([`tests/t_camera.js`](tests/t_camera.js)): Chromium plays a video of four barcode labels as if it were the phone's camera, and the page is opened from its file.
 
@@ -323,7 +329,7 @@ The code tables were checked against an independent barcode library (ReportLab),
 - **Odd files:** a missing Record ID, a bad date, a bad time, an empty row, a short row, a Record ID twice in one file, Excel-style dates and times (`12/8/2026`, `2:05 PM`, `12 AM`, two-digit years, day-first), a line break and a comma inside quotes, a byte-order mark, `;`, tab, LF and CR files, a `sep=` line, differently capitalised headers;
 - **Files that cannot be imported** are named with a reason while the good file in the same import still goes in: the desktop's own CSV, an empty file, a file not from the phone app, a missing Date column, an Excel workbook;
 - the CSV reader against **400 random files** (commas, quotes, line breaks, byte-order mark, both line endings) with the exact cells back each time, and a **6,000-record** file (about 0.2 s to preview and 0.15 s to import in the test);
-- Record IDs kept through **backup and restore**; deleting an imported record and importing again; data saved by v1.1 opens, scans and imports in v1.3;
+- Record IDs kept through **backup and restore**; deleting an imported record and importing again; data saved by v1.1 opens, scans and imports in the newest version;
 - **Templates:** export (file name, contents, passes the phone's checker, next steps shown); importing both sample templates; boxes with the same name keep their data; other boxes kept as extra columns; going back revives them with no repeated column names; "changed by hand since"; six kinds of bad file explained, each changing nothing; Cancel changing nothing; the template line kept after a reload and in a backup;
 - **both ways:** a template made on the desktop (with a list, a suffix and a prefix) loads on the phone with identical boxes, and a template exported on the phone loads on the desktop with identical boxes;
 - the import window stays inside the screen at 1280×800 and 1024×620, and ordinary scanning, the duplicate warning and undo still work.
@@ -339,7 +345,7 @@ Not tested: a file from a real phone's email app, a file saved again by a real E
 - **Desktop camera:** off by default; on, it reads the fake-camera video into four boxes and saves under the chosen name; Esc and **Close camera** release the camera; keyboard scanning still works afterwards; turning it off hides the button and is kept after a reload; with a stand-in for Chrome's barcode reader, QR text is read, the same label is taken once, and a non-number is refused; camera blocked and no camera at all give plain messages;
 - **Desktop send:** the header **Send** button and the Scan-tab card; the share menu gets a CSV with a Record ID column; records are tagged *shared*; *Not shared yet* follows; Cancel keeps them unshared; a failing share menu falls back to the three steps, which have to be done in order and reset when the choice changes; the pre-filled email link and its length cap; *Email as text*; the activity log; imported records are not *Not shared yet* and keep their Record IDs when sent;
 - **Desktop templates:** *Load template* from a web address lists, confirms and applies the two sample templates; from a saved file it explains why it cannot and points to *Import template file…*;
-- **Upgrade:** data saved by v1.2 opens in v1.3; imported records count as shared, the computer's own do not;
+- **Upgrade:** data saved by v1.2 opens in the newest version; imported records count as shared, the computer's own do not;
 - **Same result in both programs:** three files (two real ones and one with Excel-style dates) imported into each program give identical boxes, identical records (date, time, name and every value) and identical preview counts; the same template file gives identical boxes (type, required, duplicate warning, keep value, prefix, suffix, choices); a template written by the phone loads on the desktop with identical boxes.
 
 The barcode reader test ([`t_decoder.js`](tests/t_decoder.js)) was also run on the **desktop** page: it gives the same answer as the phone page on every one of the 27 + 300 + 200 pictures.
@@ -351,6 +357,7 @@ python3 cable-scan-log/tests/make_barcodes.py                       # test pictu
 node cable-scan-log/tests/t_decoder.js                              # reader on the 24 hand-made cases
 node cable-scan-log/tests/t_camera.js                               # fake camera, end to end
 node cable-scan-log/tests/t_templates.js                            # box templates (starts its own server)
+node cable-scan-log/tests/t_refresh.js                            # the Refresh buttons: boxes cleared, records never touched
 node cable-scan-log/tests/t_desktop.js                              # desktop: import of phone files, templates
 node cable-scan-log/tests/t_parity.js                               # both together: import, camera, send, templates (starts its own server; needs the camera video)
 node cable-scan-log/tests/t_fixed.js                                # the fixed address: first visit, offline, updates, release step (starts its own server)
@@ -371,9 +378,10 @@ cable-scan-log/
   README.md
   CHANGELOG.md
   programs/
-    Cable_Scan_Log_v1.3.html            desktop version
+    Cable_Scan_Log_v1.4.html            desktop version
+    index.html                          a copy of the newest desktop version (what the permanent web address opens)
     mobile/
-      Cable_Scan_Log_Mobile_v1.3.html   phone version (the whole app)
+      Cable_Scan_Log_Mobile_v1.4.html   phone version (the whole app)
       index.html                        a copy of the newest phone version (what the fixed address opens)
       manifest.webmanifest              install details (used on a web address)
       sw.js                             offline copy (used on a web address)
@@ -388,6 +396,7 @@ cable-scan-log/
     Cable_Scan_Log_QR.png, .svg         the code for the fixed address
   tests/
     t_mobile.js                         phone screens and sending
+    t_refresh.js                        the Refresh buttons: boxes cleared, records never touched
     t_templates.js                      box templates (phone)
     t_desktop.js                        desktop: import of phone files, templates
     t_parity.js                         both versions together: import, camera, send, templates, same results

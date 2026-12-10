@@ -2,6 +2,20 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Cable Scan Log v1.4 (desktop) and Cable Scan Log Mobile v1.4 - 2026-12-10
+
+**Both versions get the same two things** (a feature added to one is added to the other).
+
+- **A Refresh button. It never deletes data.** On the desktop it is at the top right of the *Scan*, *Records* and *Settings* panels, next to the panel's title; on the phone it is an icon in the header beside **Send**.
+  - *Scan:* empties the boxes you were typing into and the message under them, and puts the cursor in the first box (the same as **Esc**, plus a fresh screen).
+  - *Records:* puts the filters back to *Today* and clears the search box.
+  - *Settings:* clears a name you typed but did not add (desktop); on the phone it just draws the screen again.
+  - **Not touched:** the saved records, the names, the settings, the activity log, and the linked save file. The phone says "Refreshed. Your saved records are untouched."
+- **The Tabby Technologies look,** shared with every program in the repository: a slate header with the logo, teal buttons and outlines. The phone's Home screen icon has the new picture (an icon made earlier keeps the old picture until the app is added again; records are not affected). On the phone, the name of the person using it moved into the line under the title (tap it to change it).
+- The desktop page also has a permanent web address, `https://jsavilisky.github.io/work-tools/cable-scan-log/programs/`, with no version number. The phone's address is unchanged.
+- New test `tests/t_refresh.js`: boxes cleared, and the whole saved data (records, settings, log) **identical** before and after, on both versions. The other tests now find the newest version by themselves. All tests were run again and pass.
+- **Retired:** v1.3 of both is in [`retired/`](../retired/README.md).
+
 ## A fixed address and a QR code for the phone app (still Mobile v1.3) - 2026-12-08
 
 **The app is unchanged (still v1.3).** What changed is how people reach it.

@@ -2,6 +2,14 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-10 - Refresh button and the Tabby look
+
+* **List Compare v2.2, Excel Cleanup v1.2, Workbook Merge and Split v1.2, PDF Merge and Split v1.2 and Label Maker v1.1** each have a **Refresh** button at the top right of the screen, next to its title. It puts the screen back to how it was when you opened it. In **List Compare** each of the two tabs has its own Refresh, and one tab never touches the other. If a job is running, Refresh asks first and then stops it. Your original files are never changed.
+* **The Tabby Technologies look:** a slate header with the logo, teal buttons, and the version badge, the same in every program in the repository.
+* A permanent web address for each program (`open/list-compare/`, `open/excel-cleanup/`, `open/workbook-merge-split/`, `open/pdf-merge-split/`, `open/label-maker/`), with no version number in it.
+* **Excel Cleanup, Workbook Merge and Split, PDF Merge and Split and Label Maker** now say in their headers what they do ("Clean up a sheet", "Merge or split workbooks", "Merge or split PDFs", "Make labels").
+* New test `tests/t_refresh.py`. The other tests find the newest version by themselves. The old versions are in [`retired/office-tools/`](../retired/README.md).
+
 ## 2026-12-09 - progress bar and saving tables
 
 * **List Compare v2.1, Excel Cleanup v1.1, Workbook Merge and Split v1.1 and PDF Merge and Split v1.1** now have a better progress bar, like the one in OTDR Trace Tools: `x of y`, the percent, about how long is left, a **Stop** button, and the screen is kept awake while a job runs. Stop ends the job and saves nothing. Before, there was a bar and a line of text only.

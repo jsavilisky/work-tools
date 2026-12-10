@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EXFO Exchange Job Builder v1.1</title><!--tt:icon--><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhYmJ5IFRlY2hub2xvZ2llcyI+PGRlZnM+PGNsaXBQYXRoIGlkPSJodG1vY2hhbCI+PHBhdGggZD0iTTUwLDc1LjMgTDQwLDIyIEw4OCw1MS4yIEE2Miw2MiAwIDAgMSAxMTIsNTEuMiBMMTYwLDIyIEwxNTAsNzUuMyBBNjIsNjIgMCAxIDEgNTAsNzUuMyBaIi8+PC9jbGlwUGF0aD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iNDYiIGZpbGw9IiMxRTJCMzMiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQgMjIpIHNjYWxlKC43NikiPgo8cGF0aCBkPSJNNTAsNzUuMyBMNDAsMjIgTDg4LDUxLjIgQTYyLDYyIDAgMCAxIDExMiw1MS4yIEwxNjAsMjIgTDE1MCw3NS4zIEE2Miw2MiAwIDEgMSA1MCw3NS4zIFoiIGZpbGw9IiM4QzZFNTUiLz4KPHBhdGggZD0iTTU3LDY4IEw0OCwzNyBMNzksNTYgWiBNMTQzLDY4IEwxNTIsMzcgTDEyMSw1NiBaIiBmaWxsPSIjRDhCNEE2Ii8+CjxnIGNsaXAtcGF0aD0idXJsKCNodG1vY2hhbCkiIHN0cm9rZT0iIzJGMjExOCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xMDAsNTAgVjc4IE04NCw1MiBMODgsNzggTTExNiw1MiBMMTEyLDc4Ii8+PHBhdGggZD0iTTI4LDExMiBMNTYsMTE2IE0yOCwxMzAgTDU0LDEyOSBNMTcyLDExMiBMMTQ0LDExNiBNMTcyLDEzMCBMMTQ2LDEyOSIvPjwvZz4KPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEzNyIgcng9IjIzIiByeT0iMTUiIGZpbGw9IiNFOURDQ0IiLz4KPGVsbGlwc2UgY3g9Ijc0IiBjeT0iMTA2IiByeD0iMTEuNSIgcnk9IjEyLjUiIGZpbGw9IiMxN0EyQjgiLz48ZWxsaXBzZSBjeD0iMTI2IiBjeT0iMTA2IiByeD0iMTEuNSIgcnk9IjEyLjUiIGZpbGw9IiMxN0EyQjgiLz4KPGVsbGlwc2UgY3g9Ijc0IiBjeT0iMTA2IiByeD0iMy40IiByeT0iOS41IiBmaWxsPSIjMUUyQjMzIi8+PGVsbGlwc2UgY3g9IjEyNiIgY3k9IjEwNiIgcng9IjMuNCIgcnk9IjkuNSIgZmlsbD0iIzFFMkIzMyIvPgo8Y2lyY2xlIGN4PSI3MSIgY3k9IjEwMSIgcj0iMi42IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTIzIiBjeT0iMTAxIiByPSIyLjYiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTkyLDEyOSBMMTA4LDEyOSBMMTAwLDEzOSBaIiBmaWxsPSIjMkYyMTE4Ii8+CjxwYXRoIGQ9Ik0xMDAsMTM5IFYxNDQgTTEwMCwxNDQgUTk0LDE1MCA4OCwxNDUgTTEwMCwxNDQgUTEwNiwxNTAgMTEyLDE0NSIgc3Ryb2tlPSIjMkYyMTE4IiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg=="><!--/tt:icon-->
+<style>
+:root{--b:#4324FA;--p:#7030A0;--ink:#1d1b26;--mut:#6b6880;--line:#d9d6e3;--bg:#f7f6fb}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--b);color:#fff;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0 auto 0 0;font-weight:600}
+button{font:inherit;padding:5px 11px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--b)}header button{border-color:transparent}button.pri{background:var(--p);color:#fff;border-color:var(--p)}
+nav{display:flex;gap:2px;padding:8px 16px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:7px 14px}nav .on{border-color:var(--b);font-weight:600}
+main{padding:14px 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mut)}label input,label select,label textarea{display:block;width:100%;margin-top:2px}
+input,select,textarea{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:#fff;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--b);outline-offset:1px}
+.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+table{border-collapse:collapse}th{color:#fff;font-weight:600;padding:5px 8px;text-align:left;white-space:nowrap;position:sticky;top:0}td{padding:2px}
+td input{width:100%!important;min-width:70px}.sc{overflow:auto;max-height:60vh}.sc table{width:100%}
+.chips label{display:inline-flex;gap:4px;align-items:center;color:var(--ink);margin:0 12px 0 0;font-size:14px}.chips input{display:inline;width:auto;margin:0}
+h2{font-size:14px;margin:0 0 8px}.mut{color:var(--mut);font-size:12px}
+#bars{position:sticky;top:0;z-index:30}.jbar{position:sticky;top:var(--bh,96px);z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.how p,.how li{max-width:900px;line-height:1.55}.how ol,.how ul{padding-left:22px}.how h3{font-size:14px;margin:16px 0 4px}
+.shot{border:1px solid var(--line);border-radius:8px;margin:12px 0;background:#fff;overflow:hidden;max-width:1000px}.shot .cap{background:#eceaf5;padding:5px 10px;font-size:12px;color:var(--mut)}.shot .in{padding:10px;overflow:auto}
+.mb{display:inline-block;padding:3px 9px;border:1px solid var(--line);border-radius:5px;background:#fff;margin:2px;font-size:13px}.mb.p{background:#7030A0;color:#fff;border-color:#7030A0}.mb.w{background:#4324FA;color:#fff;border-color:#4324FA}
+.mi{display:inline-block;min-width:110px;padding:3px 7px;border:1px solid var(--line);border-radius:4px;background:#fff;margin:2px;font-size:13px}.mi.big{display:inline-block;vertical-align:top;min-width:180px;min-height:70px}
+.n{display:inline-block;background:#d6204a;color:#fff;border-radius:50%;width:19px;height:19px;text-align:center;font:700 11px/19px sans-serif;font-style:normal;margin:0 3px}
+.ex{background:#f3f1fb;border-left:4px solid #7030A0;padding:8px 12px;margin:10px 0;max-width:900px}
+.mt{border-collapse:collapse;font-size:12px;margin:4px 0}.mt th{padding:3px 8px;color:#fff;position:static}.mt td{border:1px solid var(--line);padding:3px 8px}
+/*tt:css*/
+:root{--t-slate:#1E2B33;--t-slate2:#2C3E49;--t-teal:#0E7C8C;--t-teal-d:#0A5F6C;--t-aqua:#7FD6E3;--t-mocha:#8C6E55;--t-mocha-d:#6F5440;--t-cream:#F0DEC4;--t-cream-l:#F8F0E0;
+--t-bg:#F3F1EE;--t-card:#fff;--t-ink:#1E2B33;--t-mut:#5E6A70;--t-line:#DDD7CE;--t-field:#CFC8BD;--t-btn:#B8B1A6;--t-fbg:#fff;--t-acc:#0E7C8C;--t-track:#E6E0D6;--t-ok:#1F7A4D;--t-bad:#B3261E;--t-head:#1E2B33;--t-hi:#F8F0E0;--t-hov:#F8F0E0}
+body{background:var(--t-bg);color:var(--t-ink)}
+:focus-visible{outline:2px solid var(--t-teal);outline-offset:2px}
+::selection{background:#BFE6EC}
+header.tt-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--t-head);color:#fff;padding:10px 20px;min-height:60px;border:0;position:relative}
+header.tt-head .tt-logo{width:44px;height:44px;flex:none;display:block}
+header.tt-head h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.005em;color:#fff;line-height:1.2}
+header.tt-head .ver{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--t-cream);color:var(--t-mocha-d);font-size:12.5px;font-weight:700;vertical-align:2px;border:0}
+header.tt-head .tt-sub,header.tt-head .sub,header.tt-head .mut{color:#9FB3BC;font-size:13px}
+header.tt-head .tt-by{margin-left:auto;font-size:13px;color:#9FB3BC;white-space:nowrap}
+.tt-panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.tt-panelhead h2{margin:0;font-size:20px;letter-spacing:-.005em}
+.tt-refresh{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:8px;border:1.5px solid #CFC8BD;background:var(--t-cream-l);color:var(--t-mocha-d);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tt-refresh:hover{border-color:var(--t-mocha);background:var(--t-cream)}
+.tt-refresh svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tt-refresh:disabled{opacity:.45;cursor:default}
+.tt-ask{position:fixed;inset:0;z-index:300;background:rgba(30,43,51,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.tt-ask .box{background:var(--t-card);color:var(--t-ink);border-radius:12px;border-top:6px solid var(--t-mocha);padding:20px 22px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tt-ask h3{margin:0 0 8px;font-size:18px}.tt-ask p{margin:0 0 14px}
+.tt-ask .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:0}
+progress{accent-color:var(--t-teal);height:14px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:700px){header.tt-head{padding:8px 14px;gap:10px}header.tt-head .tt-by{display:none}.tt-panelhead h2{font-size:18px}}
+.tt-ask button{min-height:38px;padding:0 16px;border-radius:8px;border:1.5px solid #B8B1A6;background:#fff;color:#1E2B33;font:inherit;font-weight:600;cursor:pointer}
+.tt-ask button:hover{border-color:var(--t-teal)}
+.tt-ask .pri{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+:root{--bg:var(--t-bg);--ink:var(--t-ink);--mut:var(--t-mut);--line:var(--t-line)}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+header.tt-head h1{margin:0;font-size:19px}
+header.tt-head .tt-by{margin-left:12px}
+header.tt-head button{border:1.5px solid #CFC8BD;background:var(--t-cream-l);color:var(--t-mocha-d);font-weight:600;min-height:36px;padding:0 14px;border-radius:8px}
+header.tt-head button:hover{background:var(--t-cream);border-color:var(--t-mocha)}
+header.tt-head button.tt-refresh{display:inline-flex}
+nav{background:var(--t-card);border-bottom:1px solid var(--line);padding:8px 16px 0}
+nav button{border-bottom:3px solid transparent;font-weight:600;color:var(--t-mut);padding:9px 14px;min-height:0;background:none;border-top:0;border-left:0;border-right:0;border-radius:0}
+nav button:hover{background:none;color:var(--t-ink)}
+nav .on{border-color:transparent;border-bottom-color:var(--t-mocha);color:var(--t-ink)}
+button{border:1.5px solid var(--t-btn);border-radius:8px;min-height:36px;padding:0 14px;font-weight:600}
+button:hover{border-color:var(--t-teal)}
+button.pri{background:var(--t-teal);border-color:var(--t-teal)}
+.card{border-radius:10px}
+input,select,textarea{border:1.5px solid var(--t-field);border-radius:6px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--t-teal)}
+/*/tt:css*/
+</style></head><body>
+<div id="bars"><header class="tt-head"><!--tt:logo--><svg class="tt-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tabby Technologies"><defs><clipPath id="httt"><path d="M50,75.3 L40,22 L88,51.2 A62,62 0 0 1 112,51.2 L160,22 L150,75.3 A62,62 0 1 1 50,75.3 Z"/></clipPath></defs>
+<rect width="200" height="200" rx="46" fill="#2C3E49"/>
+<g transform="translate(24 22) scale(.76)">
+<path d="M50,75.3 L40,22 L88,51.2 A62,62 0 0 1 112,51.2 L160,22 L150,75.3 A62,62 0 1 1 50,75.3 Z" fill="#8C6E55"/>
+<path d="M57,68 L48,37 L79,56 Z M143,68 L152,37 L121,56 Z" fill="#D8B4A6"/>
+<g clip-path="url(#httt)" stroke="#2F2118" stroke-width="8" stroke-linecap="round" fill="none"><path d="M100,50 V78 M84,52 L88,78 M116,52 L112,78"/><path d="M28,112 L56,116 M28,130 L54,129 M172,112 L144,116 M172,130 L146,129"/></g>
+<ellipse cx="100" cy="137" rx="23" ry="15" fill="#E9DCCB"/>
+<ellipse cx="74" cy="106" rx="11.5" ry="12.5" fill="#17A2B8"/><ellipse cx="126" cy="106" rx="11.5" ry="12.5" fill="#17A2B8"/>
+<ellipse cx="74" cy="106" rx="3.4" ry="9.5" fill="#1E2B33"/><ellipse cx="126" cy="106" rx="3.4" ry="9.5" fill="#1E2B33"/>
+<circle cx="71" cy="101" r="2.6" fill="#fff"/><circle cx="123" cy="101" r="2.6" fill="#fff"/>
+<path d="M92,129 L108,129 L100,139 Z" fill="#2F2118"/>
+<path d="M100,139 V144 M100,144 Q94,150 88,145 M100,144 Q106,150 112,145" stroke="#2F2118" stroke-width="2.8" stroke-linecap="round" fill="none"/></g></svg><!--/tt:logo--><h1>EXFO Exchange Job Builder <span class="ver">v1.1</span></h1>
+<button onclick="xlsx()">Export Excel</button><button onclick="csv()">Export CSV</button><button onclick="saveP()">Save project</button><button onclick="$('fp').click()">Open project</button><button onclick="$('fc').click()">Import CSV</button></header>
+<input type="file" id="fp" accept=".json" hidden><input type="file" id="fc" accept=".csv" hidden>
+<nav id="nav"></nav></div><main id="main"></main><datalist id="dt"></datalist>
+<script>
+/*tt:js*/
+const TT={
+rf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v5h-5"/></svg>',
+/* a Refresh button; onclick is what it does */
+btn(onclick,label,title){const b=document.createElement('button');b.type='button';b.className='tt-refresh';b.innerHTML=TT.rf+'<span>'+(label||'Refresh')+'</span>';if(title)b.title=title;b.onclick=onclick;return b},
+/* asks a question in a box on top of the page; resolves true for the OK button, false for Cancel, Esc or a click outside */
+ask(title,msg,ok){return new Promise(res=>{const d=document.createElement('div');d.className='tt-ask';d.innerHTML='<div class="box" role="alertdialog" aria-modal="true"><h3></h3><p></p><div class="row"><button type="button" class="c">Cancel</button><button type="button" class="pri o"></button></div></div>';
+d.querySelector('h3').textContent=title;d.querySelector('p').textContent=msg;const o=d.querySelector('.o');o.textContent=ok||'OK';
+const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}},done=v=>{document.removeEventListener('keydown',kd,true);d.remove();res(v)};
+d.querySelector('.c').onclick=()=>done(false);o.onclick=()=>done(true);d.onclick=e=>{if(e.target===d)done(false)};
+document.addEventListener('keydown',kd,true);document.body.append(d);d.querySelector('.c').focus()})},
+/* waits (up to ms) until isBusy() says the job has really stopped */
+async stopped(isBusy,ms){for(let t=0;t<(ms||15000)/50&&isBusy();t++)await new Promise(r=>setTimeout(r,50))}
+};
+/*/tt:js*/
+const $=s=>document.getElementById(s);
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){const v=a[k];if(v==null||v===false)continue;if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v===true?'':v)}for(const x of c.flat())e.append(x&&x.nodeType?x:x==null?'':String(x));return e};
+const T={FIP:['A->B','B->A'],OTDR:['A->B','B->A'],iOLM:['A->B','B->A','iLoop','Bidir','AutoBidir'],OLX:['A->B','B->A']};
+const OTH='OLTS,OPM,CD/PMD,PONTEST,SPEEDTEST,WIFITEST,iOptics,EtherSAM,EtherBERT,CPRI,eCPRI,RFC 2544,RFC 6349,Cable Test,Picture,Check Live Fibre,GPS'.split(',');
+const OPTS=[...Object.keys(T).flatMap(t=>[t,...T[t].map(s=>t+'|'+s)]),...OTH];
+let n=0;const uid=()=>'i'+(++n)+Math.random().toString(36).slice(2,6);
+let S;try{S=JSON.parse(localStorage.getItem('exfoJobs'))}catch(e){}
+S=S||{cols:{props:[{id:uid(),label:'Region'},{id:uid(),label:'Site'}],ids:[{id:uid(),label:'Cable ID'},{id:uid(),label:'Fiber ID'}],types:3},lists:{people:[],customers:[],companies:['EXFO']},jobs:[],cur:0};
+const mkJob=()=>({name:'',assignees:[],company:S.lists.companies[0]||'',customer:'',dueDate:'',props:{},cfg:'',tps:[]});
+if(!S.jobs.length)S.jobs.push(mkJob());
+const save=()=>{try{localStorage.setItem('exfoJobs',JSON.stringify(S))}catch(e){}};
+const inp=(o,k,a={})=>h('input',{...a,value:o[k]??'',oninput:e=>{o[k]=e.target.value;save()}});
+const mv=(a,i,d)=>{const j=i+d;if(j>=0&&j<a.length)[a[i],a[j]]=[a[j],a[i]]};
+const re=f=>()=>{f();save();render()};
+let tab='jobs';const G0={pat:'{cable} - Conn{conn} - Fiber{fiber}',mode:'restart',total:'',per:'',txt:'',ids:''},G={...G0};
+
+function vLists(){const L=S.lists;L.domains=L.domains||[];L.props=L.props||{};
+ const rm=(a,i)=>h('button',{onclick:re(()=>a.splice(i,1))},'Remove');
+ const line=(...c)=>h('div',{class:'row',style:'margin-bottom:5px'},...c);
+ const card=(t,body,add,note)=>h('div',{class:'card'},h('h2',{},t),note?h('p',{class:'mut',style:'margin:0 0 8px'},note):'',...body,h('button',{onclick:re(add)},'Add'));
+ const mail=nm=>{const w=nm.toLowerCase().replace(/[^a-z\s.-]/g,'').split(/\s+/).filter(Boolean);return w.length>1?w[0]+'.'+w[w.length-1]:w[0]||''};
+ const np={n:''};
+ const sv=re(()=>{const d=L.domains.find(x=>x.use&&x.d.trim()),m=mail(np.n);if(!m)return alert('Type the person\u2019s name first.');if(!d)return alert('Check one of the email domains first.');L.people.push({n:np.n.trim(),e:m+'@'+d.d.trim().replace(/^@/,'')});np.n=''});
+ const dom=card('Email domains',L.domains.map((x,i)=>line(inp(x,'d',{placeholder:'company.com'}),h('div',{class:'chips'},h('label',{},h('input',{type:'checkbox',checked:x.use,onchange:e=>{L.domains.forEach(y=>y.use=false);x.use=e.target.checked;save();render()}}),'Use for new people')),rm(L.domains,i))),()=>L.domains.push({d:'',use:!L.domains.some(y=>y.use)}),'Check one domain. New people get firstname.lastname@ that domain.');
+ const ppl=h('div',{class:'card'},h('h2',{},'People who can be assigned jobs'),
+  h('div',{class:'row',style:'margin-bottom:10px'},h('label',{},'New person (first and last name)',inp(np,'n',{placeholder:'John Smith',onkeydown:e=>{if(e.key=='Enter')sv()}})),h('button',{class:'pri',onclick:sv},'Save')),
+  ...L.people.map((p,i)=>line(inp(p,'n',{placeholder:'Name'}),inp(p,'e',{placeholder:'email@company.com',size:32}),rm(L.people,i))),
+  h('button',{onclick:re(()=>L.people.push({n:'',e:''}))},'Add blank row (type the email yourself)'));
+ return[dom,ppl,
+ card('Customers',L.customers.map((v,i)=>line(inp(L.customers,i),rm(L.customers,i))),()=>L.customers.push('')),
+ card('Companies',L.companies.map((v,i)=>line(inp(L.companies,i),rm(L.companies,i))),()=>L.companies.push('')),
+ ...S.cols.props.map(c=>{const a=L.props[c.id]=L.props[c.id]||[];return card('Custom job property: '+c.label,a.map((v,i)=>line(inp(a,i),rm(a,i))),()=>a.push(''),'These become the drop-down choices for customProperty_'+c.label+' on the Jobs tab. Add or rename properties on the Columns tab.')}),
+ h('p',{class:'mut'},'Emails are case sensitive in Exchange. Members need access to the workspace before you import.')]}
+
+function vCols(){const C=S.cols;
+ const ed=(a,pre,t,nw)=>h('div',{class:'card'},h('h2',{},t),...a.map((c,i)=>h('div',{class:'row',style:'margin-bottom:5px'},h('span',{class:'mut'},pre),inp(c,'label'),h('button',{onclick:re(()=>mv(a,i,-1))},'Up'),h('button',{onclick:re(()=>mv(a,i,1))},'Down'),h('button',{onclick:re(()=>a.splice(i,1))},'Remove'))),h('button',{onclick:re(()=>a.push({id:uid(),label:nw}))},'Add column'));
+ return[ed(C.props,'customProperty_','Custom job properties (optional)','New property'),ed(C.ids,'identifier_','Test point identifiers (optional)','New ID'),
+ h('div',{class:'card'},h('h2',{},'Test type columns'),h('div',{class:'row'},h('button',{onclick:re(()=>{C.types=Math.max(1,C.types-1)})},'Remove one'),h('span',{},C.types+' columns (testType_01 to testType_'+String(C.types).padStart(2,'0')+')'),h('button',{onclick:re(()=>{C.types++})},'Add one'))),
+ h('p',{class:'mut'},'The other column names (name, assignees, company, customer, dueDate, testPointName, testConfigurations) are fixed because Exchange requires them.')]}
+
+function vJobs(){const j=S.jobs[S.cur],C=S.cols,L=S.lists;
+ j.tps.forEach(t=>{t.ids=t.ids||{};while(t.types.length<C.types)t.types.push('')});
+ const sel=h('select',{onchange:e=>{S.cur=+e.target.value;save();render()}},...S.jobs.map((x,i)=>h('option',{value:i},x.name||'Job '+(i+1)+' (no name)')));sel.value=S.cur;
+ const lab=(t,c)=>h('label',{},t,c),dlist=(id,a)=>h('datalist',{id},...a.map(v=>h('option',{value:v})));
+ const top=h('div',{class:'card row jbar'},lab('Job',sel),h('button',{onclick:re(()=>{S.jobs.push(mkJob());S.cur=S.jobs.length-1})},'Add job'),h('button',{onclick:()=>{if(S.jobs.length>1&&confirm('Delete this job?'))re(()=>{S.jobs.splice(S.cur,1);S.cur=Math.max(0,S.cur-1)})()}},'Delete job'),h('button',{onclick:()=>{if(confirm('Remove ALL '+S.jobs.length+' job(s) with their cables and test points? This cannot be undone. Your Lists and Columns are kept.'))re(()=>{S.jobs=[mkJob()];S.cur=0})()}},'Clear all jobs'));
+ const em=[...new Set([...L.people.filter(p=>p.e).map(p=>p.e),...j.assignees])];
+ const form=h('div',{class:'card'},h('div',{class:'g'},lab('name',inp(j,'name')),lab('company',inp(j,'company',{list:'dl-co'})),lab('customer',inp(j,'customer',{list:'dl-cu'})),lab('dueDate',inp(j,'dueDate',{type:'date'})),...C.props.map(c=>lab('customProperty_'+c.label,inp(j.props,c.id,{list:'dp-'+c.id}))),lab('testConfigurations (file names with extension, separated by |)',inp(j,'cfg'))),
+  h('p',{class:'mut',style:'margin:10px 0 4px'},'assignees'),
+  h('div',{class:'chips'},...(em.length?em.map(e=>h('label',{},h('input',{type:'checkbox',checked:j.assignees.includes(e),onchange:x=>{j.assignees=x.target.checked?[...j.assignees,e]:j.assignees.filter(y=>y!=e);save()}}),(L.people.find(p=>p.e==e)||{}).n||e)):[h('span',{class:'mut'},'Add people on the Lists tab.')])),
+  dlist('dl-co',L.companies),dlist('dl-cu',L.customers),...C.props.map(c=>dlist('dp-'+c.id,(L.props&&L.props[c.id])||[])));
+ j.cabs=j.cabs||[];j.tps.forEach(t=>{t.cab=t.cab||'No cable';if(!j.cabs.some(c=>c.name==t.cab))j.cabs.push({name:t.cab,cid:'',total:'',per:'',c0:1})});
+ const names=j.cabs.map(c=>c.name);if(!names.includes(j.sel))j.sel=names[0];
+ const find=(re,l,at)=>{let c=C.ids.find(x=>re.test(x.label));if(!c){c={id:uid(),label:l};C.ids.splice(at,0,c)}return c};
+ const bld=cb=>{const tot=+cb.total,per=+cb.per,c0=+cb.c0||1;if(!(tot>0&&per>0&&tot<=20000))return 0;
+  const keep=(j.tps.find(t=>t.cab==cb.name)||{}).types,cont=G.mode=='cont';
+  const cc=find(/cable/i,'Cable ID',0),nc=find(/conn|port/i,'Connector ID',C.ids.indexOf(cc)+1),fc=find(/fiber/i,'Fiber ID',C.ids.length);
+  const w=Math.max(2,String(c0+Math.ceil(tot/per)-1).length),fw=Math.max(2,String(cont?tot:per).length);
+  j.tps=j.tps.filter(t=>t.cab!=cb.name);
+  for(let n=1;n<=tot;n++){const k=Math.ceil(n/per),conn=c0+k-1,f=cont?n:n-(k-1)*per;
+   j.tps.push({name:G.pat.replace(/\{cable\}/g,cb.name).replace(/\{conn\}/g,String(conn).padStart(w,'0')).replace(/\{fiber\}/g,String(f).padStart(fw,'0')),cab:cb.name,ids:{[cc.id]:(cb.cid||'').trim()||cb.name,[nc.id]:String(conn),[fc.id]:String(f)},types:keep?[...keep]:Array(C.types).fill('')})}
+  return 1};
+ const order=()=>{const o=j.cabs.map(c=>c.name);j.tps.sort((a,b)=>o.indexOf(a.cab)-o.indexOf(b.cab))};
+ const mkc=()=>{const ids=G.ids.split(/\r?\n/).map(x=>x.trim()),nn=G.txt.split(/\r?\n/).filter(x=>x.trim()).length,ni=ids.filter(Boolean).length;if(ni&&nn!=ni)alert('You pasted '+nn+' names and '+ni+' IDs. They are matched by line number, so check the lists line up.');G.txt.split(/\r?\n/).map(x=>x.trim()).forEach((x,i)=>{if(x&&!names.includes(x)){names.push(x);j.cabs.push({name:x,cid:ids[i]||'',total:G.total,per:G.per,c0:1})}});G.txt='';G.ids='';j.sel=j.sel||names[0]};
+ const bAll=re(()=>{const bad=[];j.cabs.forEach(c=>{if(!bld(c))bad.push(c.name)});order();if(bad.length)alert('No fiber count or fibers per connector for: '+bad.join(', '))});
+ const rn=(c,v)=>{v=v.trim();if(!v||names.includes(v))return render();j.tps.forEach(t=>{if(t.cab==c.name)t.cab=v});if(j.sel==c.name)j.sel=v;c.name=v;save();render()};
+ const gi=(k,t,w,ph)=>lab(t,inp(G,k,{style:'width:'+w+'px',placeholder:ph}));
+ const ctab=h('table',{},h('thead',{},h('tr',{},...['Cable','Cable ID (blank = name)','Total fibers','Fibers per connector','First connector','Test points',''].map(t=>h('th',{style:'background:#4324FA'},t)))),
+  h('tbody',{},...j.cabs.map(c=>h('tr',{},h('td',{},h('input',{value:c.name,onchange:e=>rn(c,e.target.value)})),h('td',{},inp(c,'cid',{style:'width:100px'})),h('td',{},inp(c,'total',{style:'width:80px'})),h('td',{},inp(c,'per',{style:'width:80px'})),h('td',{},inp(c,'c0',{style:'width:70px'})),h('td',{},String(j.tps.filter(t=>t.cab==c.name).length)),
+   h('td',{style:'white-space:nowrap'},h('button',{class:'pri',onclick:re(()=>{if(bld(c)){order();j.sel=c.name}else alert('Enter total fibers and fibers per connector for '+c.name+'.')})},'Build fibers'),h('button',{onclick:re(()=>{j.sel=c.name})},'View'),h('button',{onclick:()=>{if(confirm('Remove '+c.name+' and its test points?'))re(()=>{j.tps=j.tps.filter(t=>t.cab!=c.name);j.cabs=j.cabs.filter(x=>x!==c)})()}},'Remove'))))));
+ const gen=h('div',{class:'card'},h('h2',{},'Cables in this job'),
+  h('div',{class:'row'},lab('Cable names (go into testPointName). One per line, e.g. a column copied from Excel',h('textarea',{rows:4,style:'width:340px',oninput:e=>{G.txt=e.target.value}},G.txt)),lab('Cable IDs (go into identifier_Cable ID). One per line, same order as the names',h('textarea',{rows:4,style:'width:340px',oninput:e=>{G.ids=e.target.value}},G.ids)),h('button',{class:'pri',onclick:re(mkc)},'Create cables'),gi('total','Default total fibers',110,'e.g. 864'),gi('per','Default fibers per connector',160,'e.g. 16'),h('button',{onclick:re(()=>j.cabs.forEach(c=>{if(G.total)c.total=G.total;if(G.per)c.per=G.per}))},'Fill all cables')),
+  h('div',{class:'row',style:'margin:10px 0'},gi('pat','Test point name pattern',270),lab('Fiber numbers',h('select',{onchange:e=>{G.mode=e.target.value}},...[['restart','Restart at 1 on each connector'],['cont','Continue across the cable']].map(([v,t])=>h('option',{value:v,selected:G.mode==v},t)))),h('button',{class:'pri',onclick:bAll},'Build all cables')),
+  j.cabs.length?h('div',{class:'sc',style:'max-height:280px'},ctab):h('p',{class:'mut'},'No cables yet. Paste names above and press Create cables.'),
+  h('p',{class:'mut',style:'margin:8px 0 0'},'New cables start with the default fiber counts, and you can change any cable in the table. Build fibers makes the connector and fiber rows (864 at 16 per connector = 54 connectors). Building a cable again replaces its rows and keeps the test types from its first row. Pattern tokens: {cable} {conn} {fiber}.'));
+ const sh=j.tps.filter(t=>t.cab==j.sel),all=Array(C.types).fill(''),tn=i=>'testType_'+String(i+1).padStart(2,'0');
+ const ap=L=>re(()=>L.forEach(t=>all.forEach((v,i)=>{if(v)t.types[i]=v})));
+ const hd=h('tr',{},h('th',{style:'background:#70AD47'},'testPointName'),...C.ids.map(c=>h('th',{style:'background:#5B9BD5'},'identifier_'+c.label)),...all.map((_,i)=>h('th',{style:'background:#7030A0'},tn(i))),h('th'));
+ const setRow=h('tr',{},h('td',{colspan:1+C.ids.length},h('span',{class:'mut'},'Set a type for every test point:')),...all.map((_,i)=>h('td',{},inp(all,i,{list:'dt',placeholder:'e.g. OTDR|A->B'}))),h('td',{style:'white-space:nowrap'},h('button',{onclick:ap(sh)},'This cable'),h('button',{onclick:ap(j.tps)},'All cables')));
+ const rows=sh.map(t=>h('tr',{},h('td',{},inp(t,'name')),...C.ids.map(c=>h('td',{},inp(t.ids,c.id,{style:'width:110px'}))),...all.map((_,i)=>h('td',{},inp(t.types,i,{list:'dt'}))),h('td',{},h('button',{onclick:re(()=>j.tps.splice(j.tps.indexOf(t),1))},'\u00d7'))));
+ return[top,form,gen,h('div',{class:'card'},h('h2',{},'Test points: '+(j.sel||'no cable')+' ('+sh.length+' of '+j.tps.length+' in this job)'),h('div',{class:'sc'},h('table',{},h('thead',{},hd),h('tbody',{},setRow,...rows))))]}
+
+
+function vHow(){
+ const P=t=>{const e=h('p');e.innerHTML=t;return e},LI=a=>{const o=h('ol');a.forEach(x=>{const l=h('li');l.innerHTML=x;o.append(l)});return o},UL=a=>{const o=h('ul');a.forEach(x=>{const l=h('li');l.innerHTML=x;o.append(l)});return o};
+ const EX=t=>{const d=h('div',{class:'ex'});d.innerHTML=t;return d},H3=t=>h('h3',{},t),sec=(t,...k)=>h('div',{class:'card how'},h('h2',{},t),...k);
+ const SH=(c,html)=>{const d=h('div',{class:'shot'});d.innerHTML='<div class="cap">'+c+'</div><div class="in">'+html+'</div>';return d};
+ const b=(t,c)=>'<span class="mb '+(c||'')+'">'+t+'</span>',i=t=>'<span class="mi">'+t+'</span>',n=x=>'<i class="n">'+x+'</i>',th=(t,c)=>'<th style="background:'+c+'">'+t+'</th>';
+ return[
+ sec('Start here: the 2 minute version',P('This program builds the job file that EXFO Exchange imports. You type or paste your jobs, cables and test types, and it writes an Excel file and a CSV file. Nothing is uploaded anywhere. It runs in your browser, works offline, and saves your work automatically as you type.'),
+  LI(['Open the <b>Lists</b> tab. Add your email domain, then add people, customers and companies once. You will pick from these later.','Open the <b>Jobs</b> tab. Type the job <b>name</b>, pick the company and customer, pick a due date and tick the assignees.','Paste your <b>cable names</b> in the first box and your <b>cable IDs</b> in the second box, then press <b>Create cables</b>.','Type the fiber count and fibers per connector for each cable, then press <b>Build all cables</b>.','Type the test types (for example <b>OTDR|A-&gt;B</b>) and press <b>This cable</b> or <b>All cables</b>.','Press <b>Export Excel</b> and/or <b>Export CSV</b> at the top. Import the CSV into EXFO Exchange.']),
+  P('The three bars at the top (the blue button bar, the tabs, and the job bar) stay on screen while you scroll, so the export buttons and job picker are always in reach.')),
+ sec('The screen, button by button',
+  SH('Illustration of the top of the program (drawn from the real layout, not a screenshot)','<div style="background:#4324FA;color:#fff;padding:8px;border-radius:5px"><b>EXFO Exchange Job Builder</b> &nbsp; '+b('Export Excel')+n(1)+b('Export CSV')+n(2)+b('Save project')+n(3)+b('Open project')+n(4)+b('Import CSV')+n(5)+'</div><div style="padding:6px 0;border-bottom:1px solid #d9d6e3"><b style="border-bottom:3px solid #4324FA;padding:4px 10px">Jobs</b>'+n(6)+' &nbsp; Lists &nbsp; Columns &nbsp; How to</div><div style="margin-top:8px;border:1px solid #d9d6e3;padding:6px;border-radius:6px">Job '+i('Job 1 (no name)')+n(7)+b('Add job')+n(8)+b('Delete job')+n(9)+b('Clear all jobs')+n(10)+'</div>'),
+  LI(['<b>Export Excel</b>: downloads an .xlsx with the same colors as the EXFO guide, plus a Legend sheet.','<b>Export CSV</b>: downloads the plain CSV that Exchange imports.','<b>Save project</b>: downloads a small file with everything (jobs, lists, columns). Do this at the end of each day as a backup.','<b>Open project</b>: loads a saved project file and replaces what is on screen.','<b>Import CSV</b>: loads a CSV (for example one you exported earlier). It replaces the jobs and columns on screen but keeps your Lists.','The tabs: <b>Jobs</b> (the work), <b>Lists</b> (people, customers, companies, drop-down values), <b>Columns</b> (extra columns), <b>How to</b> (this page).','The <b>Job</b> drop-down switches between jobs.','<b>Add job</b>: starts a new empty job.','<b>Delete job</b>: removes only the job you are looking at (asks first).','<b>Clear all jobs</b>: removes every job with its cables and test points and leaves one empty job. It asks first and cannot be undone. Lists and Columns are kept. Use <b>Save project</b> first if you might want them back.'])),
+ sec('Step 1: the Lists tab',
+  SH('Illustration of the Lists tab','<div style="margin-bottom:8px"><b>Email domains</b><br>'+i('acme.com')+' &#9745; Use for new people '+n(1)+b('Remove')+'</div><div><b>People</b><br>New person '+i('Maria De La Cruz')+n(2)+b('Save','p')+n(3)+'<br>'+i('Maria De La Cruz')+i('maria.cruz@acme.com')+n(4)+b('Remove')+'</div>'),
+  LI(['<b>Email domain</b>: press <b>Add</b>, type the domain (acme.com, with or without the @) and tick <b>Use for new people</b>. Only one domain can be ticked. Ticking another unticks the first.','<b>New person</b>: type the first and last name. Middle names are skipped and apostrophes and accents are dropped.','<b>Save</b> (or press Enter): adds the person with the email filled in.','Rows can be edited afterward if someone\u2019s email is different. <b>Add blank row</b> is for typing an email by hand.']),
+  EX('<b>Examples</b> with acme.com ticked:<br>Maria De La Cruz becomes <b>maria.cruz@acme.com</b><br>John O\u2019Neil becomes <b>john.oneil@acme.com</b><br>Pat Lee becomes <b>pat.lee@acme.com</b>. Emails are lowercase because Exchange is case sensitive.'),
+  P('<b>Customers</b> and <b>Companies</b>: press <b>Add</b> and type a name. They then show up as drop-down choices on the Jobs tab, and you can still type something new there. Under them is one box for each <b>custom job property</b> (for example Region and Site). Whatever you add becomes the drop-down choices for that property on the Jobs tab.')),
+ sec('Step 2 (optional): the Columns tab',
+  P('Exchange needs the fixed columns (name, assignees, company, customer, dueDate, testPointName, testConfigurations), so those names cannot be changed. You can change the rest:'),
+  UL(['<b>Custom job properties</b> become columns named customProperty_xxx. Type the name (Region), use <b>Up</b>/<b>Down</b> to reorder, <b>Remove</b> to delete, <b>Add column</b> for a new one.','<b>Test point identifiers</b> become identifier_xxx columns. The program fills the ones whose names contain <b>cable</b>, <b>connector</b> (or <b>port</b>) and <b>fiber</b>. A Connector ID column is added for you if it is missing.','<b>Test type columns</b>: <b>Add one</b> or <b>Remove one</b> to have more or fewer testType_01, 02, 03 ... columns.']),
+  EX('Example: rename <b>Region</b> to <b>State</b> and the column becomes <b>customProperty_State</b>. Rename <b>Connector ID</b> to <b>Port ID</b> and it still gets the connector numbers.')),
+ sec('Step 3: job details on the Jobs tab',
+  UL(['<b>name</b>: the job name, for example Tower 12 Fiber Acceptance.','<b>company</b> and <b>customer</b>: pick from the drop-down or type a new one.','<b>dueDate</b>: click the box and use the calendar. It is exported as a real Excel date.','Custom properties (Region, Site ...): pick or type.','<b>testConfigurations</b>: the exact file names as they appear in Exchange, with the extension, separated by <b>|</b>. Capital letters matter.','<b>assignees</b>: tick the people. The program joins their emails with | and no spaces.']),
+  EX('Example testConfigurations: <b>OTDR_1310_1550.cfg|Loss_Test.cfg</b><br>Example assignees ticked: Maria and John become <b>maria.cruz@acme.com|john.oneil@acme.com</b>')),
+ sec('Step 4: building cables, fibers and connectors',
+  SH('Illustration of the Cables in this job section','<b>Cables in this job</b><br><span class="mi big">Cable 01<br>Cable 02<br>Cable 03</span>'+n(1)+'<span class="mi big">1<br>2<br>3</span>'+n(2)+'<div style="display:inline-block;vertical-align:top">Default total fibers '+i('864')+n(3)+'<br>Default fibers per connector '+i('16')+n(4)+'<br>'+b('Create cables','p')+n(5)+b('Fill all cables')+n(6)+'</div><br>Name pattern '+i('{cable} - Conn{conn} - Fiber{fiber}')+n(7)+' Fiber numbers '+i('Restart at 1 on each connector')+n(8)+b('Build all cables','p')+n(9)+'<table class="mt"><tr>'+th('Cable','#4324FA')+th('Cable ID','#4324FA')+th('Total fibers','#4324FA')+th('Per connector','#4324FA')+th('First connector','#4324FA')+th('Test points','#4324FA')+th('','#4324FA')+'</tr><tr><td>Cable 01</td><td>1</td><td>864</td><td>16</td><td>1</td><td>864</td><td>'+b('Build fibers','p')+n(10)+b('View')+n(11)+b('Remove')+n(12)+'</td></tr></table>'),
+  LI(['<b>Cable names box</b>: paste one cable name per line (a column copied from Excel works). These go into <b>testPointName</b>.','<b>Cable IDs box</b>: paste the matching IDs, one per line, <b>in the same order</b>. These go into <b>identifier_Cable ID</b>. Line 3 of the names pairs with line 3 of the IDs. If you leave this box empty, the cable name is used as the ID.','<b>Default total fibers</b>: new cables start with this fiber count (864).','<b>Default fibers per connector</b>: new cables start with this number (16).','<b>Create cables</b>: makes one table row per pasted name. Names already in the table are skipped.','<b>Fill all cables</b>: copies the two defaults onto every cable already in the table.','<b>Name pattern</b>: how each test point is named. <b>{cable}</b>, <b>{conn}</b> and <b>{fiber}</b> are replaced with the cable name, connector number and fiber number.','<b>Fiber numbers</b>: <i>Restart at 1 on each connector</i> gives 1 to 16 on every connector. <i>Continue across the cable</i> gives 1 to 864.','<b>Build all cables</b>: makes the connector and fiber rows for every cable. Cables with no fiber count are listed in a message.','<b>Build fibers</b>: builds just that row\u2019s cable. Building again replaces that cable\u2019s rows and keeps the test types from its first row.','<b>View</b>: shows that cable\u2019s rows in the Test points grid below.','<b>Remove</b>: deletes the cable and its rows (asks first).']),
+  P('In the table you can also rename a cable, change its Cable ID, fiber count, fibers per connector, and <b>First connector</b> (the number the first connector gets, useful when a cable continues from connector 5).'),
+  EX('<b>Pattern examples</b> for Cable 01, connector 2, fiber 3:<br><b>{cable} - Conn{conn} - Fiber{fiber}</b> gives Cable 01 - Conn02 - Fiber03<br><b>{cable}-{conn}-{fiber}</b> gives Cable 01-02-03<br><b>{cable} P{conn} F{fiber}</b> gives Cable 01 P02 F03'),
+  EX('<b>Math examples</b><br>864 fibers at 16 per connector: 54 connectors of 16 fibers.<br>144 fibers at 12 per connector: 12 connectors of 12.<br>100 fibers at 16 per connector: 6 connectors of 16 and a last connector (7) of 4.<br>First connector 5 with 32 fibers at 16: connectors 5 and 6.'),
+  SH('What Build fibers creates for Cable 01 (first rows)','<table class="mt"><tr>'+th('testPointName','#70AD47')+th('identifier_Cable ID','#5B9BD5')+th('identifier_Connector ID','#5B9BD5')+th('identifier_Fiber ID','#5B9BD5')+'</tr><tr><td>Cable 01 - Conn01 - Fiber01</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Cable 01 - Conn01 - Fiber02</td><td>1</td><td>1</td><td>2</td></tr><tr><td>...</td><td>1</td><td>1</td><td>...</td></tr><tr><td>Cable 01 - Conn01 - Fiber16</td><td>1</td><td>1</td><td>16</td></tr><tr><td>Cable 01 - Conn02 - Fiber01</td><td>1</td><td>2</td><td>1</td></tr></table>')),
+ sec('Step 5: test types',
+  SH('Illustration of the Test points grid','<b>Test points: Cable 01 (864 of 864 in this job)</b><table class="mt"><tr>'+th('testPointName','#70AD47')+th('identifier_Cable ID','#5B9BD5')+th('testType_01','#7030A0')+th('testType_02','#7030A0')+'</tr><tr><td>Set a type for every test point:</td><td></td><td>'+i('OTDR|A->B')+'</td><td>'+i('OTDR|B->A')+'</td><td>'+b('This cable')+n(1)+b('All cables')+n(2)+'</td></tr><tr><td>Cable 01 - Conn01 - Fiber01</td><td>1</td><td>OTDR|A->B</td><td>OTDR|B->A</td></tr></table>'),
+  LI(['Type or pick a test type in the box under each testType column in the shaded row. Choices appear as you click, and you can type your own.','<b>This cable</b> fills every row of the cable you are viewing. <b>All cables</b> fills every row of every cable in the job. Boxes left empty are not changed.','You can still change any single row by typing in its box. The <b>\u00d7</b> at the end of a row deletes that one test point.']),
+  P('Format is <b>Test</b> or <b>Test|subtype</b>, with capital letters exactly as listed and no spaces around the |. Choices include FIP, OTDR, iOLM, OLX (each with A-&gt;B and B-&gt;A; iOLM also has iLoop, Bidir, AutoBidir), plus OLTS, OPM, CD/PMD, PONTEST, SPEEDTEST, WIFITEST, iOptics, EtherSAM, EtherBERT, CPRI, eCPRI, RFC 2544, RFC 6349, Cable Test, Picture, Check Live Fibre and GPS. At least testType_01 is needed on every test point.'),
+  EX('Example: testType_01 = <b>OTDR|A-&gt;B</b> and testType_02 = <b>OTDR|B-&gt;A</b> tests every fiber in both directions. testType_01 = <b>FIP</b> alone is a fiber inspection.')),
+ sec('Step 6: exporting and uploading',
+  LI(['Press <b>Export Excel</b> or <b>Export CSV</b>. If something is missing (job name, test point name, testType_01, or a cable that was never built) a message lists up to 10 problems and asks if you still want to export. Press Cancel, fix them, and export again.','<b>Excel</b> (.xlsx) has a Jobs sheet and a Legend sheet. Header colors: dark blue = name, orange = assignees/company/customer/dueDate, yellow = custom properties, green = testPointName, light blue = identifiers, purple = test types, gray = testConfigurations. Headers are on row 1.','<b>CSV</b> is the plain file for import. Dates are written as yyyy-mm-dd.','In EXFO Exchange use its job import and choose the CSV file.']),
+  P('Only the <b>first row of each job</b> carries the job fields (name, assignees, company, customer, dueDate, custom properties, testConfigurations). The rows under it are just test points. That is how Exchange expects it.')),
+ sec('Saving, reopening and importing',
+  UL(['Your work autosaves in this browser. If you use a different browser or computer, or clear browser data, it will not be there, so press <b>Save project</b> to keep a backup file.','<b>Open project</b> loads one of those backup files.','<b>Import CSV</b> loads a CSV with the Exchange headers. Rows with a name start a new job and the rows under them become its test points. Cables are grouped by the Cable ID column.'])),
+ sec('Worked examples',
+  H3('Example A: one job, two cables'),
+  EX('Names box: <b>Cable 01</b> / <b>Cable 02</b>. IDs box: <b>101</b> / <b>102</b>. Defaults 144 and 12. Create cables, Build all cables, then set testType_01 to OTDR|A-&gt;B with <b>All cables</b>. Result: 288 rows. Rows 1 to 144 have Cable ID 101 and rows 145 to 288 have 102.'),
+  H3('Example B: the same job, different fiber counts'),
+  EX('Create the cables, then edit the table: Cable 01 = 864 at 16, Cable 02 = 288 at 12. Press <b>Build all cables</b>. Cable 01 gets 54 connectors and Cable 02 gets 24.'),
+  H3('Example C: starting a second job'),
+  EX('Press <b>Add job</b>, name it, and repeat. Both jobs export into the same file, one after the other.'),
+  H3('Example D: starting over'),
+  EX('Press <b>Save project</b> if you want a backup, then <b>Clear all jobs</b> and confirm.')),
+ sec('Problems and answers',
+  UL(['<b>Create cables did nothing:</b> the names box was empty, or every name is already in the table.','<b>Build fibers says to enter totals:</b> fill in Total fibers and Fibers per connector for that cable.','<b>No email appeared after Save:</b> check a domain on the Lists tab first.','<b>An extra Connector ID column appeared:</b> the program adds it so connectors have somewhere to go. Rename or move it on the Columns tab.','<b>The IDs are on the wrong cables:</b> the two boxes pair by line number. Put names and IDs in the same order, delete the cables and paste again.','<b>I changed a cable name after building:</b> the rows follow the new name, but the test point names keep the old one until you press <b>Build fibers</b> again.','<b>My work is gone:</b> open the same browser you used before, or use Open project with a saved file.'])),
+ ]}
+
+const TABS={jobs:['Jobs',vJobs],lists:['Lists',vLists],cols:['Columns',vCols],how:['How to',vHow]};
+let lastTab;const bh=()=>document.documentElement.style.setProperty('--bh',$('bars').offsetHeight+'px');
+/* every tab has its name and a Refresh button. Refresh clears what you typed but did not add (the cable-name boxes) and draws the tab again from what is saved. Saved jobs, lists and columns are never touched. */
+const head=()=>h('div',{class:'tt-panelhead'},h('h2',{},TABS[tab][0]),TT.btn(()=>{if(tab=='jobs')Object.assign(G,G0);render()},'Refresh','Clear the boxes you have typed in but not added, and draw this tab again. Your saved jobs, lists and columns are not touched.'));
+function render(){const y=scrollY,sc=[...document.querySelectorAll('.sc')].map(e=>[e.scrollTop,e.scrollLeft]),same=lastTab==tab;lastTab=tab;
+ $('nav').replaceChildren(...Object.entries(TABS).map(([k,[t]])=>h('button',{class:k==tab?'on':'',onclick:()=>{tab=k;render()}},t)));$('main').replaceChildren(head(),...TABS[tab][1]());
+ document.querySelectorAll('.sc').forEach((e,i)=>{if(same&&sc[i]){e.scrollTop=sc[i][0];e.scrollLeft=sc[i][1]}});bh();if(same)scrollTo(0,y)}
+addEventListener('resize',bh);
+
+function build(){const C=S.cols,tn=Array.from({length:C.types},(_,i)=>'testType_'+String(i+1).padStart(2,'0'));
+ const H=['name','assignees','company','customer','dueDate',...C.props.map(c=>'customProperty_'+c.label),'testPointName',...C.ids.map(c=>'identifier_'+c.label),...tn,'testConfigurations'];
+ const kinds=[0,1,1,1,1,...C.props.map(()=>2),3,...C.ids.map(()=>4),...tn.map(()=>5),6];
+ const R=[];S.jobs.forEach(j=>(j.tps.length?j.tps:[{name:'',ids:{},types:[]}]).forEach((t,k)=>{const f=k==0;R.push([f?j.name:'',f?j.assignees.join('|'):'',f?j.company:'',f?j.customer:'',f?j.dueDate:'',...C.props.map(c=>f?(j.props[c.id]||''):''),t.name,...C.ids.map(c=>t.ids[c.id]||''),...tn.map((_,i)=>t.types[i]||''),f?j.cfg:''])}));
+ return{H,R,kinds}}
+function check(){const w=[];S.jobs.forEach((j,i)=>{const m=j.name||'Job '+(i+1);if(!j.name)w.push(m+': no job name');if(!j.tps.length)w.push(m+': no test points');(j.cabs||[]).forEach(c=>{if(!j.tps.some(t=>t.cab==c.name))w.push(m+': cable '+c.name+' has no test points yet (press Build fibers)')});j.tps.forEach((t,k)=>{if(!t.name)w.push(m+', row '+(k+1)+': no testPointName');if(!t.types[0])w.push(m+', row '+(k+1)+': no testType_01')})});return w}
+const ok=()=>{const w=check();return !w.length||confirm(w.slice(0,10).join('\n')+(w.length>10?'\n...and '+(w.length-10)+' more':'')+'\n\nExport anyway?')};
+const dlf=(name,data,type)=>{const a=h('a',{href:URL.createObjectURL(new Blob([data],{type})),download:name});document.body.append(a);a.click();a.remove()};
+const stamp=()=>new Date().toISOString().slice(0,10);
+function csv(){if(!ok())return;const{H,R}=build();const q=v=>/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;dlf('exchange-jobs-'+stamp()+'.csv',[H,...R].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
+function xlsx(){if(!ok())return;const{H,R,kinds}=build();dlf('exchange-jobs-'+stamp()+'.xlsx',mk(H,R,kinds),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+
+/*X*/
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=b=>{let c=-1;for(const x of b)c=crcT[(c^x)&255]^(c>>>8);return(c^-1)>>>0};
+function zip(files){const e=new TextEncoder(),parts=[],cd=[];let off=0;
+ const u16=n=>[n&255,n>>8&255],u32=n=>[n&255,n>>8&255,n>>16&255,n>>>24&255];
+ for(const[name,txt]of files){const nb=e.encode(name),d=e.encode(txt),c=crc(d),L=u32(d.length);
+  const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,33,0,...u32(c),...L,...L,...u16(nb.length),0,0,...nb]);
+  parts.push(lh,d);
+  cd.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,33,0,...u32(c),...L,...L,...u16(nb.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off),...nb]));
+  off+=lh.length+d.length}
+ const cs=cd.reduce((a,x)=>a+x.length,0);
+ return new Blob([...parts,...cd,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0])])}
+const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships/',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const cl=i=>{let s='';for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
+const cell=(r,c,v,s)=>{const a=cl(c)+(r+1),st=s?' s="'+s+'"':'';
+ if(v===''||v==null)return s?'<c r="'+a+'"'+st+'/>':'';
+ if(typeof v=='number')return'<c r="'+a+'"'+st+'><v>'+v+'</v></c>';
+ return'<c r="'+a+'"'+st+' t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'};
+const sheet=(rows,w,fz)=>XH+'<worksheet '+NS+'><sheetViews><sheetView workbookViewId="0">'+(fz?'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>':'')+'</sheetView></sheetViews><cols>'+w.map((x,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+x+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.join('')+'</row>').join('')+'</sheetData></worksheet>';
+// header, data fill, white header text (guide colours: name, job fields, custom props, test point, identifiers, test types, configs)
+const K=[['4324FA','4472C4',1],['ED7D31','F4B183',0],['FFC000','FFD966',0],['70AD47','A9D18E',0],['5B9BD5','9DC3E6',0],['7030A0','BC8FDD',1],['A5A5A5','EDEDED',0]];
+const fnt=(x)=>'<font>'+x+'<sz val="11"/>'+(x.includes('b')?'':'')+'<name val="Calibri"/></font>';
+const styles=XH+'<styleSheet '+NS+'><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="'+(2+2*K.length)+'"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+K.map(k=>[k[0],k[1]].map(c=>'<fill><patternFill patternType="solid"><fgColor rgb="FF'+c+'"/></patternFill></fill>').join('')).join('')+'</fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="16"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'+K.map((k,i)=>'<xf fontId="'+(k[2]?1:2)+'" fillId="'+(2+2*i)+'" applyFont="1" applyFill="1"/><xf fontId="'+(i==0?3:0)+'" fillId="'+(3+2*i)+'" applyFont="1" applyFill="1"/>').join('')+'<xf numFmtId="164" fontId="0" fillId="5" applyNumberFormat="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+const LG=[[0,'name','Job name. Job fields are filled only on the first row of each job.'],[1,'assignees, company, customer, dueDate','Assignees: full emails (case sensitive) separated by | with no spaces; members need workspace access before import. Due date: yyyy-mm-dd or mm/dd/yyyy.'],[2,'customProperty_xxx','Optional job properties. Labels can be renamed as customProperty_xxx.'],[3,'testPointName','Required. Used to name the result files.'],[4,'identifier_xxx','Optional test point identifiers. Labels can be renamed as identifier_xxx.'],[5,'testType_01, testType_02 ...','Test|subtype, for example OTDR|A->B. Case sensitive, no spaces. At least testType_01 is needed.'],[6,'testConfigurations','Config file names with extension, case sensitive, separated by |. First row of the job only. Import them into Exchange before loading the CSV.']];
+function mk(H,R,kinds){
+ const rows=[H.map((x,c)=>cell(0,c,x,1+2*kinds[c]))];
+ R.forEach((r,i)=>rows.push(r.map((v,c)=>{const s=2+2*kinds[c];
+  if(c==4&&v){const[y,m,d]=v.split('-').map(Number);return cell(i+1,c,Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5),15)}
+  return cell(i+1,c,H[c].startsWith('identifier_')&&/^(0|[1-9]\d{0,14})$/.test(v)?+v:v,s)})));
+ const lg=[[cell(0,0,'Legend (colours match the Jobs sheet)',0)],...LG.map((l,i)=>[cell(i+1,0,l[1],2+2*l[0]),cell(i+1,1,l[2],0)]),[cell(LG.length+2,0,'To import into Exchange, use Export CSV in the program or save the Jobs sheet as CSV.',0)]];
+ return zip([['[Content_Types].xml',XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+CT+'worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="'+CT+'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/></Types>'],
+ ['_rels/.rels',XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RT+'officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',XH+'<workbook '+NS+' xmlns:r="'+RT.slice(0,-1)+'"><sheets><sheet name="Jobs" sheetId="1" r:id="rId1"/><sheet name="Legend" sheetId="2" r:id="rId2"/></sheets></workbook>'],
+ ['xl/_rels/workbook.xml.rels',XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RT+'worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+RT+'worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="'+RT+'styles" Target="styles.xml"/></Relationships>'],
+ ['xl/styles.xml',styles],
+ ['xl/worksheets/sheet1.xml',sheet(rows,H.map(x=>Math.max(14,Math.min(40,x.length+4))),1)],
+ ['xl/worksheets/sheet2.xml',sheet(lg,[36,120],0)]])}
+/*Y*/
+
+const saveP=()=>dlf('exfo-jobs-project-'+stamp()+'.json',JSON.stringify(S,null,1),'application/json');
+const rd=(e,f)=>{const r=new FileReader();r.onload=()=>f(r.result);r.readAsText(e.target.files[0]);e.target.value=''};
+$('fp').onchange=e=>rd(e,t=>{try{const o=JSON.parse(t);if(!o.jobs||!o.cols)throw 0;S=o;if(!S.jobs.length)S.jobs.push(mkJob());S.cur=0;save();render()}catch(x){alert('That file is not a saved project.')}});
+function parseCSV(t){const R=[];let r=[],f='',q=0;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=0}else f+=c}else if(c=='"')q=1;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);R.push(r);r=[];f=''}else f+=c}if(f!==''||r.length){r.push(f);R.push(r)}return R.filter(r=>r.some(x=>x!==''))}
+function imp(t){const R=parseCSV(t.replace(/^\uFEFF/,''));
+ if(R.length<2||!R[0].includes('name'))return alert('This does not look like an Exchange job CSV (no "name" column).');
+ if(!confirm('Importing replaces the jobs and columns now in the program (your Lists are kept). Continue?'))return;
+ const H=R[0].map(x=>x.trim()),ix=x=>H.indexOf(x),tc=H.map((x,i)=>/^testType_\d+$/.test(x)?i:-1).filter(i=>i>=0);
+ const C={props:[],ids:[],types:Math.max(1,tc.length)},pc=[],ic=[];
+ H.forEach((x,i)=>{if(x.startsWith('customProperty_')){const c={id:uid(),label:x.slice(15)};C.props.push(c);pc.push([c,i])}if(x.startsWith('identifier_')){const c={id:uid(),label:x.slice(11)};C.ids.push(c);ic.push([c,i])}});
+ const g=(r,x)=>ix(x)<0?'':(r[ix(x)]||'').trim();
+ const iso=v=>{let m=v.match(/^(\d{4})-(\d\d?)-(\d\d?)$/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=v.match(/^(\d\d?)\/(\d\d?)\/(\d{4})$/);return m?m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'):''};
+ const jobs=[];let j;
+ R.slice(1).forEach(r=>{if(g(r,'name')||!j){j={name:g(r,'name'),assignees:g(r,'assignees').split('|').filter(Boolean),company:g(r,'company'),customer:g(r,'customer'),dueDate:iso(g(r,'dueDate')),props:{},cfg:g(r,'testConfigurations'),tps:[]};pc.forEach(([c,i])=>j.props[c.id]=(r[i]||'').trim());jobs.push(j)}
+  const ids={};ic.forEach(([c,i])=>ids[c.id]=(r[i]||'').trim());const cc=ic.find(([c])=>/cable/i.test(c.label)),tp={name:g(r,'testPointName'),cab:cc?(r[cc[1]]||'').trim():'',ids,types:tc.map(i=>(r[i]||'').trim())};
+  if(tp.name||tp.types.some(Boolean)||Object.values(ids).some(Boolean))j.tps.push(tp)});
+ S.cols=C;S.jobs=jobs;S.cur=0;tab='jobs';save();render()}
+$('fc').onchange=e=>rd(e,imp);
+$('dt').replaceChildren(...OPTS.map(v=>h('option',{value:v})));
+render();
+</script></body></html>

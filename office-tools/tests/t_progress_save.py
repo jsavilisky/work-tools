@@ -1,5 +1,5 @@
-"""Checks for the "better progress bar" and "save the table" features (List Compare 2.1, Excel Cleanup 1.1,
-Workbook Merge and Split 1.1, PDF Merge and Split 1.1).  Unlike the older smoke tests, this one asserts.
+"""Checks for the "better progress bar" and "save the table" features (List Compare, Excel Cleanup,
+Workbook Merge and Split, PDF Merge and Split; always the newest build).  Unlike the older smoke tests, this one asserts.
 Run:  python3 t_progress_save.py   (after gen_data.py has made data/)"""
 import csv, io, re, sys, zipfile, openpyxl
 from pw import *
@@ -27,7 +27,8 @@ with sync_playwright() as p:
 
     # ================= List Compare: save the whole table ==============
     pg.goto(url('List_Compare_v2.1.html'))
-    check('List Compare title has 2.1', pg.title() == 'List Compare v2.1', pg.title())
+    V = lambda n: re.search(r'_v([\d.]+)\.html$', url(n)).group(1)
+    check('List Compare title has its version', pg.title() == 'List Compare v' + V('List_Compare'), pg.title())
     A = [f'A-{i:04d}' for i in range(1, 3001)] + ['both-1', 'both-2']; B = ['both-1', 'both-2', 'only-b']
     pg.locator('#srcA textarea').fill('\n'.join(A)); pg.locator('#srcB textarea').fill('\n'.join(B)); pg.click('#run'); pg.wait_for_timeout(800)
     pg.locator('#rtabs button', has_text='Only in A').click()
@@ -38,7 +39,7 @@ with sync_playwright() as p:
     fn, raw = save(pg, '#resTable', 'csv'); cs = list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
     check('csv: BOM, CRLF, all 3,000 rows', raw.startswith(b'\xef\xbb\xbf') and b'\r\n' in raw and len(cs) == 3001 and cs[1][0] == 'A-0001' and cs[-1][0] == 'A-3000', (len(cs), fn))
     fn, raw = save(pg, '#resTable', 'txt'); L, body = text_rows(raw)
-    check('text: title with version, row count, aligned header, all 3,000 rows', fn.endswith('.txt') and L[0] == 'List Compare v2.1 - Only in A' and L[2] == '3000 rows.' and len(body) == 3000 and body[0].startswith('A-0001'), (L[:4], len(body)))
+    check('text: title with version, row count, aligned header, all 3,000 rows', fn.endswith('.txt') and L[0] == 'List Compare v' + V('List_Compare') + ' - Only in A' and L[2] == '3000 rows.' and len(body) == 3000 and body[0].startswith('A-0001'), (L[:4], len(body)))
     check('text: columns line up under the header', all(l.index('line ') == L[4].index('Where in A') for l in body[:50]) , (L[4], body[0]))
     check('save note says nothing was changed', 'Nothing was changed' in pg.inner_text('#resTable .savebar'))
     pg.locator('#rtabs button', has_text='In both').click(); fn, raw = save(pg, '#resTable', 'csv')
@@ -96,7 +97,7 @@ with sync_playwright() as p:
     pg3.click('#mRun'); pg3.wait_for_timeout(900)
     fn, raw = save(pg3, '#mTable', 'xlsx'); w = openpyxl.load_workbook(io.BytesIO(raw)).active
     check('Merge: report saved as Excel; one row per file/sheet plus header', [c.value for c in w[1]] == ['File', 'Sheet', 'Rows added', 'Notes'] and w.max_row - 1 == pg3.locator('#mTable tbody tr').count(), (w.max_row, pg3.locator('#mTable tbody tr').count()))
-    fn, raw = save(pg3, '#mTable', 'txt'); L, body = text_rows(raw); check('Merge: report saved as text with the bad file listed', any('bad.xlsx' in l for l in body) and L[0].startswith('Workbook Merge and Split v1.1 - Merge report'), L[:3])
+    fn, raw = save(pg3, '#mTable', 'txt'); L, body = text_rows(raw); check('Merge: report saved as text with the bad file listed', any('bad.xlsx' in l for l in body) and L[0].startswith('Workbook Merge and Split v' + V('Workbook_Merge_and_Split') + ' - Merge report'), L[:3])
     pg3.close()
 
     # ================= PDF Merge and Split =============================
@@ -107,7 +108,7 @@ with sync_playwright() as p:
     pg4.get_by_role('button', name='Split a PDF').click(); pg4.locator('#sDrop input[type=file]').set_input_files('data/ten.pdf'); pg4.wait_for_timeout(500)
     pg4.check('#sPer'); pg4.click('#sRun'); pg4.wait_for_timeout(1500)
     fn, raw = save(pg4, '#sTable', 'txt'); L, body = text_rows(raw)
-    check('PDF split: every page-file listed in the saved text (10 PDFs)', len(body) == 10 and L[0].startswith('PDF Merge and Split v1.1 - Split outputs'), (L[:3], len(body)))
+    check('PDF split: every page-file listed in the saved text (10 PDFs)', len(body) == 10 and L[0].startswith('PDF Merge and Split v' + V('PDF_Merge_and_Split') + ' - Split outputs'), (L[:3], len(body)))
     check('no script errors in the whole run', not errs, errs)
     b.close()
 print('\nFAILED: ' + ', '.join(fails) if fails else '\nALL PASSED'); sys.exit(1 if fails else 0)

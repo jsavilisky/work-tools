@@ -1,7 +1,7 @@
 /* Cable Scan Log Mobile - offline copy. The app lives at the fixed address (index.html), so this file is what brings a new version to a phone.
    tools/make_downloads.py keeps the two lines below in step with the newest app version and its content, so this file changes whenever the page does. */
-var CACHE='csl-mobile-v1.3';
-var BUILD='33184ff0';
+var CACHE='csl-mobile-v1.4';
+var BUILD='51094554';
 var PAGE='index.html';
 var SHELL=['./',PAGE,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 /* Ask the network for a fresh copy (not the browser's own cache, which can hold a page that is minutes old). */

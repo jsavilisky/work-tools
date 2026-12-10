@@ -1,10 +1,17 @@
-"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.0
+"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.1
 Run from the repository folder:  py tools\\make_index.py   (Windows)
 
 index.html is the page at https://jsavilisky.github.io/work-tools/ . Each program is a row: name, then
 "Open in browser" (opens in a new tab) beside "Download", then what it does.
 
 The newest version of each program is found from the file names, so a new release never leaves a broken link.
+
+"Open in browser" goes to a permanent address that never carries a version number (for example
+open/file-toolkit/).  The page at that address is a full copy of the newest versioned file, so a bookmark keeps
+working and the program updates itself behind it.  This script makes those copies and, with --check, proves
+each one is identical to the newest versioned file.  (The phone app has its own permanent address,
+cable-scan-log/programs/mobile/, kept by make_downloads.py.  The desktop Cable Scan Log sits in
+cable-scan-log/programs/ because it reads the template list from the mobile/templates/ folder beside it.)
 Run this after tools\\make_downloads.py whenever a program is added or its version changes.
 To add a program, add one entry to TOOLS below.
 
@@ -19,53 +26,65 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.0"
+PAGE_VERSION = "1.1"
 
-# web: the file that opens in the browser (a pattern, newest version wins).  zip: the download.
+# web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
+# zip: the download.
 # extra: optional second download, as (label, pattern).
 TOOLS = [
     dict(name="File Toolkit",
          web="file-toolkit/dist/FileToolkit_v*.html",
+         fixed="open/file-toolkit/",
          zip="downloads/File-Toolkit-AllInOne_v*.zip",
          desc="Organize, copy, check, rename and match files and folders, as tabs in one program. Every tab that shows a preview can save it as Excel, CSV or text."),
     dict(name="OTDR Trace Tools",
          web="otdr-trace-tools/OTDR_Trace_Tools_v*.html",
+         fixed="open/otdr-trace-tools/",
          zip="downloads/single/OTDR_Trace_Tools_v*.zip",
          desc="Sort .sor, .trc and PDF reports by cable ID, read their fields into Excel or CSV, and rename them."),
     dict(name="EXFO Exchange Job Builder",
          web="exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html",
+         fixed="open/exfo-job-builder/",
          zip="downloads/single/EXFO_Exchange_Job_Builder_v*.zip",
          desc="Build the job file EXFO Exchange imports: jobs, cables, connectors, fibers and test types. Saves Excel and CSV."),
     dict(name="List Compare",
          web="office-tools/programs/List_Compare_v*.html",
+         fixed="open/list-compare/",
          zip="downloads/single/List_Compare_v*.zip",
          desc="Compare two lists, or check a list of IDs against the files in a folder."),
     dict(name="Excel Cleanup",
          web="office-tools/programs/Excel_Cleanup_v*.html",
+         fixed="open/excel-cleanup/",
          zip="downloads/single/Excel_Cleanup_v*.zip",
          desc="Trim, fix case, remove duplicates, and split or combine columns."),
     dict(name="Workbook Merge and Split",
          web="office-tools/programs/Workbook_Merge_and_Split_v*.html",
+         fixed="open/workbook-merge-split/",
          zip="downloads/single/Workbook_Merge_and_Split_v*.zip",
          desc="Combine many workbooks into one, or cut one sheet into many files."),
     dict(name="PDF Merge and Split",
          web="office-tools/programs/PDF_Merge_and_Split_v*.html",
+         fixed="open/pdf-merge-split/",
          zip="downloads/single/PDF_Merge_and_Split_v*.zip",
          desc="Join PDFs into packets, or cut one apart by page."),
     dict(name="Label Maker",
          web="office-tools/programs/Label_Maker_v*.html",
+         fixed="open/label-maker/",
          zip="downloads/single/Label_Maker_v*.zip",
          desc="Print labels with barcodes or QR codes from an Excel list."),
     dict(name="Date Folder Creator",
          web="folder-tools/programs/Date_Folder_Creator_v*.html",
+         fixed="open/date-folder-creator/",
          zip="downloads/single/Date_Folder_Creator_v*.zip",
          desc="Make year, month, week and day folders for a date range, in any mix."),
     dict(name="Duplicate Finder",
          web="folder-tools/programs/Duplicate_Finder_v*.html",
+         fixed="open/duplicate-finder/",
          zip="downloads/single/Duplicate_Finder_v*.zip",
          desc="Find files that are identical byte for byte, save the list, and set the extras aside. A .pdf, a .trc and a .sor with the same information count as different files."),
     dict(name="Cable Scan Log",
          web="cable-scan-log/programs/Cable_Scan_Log_v*.html",
+         fixed="cable-scan-log/programs/",
          zip="downloads/single/Cable_Scan_Log_v*.zip",
          desc="Barcode-scanner log for cables worked on (cable ID, S/N, fiber length and count) on one shared computer. Saves Excel or CSV, imports the CSV files others send, and can send the log by email."),
     dict(name="Cable Scan Log Mobile",
@@ -112,10 +131,17 @@ def resolve():
     for t in TOOLS:
         zver, zpath = newest(t["zip"])
         wver, wpath = newest(t.get("web_version", t["web"]))
-        web = t["web"] if t["web"].endswith("/") else wpath
+        if t.get("fixed"):
+            web = t["fixed"]
+        elif t["web"].endswith("/"):
+            web = t["web"]
+        else:
+            problems.append("%s has no permanent address (add fixed=...)" % t["name"])
+            web = wpath
         if wver != zver:
             problems.append("%s: program is v%s but its zip is v%s" % (t["name"], wver, zver))
-        r = dict(name=t["name"], ver=wver, web=web, zip=zpath, desc=t["desc"], extra=None)
+        r = dict(name=t["name"], ver=wver, web=web, zip=zpath, desc=t["desc"], extra=None,
+                 copy=(wpath, t["fixed"] + "index.html") if t.get("fixed") else None)
         if t.get("extra"):
             ever, epath = newest(t["extra"][1])
             if ever != wver:
@@ -141,6 +167,38 @@ def exists_problems(tools, sets):
         if not os.path.isfile(os.path.join(REPO, s["zip"])):
             out.append("missing: " + s["zip"])
     return out
+
+
+def read_bytes(path):
+    try:
+        with open(path, "rb") as f:
+            return f.read()
+    except IOError:
+        return None
+
+
+def copy_problems(tools):
+    """the permanent-address pages that are missing or differ from the newest versioned file"""
+    out = []
+    for r in tools:
+        if r["copy"]:
+            src, dest = r["copy"]
+            if read_bytes(os.path.join(REPO, dest)) != read_bytes(os.path.join(REPO, src)):
+                out.append("%s is not a copy of %s (run tools/make_index.py)" % (dest, os.path.basename(src)))
+    return out
+
+
+def write_copies(tools):
+    """make every permanent-address page an exact copy of the newest versioned file"""
+    for r in tools:
+        if r["copy"]:
+            src, dest = r["copy"]
+            data = read_bytes(os.path.join(REPO, src))
+            if read_bytes(os.path.join(REPO, dest)) != data:
+                os.makedirs(os.path.dirname(os.path.join(REPO, dest)), exist_ok=True)
+                with open(os.path.join(REPO, dest), "wb") as f:
+                    f.write(data)
+                print("  permanent address: %s = %s" % (dest, os.path.basename(src)))
 
 
 # ---------------------------------------------------------------- the web page
@@ -254,7 +312,7 @@ def web_page(tools, sets):
 <div class="wrap">
 <header>
 <h1>Work Tools</h1>
-<p class="lede">Open a program right in your browser, or download it to keep. Everything runs on your own computer, and the files you pick are never uploaded. The folder programs need Chrome or Edge.</p>
+<p class="lede">Open a program right in your browser, or download it to keep. Everything runs on your own computer, and the files you pick are never uploaded. The folder programs need Chrome or Edge. The Open links keep the same address when a program is updated, so you can bookmark them.</p>
 </header>
 <main>
 <section aria-labelledby="h-programs">
@@ -317,7 +375,10 @@ def patch_readme(text, blocks):
 def main():
     check = "--check" in sys.argv[1:]
     tools, sets, problems = resolve()
+    if not check:
+        write_copies(tools)
     problems += exists_problems(tools, sets)
+    problems += copy_problems(tools)
     page = web_page(tools, sets)
     readme_path = os.path.join(REPO, "README.md")
     with open(readme_path, encoding="utf-8", newline="") as f:

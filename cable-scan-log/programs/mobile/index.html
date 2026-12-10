@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f5fbf">
+<meta name="theme-color" content="#1E2B33">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cable Scan">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Cable Scan Log Mobile v1.3</title>
+<title>Cable Scan Log Mobile v1.4</title>
 <style>
 :root{--bg:#f2f4f7;--card:#fff;--ink:#17212b;--mut:#5b6b7b;--line:#d6dde5;--blue:#1f5fbf;--blue-d:#174a96;--green:#16803a;--green-l:#e3f4e8;--red:#c62828;--red-l:#fdeaea;--amber:#9a5b00;--amber-l:#fff3dc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -148,12 +148,102 @@ input[type=date]{width:100%;min-height:52px;font-size:18px;padding:10px 12px;bor
 #customDates[hidden]{display:none}
 #customDates input{flex:1;min-width:0}
 @media (min-width:700px){#overlay{align-items:center}.dlg{border-radius:20px}}
+/*tt:css*/
+:root{--t-slate:#1E2B33;--t-slate2:#2C3E49;--t-teal:#0E7C8C;--t-teal-d:#0A5F6C;--t-aqua:#7FD6E3;--t-mocha:#8C6E55;--t-mocha-d:#6F5440;--t-cream:#F0DEC4;--t-cream-l:#F8F0E0;
+--t-bg:#F3F1EE;--t-card:#fff;--t-ink:#1E2B33;--t-mut:#5E6A70;--t-line:#DDD7CE;--t-field:#CFC8BD;--t-btn:#B8B1A6;--t-fbg:#fff;--t-acc:#0E7C8C;--t-track:#E6E0D6;--t-ok:#1F7A4D;--t-bad:#B3261E;--t-head:#1E2B33;--t-hi:#F8F0E0;--t-hov:#F8F0E0}
+body{background:var(--t-bg);color:var(--t-ink)}
+:focus-visible{outline:2px solid var(--t-teal);outline-offset:2px}
+::selection{background:#BFE6EC}
+header.tt-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--t-head);color:#fff;padding:10px 20px;min-height:60px;border:0;position:relative}
+header.tt-head .tt-logo{width:44px;height:44px;flex:none;display:block}
+header.tt-head h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.005em;color:#fff;line-height:1.2}
+header.tt-head .ver{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--t-cream);color:var(--t-mocha-d);font-size:12.5px;font-weight:700;vertical-align:2px;border:0}
+header.tt-head .tt-sub,header.tt-head .sub,header.tt-head .mut{color:#9FB3BC;font-size:13px}
+header.tt-head .tt-by{margin-left:auto;font-size:13px;color:#9FB3BC;white-space:nowrap}
+.tt-panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.tt-panelhead h2{margin:0;font-size:20px;letter-spacing:-.005em}
+.tt-refresh{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:8px;border:1.5px solid #CFC8BD;background:var(--t-cream-l);color:var(--t-mocha-d);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tt-refresh:hover{border-color:var(--t-mocha);background:var(--t-cream)}
+.tt-refresh svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tt-refresh:disabled{opacity:.45;cursor:default}
+.tt-ask{position:fixed;inset:0;z-index:300;background:rgba(30,43,51,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.tt-ask .box{background:var(--t-card);color:var(--t-ink);border-radius:12px;border-top:6px solid var(--t-mocha);padding:20px 22px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tt-ask h3{margin:0 0 8px;font-size:18px}.tt-ask p{margin:0 0 14px}
+.tt-ask .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:0}
+progress{accent-color:var(--t-teal);height:14px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:700px){header.tt-head{padding:8px 14px;gap:10px}header.tt-head .tt-by{display:none}.tt-panelhead h2{font-size:18px}}
+.tt-ask button{min-height:38px;padding:0 16px;border-radius:8px;border:1.5px solid #B8B1A6;background:#fff;color:#1E2B33;font:inherit;font-weight:600;cursor:pointer}
+.tt-ask button:hover{border-color:var(--t-teal)}
+.tt-ask .pri{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+:root{--bg:var(--t-bg);--card:var(--t-card);--ink:var(--t-ink);--mut:var(--t-mut);--line:var(--t-line);--blue:var(--t-teal);--blue-d:var(--t-teal-d);--green:var(--t-ok);--green-l:#E3F1E8;--red:var(--t-bad);--red-l:#FBEAE8;--amber:#8A5A00;--amber-l:var(--t-cream-l)}
+body{background:var(--t-bg)}
+header.top{background:var(--t-head);color:#fff;border:0;box-shadow:none;min-height:60px}
+header.top h1{color:#fff;font-size:19px;font-weight:700;letter-spacing:-.005em;line-height:1.2}
+header.top .ver,header.top h1 small{background:none}
+header.top .ver{background:var(--t-cream);color:var(--t-mocha-d);font-size:12.5px;font-weight:700;padding:1px 9px;margin-left:8px}
+header.top .opbox label{color:#C9D6DC;font-weight:500}
+header.top select{border:1.5px solid #fff;border-radius:8px;background:#fff;color:var(--t-ink)}
+header.top button:not(.primary):not(.tt-refresh):not([data-tab]){background:transparent;color:#fff;border:1.5px solid #4E6475}
+header.top button:not(.primary):not(.tt-refresh):not([data-tab]):hover{background:rgba(255,255,255,.08);border-color:#9FB3BC}
+header.top .primary{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+header.top .primary:hover{background:#0B6A78;border-color:#0B6A78}
+header.top input{border-color:#fff}
+header.top .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#C9D6DC;font-weight:600;padding:8px 12px}
+header.top .tabs button:hover{background:transparent;color:#fff}
+header.top .tabs button.on{background:transparent;color:#fff;border-bottom-color:#C4A58A}
+button{border:1.5px solid var(--t-btn);border-radius:8px;font-weight:600}
+button:hover{background:var(--t-cream-l);border-color:var(--t-teal)}
+button.primary{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+button.primary:hover{background:var(--t-teal-d);border-color:var(--t-teal-d)}
+button.danger{color:var(--t-bad);border-color:#E2A9A5}
+button.danger:hover{background:var(--red-l)}
+.tt-refresh{background:var(--t-cream-l);border-color:#CFC8BD;color:var(--t-mocha-d)}
+.tt-refresh:hover{background:var(--t-cream);border-color:var(--t-mocha)}
+input[type=text],input[type=email],input[type=date],input[type=search],select,textarea{border:1.5px solid var(--t-field);border-radius:8px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #BFE6EC}
+header.top input:focus,header.top select:focus,header.top button:focus-visible{outline-color:#7FD6E3}
+.card,aside#howto{border-radius:10px;border-color:var(--t-line)}
+aside#howto h3{color:var(--t-mocha-d)}
+.pill.ready{background:var(--t-cream-l);border-color:#E6D3AC;color:var(--t-mocha-d)}
+.pill.warn,.warnbar{background:var(--t-cream-l);border-color:#E6D3AC;color:#7A5200}
+.tag{background:var(--t-cream);color:var(--t-mocha-d)}
+.chip,.person{background:#EFEAE2}
+th{background:#EFEAE2}
+.frow{background:#FBF9F5}
+.impfile{background:var(--t-cream-l)}
+.field.active input,.field.active select{border-color:var(--t-teal);box-shadow:0 0 0 3px #BFE6EC}
+.field.done input,.field.done select{border-color:#4FAE82;background:#F4FBF7}
+@keyframes flash{0%{background:#CFEBDD}100%{background:#fff}}
+.dlg{border-top-color:var(--t-mocha)}.dlg.danger{border-top-color:var(--t-bad)}
+.tt-panelhead h3{margin:0}
+header.top h1 small{color:#9FB3BC;font-size:12.5px;font-weight:600;display:block}
+header.top h1 small #whoBtn{display:inline-flex;align-items:center;position:relative;min-height:44px;margin:-15px -8px;padding:0 8px;border:0;background:none;color:#E6D3AC;font-size:12.5px;font-weight:700;text-decoration:underline dotted;max-width:46vw;vertical-align:bottom}
+header.top .tt-refresh{width:44px;min-height:44px;padding:0;justify-content:center;border-radius:12px}
+header.top .tt-refresh span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.top .tt-refresh svg{width:22px;height:22px}
+.bottom button.on{color:var(--t-teal)}
+.bottom{border-top-color:var(--t-line)}
+#toast{background:var(--t-slate)}
+/*/tt:css*/
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>Cable Scan Log <small>Mobile v1.3</small></h1>
-  <button id="whoBtn" type="button" title="Change name">Name?</button>
+<header class="top tt-head">
+  <!--tt:logo--><svg class="tt-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tabby Technologies"><defs><clipPath id="httt"><path d="M50,75.3 L40,22 L88,51.2 A62,62 0 0 1 112,51.2 L160,22 L150,75.3 A62,62 0 1 1 50,75.3 Z"/></clipPath></defs>
+<rect width="200" height="200" rx="46" fill="#2C3E49"/>
+<g transform="translate(24 22) scale(.76)">
+<path d="M50,75.3 L40,22 L88,51.2 A62,62 0 0 1 112,51.2 L160,22 L150,75.3 A62,62 0 1 1 50,75.3 Z" fill="#8C6E55"/>
+<path d="M57,68 L48,37 L79,56 Z M143,68 L152,37 L121,56 Z" fill="#D8B4A6"/>
+<g clip-path="url(#httt)" stroke="#2F2118" stroke-width="8" stroke-linecap="round" fill="none"><path d="M100,50 V78 M84,52 L88,78 M116,52 L112,78"/><path d="M28,112 L56,116 M28,130 L54,129 M172,112 L144,116 M172,130 L146,129"/></g>
+<ellipse cx="100" cy="137" rx="23" ry="15" fill="#E9DCCB"/>
+<ellipse cx="74" cy="106" rx="11.5" ry="12.5" fill="#17A2B8"/><ellipse cx="126" cy="106" rx="11.5" ry="12.5" fill="#17A2B8"/>
+<ellipse cx="74" cy="106" rx="3.4" ry="9.5" fill="#1E2B33"/><ellipse cx="126" cy="106" rx="3.4" ry="9.5" fill="#1E2B33"/>
+<circle cx="71" cy="101" r="2.6" fill="#fff"/><circle cx="123" cy="101" r="2.6" fill="#fff"/>
+<path d="M92,129 L108,129 L100,139 Z" fill="#2F2118"/>
+<path d="M100,139 V144 M100,144 Q94,150 88,145 M100,144 Q106,150 112,145" stroke="#2F2118" stroke-width="2.8" stroke-linecap="round" fill="none"/></g></svg><!--/tt:logo-->
+  <h1 style="flex:1;min-width:0">Cable Scan Log <small>Mobile v1.4 · <button id="whoBtn" type="button" title="Change name">Name?</button></small></h1>
+  <span id="rfTop"></span>
   <button id="sendTop" type="button" class="primary">Send</button>
 </header>
 
@@ -316,7 +406,7 @@ input[type=date]{width:100%;min-height:52px;font-size:18px;padding:10px 12px;bor
       <ul>
         <li>Pair the scanner in the phone’s Bluetooth settings. Use its <b>keyboard (HID)</b> mode, and make it send <b>Enter</b> after each scan.</li>
         <li>On Android, turn <b>On-screen keyboard</b> off so it stops popping up. iPhones and iPads hide their keyboard on their own while a scanner is connected.</li>
-        <li>Keep a box selected (blue outline). If scans go nowhere, tap the box.</li>
+        <li>Keep a box selected (teal outline). If scans go nowhere, tap the box.</li>
       </ul>
       <h3>Typing by hand</h3>
       <p>Type in the box and tap <b>Next</b> (or the keyboard’s Next/Return key). Number boxes show a number pad.</p>
@@ -359,9 +449,26 @@ input[type=date]{width:100%;min-height:52px;font-size:18px;padding:10px 12px;bor
 </div>
 
 <script>
+/*tt:js*/
+const TT={
+rf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v5h-5"/></svg>',
+/* a Refresh button; onclick is what it does */
+btn(onclick,label,title){const b=document.createElement('button');b.type='button';b.className='tt-refresh';b.innerHTML=TT.rf+'<span>'+(label||'Refresh')+'</span>';if(title)b.title=title;b.onclick=onclick;return b},
+/* asks a question in a box on top of the page; resolves true for the OK button, false for Cancel, Esc or a click outside */
+ask(title,msg,ok){return new Promise(res=>{const d=document.createElement('div');d.className='tt-ask';d.innerHTML='<div class="box" role="alertdialog" aria-modal="true"><h3></h3><p></p><div class="row"><button type="button" class="c">Cancel</button><button type="button" class="pri o"></button></div></div>';
+d.querySelector('h3').textContent=title;d.querySelector('p').textContent=msg;const o=d.querySelector('.o');o.textContent=ok||'OK';
+const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}},done=v=>{document.removeEventListener('keydown',kd,true);d.remove();res(v)};
+d.querySelector('.c').onclick=()=>done(false);o.onclick=()=>done(true);d.onclick=e=>{if(e.target===d)done(false)};
+document.addEventListener('keydown',kd,true);document.body.append(d);d.querySelector('.c').focus()})},
+/* waits (up to ms) until isBusy() says the job has really stopped */
+async stopped(isBusy,ms){for(let t=0;t<(ms||15000)/50&&isBusy();t++)await new Promise(r=>setTimeout(r,50))}
+};
+/*/tt:js*/
+</script>
+<script>
 (function(){
 'use strict';
-var VERSION='1.3';
+var VERSION='1.4';
 var LS_KEY='cableScanLog.mobile.data';
 var pad=function(n){return String(n).padStart(2,'0');};
 var dstr=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
@@ -1999,8 +2106,17 @@ function wire(){
     if(!a||a===document.body) focusCurrent(false);
   },600);
 }
+/* ---------------- Refresh (v1.4): the button next to Send. It clears what was typed and draws the screen you are on again from what is saved. It never deletes a record or changes a setting. ---------------- */
+function refreshScreen(){
+  var t=currentTab;
+  if(t==='scan'){ clearForm(false); clearMsg(); renderScanSide(); updateStatus(); if(!S.settings.keyboard) focusCurrent(true); }
+  else if(t==='records'){ $('fRange').value='today'; $('fFrom').value=''; $('fTo').value=''; $('fSearch').value=''; renderRecords(); }
+  else if(t==='settings'){ renderSettings(); }
+  window.scrollTo(0,0);
+  toast('Refreshed. Your saved records are untouched.');
+}
 function init(){
-  testStorage(); renderStorageWarn();
+  testStorage(); $('rfTop').replaceWith(TT.btn(refreshScreen,'Refresh','Clear what you typed and start this screen over. Your saved records are not touched.')); renderStorageWarn();
   renderHeader(); renderForm(); applyKeyboardMode(); wire(); applyCameraOption(); renderScanSide(); renderSettings();
   showTab('scan'); updateStatus(); checkKb(); setupOffline();
   if(!who()) askName(true);
