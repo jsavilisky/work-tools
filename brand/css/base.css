@@ -1,0 +1,31 @@
+/* Tabby Technologies look, shared by every program. Edit here, then run: python3 tools/brand.py apply */
+:root{--t-slate:#1E2B33;--t-slate2:#2C3E49;--t-teal:#0E7C8C;--t-teal-d:#0A5F6C;--t-aqua:#7FD6E3;--t-mocha:#8C6E55;--t-mocha-d:#6F5440;--t-cream:#F0DEC4;--t-cream-l:#F8F0E0;
+--t-bg:#F3F1EE;--t-card:#fff;--t-ink:#1E2B33;--t-mut:#5E6A70;--t-line:#DDD7CE;--t-field:#CFC8BD;--t-btn:#B8B1A6;--t-fbg:#fff;--t-acc:#0E7C8C;--t-track:#E6E0D6;--t-ok:#1F7A4D;--t-bad:#B3261E;--t-head:#1E2B33;--t-hi:#F8F0E0;--t-hov:#F8F0E0}
+body{background:var(--t-bg);color:var(--t-ink)}
+:focus-visible{outline:2px solid var(--t-teal);outline-offset:2px}
+::selection{background:#BFE6EC}
+/* header: logo tile, program name, version chip, company name */
+header.tt-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--t-head);color:#fff;padding:10px 20px;min-height:60px;border:0;position:relative}
+header.tt-head .tt-logo{width:44px;height:44px;flex:none;display:block}
+header.tt-head h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.005em;color:#fff;line-height:1.2}
+header.tt-head .ver{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--t-cream);color:var(--t-mocha-d);font-size:12.5px;font-weight:700;vertical-align:2px;border:0}
+header.tt-head .tt-sub,header.tt-head .sub,header.tt-head .mut{color:#9FB3BC;font-size:13px}
+header.tt-head .tt-by{margin-left:auto;font-size:13px;color:#9FB3BC;white-space:nowrap}
+/* Refresh button: sits at the top right of the screen it resets */
+.tt-panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.tt-panelhead h2{margin:0;font-size:20px;letter-spacing:-.005em}
+.tt-refresh{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:8px;border:1.5px solid #CFC8BD;background:var(--t-cream-l);color:var(--t-mocha-d);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tt-refresh:hover{border-color:var(--t-mocha);background:var(--t-cream)}
+.tt-refresh svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tt-refresh:disabled{opacity:.45;cursor:default}
+/* the "stop this job first?" box */
+.tt-ask{position:fixed;inset:0;z-index:300;background:rgba(30,43,51,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.tt-ask .box{background:var(--t-card);color:var(--t-ink);border-radius:12px;border-top:6px solid var(--t-mocha);padding:20px 22px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tt-ask h3{margin:0 0 8px;font-size:18px}.tt-ask p{margin:0 0 14px}
+.tt-ask .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:0}
+progress{accent-color:var(--t-teal);height:14px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:700px){header.tt-head{padding:8px 14px;gap:10px}header.tt-head .tt-by{display:none}.tt-panelhead h2{font-size:18px}}
+.tt-ask button{min-height:38px;padding:0 16px;border-radius:8px;border:1.5px solid #B8B1A6;background:#fff;color:#1E2B33;font:inherit;font-weight:600;cursor:pointer}
+.tt-ask button:hover{border-color:var(--t-teal)}
+.tt-ask .pri{background:var(--t-teal);border-color:var(--t-teal);color:#fff}

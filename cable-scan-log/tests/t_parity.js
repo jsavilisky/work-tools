@@ -1,4 +1,4 @@
-/* Cable Scan Log v1.3 - "both versions do the same things" test (Playwright + Chromium).
+/* Cable Scan Log - "both versions do the same things" test (Playwright + Chromium).
    Run:  node cable-scan-log/tests/t_parity.js            (needs: npm i -g playwright, Google Chrome at /usr/bin/google-chrome,
                                                            and python3 cable-scan-log/tests/make_barcodes.py once for the camera video)
    What it proves, in a real browser, with files made by the real apps:
@@ -549,7 +549,7 @@ const countShown = async (p) => { const m = (await summary(p)).match(/(\d+) reco
     assert.strictEqual(S.settings.camera, false); assert.strictEqual(S.settings.sendTo, '');
     await page.reload(); assert.strictEqual((await ST(page)).records.length, 2);
     await ctx.close();
-    log('D4: data saved by v1.2 opens in v1.3; imported records counted as shared, own ones not; camera off');
+    log('D4: data saved by v1.2 opens in the newest version; imported records counted as shared, own ones not; camera off');
 
     /* ============ X. cross-checks: the same file gives the same result in both programs ============ */
     const extraBoth = write('both.csv', csvText([

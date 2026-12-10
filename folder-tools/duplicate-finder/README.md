@@ -4,9 +4,11 @@
 
 Finds files that are identical **byte for byte**, shows them in sets with the copy that stays (KEEP) and the extras, saves the list as Excel, CSV or text, and can move the extras aside. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it works. No install, no internet, nothing uploaded.
 
-Program: [`../programs/Duplicate_Finder_v2.1.html`](../programs/Duplicate_Finder_v2.1.html) · **Version 2.1**
+Program: [`../programs/Duplicate_Finder_v2.2.html`](../programs/Duplicate_Finder_v2.2.html) · **Version 2.2** · In the browser at the permanent address [`open/duplicate-finder/`](https://jsavilisky.github.io/work-tools/open/duplicate-finder/)
 
-The same engine is the **Duplicate Finder** tab in [File Toolkit](../../file-toolkit/README.md) 2.2. Use this one when you only need duplicates; it also remembers the files it has already read when you search again, and shows the results as tables.
+**New in 2.2:** a **Refresh** button at the top right, next to the title. It puts the screen back to how it was when you opened it, so you can start another scan without closing the page. If a scan is running it asks first and then stops it. Refresh changes nothing in your folders, and files already moved to `Duplicates` stay there. The program also has the Tabby Technologies look now.
+
+The same engine is the **Duplicate Finder** tab in [File Toolkit](../../file-toolkit/README.md) (since 2.2). Use this one when you only need duplicates; it also remembers the files it has already read when you search again, and shows the results as tables.
 
 ## How it decides two files are the same
 
@@ -43,7 +45,7 @@ Run from this folder (needs Python and `playwright` with Chromium; set `CHROME_P
 
 | Test | What it covers |
 |---|---|
-| [`tests/t_dup.py`](tests/t_dup.py) | The SHA-256 against the standard one at 20 sizes, byte comparison, copy-name rules, a pile built like a real one (identical copies, one-byte differences, same name different bytes, different formats of the same stem), the move and its edge cases, the saved list in all three formats, Stop |
+| [`tests/t_dup.py`](tests/t_dup.py) | The Refresh button (asks while a scan runs, stops it, starts the screen over), the SHA-256 against the standard one at 20 sizes, byte comparison, copy-name rules, a pile built like a real one (identical copies, one-byte differences, same name different bytes, different formats of the same stem), the move and its edge cases, the saved list in all three formats, Stop |
 | [`tests/t_big.py`](tests/t_big.py) | Three 300 MB files, one with a single byte changed in the middle. The old 256 MB shortcut (first and last 4 MB) would have called them all identical |
 | [`tests/t_scale.py`](tests/t_scale.py) | About 105,000 small files, 35,000 sets, built to look like a real large pile |
 

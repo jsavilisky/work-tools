@@ -1,4 +1,19 @@
 /* ===== Duplicate Finder: the screen, the search, the report and the move ===== */
+/*tt:js*/
+const TT={
+rf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v5h-5"/></svg>',
+/* a Refresh button; onclick is what it does */
+btn(onclick,label,title){const b=document.createElement('button');b.type='button';b.className='tt-refresh';b.innerHTML=TT.rf+'<span>'+(label||'Refresh')+'</span>';if(title)b.title=title;b.onclick=onclick;return b},
+/* asks a question in a box on top of the page; resolves true for the OK button, false for Cancel, Esc or a click outside */
+ask(title,msg,ok){return new Promise(res=>{const d=document.createElement('div');d.className='tt-ask';d.innerHTML='<div class="box" role="alertdialog" aria-modal="true"><h3></h3><p></p><div class="row"><button type="button" class="c">Cancel</button><button type="button" class="pri o"></button></div></div>';
+d.querySelector('h3').textContent=title;d.querySelector('p').textContent=msg;const o=d.querySelector('.o');o.textContent=ok||'OK';
+const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}},done=v=>{document.removeEventListener('keydown',kd,true);d.remove();res(v)};
+d.querySelector('.c').onclick=()=>done(false);o.onclick=()=>done(true);d.onclick=e=>{if(e.target===d)done(false)};
+document.addEventListener('keydown',kd,true);document.body.append(d);d.querySelector('.c').focus()})},
+/* waits (up to ms) until isBusy() says the job has really stopped */
+async stopped(isBusy,ms){for(let t=0;t<(ms||15000)/50&&isBusy();t++)await new Promise(r=>setTimeout(r,50))}
+};
+/*/tt:js*/
 const S={dir:null,files:[],sets:[],near:[],lost:[],stats:null,opts:null,cache:new Map(),shown:100};
 const root=$('#main');
 root.innerHTML=`<div class="card"><b>1. Choose the folder to check</b><span class="mut small">Everything inside it, including all sub-folders, is looked at.</span>
@@ -18,6 +33,9 @@ P.phase=()=>{P.t0=performance.now();P.pt=0};
 P.prog=(v,max,t)=>{const now=performance.now();if(v>0&&v<(max||1)&&now-P.pt<120)return;P.pt=now;v=Math.min(v,max||1);const p=q(root,'progress');p.max=max||1;p.value=v;
   let e='';if(max>1&&v>0&&v<max){e=' · '+Math.floor(v/max*100)+'%';if(P.t0&&max>300&&v>=40)e+=' · '+left((now-P.t0)/v*(max-v)/1000)}q(root,'.stat').textContent=(t||'')+e};
 q(root,'.stop').onclick=()=>P.stop=1;
+/* Refresh: the whole program starts over, the way it was when it opened (your saved settings come back) */
+{const h=document.createElement('div'),t=document.createElement('h2');h.className='tt-panelhead';t.textContent='Find duplicates';
+h.append(t,TT.btn(async()=>{if(P.busy){if(!await TT.ask('Stop and start over?','The search is still working. Refresh stops it. Nothing is changed by a search, and files already moved stay moved.','Stop and refresh'))return;P.stop=1;await TT.stopped(()=>P.busy)}location.reload()},'Refresh','Start this program over, the way it was when you opened it.'));root.prepend(h)}
 P.act=(sel,fn)=>q(root,sel).onclick=async()=>{if(P.busy)return;P.busy=1;P.stop=0;P.rec=[];P.phase();let wl=null;qa(root,'button[data-act]').forEach(b=>b.disabled=true);
   try{try{wl=await navigator.wakeLock.request('screen')}catch{}await fn()}catch(e){P.log(e.message||String(e),'bad')}finally{try{wl&&await wl.release()}catch{}P.busy=0;P.t0=0;P.prog(0,1,'');qa(root,'button[data-act]').forEach(b=>b.disabled=false)}};
 

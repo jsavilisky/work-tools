@@ -1,0 +1,18 @@
+/* family: EXFO Exchange Job Builder (the blue and purple column colours of the EXFO template stay as they are) */
+:root{--bg:var(--t-bg);--ink:var(--t-ink);--mut:var(--t-mut);--line:var(--t-line)}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+header.tt-head h1{margin:0;font-size:19px}
+header.tt-head .tt-by{margin-left:12px}
+header.tt-head button{border:1.5px solid #CFC8BD;background:var(--t-cream-l);color:var(--t-mocha-d);font-weight:600;min-height:36px;padding:0 14px;border-radius:8px}
+header.tt-head button:hover{background:var(--t-cream);border-color:var(--t-mocha)}
+header.tt-head button.tt-refresh{display:inline-flex}
+nav{background:var(--t-card);border-bottom:1px solid var(--line);padding:8px 16px 0}
+nav button{border-bottom:3px solid transparent;font-weight:600;color:var(--t-mut);padding:9px 14px;min-height:0;background:none;border-top:0;border-left:0;border-right:0;border-radius:0}
+nav button:hover{background:none;color:var(--t-ink)}
+nav .on{border-color:transparent;border-bottom-color:var(--t-mocha);color:var(--t-ink)}
+button{border:1.5px solid var(--t-btn);border-radius:8px;min-height:36px;padding:0 14px;font-weight:600}
+button:hover{border-color:var(--t-teal)}
+button.pri{background:var(--t-teal);border-color:var(--t-teal)}
+.card{border-radius:10px}
+input,select,textarea{border:1.5px solid var(--t-field);border-radius:6px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--t-teal)}

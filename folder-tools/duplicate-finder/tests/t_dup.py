@@ -5,7 +5,7 @@ import base64, csv, hashlib, io, os, random, re, sys, time, openpyxl
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.1.html')
+PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.2.html')
 HTML = open(PROG, encoding='utf-8').read()
 fails = []
 def check(name, ok, extra=''):
@@ -170,7 +170,7 @@ with sync_playwright() as p:
 
     # --- the downloaded lists
     n0 = len(downloads); pg.click('.dx'); pg.wait_for_function('(n)=>true', arg=0); pg.wait_for_timeout(1500)
-    check('xlsx download made', len(downloads) == n0 + 1 and downloads[-1].suggested_filename.startswith('DuplicateFinder_v2.1_') and downloads[-1].suggested_filename.endswith('.xlsx'), [d.suggested_filename for d in downloads])
+    check('xlsx download made', len(downloads) == n0 + 1 and downloads[-1].suggested_filename.startswith('DuplicateFinder_v2.2_') and downloads[-1].suggested_filename.endswith('.xlsx'), [d.suggested_filename for d in downloads])
     wb = openpyxl.load_workbook(io.BytesIO(open(downloads[-1].path(), 'rb').read())); names = wb.sheetnames
     check('xlsx has three sheets', names == ['Duplicates', 'Look alike but different', 'Summary'], names)
     ws = wb['Duplicates']; rows = list(ws.iter_rows(values_only=True))
@@ -181,14 +181,14 @@ with sync_playwright() as p:
     check('xlsx: first row of each set is KEEP, the rest extra, one SHA-256 per set, "compared byte for byte" says Yes', ok)
     check('xlsx: SHA-256 and sizes in the sheet are right', all(sha(files[(r[2] + '/' if r[2] != '(main folder)' else '') + r[3]]) == r[6] and len(files[(r[2] + '/' if r[2] != '(main folder)' else '') + r[3]]) == r[4] for r in rows[1:]))
     wn = list(wb['Look alike but different'].iter_rows(values_only=True)); check('xlsx look-alike sheet has the files', len(wn) - 1 == sum(len(g) for g in exp_near()), len(wn))
-    sm = dict(wb['Summary'].iter_rows(values_only=True)); check('xlsx summary names the program version and counts', sm['Program'] == 'Duplicate Finder v2.1' and sm['Sets of identical files'] == 3, sm)
+    sm = dict(wb['Summary'].iter_rows(values_only=True)); check('xlsx summary names the program version and counts', sm['Program'] == 'Duplicate Finder v2.2' and sm['Sets of identical files'] == 3, sm)
     check('Save-as choice offers Excel, CSV and Text', pg.eval_on_selector_all('.sf option', 'o=>o.map(x=>x.value+":"+x.textContent)') == ['x:Excel (.xlsx)', 'c:CSV (.csv)', 't:Text (.txt)'])
     n0 = len(downloads); pg.select_option('.sf', 'c'); pg.click('.dx'); pg.wait_for_timeout(500)
     cs = list(csv.reader(io.StringIO(dltext(downloads[-1])))); check('csv download: header + same rows', len(downloads) == n0 + 1 and downloads[-1].suggested_filename.endswith('.csv') and cs[0][0] == 'Set' and len(cs) == len(rows), (len(cs), len(rows)))
     n0 = len(downloads); pg.select_option('.sf', 't'); pg.click('.dx'); pg.wait_for_timeout(500)
     tx = dltext(downloads[-1]); tl = tx.lstrip('\ufeff').splitlines()
     nset = len(byset); nfile = sum(len(v) for v in byset.values())
-    check('text download: .txt, names the program, folder and totals', len(downloads) == n0 + 1 and downloads[-1].suggested_filename.endswith('.txt') and tl[0].startswith('DUPLICATE FINDER v2.1') and any(l.startswith('Folder: ') for l in tl), tl[:4])
+    check('text download: .txt, names the program, folder and totals', len(downloads) == n0 + 1 and downloads[-1].suggested_filename.endswith('.txt') and tl[0].startswith('DUPLICATE FINDER v2.2') and any(l.startswith('Folder: ') for l in tl), tl[:4])
     check('text download: one "Set N" heading per set, one KEEP per set, one line per file', sum(1 for l in tl if l.startswith('Set ')) == nset and sum(1 for l in tl if l.strip().startswith('KEEP ')) == nset and sum(1 for l in tl if l.strip().startswith(('KEEP ', 'extra '))) == nfile, (nset, nfile, len(tl)))
     check('text download: every file path in the xlsx list appears', all(((r[2] + '/' if r[2] != '(main folder)' else '') + r[3]) in tx for r in rows[1:]))
     pg.select_option('.sf', 'x')
@@ -220,7 +220,7 @@ with sync_playwright() as p:
         check(f'[{tag}] after Move the folder holds exactly what it should: KEEP copies in place, extras under Duplicates/<same path>, nothing lost', got_tree == want_tree, (sorted(set(got_tree.items()) ^ set(want_tree.items()))[:4]))
         check(f'[{tag}] a confirmation was asked', len(dialogs) == nd + 1 and 'Move' in dialogs[-1], dialogs[-1:])
         lg = [d for d in downloads[n0:] if d.suggested_filename.endswith('.log.txt')]; lt = dltext(lg[0]) if lg else ''
-        check(f'[{tag}] a log was downloaded, with every move, the version and the keep copy', len(lg) == 1 and lt.count('MOVED') == len(moved) and 'Duplicate Finder v2.1' in lt and 'same as' in lt, lt[:300])
+        check(f'[{tag}] a log was downloaded, with every move, the version and the keep copy', len(lg) == 1 and lt.count('MOVED') == len(moved) and 'Duplicate Finder v2.2' in lt and 'same as' in lt, lt[:300])
         find()
         check(f'[{tag}] running Find again finds no duplicates left (the Duplicates folder is skipped)', len(sets()) == 0 and stats()['sets'] == 0, sets()[:1])
         before = snap(ROOT); pg.click('.mv'); pg.wait_for_timeout(300); wait_idle()
@@ -272,6 +272,16 @@ with sync_playwright() as p:
     for k, v in many.items(): by.setdefault(sha(v), []).append(k)
     want = sum(len(g) - 1 for g in by.values() if len(g) > 1)
     check('...and finds the right number of extras', st['extra'] == want, (st['extra'], want))
+
+    # ============================ Refresh: starts the program over, and asks first while it works
+    check('Refresh: a screen title and one Refresh button', pg.inner_text('.tt-panelhead h2') == 'Find duplicates' and pg.locator('.tt-refresh').count() == 1)
+    s_before = snap(ROOT); choose(ROOT); pg.click('.go'); pg.wait_for_function("()=>/Step 3 of 4/.test(document.querySelector('.log').innerText)")
+    pg.click('.tt-refresh'); pg.wait_for_selector('.tt-ask')
+    check('Refresh while the search runs asks first', 'Stop' in pg.inner_text('.tt-ask h3'))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    check('Esc closes the question and the search keeps going', not pg.query_selector('.tt-ask') and not idle())
+    pg.click('.tt-refresh'); pg.wait_for_selector('.tt-ask'); pg.click('.tt-ask .o'); pg.wait_for_function("()=>document.querySelector('.dirName') && document.querySelector('.dirName').textContent==='nothing chosen yet'")
+    check('Stop and refresh: the program starts over, buttons work, nothing in the folder changed', idle() and snap(ROOT) == s_before and not pg.query_selector('.tt-ask'))
 
     check('no page errors in the whole run', not errs, errs[:5])
     br.close()

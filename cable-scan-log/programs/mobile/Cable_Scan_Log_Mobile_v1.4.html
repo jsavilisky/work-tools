@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2B33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cable Scan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Cable Scan Log Mobile v1.4</title>
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#17212b;--mut:#5b6b7b;--line:#d6dde5;--blue:#1f5fbf;--blue-d:#174a96;--green:#16803a;--green-l:#e3f4e8;--red:#c62828;--red-l:#fdeaea;--amber:#9a5b00;--amber-l:#fff3dc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:contain}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain;-webkit-touch-callout:none}
+input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+button,input,select,textarea{font:inherit;touch-action:manipulation}
+button{min-height:48px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:active{background:#e8edf3}
+button:disabled{opacity:.5}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+button.primary:active{background:var(--blue-d)}
+button.danger{color:var(--red);border-color:#e3b4b4}
+button.small{min-height:40px;padding:6px 12px;font-size:15px}
+input[type=text],input[type=email],input[type=search],select,textarea{width:100%;min-height:52px;font-size:18px;padding:10px 12px;border:1.5px solid #b9c4d0;border-radius:12px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;max-width:100%}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%235b6b7b' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+textarea{min-height:90px}
+input:focus,select:focus,textarea:focus{outline:3px solid #9cc0f5;outline-offset:0}
+input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--blue)}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;margin:0;line-height:1.15;flex:1;min-width:0}
+.top h1 small{display:block;font-size:12px;font-weight:700;color:var(--blue)}
+#whoBtn{max-width:36vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:44px;padding:6px 12px;font-weight:600}
+#sendTop{min-height:44px;padding:6px 14px}
+
+main{padding:12px max(12px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card h4{margin:16px 0 6px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.muted{color:var(--mut);font-size:14px}
+.pill{border-radius:14px;padding:12px 14px;font-size:18px;margin-bottom:12px;border:2px solid transparent}
+.pill small{font-size:13px;opacity:.85;display:block}
+.pill.ok{background:var(--green-l);border-color:#a8d9b8;color:#0e5a27}
+.pill.ready{background:#e4eefc;border-color:#a9c6ef;color:#123f82}
+.pill.warn{background:var(--amber-l);border-color:#efc77c;color:var(--amber)}
+.pill.bad{background:var(--red-l);border-color:#e9a7a7;color:var(--red)}
+.warnbar{background:var(--amber-l);border:1px solid #efc77c;color:var(--amber);padding:10px 12px;border-radius:10px;margin-bottom:12px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.fin{display:flex;gap:8px}
+.fin input,.fin select{flex:1;min-width:0;font-size:20px;min-height:54px}
+.fin .next{flex:none;min-width:78px;min-height:54px}
+.field .hint{font-size:12px;color:var(--mut);margin-top:3px}
+.field.active input,.field.active select{border-color:var(--blue);box-shadow:0 0 0 3px #bcd3f6}
+.field.done input,.field.done select{border-color:#4fae6c;background:#f4fbf6}
+.field.bad input,.field.bad select{border-color:var(--red);background:var(--red-l)}
+.msg{min-height:22px;margin:4px 0 6px;font-weight:700}
+.msg.err{color:var(--red)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btnrow>*{flex:1 1 140px}
+.row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.row label{flex:1}
+.kv2{display:flex;flex-wrap:wrap;gap:6px 22px}
+.kv2 div span{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.kv2 div b{font-size:21px;word-break:break-all}
+#lastCard.flash{animation:flash 1.1s ease-out}
+@keyframes flash{0%{background:#b8ecc8}100%{background:#fff}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chip{background:#eef2f7;border-radius:99px;padding:3px 12px;font-size:14px}
+.rec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.rec .rh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.rec .grid{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin-top:6px}
+.rec .grid span{color:var(--mut);font-size:13px}
+.rec .grid b{word-break:break-all}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:#e4eefc;color:#123f82;border-radius:99px;padding:1px 8px;margin-left:6px}
+.frow{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#fafbfd}
+.frow .line{margin-bottom:10px}
+.frow .line:last-child{margin-bottom:0}
+.frow .arrows{display:flex;gap:8px}
+.frow .arrows>*{flex:1}
+.frow label.cb{display:flex;align-items:center;gap:10px;margin:8px 0}
+.frow .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frow .two label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
+
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bottom button{flex:1;border:none;border-radius:0;background:transparent;min-height:60px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mut)}
+.bottom button.on{color:var(--blue);font-weight:700}
+.bottom svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.kb .bottom{display:none}
+body.kb main{padding-bottom:16px}
+
+#overlay{position:fixed;inset:0;background:rgba(15,25,40,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+#overlay[hidden]{display:none}
+.dlg{background:#fff;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;border-top:8px solid var(--blue)}
+.dlg.danger{border-top-color:var(--red)}
+.dlg.warn{border-top-color:#e39a00}
+.dlg h2{margin:0 0 8px;font-size:21px}
+.dlg .dbody{font-size:16px;margin-bottom:6px}
+.dlg .dbody p{margin:6px 0}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0}
+.opt input{width:24px;height:24px}
+.opt.dis{opacity:.45}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));background:#17212b;color:#fff;padding:12px 14px;border-radius:12px;z-index:60;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast[hidden]{display:none}
+.help h3{color:var(--blue);margin:16px 0 4px;font-size:16px}
+.help ol,.help ul{margin:4px 0 4px 20px;padding:0}
+.help li{margin:4px 0}
+button.big{width:100%;min-height:56px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+button.big svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.camrow{margin-bottom:14px}
+#camView{position:fixed;inset:0;z-index:70;background:#000;color:#fff;display:flex;flex-direction:column}
+#camView[hidden]{display:none}
+.cam-top{padding:calc(10px + env(safe-area-inset-top)) 16px 10px;text-align:center}
+#camPrompt{font-size:22px;font-weight:700}
+#camStep{font-size:14px;opacity:.8}
+.cam-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#111}
+#camVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam-reticle{position:absolute;left:8%;right:8%;top:50%;height:30%;transform:translateY(-50%);border:3px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+.cam-reticle i{position:absolute;left:4%;right:4%;top:50%;height:3px;margin-top:-1px;background:#ff3b30;opacity:.9}
+.cam-msg{min-height:48px;padding:8px 16px;text-align:center;font-size:18px;font-weight:700}
+.cam-msg.ok{color:#7be495}.cam-msg.err{color:#ff8a80}
+.cam-btns{display:flex;gap:10px;padding:8px 16px calc(14px + env(safe-area-inset-bottom))}
+.cam-btns button{flex:1}
+.tpllist{max-height:48vh;max-height:48dvh;overflow:auto;margin-top:8px}
+button.tplitem{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;line-height:1.35}
+button.tplitem b{display:block;font-size:18px}
+button.tplitem .muted{display:block;font-size:14px;font-weight:400}
+.tplbad{margin:6px 0;font-size:14px;color:var(--red)}
+.tplboxes{margin:6px 0;padding-left:20px}
+.tplboxes li{margin:3px 0}
+.dlg .btnrow{position:sticky;bottom:-18px;background:#fff;padding:10px 0 2px}
+.dlg h4{margin:12px 0 4px;font-size:15px}
+.impfile{margin:8px 0;padding:8px 10px;background:#f4f7fb;border-radius:10px}
+.impbad{margin:4px 0 0;padding-left:20px;font-size:13px;color:var(--red)}
+.impbadline{color:var(--red);font-size:14px;margin-top:2px}
+.imptot{margin:10px 0 4px}
+.imperr{color:var(--red);font-weight:700}
+.impcol{display:block;margin:10px 0}
+.impcol b{display:block;margin-bottom:4px;word-break:break-word}
+input[type=date]{width:100%;min-height:52px;font-size:18px;padding:10px 12px;border:1.5px solid #b9c4d0;border-radius:12px;background:#fff;color:var(--ink)}
+#customDates{display:flex;gap:8px;margin-top:8px}
+#customDates[hidden]{display:none}
+#customDates input{flex:1;min-width:0}
+@media (min-width:700px){#overlay{align-items:center}.dlg{border-radius:20px}}
+/*tt:css*/
+:root{--t-slate:#1E2B33;--t-slate2:#2C3E49;--t-teal:#0E7C8C;--t-teal-d:#0A5F6C;--t-aqua:#7FD6E3;--t-mocha:#8C6E55;--t-mocha-d:#6F5440;--t-cream:#F0DEC4;--t-cream-l:#F8F0E0;
+--t-bg:#F3F1EE;--t-card:#fff;--t-ink:#1E2B33;--t-mut:#5E6A70;--t-line:#DDD7CE;--t-field:#CFC8BD;--t-btn:#B8B1A6;--t-fbg:#fff;--t-acc:#0E7C8C;--t-track:#E6E0D6;--t-ok:#1F7A4D;--t-bad:#B3261E;--t-head:#1E2B33;--t-hi:#F8F0E0;--t-hov:#F8F0E0}
+body{background:var(--t-bg);color:var(--t-ink)}
+:focus-visible{outline:2px solid var(--t-teal);outline-offset:2px}
+::selection{background:#BFE6EC}
+header.tt-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--t-head);color:#fff;padding:10px 20px;min-height:60px;border:0;position:relative}
+header.tt-head .tt-logo{width:44px;height:44px;flex:none;display:block}
+header.tt-head h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.005em;color:#fff;line-height:1.2}
+header.tt-head .ver{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--t-cream);color:var(--t-mocha-d);font-size:12.5px;font-weight:700;vertical-align:2px;border:0}
+header.tt-head .tt-sub,header.tt-head .sub,header.tt-head .mut{color:#9FB3BC;font-size:13px}
+header.tt-head .tt-by{margin-left:auto;font-size:13px;color:#9FB3BC;white-space:nowrap}
+.tt-panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.tt-panelhead h2{margin:0;font-size:20px;letter-spacing:-.005em}
+.tt-refresh{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:8px;border:1.5px solid #CFC8BD;background:var(--t-cream-l);color:var(--t-mocha-d);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tt-refresh:hover{border-color:var(--t-mocha);background:var(--t-cream)}
+.tt-refresh svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tt-refresh:disabled{opacity:.45;cursor:default}
+.tt-ask{position:fixed;inset:0;z-index:300;background:rgba(30,43,51,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.tt-ask .box{background:var(--t-card);color:var(--t-ink);border-radius:12px;border-top:6px solid var(--t-mocha);padding:20px 22px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tt-ask h3{margin:0 0 8px;font-size:18px}.tt-ask p{margin:0 0 14px}
+.tt-ask .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:0}
+progress{accent-color:var(--t-teal);height:14px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:700px){header.tt-head{padding:8px 14px;gap:10px}header.tt-head .tt-by{display:none}.tt-panelhead h2{font-size:18px}}
+.tt-ask button{min-height:38px;padding:0 16px;border-radius:8px;border:1.5px solid #B8B1A6;background:#fff;color:#1E2B33;font:inherit;font-weight:600;cursor:pointer}
+.tt-ask button:hover{border-color:var(--t-teal)}
+.tt-ask .pri{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+:root{--bg:var(--t-bg);--card:var(--t-card);--ink:var(--t-ink);--mut:var(--t-mut);--line:var(--t-line);--blue:var(--t-teal);--blue-d:var(--t-teal-d);--green:var(--t-ok);--green-l:#E3F1E8;--red:var(--t-bad);--red-l:#FBEAE8;--amber:#8A5A00;--amber-l:var(--t-cream-l)}
+body{background:var(--t-bg)}
+header.top{background:var(--t-head);color:#fff;border:0;box-shadow:none;min-height:60px}
+header.top h1{color:#fff;font-size:19px;font-weight:700;letter-spacing:-.005em;line-height:1.2}
+header.top .ver,header.top h1 small{background:none}
+header.top .ver{background:var(--t-cream);color:var(--t-mocha-d);font-size:12.5px;font-weight:700;padding:1px 9px;margin-left:8px}
+header.top .opbox label{color:#C9D6DC;font-weight:500}
+header.top select{border:1.5px solid #fff;border-radius:8px;background:#fff;color:var(--t-ink)}
+header.top button:not(.primary):not(.tt-refresh):not([data-tab]){background:transparent;color:#fff;border:1.5px solid #4E6475}
+header.top button:not(.primary):not(.tt-refresh):not([data-tab]):hover{background:rgba(255,255,255,.08);border-color:#9FB3BC}
+header.top .primary{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+header.top .primary:hover{background:#0B6A78;border-color:#0B6A78}
+header.top input{border-color:#fff}
+header.top .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#C9D6DC;font-weight:600;padding:8px 12px}
+header.top .tabs button:hover{background:transparent;color:#fff}
+header.top .tabs button.on{background:transparent;color:#fff;border-bottom-color:#C4A58A}
+button{border:1.5px solid var(--t-btn);border-radius:8px;font-weight:600}
+button:hover{background:var(--t-cream-l);border-color:var(--t-teal)}
+button.primary{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+button.primary:hover{background:var(--t-teal-d);border-color:var(--t-teal-d)}
+button.danger{color:var(--t-bad);border-color:#E2A9A5}
+button.danger:hover{background:var(--red-l)}
+.tt-refresh{background:var(--t-cream-l);border-color:#CFC8BD;color:var(--t-mocha-d)}
+.tt-refresh:hover{background:var(--t-cream);border-color:var(--t-mocha)}
+input[type=text],input[type=email],input[type=date],input[type=search],select,textarea{border:1.5px solid var(--t-field);border-radius:8px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #BFE6EC}
+header.top input:focus,header.top select:focus,header.top button:focus-visible{outline-color:#7FD6E3}
+.card,aside#howto{border-radius:10px;border-color:var(--t-line)}
+aside#howto h3{color:var(--t-mocha-d)}
+.pill.ready{background:var(--t-cream-l);border-color:#E6D3AC;color:var(--t-mocha-d)}
+.pill.warn,.warnbar{background:var(--t-cream-l);border-color:#E6D3AC;color:#7A5200}
+.tag{background:var(--t-cream);color:var(--t-mocha-d)}
+.chip,.person{background:#EFEAE2}
+th{background:#EFEAE2}
+.frow{background:#FBF9F5}
+.impfile{background:var(--t-cream-l)}
+.field.active input,.field.active select{border-color:var(--t-teal);box-shadow:0 0 0 3px #BFE6EC}
+.field.done input,.field.done select{border-color:#4FAE82;background:#F4FBF7}
+@keyframes flash{0%{background:#CFEBDD}100%{background:#fff}}
+.dlg{border-top-color:var(--t-mocha)}.dlg.danger{border-top-color:var(--t-bad)}
+.tt-panelhead h3{margin:0}
+header.top h1 small{color:#9FB3BC;font-size:12.5px;font-weight:600;display:block}
+header.top h1 small #whoBtn{display:inline-flex;align-items:center;position:relative;min-height:44px;margin:-15px -8px;padding:0 8px;border:0;background:none;color:#E6D3AC;font-size:12.5px;font-weight:700;text-decoration:underline dotted;max-width:46vw;vertical-align:bottom}
+header.top .tt-refresh{width:44px;min-height:44px;padding:0;justify-content:center;border-radius:12px}
+header.top .tt-refresh span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.top .tt-refresh svg{width:22px;height:22px}
+.bottom button.on{color:var(--t-teal)}
+.bottom{border-top-color:var(--t-line)}
+#toast{background:var(--t-slate)}
+/*/tt:css*/
+</style>
+</head>
+<body>
+<header class="top tt-head">
+  <!--tt:logo--><svg class="tt-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tabby Technologies"><defs><clipPath id="httt"><path d="M50,75.3 L40,22 L88,51.2 A62,62 0 0 1 112,51.2 L160,22 L150,75.3 A62,62 0 1 1 50,75.3 Z"/></clipPath></defs>
+<rect width="200" height="200" rx="46" fill="#2C3E49"/>
+<g transform="translate(24 22) scale(.76)">
+<path d="M50,75.3 L40,22 L88,51.2 A62,62 0 0 1 112,51.2 L160,22 L150,75.3 A62,62 0 1 1 50,75.3 Z" fill="#8C6E55"/>
+<path d="M57,68 L48,37 L79,56 Z M143,68 L152,37 L121,56 Z" fill="#D8B4A6"/>
+<g clip-path="url(#httt)" stroke="#2F2118" stroke-width="8" stroke-linecap="round" fill="none"><path d="M100,50 V78 M84,52 L88,78 M116,52 L112,78"/><path d="M28,112 L56,116 M28,130 L54,129 M172,112 L144,116 M172,130 L146,129"/></g>
+<ellipse cx="100" cy="137" rx="23" ry="15" fill="#E9DCCB"/>
+<ellipse cx="74" cy="106" rx="11.5" ry="12.5" fill="#17A2B8"/><ellipse cx="126" cy="106" rx="11.5" ry="12.5" fill="#17A2B8"/>
+<ellipse cx="74" cy="106" rx="3.4" ry="9.5" fill="#1E2B33"/><ellipse cx="126" cy="106" rx="3.4" ry="9.5" fill="#1E2B33"/>
+<circle cx="71" cy="101" r="2.6" fill="#fff"/><circle cx="123" cy="101" r="2.6" fill="#fff"/>
+<path d="M92,129 L108,129 L100,139 Z" fill="#2F2118"/>
+<path d="M100,139 V144 M100,144 Q94,150 88,145 M100,144 Q106,150 112,145" stroke="#2F2118" stroke-width="2.8" stroke-linecap="round" fill="none"/></g></svg><!--/tt:logo-->
+  <h1 style="flex:1;min-width:0">Cable Scan Log <small>Mobile v1.4 · <button id="whoBtn" type="button" title="Change name">Name?</button></small></h1>
+  <span id="rfTop"></span>
+  <button id="sendTop" type="button" class="primary">Send</button>
+</header>
+
+<main>
+  <section id="tab-scan" class="tab">
+    <div id="statusPill" class="pill ok">Loading…</div>
+    <div id="storageWarn" class="warnbar" hidden></div>
+    <div class="card" id="entryCard">
+      <div id="camRow" class="camrow" hidden><button id="camBtn" type="button" class="primary big"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan with camera</button></div>
+      <div id="fieldsGrid"></div>
+      <div id="msg" class="msg" role="alert"></div>
+      <div class="btnrow">
+        <button id="saveBtn" type="button" class="primary">Save record</button>
+        <button id="clearBtn" type="button">Clear boxes</button>
+      </div>
+      <div class="row" style="margin-top:14px"><input type="checkbox" id="kbToggle"><label for="kbToggle">On-screen keyboard<br><span class="muted">Turn off when a Bluetooth scanner is doing the typing.</span></label></div>
+    </div>
+    <div class="card" id="lastCard">
+      <h3>Last saved</h3>
+      <div id="lastBody" class="muted">Nothing saved yet since this page was opened.</div>
+      <div class="btnrow"><button id="undoBtn" type="button" class="danger small">Undo last saved</button></div>
+    </div>
+    <div class="card">
+      <h3 id="sendTitle">Send</h3>
+      <div id="sendInfo" class="muted"></div>
+      <div class="btnrow"><button id="sendBtn2" type="button" class="primary">Send by email</button></div>
+    </div>
+    <div class="card">
+      <h3>Today: <span id="todayCount">0</span> cable(s)</h3>
+      <div id="opChips" class="chips"></div>
+      <div id="latestList"></div>
+    </div>
+  </section>
+
+  <section id="tab-records" class="tab" hidden>
+    <div class="card">
+      <h3>Records</h3>
+      <div class="line"><select id="fRange" aria-label="Show">
+        <option value="today">Today</option>
+        <option value="yesterday">Yesterday</option>
+        <option value="week">This week (Mon–today)</option>
+        <option value="last7">Last 7 days</option>
+        <option value="month">This month</option>
+        <option value="unshared">Not shared yet</option>
+        <option value="all">Everything</option>
+        <option value="custom">Custom dates…</option>
+      </select></div>
+      <div id="customDates" hidden><input type="date" id="fFrom" aria-label="From date"><input type="date" id="fTo" aria-label="To date"></div>
+      <div class="line" style="margin-top:8px"><input type="search" id="fSearch" placeholder="Search cable ID, S/N…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <p id="recSummary" class="muted" style="margin:10px 0 0"></p>
+      <div class="btnrow">
+        <button id="expXlsx" type="button">Save Excel file</button>
+        <button id="expCsv" type="button">Save CSV</button>
+        <button id="importBtn" type="button">Import files…</button>
+        <input type="file" id="importFile" accept=".csv,.txt,text/csv,text/plain,.xls,.xlsx" multiple hidden>
+      </div>
+    </div>
+    <div id="recList"></div>
+  </section>
+
+  <section id="tab-settings" class="tab" hidden>
+    <div class="card">
+      <h3>This phone</h3>
+      <h4>Your name</h4>
+      <input type="text" id="setName" placeholder="First and last name" autocomplete="name" autocapitalize="words">
+      <h4>Email address to send to</h4>
+      <input type="email" id="setSendTo" placeholder="name@company.com" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email">
+      <p class="muted">The phone’s share menu can’t fill in the address, so it is shown on the Send screen for you to copy.</p>
+    </div>
+    <div class="card">
+      <h3>Scanning</h3>
+      <div class="row"><input type="checkbox" id="optKb"><label for="optKb">On-screen keyboard<br><span class="muted">Off = the keyboard stays hidden and a Bluetooth scanner types into the box.</span></label></div>
+      <div class="row"><input type="checkbox" id="optAuto"><label for="optAuto">Save automatically when the last required box is filled</label></div>
+      <div class="row"><input type="checkbox" id="optCam"><label for="optCam">Camera scanning<br><span class="muted">Adds a <b>Scan with camera</b> button to the Scan screen. Off by default.</span></label></div>
+      <p id="camSupport" class="muted" style="margin:0 0 4px"></p>
+      <div class="row"><input type="checkbox" id="optSound"><label for="optSound">Beeps</label></div>
+      <div class="row"><input type="checkbox" id="optVib"><label for="optVib">Vibrate on save <span class="muted">(Android only; iPhones ignore it)</span></label></div>
+      <h4>Duplicate warning looks at</h4>
+      <select id="optDup"><option value="today">records from today</option><option value="all">all records on this phone</option></select>
+    </div>
+    <div class="card">
+      <h3>Box templates</h3>
+      <p class="muted" style="margin-top:0">A template sets up the scan boxes in one tap, so every phone uses the same ones. You can still change the boxes afterwards.</p>
+      <p id="tplLine" class="muted"></p>
+      <div class="btnrow"><button id="tplLoadBtn" type="button" class="primary">Load template</button><button id="tplImportBtn" type="button">Import template file…</button><button id="tplExportBtn" type="button">Export template</button><input type="file" id="tplFile" accept=".json,application/json" hidden></div>
+      <p class="muted" style="margin-bottom:0"><b>Import template file…</b> loads a template from a file on this phone (it works without a web address). <b>Export template</b> saves the boxes as they are now, as a file for whoever looks after the templates.</p>
+    </div>
+    <div class="card">
+      <h3>Scan boxes</h3>
+      <p class="muted" style="margin-top:0">The boxes on the Scan screen, in scanning order. Date, time and your name are added automatically.</p>
+      <div id="fieldsEditor"></div>
+      <div class="btnrow"><button id="addFieldBtn" type="button" class="primary">+ Add a box</button></div>
+    </div>
+    <div class="card">
+      <h3>Saving and backups</h3>
+      <p class="muted" style="margin-top:0">Records are saved on this phone after every scan. Keep them until you have sent them.</p>
+      <div id="statusLines" class="muted"></div>
+      <div id="installRow" class="btnrow" hidden><button id="installBtn" type="button" class="primary">Add to Home screen</button></div>
+      <h4>Backup</h4>
+      <div class="btnrow">
+        <button id="backupBtn" type="button">Save full backup</button>
+        <button id="restoreBtn" type="button">Restore backup…</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+      </div>
+      <div class="btnrow"><button id="logBtn" type="button">Save activity log</button></div>
+      <h4>Start over</h4>
+      <div class="btnrow"><button id="clearAllBtn" type="button" class="danger">Delete ALL records…</button></div>
+    </div>
+  </section>
+
+  <section id="tab-help" class="tab" hidden>
+    <div class="card help">
+      <h3 style="margin-top:0">How to use this</h3>
+      <h3>Quick start</h3>
+      <ol>
+        <li>Enter your name the first time. It is saved with every record.</li>
+        <li>Scan or type into the boxes. The bar at the top says what comes next, and the cursor jumps along by itself.</li>
+        <li>When the last required box is filled, the record saves, beeps and clears for the next cable. The date and time are added for you.</li>
+        <li>At the end of the day tap <b>Send</b> and email the log.</li>
+      </ol>
+      <h3>Sending by email</h3>
+      <ul>
+        <li>Tap <b>Send</b> and pick which records to send. <b>Not shared yet</b> is the usual choice. The address from Settings is shown with a <b>Copy</b> button.</li>
+        <li><b>If your phone can open its share menu</b> the button says <b>Share by email</b>. Pick Mail, Gmail, Outlook or any email app and the log goes along as a CSV file that opens in Excel.</li>
+        <li><b>If not</b> (usual when this page is opened from a saved file), there are three steps:
+          <ol>
+            <li><b>Save the file.</b> It goes into your Downloads (Android) or the Files app (iPhone, iPad).</li>
+            <li><b>Open the email.</b> The address and subject are filled in. Tap the paperclip, choose the saved file, and send.</li>
+            <li><b>I attached it and sent it.</b> Tap this only after sending. It marks those records as shared.</li>
+          </ol></li>
+        <li>“Shared” only means you finished the steps. The app cannot see whether the email really went out, so look in your email app’s Sent folder. Nothing is ever deleted from the phone by sending.</li>
+        <li>You can send with no signal: the email app keeps it and sends when the phone is back online.</li>
+        <li><b>Email as text</b> puts the first records in the message itself, with no file. It cuts off after roughly 25 to 40 records.</li>
+      </ul>
+      <h3>Scanning with the camera</h3>
+      <ul>
+        <li>Turn it on in <b>Settings → Scanning → Camera scanning</b>. It is off until you do.</li>
+        <li>Tap <b>Scan with camera</b> on the Scan screen and allow the camera if the phone asks. Hold each barcode in the middle of the picture. The app fills the boxes in order and saves the record when the last one is read. The same label is only taken once; look away before scanning an identical one again.</li>
+        <li>It reads <b>Code 128</b> and <b>Code 39</b>. Chrome on Android also reads QR codes and other types. If a number box gets a code that is not a number, it asks for another scan.</li>
+        <li>Use <b>Light</b> (when shown) in dim places. Bars that are damaged, glossy or very small are hard to read; move closer or tilt away from glare.</li>
+        <li>Some browsers only allow the camera on pages opened from an https web address. If it will not open, use the keyboard or a Bluetooth scanner.</li>
+      </ul>
+      <h3>Box templates</h3>
+      <ul>
+        <li>In <b>Settings → Box templates</b> tap <b>Load template</b> to see ready-made box setups, for example “Cable scan”. Tap one, check the boxes it lists, then tap <b>Use this template</b>. Records you already saved keep their data.</li>
+        <li>You can still rename, move, add or remove boxes afterwards. Settings says when the boxes were changed after loading a template.</li>
+        <li>The list is read from the app’s web address, so it needs a signal the first time. After that the last list is kept on the phone. A copy opened from a saved file cannot load the list; use <b>Import template file…</b> instead.</li>
+        <li><b>Import template file…</b> loads a template from a file on the phone (made on the phone or on the desktop version). It shows the boxes it sets up and asks before it changes anything.</li>
+        <li><b>Export template</b> saves your current boxes as a small file, for whoever looks after the template list.</li>
+      </ul>
+      <h3>Importing a file</h3>
+      <ul>
+        <li><b>Records</b> tab → <b>Import files…</b> → pick one or several <b>.csv</b> files made by a Send button (from this phone, another phone or the desktop version). This is also a way to put records back after a phone lost its data.</li>
+        <li>A preview shows how many records are <b>new</b>, how many were <b>already imported</b> and how many have a <b>problem</b>. Nothing is added until you tap <b>Import</b>.</li>
+        <li>Columns are matched to the boxes by name. A column that is not a box here can be added as a new box, put in a box you pick, or skipped.</li>
+        <li>Each record keeps its Record ID, so the same file twice, or records that are already on this phone, are never added twice. Records keep their date, time and name from the file, and count as already shared.</li>
+        <li>Excel files, and the desktop version’s <b>Export CSV</b> file, have no Record ID and cannot be imported.</li>
+      </ul>
+      <h3>Using a Bluetooth scanner</h3>
+      <ul>
+        <li>Pair the scanner in the phone’s Bluetooth settings. Use its <b>keyboard (HID)</b> mode, and make it send <b>Enter</b> after each scan.</li>
+        <li>On Android, turn <b>On-screen keyboard</b> off so it stops popping up. iPhones and iPads hide their keyboard on their own while a scanner is connected.</li>
+        <li>Keep a box selected (teal outline). If scans go nowhere, tap the box.</li>
+      </ul>
+      <h3>Typing by hand</h3>
+      <p>Type in the box and tap <b>Next</b> (or the keyboard’s Next/Return key). Number boxes show a number pad.</p>
+      <h3>Mistakes</h3>
+      <ul>
+        <li>A bad scan turns the box red; scan it again.</li>
+        <li><b>Undo last saved</b> removes the record you just saved.</li>
+        <li>Older records: <b>Records</b> tab, then <b>Delete</b>. Deletes are written to the activity log.</li>
+        <li>A duplicate cable ID or S/N asks before saving. Cancel to fix it, or Save anyway for real repeat work.</li>
+      </ul>
+      <h3>Keeping your records safe</h3>
+      <ul>
+        <li>Records live in the browser that opened this page. Do not clear that browser’s website data, avoid private tabs, and open the page in the same browser each time. Another browser starts with an empty log.</li>
+        <li>Send often. Settings has a full backup you can save.</li>
+      </ul>
+      <h3>If this page is hosted at a web address</h3>
+      <ul>
+        <li><b>iPhone / iPad:</b> open it in <b>Safari</b>, tap Share, then <b>Add to Home Screen</b>. <b>Android:</b> open it in Chrome, tap ⋮, then <b>Install app</b>.</li>
+        <li>Do this <b>before your first scan</b>. On iPhones the Home screen app keeps its own storage, so it will not see records that were scanned in a Safari tab.</li>
+        <li>After one visit with signal it opens with no signal, and the share menu is more likely to be available.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom" aria-label="Main">
+  <button type="button" data-tab="scan" class="on"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>Scan</button>
+  <button type="button" data-tab="records"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Records</button>
+  <button type="button" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+  <button type="button" data-tab="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Help</button>
+</nav>
+
+<div id="overlay" hidden></div>
+<div id="toast" hidden></div>
+<div id="camView" hidden role="dialog" aria-label="Camera scanner">
+  <div class="cam-top"><div id="camPrompt">Scan</div><div id="camStep"></div></div>
+  <div class="cam-stage"><video id="camVideo" playsinline muted autoplay></video><div class="cam-reticle"><i></i></div></div>
+  <div id="camMsg" class="cam-msg" aria-live="polite"></div>
+  <div class="cam-btns"><button id="camTorch" type="button" hidden>Light</button><button id="camClose" type="button" class="primary">Close camera</button></div>
+</div>
+
+<script>
+/*tt:js*/
+const TT={
+rf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v5h-5"/></svg>',
+/* a Refresh button; onclick is what it does */
+btn(onclick,label,title){const b=document.createElement('button');b.type='button';b.className='tt-refresh';b.innerHTML=TT.rf+'<span>'+(label||'Refresh')+'</span>';if(title)b.title=title;b.onclick=onclick;return b},
+/* asks a question in a box on top of the page; resolves true for the OK button, false for Cancel, Esc or a click outside */
+ask(title,msg,ok){return new Promise(res=>{const d=document.createElement('div');d.className='tt-ask';d.innerHTML='<div class="box" role="alertdialog" aria-modal="true"><h3></h3><p></p><div class="row"><button type="button" class="c">Cancel</button><button type="button" class="pri o"></button></div></div>';
+d.querySelector('h3').textContent=title;d.querySelector('p').textContent=msg;const o=d.querySelector('.o');o.textContent=ok||'OK';
+const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}},done=v=>{document.removeEventListener('keydown',kd,true);d.remove();res(v)};
+d.querySelector('.c').onclick=()=>done(false);o.onclick=()=>done(true);d.onclick=e=>{if(e.target===d)done(false)};
+document.addEventListener('keydown',kd,true);document.body.append(d);d.querySelector('.c').focus()})},
+/* waits (up to ms) until isBusy() says the job has really stopped */
+async stopped(isBusy,ms){for(let t=0;t<(ms||15000)/50&&isBusy();t++)await new Promise(r=>setTimeout(r,50))}
+};
+/*/tt:js*/
+</script>
+<script>
+(function(){
+'use strict';
+var VERSION='1.4';
+var LS_KEY='cableScanLog.mobile.data';
+var pad=function(n){return String(n).padStart(2,'0');};
+var dstr=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+var tstr=function(d){return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());};
+var $=function(id){return document.getElementById(id);};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);};
+function el(tag,attrs){
+  var e=document.createElement(tag);
+  if(attrs){ Object.keys(attrs).forEach(function(k){
+    var v=attrs[k];
+    if(k==='class') e.className=v;
+    else if(k==='text') e.textContent=v;
+    else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2),v);
+    else if(v===true) e.setAttribute(k,'');
+    else if(v!==false&&v!=null) e.setAttribute(k,v);
+  }); }
+  for(var i=2;i<arguments.length;i++){ var c=arguments[i]; if(c==null) continue; e.append(c.nodeType?c:document.createTextNode(c)); }
+  return e;
+}
+
+/* ---------------- data ---------------- */
+function defaultFields(){return [
+  {id:'f_cable',label:'Cable ID',type:'text',required:true,dup:true,keep:false,prefix:'',suffix:'',choices:''},
+  {id:'f_sn',label:'S/N',type:'text',required:true,dup:true,keep:false,prefix:'',suffix:'',choices:''},
+  {id:'f_len',label:'Fiber length',type:'number',required:true,dup:false,keep:false,prefix:'',suffix:'',choices:''},
+  {id:'f_cnt',label:'Fiber count',type:'number',required:true,dup:false,keep:false,prefix:'',suffix:'',choices:''}
+];}
+function baseData(){return {app:'Cable Scan Log Mobile',version:VERSION,settings:{fields:defaultFields(),name:'',sendTo:'',sound:true,vibrate:true,keyboard:true,autoSave:true,camera:false,template:null,dupScope:'today'},records:[],activity:[],retired:{}};}
+function normalize(d){
+  var b=baseData();
+  if(!d||typeof d!=='object') return b;
+  d.settings=Object.assign(b.settings,d.settings||{});
+  if(!Array.isArray(d.settings.fields)||!d.settings.fields.length) d.settings.fields=defaultFields();
+  d.records=Array.isArray(d.records)?d.records:[];
+  d.activity=Array.isArray(d.activity)?d.activity:[];
+  d.retired=d.retired&&typeof d.retired==='object'?d.retired:{};
+  return d;
+}
+function load(){ var d=null; try{ d=JSON.parse(localStorage.getItem(LS_KEY)||'null'); }catch(e){} return normalize(d); }
+var S=load();
+var storageOK=true;
+function persist(){
+  try{ S.version=VERSION; localStorage.setItem(LS_KEY,JSON.stringify(S)); storageOK=true; }
+  catch(e){ storageOK=false; }
+  renderStorageWarn();
+}
+function testStorage(){ try{ localStorage.setItem('csl.test','1'); localStorage.removeItem('csl.test'); storageOK=true; }catch(e){ storageOK=false; } }
+function renderStorageWarn(){
+  var w=$('storageWarn');
+  if(storageOK){ w.hidden=true; return; }
+  w.hidden=false;
+  w.textContent='This browser is not keeping saved data (a private tab?). Records will be lost when the page closes. Open the app in a normal tab, and send often.';
+}
+function who(){ return S.settings.name||''; }
+function log(action,detail){
+  S.activity.push({t:Date.now(),who:who()||'-',a:action,d:detail||''});
+  if(S.activity.length>3000) S.activity.splice(0,S.activity.length-3000);
+}
+function fields(){return S.settings.fields;}
+function parseChoices(t){return String(t||'').split(/[\n;]+/).map(function(s){return s.trim();}).filter(Boolean);}
+function labelOf(id){ var f=fields().filter(function(x){return x.id===id;})[0]; return f?f.label:(S.retired[id]||id); }
+
+/* ---------------- feedback: beep, vibrate, toast ---------------- */
+var ac=null;
+function beep(kind){
+  if(S.settings.vibrate&&navigator.vibrate){ try{ navigator.vibrate(kind==='ok'?60:[90,60,90]); }catch(e){} }
+  if(!S.settings.sound) return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended') ac.resume();
+    var seq=kind==='ok'?[[880,0.09]]:kind==='warn'?[[520,0.14],[390,0.14],[520,0.14]]:[[220,0.18],[170,0.26]];
+    var t=ac.currentTime;
+    seq.forEach(function(s){
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type=kind==='ok'?'sine':'square'; o.frequency.value=s[0];
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.16,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+s[1]);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+s[1]+0.03); t+=s[1]+0.05;
+    });
+  }catch(e){}
+}
+var toastTimer=null;
+function toast(msg,ms){
+  var t=$('toast'); t.textContent=msg; t.hidden=false;
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.hidden=true; },ms||5000);
+}
+
+/* ---------------- dialogs ---------------- */
+var dialogOpen=false;
+function closeOverlay(){ var ov=$('overlay'); ov.hidden=true; ov.textContent=''; dialogOpen=false; }
+function dialog(o){
+  return new Promise(function(res){
+    var ov=$('overlay'); ov.textContent=''; ov.hidden=false; dialogOpen=true;
+    var box=el('div',{class:'dlg '+(o.kind||''),role:'alertdialog'});
+    box.append(el('h2',{text:o.title}));
+    var b=el('div',{class:'dbody'});
+    if(typeof o.body==='string') b.textContent=o.body; else if(o.body) b.append(o.body);
+    box.append(b);
+    var row=el('div',{class:'btnrow'});
+    function done(v){ closeOverlay(); document.removeEventListener('keydown',onKey,true); res(v); setTimeout(focusCurrentIfScan,30); }
+    function onKey(e){ if(e.key==='Escape'){ var x=o.buttons.filter(function(y){return y.esc;})[0]; if(x){ e.preventDefault(); e.stopPropagation(); done(x.value); } } }
+    o.buttons.forEach(function(bt){
+      row.append(el('button',{type:'button',class:bt.cls||'',text:bt.label,onclick:function(){ if(bt.check&&!bt.check()) return; done(bt.value); }}));
+    });
+    box.append(row); ov.append(box);
+    document.addEventListener('keydown',onKey,true);
+    if(o.focusEl) o.focusEl.focus(); else { var f=row.children[o.focus||0]; if(f) f.focus(); }
+  });
+}
+
+/* ---------------- name ---------------- */
+function setName(n){
+  n=String(n||'').trim().replace(/\s+/g,' ');
+  if(!n) return;
+  var old=S.settings.name; S.settings.name=n;
+  log('NAME SET',(old?old+' -> ':'')+n); persist(); renderHeader(); applyLock(); updateStatus();
+  if($('setName')) $('setName').value=n;
+}
+function askName(first){
+  var inp=el('input',{type:'text',placeholder:'First and last name',autocomplete:'name',autocapitalize:'words'}); inp.value=S.settings.name||'';
+  var body=el('div',null,el('p',{text:first?'Your name is saved with every record you scan on this phone.':'Records you scan from now on carry this name.'}),inp);
+  var btns=[{label:'Save',value:true,cls:'primary',check:function(){return inp.value.trim().length>0;}}];
+  if(!first) btns.unshift({label:'Cancel',value:false,esc:true});
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); var b=$('overlay').querySelector('button.primary'); if(b) b.click(); } });
+  return dialog({title:first?'Who is using this phone?':'Change name',body:body,buttons:btns,focusEl:inp}).then(function(ok){ if(ok) setName(inp.value); return ok; });
+}
+function renderHeader(){ $('whoBtn').textContent=who()||'Name?'; }
+
+/* ---------------- form ---------------- */
+var inputs={}, mouseUsed=false;
+function inputModeFor(f){
+  if(!S.settings.keyboard) return 'none';
+  return f.type==='number'?'decimal':'text';
+}
+function hintFor(f){
+  var p=[]; p.push(f.required?'required':'optional');
+  if(f.type==='number') p.push('number'); if(f.type==='select') p.push('pick one'); if(f.dup) p.push('duplicates flagged');
+  if(f.suffix&&f.type!=='select'&&String(f.suffix).trim()) p.push('adds “'+String(f.suffix).trim()+'”');
+  return p.join(' · ');
+}
+function lastRequiredId(){ var fs=fields().filter(function(f){return f.required;}); return fs.length?fs[fs.length-1].id:null; }
+function renderForm(){
+  var grid=$('fieldsGrid'); grid.textContent=''; inputs={};
+  fields().forEach(function(f){
+    var wrap=el('div',{class:'field','data-fid':f.id});
+    wrap.append(el('label',{for:'in_'+f.id,text:f.label+(f.required?' *':'')}));
+    var inp;
+    if(f.type==='select'){
+      inp=el('select',{id:'in_'+f.id});
+      inp.append(el('option',{value:'',text:'— choose —'}));
+      parseChoices(f.choices).forEach(function(c){ inp.append(el('option',{value:c,text:c})); });
+      inp.addEventListener('pointerdown',function(){mouseUsed=true;});
+      inp.addEventListener('change',function(){
+        wrap.classList.remove('bad'); wrap.classList.toggle('done',!!inp.value); inp.dataset.clean='1';
+        if(mouseUsed){ mouseUsed=false; if(inp.value) advanceFrom(f); }
+        updateStatus();
+      });
+    } else {
+      inp=el('input',{id:'in_'+f.id,type:'text',autocomplete:'off',autocorrect:'off',autocapitalize:'off',spellcheck:'false',enterkeyhint:'next'});
+      inp.setAttribute('inputmode',inputModeFor(f));
+      inp.addEventListener('input',function(){ wrap.classList.remove('done','bad'); inp.dataset.clean=''; updateStatus(); });
+    }
+    inp.dataset.fid=f.id; inputs[f.id]=inp;
+    var nextBtn=el('button',{type:'button',class:'next',text:'Next',onclick:function(){ if(commitField(f)) advanceFrom(f); }});
+    wrap.append(el('div',{class:'fin'},inp,nextBtn));
+    wrap.append(el('div',{class:'hint',text:hintFor(f)}));
+    grid.append(wrap);
+    inp.addEventListener('focus',function(){ markActive(f.id); if(inp.tagName==='INPUT'){ try{ inp.select(); }catch(e){} } });
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.keyCode===13||(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey)){
+        e.preventDefault(); if(commitField(f)) advanceFrom(f);
+      }
+    });
+  });
+  applyLock(); updateStatus();
+}
+function applyKeyboardMode(){
+  fields().forEach(function(f){ var i=inputs[f.id]; if(i&&i.tagName==='INPUT') i.setAttribute('inputmode',inputModeFor(f)); });
+  $('kbToggle').checked=!!S.settings.keyboard; if($('optKb')) $('optKb').checked=!!S.settings.keyboard;
+}
+function markActive(fid){ document.querySelectorAll('#fieldsGrid .field').forEach(function(w){ w.classList.toggle('active',w.dataset.fid===fid); }); }
+function applyLock(){
+  Object.keys(inputs).forEach(function(k){ inputs[k].disabled=!who(); });
+  $('saveBtn').disabled=!who();
+}
+function hasVal(f){ var i=inputs[f.id]; return !!i && String(i.value||'').trim()!==''; }
+function cleanValue(f){
+  var inp=inputs[f.id]; var v=String(inp.value||'').trim();
+  if(f.type!=='select'){
+    if(inp.dataset.clean!=='1' && f.prefix && v.toLowerCase().indexOf(f.prefix.toLowerCase())===0) v=v.slice(f.prefix.length).trim();
+    if(f.type==='number') v=v.replace(/,/g,'');
+  }
+  return v;
+}
+function withSuffix(f,v){
+  var sfx=f.suffix||'';
+  if(!v||!sfx||f.type==='select') return v;
+  if(f.type!=='number'&&v.toLowerCase().slice(-sfx.length)===sfx.toLowerCase()) return v;
+  return v+sfx;
+}
+function validateField(f){
+  var v=cleanValue(f);
+  if(!v) return f.required?{ok:false,msg:f.label+' is required.'}:{ok:true,v:''};
+  if(f.type==='number'&&!/^-?\d+(\.\d+)?$/.test(v)) return {ok:false,msg:f.label+' must be a number — got "'+v+'". Scan it again.'};
+  return {ok:true,v:v};
+}
+function commitField(f){
+  var r=validateField(f), inp=inputs[f.id], wrap=inp.closest('.field');
+  if(!r.ok){ wrap.classList.remove('done'); wrap.classList.add('bad'); showMsg(r.msg,'err'); beep('err'); if(inp.select) try{ inp.select(); }catch(e){} return false; }
+  inp.value=r.v; inp.dataset.clean='1'; wrap.classList.remove('bad'); wrap.classList.toggle('done',!!r.v);
+  clearMsg(); updateStatus(); return true;
+}
+function advanceFrom(f){
+  var fs=fields(), idx=fs.indexOf(f), target=null, j;
+  for(j=idx+1;j<fs.length;j++){ if(fs[j].required&&!hasVal(fs[j])){ target=fs[j]; break; } }
+  if(!target) for(j=0;j<idx;j++){ if(fs[j].required&&!hasVal(fs[j])){ target=fs[j]; break; } }
+  if(target){ focusField(target.id); return; }
+  if(S.settings.autoSave) attemptSave(false);
+  else { $('saveBtn').focus(); updateStatus(); }
+}
+function focusField(id){ var i=inputs[id]; if(i&&!i.disabled) i.focus(); }
+function nextEmptyField(){ var fs=fields(); return fs.filter(function(f){return f.required&&!hasVal(f);})[0]||fs.filter(function(f){return !hasVal(f);})[0]||fs[0]; }
+function inGrid(a){ return !!(a&&a.closest&&a.closest('#fieldsGrid')); }
+function focusCurrent(force){
+  if(!who()||cam.open) return;
+  if(!force&&inGrid(document.activeElement)) return;
+  var f=nextEmptyField(); if(f) focusField(f.id);
+}
+/* automatic refocus only in scanner mode (keyboard off); with the keyboard on it would keep reopening it */
+function focusCurrentIfScan(){ if(currentTab==='scan'&&!dialogOpen&&!S.settings.keyboard) focusCurrent(false); }
+function clearForm(keepKept){
+  fields().forEach(function(f){
+    if(keepKept&&f.keep) return;
+    var i=inputs[f.id]; i.value=''; i.dataset.clean=''; i.closest('.field').classList.remove('done','bad');
+  });
+  clearMsg(); updateStatus();
+}
+function showMsg(t,kind){ var m=$('msg'); m.textContent=t; m.className='msg '+(kind||'info'); }
+function clearMsg(){ showMsg('',''); }
+
+/* ---------------- save ---------------- */
+var saving=false;
+function findDups(vals,raw){
+  var today=dstr(new Date()), out=[];
+  fields().forEach(function(f){
+    if(!f.dup) return; var v=vals[f.id]; if(!v) return; var key=v.toLowerCase(), key2=String((raw&&raw[f.id])||'').toLowerCase();
+    for(var i=S.records.length-1;i>=0;i--){
+      var r=S.records[i];
+      if(S.settings.dupScope==='today'&&r.date!==today) continue;
+      var rv=r.values[f.id], rl=rv?String(rv).toLowerCase():'';
+      if(rl&&(rl===key||(key2&&rl===key2))){ out.push({f:f,v:v,rec:r}); break; }
+    }
+  });
+  return out;
+}
+async function attemptSave(force,fromCamera){
+  if(saving) return;
+  if(!who()){ askName(true); return; }
+  var vals={}, raw={}, fs=fields(), i;
+  for(i=0;i<fs.length;i++){
+    var r=validateField(fs[i]);
+    if(!r.ok){ inputs[fs[i].id].closest('.field').classList.add('bad'); showMsg(r.msg,'err'); beep('err'); focusField(fs[i].id); return; }
+    raw[fs[i].id]=r.v; vals[fs[i].id]=withSuffix(fs[i],r.v);
+  }
+  var dupNote='';
+  if(!force){
+    var dups=findDups(vals,raw);
+    if(dups.length){
+      saving=true; updateStatus(); beep('warn');
+      var body=el('div',null);
+      dups.forEach(function(d){
+        body.append(el('p',null,el('b',{text:d.f.label+' “'+d.v+'”'}),' was already logged at '+d.rec.time+' on '+d.rec.date+' by '+d.rec.operator+'.'));
+      });
+      body.append(el('p',{class:'muted',text:'Real repeat work? Save anyway. Scanned the wrong thing? Cancel and fix it.'}));
+      var go=await dialog({title:'Duplicate — already logged',kind:'warn',body:body,focus:0,buttons:[{label:'Cancel — fix it',value:false,esc:true},{label:'Save anyway',value:true,cls:'danger'}]});
+      saving=false; updateStatus();
+      if(!go){ showMsg('Not saved. Fix the scans (or tap Clear boxes) and scan again.','err'); focusField(dups[0].f.id); return; }
+      dupNote=dups.map(function(d){return d.f.label+'='+d.v;}).join('; ');
+    }
+  }
+  var now=new Date();
+  var rec={id:uid(),ts:now.getTime(),date:dstr(now),time:tstr(now),operator:who(),values:vals};
+  S.records.push(rec);
+  if(dupNote) log('SAVED DESPITE DUPLICATE',dupNote);
+  persist();
+  showLast(rec); beep('ok');
+  clearForm(true); renderScanSide();
+  if(!fromCamera) focusCurrent(true);
+}
+function showLast(rec){
+  var b=$('lastBody'); b.textContent=''; b.className='kv2';
+  var add=function(k,v){ b.append(el('div',null,el('span',{text:k}),el('b',{text:v}))); };
+  add('Time',rec.time);
+  fields().forEach(function(f){ if(rec.values[f.id]) add(f.label,rec.values[f.id]); });
+  var c=$('lastCard'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+}
+async function undoLast(){
+  if(!S.records.length){ showMsg('Nothing to undo.','err'); return; }
+  var r=S.records[S.records.length-1];
+  var ok=await dialog({title:'Undo the last saved record?',kind:'danger',body:describeRec(r),focus:0,buttons:[{label:'No, keep it',value:false,esc:true},{label:'Yes, delete it',value:true,cls:'danger'}]});
+  if(ok) removeRecord(r,'UNDO');
+}
+function describeRec(r){
+  var d=el('div',null);
+  d.append(el('p',{text:r.date+' '+r.time+' — '+r.operator}));
+  fields().forEach(function(f){ if(r.values[f.id]) d.append(el('p',null,el('span',{class:'muted',text:f.label+': '}),el('b',{text:r.values[f.id]}))); });
+  return d;
+}
+function removeRecord(r,why){
+  var i=S.records.indexOf(r); if(i<0) return;
+  S.records.splice(i,1);
+  log(why||'DELETE',r.date+' '+r.time+' by '+r.operator+' | '+Object.keys(r.values).map(function(k){return labelOf(k)+'='+r.values[k];}).join('; '));
+  persist(); renderScanSide(); if(currentTab==='records') renderRecords();
+}
+
+/* ---------------- status ---------------- */
+var currentTab='scan';
+function updateStatus(){
+  var pill=$('statusPill'), cls='ok', html='';
+  var fs=fields();
+  if(!who()){ cls='warn'; html='Enter <b>your name</b> to start scanning.'; }
+  else if(saving){ cls='warn'; html='<b>Duplicate found</b> — choose Cancel or Save anyway.'; }
+  else if(document.visibilityState==='hidden'){ cls='bad'; html='Scanner paused.'; }
+  else {
+    var missing=fs.filter(function(f){return f.required&&!hasVal(f);});
+    var reqTotal=fs.filter(function(f){return f.required;}).length;
+    if(!missing.length){ cls='ready'; html=S.settings.autoSave?'Saving…':'All required boxes are filled — tap <b>Save record</b>.'; }
+    else {
+      var step=reqTotal-missing.length+1;
+      html='Scan <b>'+esc(missing[0].label)+'</b> <small>step '+step+' of '+reqTotal+(inGrid(document.activeElement)?'':' · tap a box to start')+'</small>';
+      if(!inGrid(document.activeElement)&&currentTab==='scan') cls='warn';
+    }
+  }
+  pill.className='pill '+cls; pill.innerHTML=html;
+}
+
+/* ---------------- scan screen panels ---------------- */
+function recordsToday(){ var t=dstr(new Date()); return S.records.filter(function(r){return r.date===t;}); }
+function unshared(){ return S.records.filter(function(r){return !r.shared;}); }
+function recCard(r,withDelete){
+  var c=el('div',{class:'rec'});
+  var h=el('div',{class:'rh'});
+  var left=el('span',null,el('b',{text:r.time}),' · '+r.date+' · '+r.operator);
+  if(r.shared) left.append(el('span',{class:'tag',text:'shared'}));
+  h.append(left);
+  if(withDelete) h.append(el('button',{type:'button',class:'small danger',text:'Delete',onclick:function(){deleteRecord(r);}}));
+  c.append(h);
+  var g=el('div',{class:'grid'});
+  fields().forEach(function(f){ var v=r.values[f.id]; if(v!=null&&v!=='') g.append(el('span',{text:f.label}),el('b',{text:v})); });
+  retiredCols([r]).forEach(function(x){ var v=r.values[x.id]; if(v!=null&&v!=='') g.append(el('span',{text:x.label+' (old)'}),el('b',{text:v})); });
+  c.append(g);
+  return c;
+}
+function renderScanSide(){
+  var today=recordsToday();
+  $('todayCount').textContent=today.length;
+  var counts={}; today.forEach(function(r){counts[r.operator]=(counts[r.operator]||0)+1;});
+  var chips=$('opChips'); chips.textContent='';
+  Object.keys(counts).sort().forEach(function(n){ chips.append(el('span',{class:'chip',text:n+': '+counts[n]})); });
+  var list=$('latestList'); list.textContent='';
+  var latest=S.records.slice(-5).reverse();
+  if(!latest.length) list.append(el('p',{class:'muted',text:'No records yet.'}));
+  latest.forEach(function(r){ list.append(recCard(r,false)); });
+  renderSendInfo();
+}
+function renderSendInfo(){
+  var n=unshared().length, total=S.records.length;
+  $('sendTitle').textContent=n+' not shared yet';
+  var last=0; S.records.forEach(function(r){ if(r.shared&&r.shared>last) last=r.shared; });
+  $('sendInfo').textContent=total+' record(s) on this phone.'+(last?' Last shared '+dstr(new Date(last))+' '+tstr(new Date(last))+'.':' Nothing shared yet.');
+}
+function retiredCols(recs){
+  var seen={}; recs.forEach(function(r){ Object.keys(r.values).forEach(function(k){seen[k]=1;}); });
+  var cur={}; fields().forEach(function(f){cur[f.id]=1;});
+  return Object.keys(S.retired).filter(function(k){return seen[k]&&!cur[k];}).map(function(k){return {id:k,label:S.retired[k]};});
+}
+async function deleteRecord(r){
+  var ok=await dialog({title:'Delete this record?',kind:'danger',body:describeRec(r),focus:0,buttons:[{label:'No, keep it',value:false,esc:true},{label:'Yes, delete it',value:true,cls:'danger'}]});
+  if(ok) removeRecord(r,'DELETE');
+}
+
+/* ---------------- records tab ---------------- */
+function rangeBounds(){
+  var v=$('fRange').value, now=new Date(), today=dstr(now);
+  var shift=function(n){ var x=new Date(now); x.setDate(x.getDate()+n); return dstr(x); };
+  switch(v){
+    case 'today': return [today,today];
+    case 'yesterday': return [shift(-1),shift(-1)];
+    case 'week': return [shift(-((now.getDay()+6)%7)),today];
+    case 'last7': return [shift(-6),today];
+    case 'month': return [today.slice(0,8)+'01',today];
+    case 'custom': return [$('fFrom').value||null,$('fTo').value||null];
+    default: return [null,null];
+  }
+}
+function filteredRecords(){
+  var b=rangeBounds(), v=$('fRange').value, q=$('fSearch').value.trim().toLowerCase();
+  return S.records.filter(function(r){
+    if(v==='unshared'&&r.shared) return false;
+    if(b[0]&&r.date<b[0]) return false; if(b[1]&&r.date>b[1]) return false;
+    if(q){ var hay=(r.operator+' '+Object.keys(r.values).map(function(k){return r.values[k];}).join(' ')).toLowerCase(); if(hay.indexOf(q)<0) return false; }
+    return true;
+  });
+}
+var MAXROWS=200;
+function renderRecords(){
+  $('customDates').hidden=$('fRange').value!=='custom';
+  var recs=filteredRecords();
+  var shown=recs.slice().sort(function(a,b){return b.ts-a.ts;}).slice(0,MAXROWS);
+  $('recSummary').textContent=recs.length+' record(s)'+(recs.length>MAXROWS?'. Showing the newest '+MAXROWS+'; saving or sending includes all '+recs.length+'.':'.');
+  var list=$('recList'); list.textContent='';
+  if(!shown.length) list.append(el('div',{class:'card muted',text:'No records match.'}));
+  shown.forEach(function(r){ list.append(recCard(r,true)); });
+}
+
+/* ---------------- export ---------------- */
+function exportModel(recs,withId){
+  var fs=fields(), ret=retiredCols(recs);
+  var sorted=recs.slice().sort(function(a,b){return a.ts-b.ts;});
+  var cols=[{h:'Date',k:'date'},{h:'Time',k:'time'},{h:'Operator',k:'op'}];
+  fs.forEach(function(f){cols.push({h:f.label,k:'f',id:f.id,num:f.type==='number'});});
+  ret.forEach(function(r){cols.push({h:r.label,k:'f',id:r.id,num:false});});
+  if(withId) cols.push({h:'Record ID',k:'id'});
+  var rows=sorted.map(function(r){ return cols.map(function(c){
+    return c.k==='date'?r.date:c.k==='time'?r.time:c.k==='op'?r.operator:c.k==='id'?r.id:(r.values[c.id]==null?'':r.values[c.id]);
+  }); });
+  return {cols:cols,rows:rows};
+}
+function toCSV(recs,withId){
+  var m=exportModel(recs,withId);
+  var q=function(v){ v=String(v); return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  var lines=[m.cols.map(function(c){return q(c.h);}).join(',')];
+  m.rows.forEach(function(r){lines.push(r.map(q).join(','));});
+  return lines.join('\r\n')+'\r\n';
+}
+var CRC_T=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipStore(files){
+  var enc=new TextEncoder(), chunks=[], cds=[], off=0, dt=new Date();
+  var dosTime=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1);
+  var dosDate=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
+  files.forEach(function(f){
+    var name=enc.encode(f.name), data=enc.encode(f.data), crc=crc32(data);
+    var lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true);
+    lh.setUint16(10,dosTime,true); lh.setUint16(12,dosDate,true); lh.setUint32(14,crc,true);
+    lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,name.length,true); lh.setUint16(28,0,true);
+    chunks.push(new Uint8Array(lh.buffer),name,data);
+    var ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true);
+    ch.setUint16(12,dosTime,true); ch.setUint16(14,dosDate,true); ch.setUint32(16,crc,true);
+    ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,name.length,true);
+    ch.setUint16(30,0,true); ch.setUint16(32,0,true); ch.setUint16(34,0,true); ch.setUint16(36,0,true); ch.setUint32(38,0,true); ch.setUint32(42,off,true);
+    cds.push(new Uint8Array(ch.buffer),name);
+    off+=30+name.length+data.length;
+  });
+  var cdSize=0; cds.forEach(function(c){cdSize+=c.length;});
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(4,0,true); end.setUint16(6,0,true);
+  end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,cdSize,true); end.setUint32(16,off,true); end.setUint16(20,0,true);
+  return chunks.concat(cds,[new Uint8Array(end.buffer)]);
+}
+function colName(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function xesc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');}
+var XLSX_TYPE='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+function toXlsxParts(recs){
+  var m=exportModel(recs,false), rows=[];
+  var head='';
+  m.cols.forEach(function(col,ci){ head+='<c r="'+colName(ci)+'1" s="1" t="inlineStr"><is><t>'+xesc(col.h)+'</t></is></c>'; });
+  rows.push('<row r="1">'+head+'</row>');
+  var widths=m.cols.map(function(c){return Math.max(String(c.h).length,10);});
+  m.rows.forEach(function(row,ri){
+    var rn=ri+2, cells='';
+    row.forEach(function(v,ci){
+      var col=m.cols[ci], ref=colName(ci)+rn, sv=String(v);
+      widths[ci]=Math.min(45,Math.max(widths[ci],sv.length+2));
+      if(sv==='') return;
+      if(col.k==='date'){
+        var p=sv.split('-').map(Number); var serial=Math.round((Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(1899,11,30))/86400000);
+        cells+='<c r="'+ref+'" s="2"><v>'+serial+'</v></c>';
+      } else if(col.k==='time'){
+        var t=sv.split(':').map(Number); var frac=(t[0]*3600+t[1]*60+(t[2]||0))/86400;
+        cells+='<c r="'+ref+'" s="3"><v>'+frac.toFixed(10)+'</v></c>';
+      } else if(col.num&&/^-?\d+(\.\d+)?$/.test(sv)){
+        cells+='<c r="'+ref+'"><v>'+sv+'</v></c>';
+      } else {
+        cells+='<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(sv)+'</t></is></c>';
+      }
+    });
+    rows.push('<row r="'+rn+'">'+cells+'</row>');
+  });
+  var colsXml='<cols>'+widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';}).join('')+'</cols>';
+  var lastRef=colName(m.cols.length-1)+Math.max(1,m.rows.length+1);
+  var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>'+colsXml+'<sheetData>'+rows.join('')+'</sheetData><autoFilter ref="A1:'+lastRef+'"/></worksheet>';
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/><numFmt numFmtId="165" formatCode="hh:mm:ss"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDE8F7"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Scan Log" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  var wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  return zipStore([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'xl/workbook.xml',data:wb},{name:'xl/_rels/workbook.xml.rels',data:wbRels},{name:'xl/styles.xml',data:styles},{name:'xl/worksheets/sheet1.xml',data:sheet}]);
+}
+function safeName(s){ return String(s||'').trim().replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'tech'; }
+function stamp(){ var n=new Date(); return dstr(n)+'_'+pad(n.getHours())+pad(n.getMinutes()); }
+function makeFile(parts,name,type){ return new File(parts,name,{type:type}); }
+function csvFile(recs){ return makeFile(['﻿'+toCSV(recs,true)],'Cable_Scan_Log_'+safeName(who())+'_'+stamp()+'.csv','text/csv'); }
+function download(file){
+  var url=URL.createObjectURL(file);
+  var a=el('a',{href:url,download:file.name});
+  document.body.append(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(url); a.remove();},2000);
+}
+/* Save a file: through the phone's share menu when it can take the file (pick Files, Mail...), otherwise download it. Must run inside a tap. */
+function saveOrShare(file,label){
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:label||file.name}).catch(function(e){ if(e&&e.name==='AbortError') return; download(file); });
+      return;
+    }
+  }catch(e){}
+  download(file);
+}
+function rangeLabel(){ return $('fRange').value==='all'?'all':$('fRange').value; }
+function exportXlsx(recs){
+  if(!recs.length){ toast('No records to save for that selection.'); return; }
+  var f=makeFile(toXlsxParts(recs),'Cable_Scan_Log_'+safeName(who())+'_'+stamp()+'.xlsx',XLSX_TYPE);
+  log('EXPORT XLSX',recs.length+' records'); persist(); saveOrShare(f,'Cable scan log');
+}
+function exportCsv(recs){
+  if(!recs.length){ toast('No records to save for that selection.'); return; }
+  var f=csvFile(recs); log('EXPORT CSV',recs.length+' records'); persist(); saveOrShare(f,'Cable scan log');
+}
+
+/* ---------------- send by email ---------------- */
+function subjectFor(recs){ return 'Cable scan log - '+(who()||'tech')+' - '+dstr(new Date())+' ('+recs.length+' record'+(recs.length===1?'':'s')+')'; }
+function dateSpan(recs){
+  if(!recs.length) return '';
+  var ds=recs.map(function(r){return r.date;}).sort();
+  return ds[0]===ds[ds.length-1]?ds[0]:ds[0]+' to '+ds[ds.length-1];
+}
+function shareText(recs){ return 'Cable scan log from '+(who()||'tech')+': '+recs.length+' record'+(recs.length===1?'':'s')+' ('+dateSpan(recs)+'). The records are in the attached file.'; }
+function bodyText(recs,attachNote){
+  var head='Cable scan log from '+(who()||'tech')+'\n'+recs.length+' record'+(recs.length===1?'':'s')+', '+dateSpan(recs)+'\n';
+  if(attachNote) head+='\nAttach the file '+attachNote+' to this email before sending it. It was saved on this phone (Downloads on Android, the Files app on iPhone and iPad).\n';
+  head+='\n';
+  var lines=toCSV(recs,false).split('\r\n').filter(Boolean);
+  var out=head, used=0, n=0;
+  for(var i=0;i<lines.length;i++){
+    if(out.length+lines[i].length+1>1800){ out+='\n(List shortened — '+(lines.length-1-Math.max(0,n-1))+' more line(s) are in the attached file.)'; break; }
+    out+=lines[i]+'\n'; n++;
+  }
+  return out;
+}
+function mailtoUrl(recs,attachNote){
+  var to=(S.settings.sendTo||'').trim();
+  return 'mailto:'+to+'?subject='+encodeURIComponent(subjectFor(recs))+'&body='+encodeURIComponent(bodyText(recs,attachNote));
+}
+function openMail(url){ window.location.href=url; }
+function markShared(recs,how){ var t=Date.now(); recs.forEach(function(r){r.shared=t;}); log('SHARED',recs.length+' records via '+(how||'share menu')); persist(); renderScanSide(); if(currentTab==='records') renderRecords(); }
+function canShareFile(){
+  try{ return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.csv',{type:'text/csv'})]})); }catch(e){ return false; }
+}
+/* runs inside the Share button's tap */
+function doShare(recs,onFail){
+  var file=csvFile(recs);
+  var data={files:[file],title:subjectFor(recs),text:shareText(recs)};
+  var can=false; try{ can=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})); }catch(e){}
+  if(!can){ onFail('The share menu is not available on this page.'); return; }
+  navigator.share(data).then(function(){
+    closeOverlay(); markShared(recs,'share menu');
+    toast('Shared '+recs.length+' record(s). Finish sending in your email app.',7000);
+  }).catch(function(e){
+    if(e&&e.name==='AbortError'){ toast('Cancelled. Nothing was marked as shared.'); return; }
+    log('SHARE FAILED',(e&&e.name)||'error'); persist();
+    onFail('The share menu could not open ('+((e&&e.name)||'error')+').');
+  });
+}
+function openSend(){
+  if(!who()){ askName(true); return; }
+  var ov=$('overlay'); ov.textContent=''; ov.hidden=false; dialogOpen=true;
+  var un=unshared(), today=recordsToday(), all=S.records;
+  var box=el('div',{class:'dlg',role:'dialog'});
+  box.append(el('h2',{text:'Send by email'}));
+  var def=un.length?'unshared':today.length?'today':'all';
+  var st={mode:canShareFile()?'share':'steps',saved:null,opened:false,why:''};
+  var info=el('p',{class:'muted'}), actions=el('div');
+  var opts=[['unshared','Not shared yet',un],['today','Today’s records',today],['all','Everything on this phone',all]];
+  opts.forEach(function(o){
+    var rb=el('input',{type:'radio',name:'scope',value:o[0],id:'sc_'+o[0]}); if(o[0]===def) rb.checked=true; if(!o[2].length) rb.disabled=true;
+    rb.addEventListener('change',function(){ st.saved=null; st.opened=false; renderActions(); });
+    box.append(el('label',{class:'opt'+(o[2].length?'':' dis'),for:'sc_'+o[0]},rb,el('span',null,el('b',{text:o[1]}),' ('+o[2].length+')')));
+  });
+  var to=(S.settings.sendTo||'').trim();
+  var toRow=el('div',{class:'muted',style:'margin:10px 0'});
+  if(to){
+    toRow.append('Send it to: ',el('b',{text:to}),' ',el('button',{type:'button',class:'small',text:'Copy',onclick:function(){
+      try{ navigator.clipboard.writeText(to).then(function(){toast('Address copied.',2500);},function(){toast('Could not copy. Long-press the address.',3500);}); }catch(e){ toast('Could not copy. Long-press the address.',3500); }
+    }}));
+  } else toRow.append('Tip: add the address in Settings and it will show here to copy.');
+  box.append(toRow,info,actions);
+  ov.append(box);
+  function pick(){ var s=box.querySelector('input[name=scope]:checked'); var v=s?s.value:def; return v==='unshared'?un:v==='today'?today:all; }
+  function stepBtn(label,id,primary,disabled,fn){
+    return el('div',{style:'margin:8px 0'},el('button',{type:'button',id:id,class:'big'+(primary?' primary':''),text:label,disabled:disabled,onclick:fn}));
+  }
+  function textMail(){
+    var r=pick(); if(!r.length){ toast('Nothing to send.'); return; }
+    closeOverlay(); log('EMAIL AS TEXT',r.length+' records'); persist(); openMail(mailtoUrl(r,''));
+  }
+  function renderActions(){
+    actions.textContent='';
+    var row;
+    if(st.mode==='share'){
+      info.textContent='';
+      row=el('div',{class:'btnrow'});
+      row.append(el('button',{type:'button',class:'primary',id:'shareGo',text:'Share by email',onclick:function(){
+        var r=pick(); if(!r.length){ toast('Nothing to send.'); return; }
+        doShare(r,function(why){ st.mode='steps'; st.why=why+' Use the three steps instead.'; renderActions(); });
+      }}));
+      row.append(el('button',{type:'button',text:'Email as text (no attachment)',onclick:textMail}));
+      row.append(el('button',{type:'button',text:'Cancel',onclick:closeOverlay}));
+      actions.append(row); return;
+    }
+    info.textContent=st.why||'This page can’t open the phone’s share menu, so sending takes three taps. Nothing is lost if you stop part way.';
+    actions.append(stepBtn('1. Save the file','stepSave',!st.saved,false,function(){
+      var r=pick(); if(!r.length){ toast('Nothing to send.'); return; }
+      var f=csvFile(r); download(f); st.saved={recs:r,file:f}; st.opened=false;
+      log('SEND FILE SAVED',r.length+' records, '+f.name); persist(); renderActions();
+    }));
+    if(st.saved) actions.append(el('p',{class:'muted',style:'margin:0 0 4px'},'Saved as ',el('b',{text:st.saved.file.name}),'. Find it in Downloads (Android) or in the Files app (iPhone, iPad).'));
+    actions.append(stepBtn('2. Open the email','stepMail',!!st.saved&&!st.opened,!st.saved,function(){
+      log('SEND EMAIL OPENED',st.saved.recs.length+' records, '+st.saved.file.name); persist();
+      st.opened=true; renderActions(); openMail(mailtoUrl(st.saved.recs,st.saved.file.name));
+    }));
+    if(st.opened) actions.append(el('p',{class:'muted',style:'margin:0 0 4px'},'In the email, tap the paperclip (attach) button, choose the file above, then send. Come back here afterwards.'));
+    actions.append(stepBtn('3. I attached it and sent it','stepDone',!!st.opened,!st.opened,function(){
+      var r=st.saved.recs; closeOverlay(); markShared(r,'saved file and email'); toast('Marked '+r.length+' record(s) as shared.',6000);
+    }));
+    row=el('div',{class:'btnrow'});
+    row.append(el('button',{type:'button',text:'Email as text (no attachment)',onclick:textMail}));
+    row.append(el('button',{type:'button',text:'Cancel',onclick:closeOverlay}));
+    actions.append(row);
+  }
+  renderActions();
+}
+
+/* ---------------- settings ---------------- */
+function fieldsChanged(why,rebuildEditor){
+  log('FIELDS CHANGED',why); persist(); renderForm(); if(rebuildEditor) renderFieldsEditor(); renderTemplateLine();
+}
+function renderFieldsEditor(){
+  var box=$('fieldsEditor'); box.textContent=''; var fs=fields();
+  fs.forEach(function(f,i){
+    var row=el('div',{class:'frow'});
+    var nm=el('input',{type:'text','aria-label':'Box name',autocapitalize:'sentences'}); nm.value=f.label;
+    nm.addEventListener('change',function(){ var old=f.label; f.label=nm.value.trim()||old; nm.value=f.label; fieldsChanged('renamed "'+old+'" to "'+f.label+'"',false); });
+    row.append(el('div',{class:'line'},el('b',{text:(i+1)+'. Name'}),nm));
+    var ty=el('select',{'aria-label':'Type'}); [['text','Scan / text'],['number','Number'],['select','Pick from a list']].forEach(function(o){ty.append(el('option',{value:o[0],text:o[1]}));}); ty.value=f.type;
+    ty.addEventListener('change',function(){ f.type=ty.value; fieldsChanged(f.label+' type set to '+f.type,true); });
+    row.append(el('div',{class:'line'},ty));
+    var cb=function(key,text){ var c=el('input',{type:'checkbox'}); c.checked=!!f[key]; c.addEventListener('change',function(){ f[key]=c.checked; fieldsChanged(f.label+' '+key+'='+c.checked,false); }); return el('label',{class:'cb'},c,text); };
+    row.append(cb('required','Required'),cb('dup','Warn on duplicate'),cb('keep','Keep value after save'));
+    if(f.type!=='select'){
+      var pf=el('input',{type:'text',placeholder:'e.g. SN:',autocapitalize:'off',spellcheck:'false'}); pf.value=f.prefix||''; pf.addEventListener('change',function(){ f.prefix=pf.value; fieldsChanged(f.label+' prefix set',false); });
+      var sf=el('input',{type:'text',placeholder:'e.g. m',autocapitalize:'off',spellcheck:'false','aria-label':'Add suffix'}); sf.value=f.suffix||''; sf.addEventListener('change',function(){ f.suffix=sf.value; fieldsChanged(f.label+' suffix set to "'+f.suffix+'"',false); });
+      row.append(el('div',{class:'two'},el('div',null,el('label',{text:'Strip prefix'}),pf),el('div',null,el('label',{text:'Add suffix'}),sf)));
+    } else {
+      var ta=el('textarea',{placeholder:'One choice per line, e.g.\nTested\nCleaned\nRepaired'}); ta.value=f.choices||'';
+      ta.addEventListener('change',function(){ f.choices=ta.value; fieldsChanged(f.label+' choices updated',false); });
+      row.append(el('div',{class:'line'},el('label',{class:'muted',text:'Choices (one per line)'}),ta));
+    }
+    var arrows=el('div',{class:'arrows',style:'margin-top:10px'});
+    arrows.append(el('button',{type:'button',class:'small',text:'↑ Earlier',onclick:function(){ if(i>0){ fs.splice(i-1,0,fs.splice(i,1)[0]); fieldsChanged('moved '+f.label,true);} }}));
+    arrows.append(el('button',{type:'button',class:'small',text:'↓ Later',onclick:function(){ if(i<fs.length-1){ fs.splice(i+1,0,fs.splice(i,1)[0]); fieldsChanged('moved '+f.label,true);} }}));
+    arrows.append(el('button',{type:'button',class:'small danger',text:'Remove',onclick:async function(){
+      if(fs.length<=1){ dialog({title:'Cannot remove',body:'At least one box is needed.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
+      var ok=await dialog({title:'Remove “'+f.label+'”?',kind:'danger',body:'Old records keep their data for this box and it is still saved in the files as a column named “'+f.label+'”. The Records screen marks it “(old)”.',focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Remove box',value:true,cls:'danger'}]});
+      if(!ok) return;
+      if(S.records.some(function(r){return r.values[f.id]!=null;})) S.retired[f.id]=f.label;
+      fs.splice(i,1); fieldsChanged('removed '+f.label,true);
+    }}));
+    row.append(arrows);
+    box.append(row);
+  });
+}
+function renderStatusLines(){
+  var lines=[];
+  var sw=('serviceWorker' in navigator)&&/^https?:$/.test(location.protocol);
+  if(location.protocol==='file:') lines.push('Running from a saved file on this phone. It works with no signal.');
+  else if(!sw) lines.push('Offline copy: not available in this browser.');
+  else if(navigator.serviceWorker.controller) lines.push('Offline mode: ready. The app opens with no signal.');
+  else lines.push('Offline mode: setting up. Open the app once more while online.');
+  lines.push('Storage protected from cleanup: '+(storagePersisted===true?'yes':storagePersisted===false?'not guaranteed':'unknown')+'.');
+  lines.push('Version: Mobile v'+VERSION+'. Records on this phone: '+S.records.length+'.');
+  $('statusLines').innerHTML=lines.map(esc).join('<br>');
+}
+function renderSettings(){
+  $('setName').value=S.settings.name||''; $('setSendTo').value=S.settings.sendTo||'';
+  $('optKb').checked=!!S.settings.keyboard; $('optAuto').checked=!!S.settings.autoSave; $('optCam').checked=!!S.settings.camera; renderCamSupport(); $('optSound').checked=!!S.settings.sound; $('optVib').checked=!!S.settings.vibrate; $('optDup').value=S.settings.dupScope;
+  renderFieldsEditor(); renderTemplateLine(); renderStatusLines();
+}
+function backupName(){ return 'Cable_Scan_Log_Mobile_v'+VERSION+'_Backup_'+stamp()+'.json'; }
+function downloadBackup(){ var f=makeFile([JSON.stringify(S,null,1)],backupName(),'application/json'); log('BACKUP SAVED',S.records.length+' records'); persist(); saveOrShare(f,'Cable scan log backup'); }
+function downloadActivity(){
+  var lines=['Cable Scan Log Mobile v'+VERSION+' — activity log','Generated: '+dstr(new Date())+' '+tstr(new Date()),'Records stored: '+S.records.length,''];
+  S.activity.forEach(function(a){ var d=new Date(a.t); lines.push(dstr(d)+' '+tstr(d)+' | '+a.who+' | '+a.a+(a.d?' | '+a.d:'')); });
+  saveOrShare(makeFile([lines.join('\r\n')+'\r\n'],'Cable_Scan_Log_Mobile_v'+VERSION+'_ActivityLog_'+stamp()+'.txt','text/plain'),'Activity log');
+}
+function restoreFrom(file){
+  var rd=new FileReader();
+  rd.onload=async function(){
+    var d; try{ d=JSON.parse(rd.result); }catch(e){ d=null; }
+    if(!d||!Array.isArray(d.records)||!d.settings||!Array.isArray(d.settings.fields)){ dialog({title:'Not a valid backup',body:'That file is not a Cable Scan Log backup.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
+    var ok=await dialog({title:'Replace everything with this backup?',kind:'danger',body:'The backup has '+d.records.length+' record(s). Everything on this phone ('+S.records.length+' record(s)) will be replaced.',focus:0,buttons:[{label:'Cancel',value:false,esc:true},{label:'Replace with backup',value:true,cls:'danger'}]});
+    if(!ok) return;
+    var keepName=S.settings.name, keepTo=S.settings.sendTo;
+    S=normalize(d); if(!S.settings.name) S.settings.name=keepName; if(!S.settings.sendTo) S.settings.sendTo=keepTo;
+    log('RESTORED BACKUP',S.records.length+' records from '+file.name); persist();
+    renderHeader(); renderForm(); applyKeyboardMode(); applyCameraOption(); renderScanSide(); renderSettings();
+  };
+  rd.readAsText(file);
+}
+async function clearAll(){
+  var inp=el('input',{type:'text',placeholder:'type DELETE',autocomplete:'off',autocapitalize:'characters'});
+  var body=el('div',null,el('p',{text:'This removes all '+S.records.length+' record(s) from this phone. Save a backup first. Type DELETE to confirm.'}),inp);
+  var ok=await dialog({title:'Delete ALL records?',kind:'danger',body:body,focusEl:inp,buttons:[{label:'Cancel',value:false,esc:true},{label:'Delete everything',value:true,cls:'danger',check:function(){return inp.value==='DELETE';}}]});
+  if(!ok) return;
+  var n=S.records.length; S.records=[]; log('ALL RECORDS DELETED',n+' records'); persist(); renderScanSide(); renderSettings();
+}
+
+/* ---------------- install, offline, storage ---------------- */
+var deferredInstall=null, storagePersisted=null;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredInstall=e; $('installRow').hidden=false; });
+window.addEventListener('appinstalled',function(){ deferredInstall=null; $('installRow').hidden=true; toast('Installed. Open it from your Home screen.'); });
+function setupOffline(){
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.register('sw.js').then(function(){ setTimeout(renderStatusLines,1500); }).catch(function(){});
+  }
+  try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().then(function(p){ storagePersisted=p; renderStatusLines(); }).catch(function(){}); }catch(e){}
+}
+
+/* ---------------- camera scanning (off by default) ---------------- */
+/* Reads Code 128 and Code 39 itself. Where the browser has a BarcodeDetector (Chrome on Android) it is used first, which also reads QR and other types. */
+var C128=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+var C39={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn','$':'nwnwnwnnn','/':'nwnwnnnwn','+':'nwnnnwnwn','%':'nnnwnwnwn'};
+var P128=C128.map(function(s){return s.split('').map(Number);});
+var P_STOP=[2,3,3,1,1,1,2];
+var C39R={}; Object.keys(C39).forEach(function(k){ C39R[C39[k]]=k; });
+var WANT_FORMATS=['code_128','code_39','code_93','codabar','ean_13','ean_8','upc_a','upc_e','itf','qr_code','data_matrix','pdf417','aztec'];
+
+function patVar(counters,pattern){
+  var total=0,plen=0,i;
+  for(i=0;i<counters.length;i++){ total+=counters[i]; plen+=pattern[i]; }
+  if(total<plen) return Infinity;
+  var unit=total/plen, maxInd=0.7*unit, tv=0;
+  for(i=0;i<counters.length;i++){ var d=Math.abs(counters[i]-pattern[i]*unit); if(d>maxInd) return Infinity; tv+=d; }
+  return tv/total;
+}
+function bestSym(c){ var best=-1,bv=0.25,i; for(i=0;i<106;i++){ var v=patVar(c,P128[i]); if(v<bv){ bv=v; best=i; } } return best; }
+function text128(codes){
+  var set=codes[0]===103?'A':codes[0]===104?'B':'C', out='', shift=false, i;
+  for(i=1;i<codes.length;i++){
+    var v=codes[i], cs=set;
+    if(shift){ cs=set==='A'?'B':'A'; shift=false; }
+    if(cs==='C'){
+      if(v<100) out+=(v<10?'0':'')+v; else if(v===100) set='B'; else if(v===101) set='A';
+    } else {
+      if(v<96){ var c=cs==='A'?(v<64?v+32:v-64):v+32; if(c>=32&&c<127) out+=String.fromCharCode(c); }
+      else if(v===98) shift=true; else if(v===99) set='C';
+      else if(v===100&&cs==='A') set='B'; else if(v===101&&cs==='B') set='A';
+    }
+  }
+  return out;
+}
+function dec128(R){
+  var L=R.lens, n=L.length, s, i;
+  for(s=R.dark0?0:1; s+6<=n; s+=2){
+    if(s===0) continue;
+    var u=(L[s]+L[s+1]+L[s+2]+L[s+3]+L[s+4]+L[s+5])/11;
+    if(u<1.2||L[s-1]<u*3) continue;
+    var sc=bestSym(L.slice(s,s+6)); if(sc<103||sc>105) continue;
+    var codes=[sc], pos=s+6, done=false, ok=true;
+    while(true){
+      if(codes.length>=3&&pos+7<=n&&patVar(L.slice(pos,pos+7),P_STOP)<0.25){ done=true; break; }
+      if(pos+6>n||codes.length>90){ ok=false; break; }
+      var sym=bestSym(L.slice(pos,pos+6)); if(sym<0){ ok=false; break; }
+      codes.push(sym); pos+=6;
+    }
+    if(!done||!ok) continue;
+    var after=pos+7; if(after<n&&L[after]<u*3) continue;
+    var chk=codes.pop(), sum=codes[0];
+    for(i=1;i<codes.length;i++) sum+=codes[i]*i;
+    if(sum%103!==chk) continue;
+    var txt=text128(codes); if(txt) return txt;
+  }
+  return null;
+}
+function c39at(L,s){
+  var a=L.slice(s,s+9), sorted=a.slice().sort(function(x,y){return y-x;});
+  if(sorted[2]<sorted[3]*1.15) return null;
+  var th=(sorted[2]+sorted[3])/2, key='', i;
+  for(i=0;i<9;i++) key+=a[i]>th?'w':'n';
+  return C39R[key]||null;
+}
+function dec39(R){
+  var L=R.lens, n=L.length, s, i;
+  for(s=R.dark0?0:1; s+9<=n; s+=2){
+    if(s===0||c39at(L,s)!=='*') continue;
+    var a=L.slice(s,s+9).sort(function(x,y){return x-y;}), nu=(a[0]+a[1]+a[2]+a[3]+a[4]+a[5])/6;
+    if(nu<1.0||L[s-1]<nu*4) continue;
+    var out='', pos=s+10, ok=false;
+    if(L[s+9]>nu*5) continue;
+    while(pos+9<=n){
+      var c=c39at(L,pos); if(c===null) break;
+      if(c==='*'){ ok=true; pos+=9; break; }
+      out+=c; if(out.length>60) break;
+      if(pos+9>=n||L[pos+9]>nu*5) break;
+      pos+=10;
+    }
+    if(!ok||!out.length) continue;
+    if(pos<n&&L[pos]<nu*4) continue;
+    return out;
+  }
+  return null;
+}
+function runsOf(bin){
+  var lens=[], cur=bin[0], c=0, i;
+  for(i=0;i<bin.length;i++){ if(bin[i]===cur) c++; else { lens.push(c); cur=bin[i]; c=1; } }
+  lens.push(c);
+  return {dark0:bin[0]===1,lens:lens};
+}
+function revRuns(R){ var n=R.lens.length; return {dark0:R.dark0?(n%2===1):(n%2===0),lens:R.lens.slice().reverse()}; }
+function binarize(line,mode){
+  var n=line.length, i, sm=new Float32Array(n), bin=new Uint8Array(n);
+  sm[0]=line[0]; sm[n-1]=line[n-1];
+  for(i=1;i<n-1;i++) sm[i]=(line[i-1]+2*line[i]+line[i+1])/4;
+  var mn=255, mx=0;
+  for(i=0;i<n;i++){ if(sm[i]<mn) mn=sm[i]; if(sm[i]>mx) mx=sm[i]; }
+  if(mx-mn<40) return null;
+  if(mode===0){ var mid=(mn+mx)/2; for(i=0;i<n;i++) bin[i]=sm[i]<mid?1:0; }
+  else if(mode===2){
+    /* sharpen the raw line (helps a soft, out-of-focus picture), then cut at the middle */
+    var sh=new Float32Array(n), a2=1e9, b2=-1e9;
+    sh[0]=line[0]; sh[n-1]=line[n-1];
+    for(i=1;i<n-1;i++) sh[i]=(line[i]*4-line[i-1]-line[i+1])/2;
+    for(i=0;i<n;i++){ if(sh[i]<a2) a2=sh[i]; if(sh[i]>b2) b2=sh[i]; }
+    var mid2=(a2+b2)/2; for(i=0;i<n;i++) bin[i]=sh[i]<mid2?1:0;
+  } else {
+    var w=Math.max(15,(n/8)|0)|1, half=w>>1, ps=new Float64Array(n+1), off=0.05*(mx-mn);
+    for(i=0;i<n;i++) ps[i+1]=ps[i]+sm[i];
+    for(i=0;i<n;i++){ var a=Math.max(0,i-half), b=Math.min(n,i+half+1); bin[i]=sm[i]<(ps[b]-ps[a])/(b-a)-off?1:0; }
+  }
+  return bin;
+}
+function decodeLine(line){
+  for(var m=0;m<3;m++){
+    var b=binarize(line,m); if(!b) return null;
+    var R=runsOf(b); if(R.lens.length<20) continue;
+    var r=dec128(R)||dec128(revRuns(R))||dec39(R)||dec39(revRuns(R));
+    if(r) return r;
+  }
+  return null;
+}
+/* img: ImageData of one whole camera frame. Scans 15 rows through the middle and 15 columns, so barcodes held either way up are read. */
+function decodeImageData(img){
+  var w=img.width, h=img.height, d=img.data, votes={}, k, x, y;
+  function vote(c){ if(c) votes[c]=(votes[c]||0)+1; }
+  var x0=Math.round(w*0.02), x1=Math.round(w*0.98), y0=Math.round(h*0.06), y1=Math.round(h*0.94);
+  for(k=0;k<15;k++){
+    y=Math.round(h*(0.28+0.44*k/14));
+    var row=new Float32Array(x1-x0);
+    for(x=x0;x<x1;x++){ var o=(y*w+x)*4; row[x-x0]=(d[o]*77+d[o+1]*150+d[o+2]*29)>>8; }
+    vote(decodeLine(row));
+  }
+  for(k=0;k<15;k++){
+    x=Math.round(w*(0.25+0.5*k/14));
+    var col=new Float32Array(y1-y0);
+    for(y=y0;y<y1;y++){ var o2=(y*w+x)*4; col[y-y0]=(d[o2]*77+d[o2+1]*150+d[o2+2]*29)>>8; }
+    vote(decodeLine(col));
+  }
+  var best=null, bc=0;
+  Object.keys(votes).forEach(function(c){ if(votes[c]>bc){ bc=votes[c]; best=c; } });
+  return best?{code:best,count:bc}:null;
+}
+
+var cam={open:false,stream:null,timer:0,det:null,builtin:true,target:null,seen:{},accepted:{},pending:null,pendingT:0,torch:false,canvas:null,ctx:null,gen:0};
+function applyCameraOption(){ $('camRow').hidden=!S.settings.camera; if(!S.settings.camera&&cam.open) closeCamera(); }
+function renderCamSupport(){
+  var p=$('camSupport'); if(!p) return;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+    p.textContent='This browser is not offering the camera to this page (some browsers only do that for pages opened from an https web address). Camera scanning will not work here; the keyboard and Bluetooth scanners still do.'; return;
+  }
+  var base='The camera is available. This app reads Code 128 and Code 39 barcodes itself.';
+  p.textContent=base;
+  if('BarcodeDetector' in window&&window.BarcodeDetector.getSupportedFormats){
+    window.BarcodeDetector.getSupportedFormats().then(function(f){
+      var extra=f.filter(function(x){return x!=='code_128'&&x!=='code_39'&&WANT_FORMATS.indexOf(x)>=0;});
+      if(extra.length) p.textContent=base+' This browser can also read: '+extra.join(', ').replace(/_/g,' ')+'.';
+      else p.textContent=base+' QR codes and other types are not read here.';
+    }).catch(function(){ p.textContent=base+' QR codes and other types are not read here.'; });
+  } else p.textContent=base+' QR codes and other types are not read in this browser.';
+}
+function camSay(t,kind){ var m=$('camMsg'); m.textContent=t; m.className='cam-msg '+(kind||''); }
+function camPrompt(){
+  var f=cam.target, req=fields().filter(function(x){return x.required;}), done=req.filter(function(x){return hasVal(x);}).length;
+  $('camPrompt').textContent='Scan '+f.label;
+  $('camStep').textContent=(req.length?'box '+Math.min(done+1,req.length)+' of '+req.length+' · ':'')+'hold the barcode in the middle';
+}
+function camErrorText(e){
+  var n=e&&e.name;
+  if(!window.isSecureContext||n==='SecurityError') return 'This browser only allows the camera on pages opened from an https web address. Use the keyboard or a Bluetooth scanner instead.';
+  if(n==='NotAllowedError'||n==='PermissionDeniedError') return 'The camera was blocked. Allow the camera for this page in the browser’s site settings, then try again.';
+  if(n==='NotFoundError'||n==='OverconstrainedError'||n==='DevicesNotFoundError') return 'No camera was found on this device.';
+  if(n==='NotReadableError') return 'The camera is being used by another app. Close that app and try again.';
+  return 'The camera could not start ('+(n||'error')+').';
+}
+async function openCamera(){
+  if(cam.open) return;
+  if(!who()){ askName(true); return; }
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+    dialog({title:'Camera not available',body:camErrorText({name:'SecurityError'}),buttons:[{label:'OK',value:1,esc:true}]}); return;
+  }
+  var f=nextEmptyField();
+  if(!f||f.type==='select'){ toast('Pick '+(f?f.label:'the box')+' from the list first, then use the camera for the rest.'); return; }
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){}
+  var gen=++cam.gen;
+  cam.open=true; cam.target=f; cam.seen={}; cam.accepted={}; cam.pending=null; cam.torch=false;
+  $('camView').hidden=false; $('camTorch').hidden=true; camPrompt(); camSay('Starting the camera…','');
+  var stream;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  }catch(e){
+    if(gen===cam.gen){ closeCamera(); dialog({title:'Camera not available',body:camErrorText(e),buttons:[{label:'OK',value:1,esc:true}]}); }
+    return;
+  }
+  if(!cam.open||gen!==cam.gen){ stream.getTracks().forEach(function(t){t.stop();}); return; }
+  cam.stream=stream;
+  var v=$('camVideo'); v.muted=true; v.setAttribute('playsinline',''); v.srcObject=stream;
+  try{ await v.play(); }catch(e){}
+  try{ var tr=stream.getVideoTracks()[0], caps=tr&&tr.getCapabilities?tr.getCapabilities():null; if(caps&&caps.torch) $('camTorch').hidden=false; }catch(e){}
+  cam.det=null; cam.builtin=true;
+  if('BarcodeDetector' in window){
+    try{
+      var fm=(await window.BarcodeDetector.getSupportedFormats()).filter(function(x){return WANT_FORMATS.indexOf(x)>=0;});
+      if(fm.length){ cam.det=new window.BarcodeDetector({formats:fm}); cam.builtin=!(fm.indexOf('code_128')>=0&&fm.indexOf('code_39')>=0); }
+    }catch(e){ cam.det=null; cam.builtin=true; }
+  }
+  if(!cam.open||gen!==cam.gen) return;
+  camSay('Point the camera at the barcode.','');
+  camTick(gen);
+}
+function closeCamera(){
+  cam.gen++; var was=cam.open; cam.open=false; clearTimeout(cam.timer);
+  if(cam.stream){ try{ cam.stream.getTracks().forEach(function(t){t.stop();}); }catch(e){} cam.stream=null; }
+  var v=$('camVideo'); if(v){ try{ v.pause(); }catch(e){} v.srcObject=null; }
+  $('camView').hidden=true;
+  if(was) setTimeout(focusCurrentIfScan,50);
+}
+function toggleTorch(){
+  try{ var tr=cam.stream.getVideoTracks()[0]; cam.torch=!cam.torch; tr.applyConstraints({advanced:[{torch:cam.torch}]}).catch(function(){}); $('camTorch').textContent=cam.torch?'Light off':'Light'; }catch(e){}
+}
+function builtinRead(v){
+  var cw=Math.min(v.videoWidth,1280), ch=Math.round(v.videoHeight*cw/v.videoWidth);
+  if(!cam.canvas||cam.canvas.width!==cw||cam.canvas.height!==ch){ cam.canvas=document.createElement('canvas'); cam.canvas.width=cw; cam.canvas.height=ch; cam.ctx=cam.canvas.getContext('2d',{willReadFrequently:true}); }
+  cam.ctx.drawImage(v,0,0,cw,ch);
+  var res=decodeImageData(cam.ctx.getImageData(0,0,cw,ch));
+  if(!res){ return null; }
+  var now=Date.now();
+  if(res.count>=2) return res.code;
+  if(cam.pending===res.code&&now-cam.pendingT<1200) return res.code;
+  cam.pending=res.code; cam.pendingT=now; return null;
+}
+async function camTick(gen){
+  if(!cam.open||gen!==cam.gen) return;
+  var t0=Date.now();
+  try{
+    var v=$('camVideo'), code=null;
+    if(v.readyState>=2&&v.videoWidth){
+      if(cam.det){
+        try{
+          var found=await cam.det.detect(v);
+          for(var i=0;i<found.length&&!code;i++){
+            var b=found[i], bb=b.boundingBox;
+            if(bb){ var cx=(bb.x+bb.width/2)/v.videoWidth, cy=(bb.y+bb.height/2)/v.videoHeight; if(cx<0.05||cx>0.95||cy<0.15||cy>0.85) continue; }
+            if(b.rawValue) code=b.rawValue;
+          }
+        }catch(e){}
+      }
+      if(!code&&cam.builtin) code=builtinRead(v);
+      if(code&&cam.open&&gen===cam.gen) camRead(code);
+    }
+  }catch(e){}
+  if(cam.open&&gen===cam.gen) cam.timer=setTimeout(function(){ camTick(gen); },Math.max(40,130-(Date.now()-t0)));
+}
+/* the same label stays in view for a second or two: take it once, and only take it again after the camera has looked away */
+function camRead(code){
+  var now=Date.now(), prev=cam.seen[code]||0;
+  cam.seen[code]=now;
+  if(cam.accepted[code]&&now-prev<900) return;
+  cam.accepted[code]=now;
+  camAccept(code);
+}
+function nextCamTarget(f){
+  var fs=fields(), idx=fs.indexOf(f), j;
+  for(j=idx+1;j<fs.length;j++) if(fs[j].required&&!hasVal(fs[j])) return fs[j];
+  for(j=0;j<idx;j++) if(fs[j].required&&!hasVal(fs[j])) return fs[j];
+  return null;
+}
+function camAccept(code){
+  var f=cam.target; if(!f) return;
+  var inp=inputs[f.id], wrap=inp.closest('.field');
+  inp.value=code; inp.dataset.clean='';
+  var r=validateField(f);
+  if(!r.ok){ inp.value=''; wrap.classList.remove('done'); camSay(r.msg,'err'); beep('err'); return; }
+  inp.value=r.v; inp.dataset.clean='1'; wrap.classList.remove('bad'); wrap.classList.add('done');
+  beep('ok'); camSay('✓ '+f.label+': '+r.v,'ok'); updateStatus();
+  var nxt=nextCamTarget(f);
+  if(!nxt){
+    closeCamera();
+    if(S.settings.autoSave) attemptSave(false,true); else toast('All boxes are filled. Tap Save record.');
+    return;
+  }
+  if(nxt.type==='select'){ closeCamera(); toast('Pick '+nxt.label+' from the list.'); return; }
+  cam.target=nxt; camPrompt();
+}
+
+/* ---------------- box templates ---------------- */
+/* A template is a small .json file in the templates/ folder next to the app, named in templates/index.json.
+   It sets the scan boxes only. It holds no records, no name and no email address. */
+var TPL_DIR='templates/';
+var TAP_WORD='Tap';
+var SCAN_WORD='Scan screen';
+var TPL_FAIL_NOTE='It needs a signal the first time; after that the last list is kept on the phone.';
+
+var TPL_FORMAT='cable-scan-log-template';
+var TPL_BOX_KEYS=['name','type','required','warnDuplicate','keepValue','stripPrefix','addSuffix','choices'];
+function tplFail(msg){ return {ok:false,error:msg}; }
+/* Check a template read from a file. Gives {ok:true,name,description,boxes} (boxes shaped like the app's own boxes, without ids)
+   or {ok:false,error} with a plain sentence saying what to fix. Keys that start with _ are ignored, so notes can be left in a file. */
+function checkTemplate(o){
+  if(!o||typeof o!=='object'||Array.isArray(o)) return tplFail('this is not a template file (it should be a JSON object in curly brackets).');
+  if(o.format!==TPL_FORMAT) return tplFail('"format" should be "'+TPL_FORMAT+'".');
+  if(o.version!==1) return tplFail('"version" should be 1.');
+  if(typeof o.name!=='string'||!o.name.trim()||o.name.trim().length>40) return tplFail('"name" should be text, 1 to 40 characters.');
+  var desc=o.description==null?'':o.description;
+  if(typeof desc!=='string'||desc.length>120) return tplFail('"description" should be text, up to 120 characters.');
+  if(!Array.isArray(o.boxes)||!o.boxes.length) return tplFail('"boxes" should be a list with at least one box.');
+  if(o.boxes.length>20) return tplFail('a template can have at most 20 boxes.');
+  var out=[], seen={};
+  for(var i=0;i<o.boxes.length;i++){
+    var b=o.boxes[i], n='Box '+(i+1);
+    if(!b||typeof b!=='object'||Array.isArray(b)) return tplFail(n+' should be an object in curly brackets.');
+    if(typeof b.name!=='string'||!b.name.trim()||b.name.trim().length>40) return tplFail(n+': "name" should be text, 1 to 40 characters.');
+    n+=' ('+b.name.trim()+')';
+    for(var k in b){ if(Object.prototype.hasOwnProperty.call(b,k)&&k.charAt(0)!=='_'&&TPL_BOX_KEYS.indexOf(k)<0) return tplFail(n+': unknown setting "'+k+'". The settings are: '+TPL_BOX_KEYS.join(', ')+'.'); }
+    var low=b.name.trim().toLowerCase();
+    if(seen[low]) return tplFail(n+': two boxes have the same name.');
+    seen[low]=1;
+    var ty=b.type==null?'text':b.type;
+    if(ty!=='text'&&ty!=='number'&&ty!=='list') return tplFail(n+': "type" should be "text", "number" or "list".');
+    var flags={};
+    var fl=['required','warnDuplicate','keepValue'];
+    for(var j=0;j<fl.length;j++){ var v=b[fl[j]]; if(v!=null&&typeof v!=='boolean') return tplFail(n+': "'+fl[j]+'" should be true or false (no quotes).'); flags[fl[j]]=v===true; }
+    var pf='',sf='',ch=[];
+    if(ty==='list'){
+      if(b.stripPrefix!=null&&b.stripPrefix!=='') return tplFail(n+': "stripPrefix" is only for text and number boxes.');
+      if(b.addSuffix!=null&&b.addSuffix!=='') return tplFail(n+': "addSuffix" is only for text and number boxes.');
+      if(!Array.isArray(b.choices)||!b.choices.length) return tplFail(n+': a list box needs "choices", for example ["Tested","Cleaned"].');
+      if(b.choices.length>50) return tplFail(n+': at most 50 choices.');
+      for(var c=0;c<b.choices.length;c++){
+        var x=b.choices[c];
+        if(typeof x!=='string'||!x.trim()||x.trim().length>60) return tplFail(n+': each choice should be text, 1 to 60 characters.');
+        if(/[;\n\r]/.test(x)) return tplFail(n+': a choice cannot contain a semicolon or a line break.');
+        ch.push(x.trim());
+      }
+    } else {
+      if(b.choices!=null&&!(Array.isArray(b.choices)&&!b.choices.length)) return tplFail(n+': "choices" is only for "list" boxes.');
+      if(b.stripPrefix!=null){ if(typeof b.stripPrefix!=='string'||b.stripPrefix.length>20) return tplFail(n+': "stripPrefix" should be text, up to 20 characters.'); pf=b.stripPrefix; }
+      if(b.addSuffix!=null){ if(typeof b.addSuffix!=='string'||b.addSuffix.length>20) return tplFail(n+': "addSuffix" should be text, up to 20 characters.'); sf=b.addSuffix; }
+    }
+    out.push({label:b.name.trim(),type:ty==='list'?'select':ty,required:flags.required,dup:flags.warnDuplicate,keep:flags.keepValue,prefix:pf,suffix:sf,choices:ch.join('\n')});
+  }
+  return {ok:true,name:o.name.trim(),description:desc.trim(),boxes:out};
+}
+/* What the boxes are, without their ids: used to tell whether they were changed after a template was loaded. */
+function tplSig(fs){
+  return JSON.stringify(fs.map(function(f){ var sel=f.type==='select';
+    return [String(f.label).trim(),f.type,!!f.required,!!f.dup,!!f.keep,sel?'':String(f.prefix||''),sel?'':String(f.suffix||''),sel?parseChoices(f.choices):[]]; }));
+}
+function templateFileText(name,desc){
+  var fs=fields(), lines=['{','  "format": "'+TPL_FORMAT+'",','  "version": 1,','  "name": '+JSON.stringify(name)+',','  "description": '+JSON.stringify(desc||'')+',','  "boxes": ['];
+  fs.forEach(function(f,i){
+    var o={name:f.label,type:f.type==='select'?'list':f.type,required:!!f.required,warnDuplicate:!!f.dup,keepValue:!!f.keep};
+    if(f.type==='select') o.choices=parseChoices(f.choices); else { o.stripPrefix=String(f.prefix||''); o.addSuffix=String(f.suffix||''); }
+    lines.push('    '+JSON.stringify(o)+(i<fs.length-1?',':''));
+  });
+  lines.push('  ]','}');
+  return lines.join('\n')+'\n';
+}
+function templateSlug(name){ return (String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'template').slice(0,40); }
+
+function fetchJson(url,ms){
+  return new Promise(function(res,rej){
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var t=setTimeout(function(){ if(ctl) ctl.abort(); rej(new Error('no answer in '+Math.round((ms||10000)/1000)+' seconds')); },ms||10000);
+    fetch(url,{cache:'no-cache',signal:ctl?ctl.signal:undefined}).then(function(r){
+      if(!r.ok) throw new Error(r.status===404?'not found':'error '+r.status);
+      return r.text();
+    }).then(function(txt){
+      clearTimeout(t);
+      try{ res(JSON.parse(txt)); }catch(e){ rej(new Error('not valid JSON: '+e.message)); }
+    }).catch(function(e){ clearTimeout(t); rej(e); });
+  });
+}
+/* Reads templates/index.json, then every file it names. Gives a list of {file,ok,name,description,boxes} or {file,ok:false,error}. */
+function loadTemplateList(){
+  return fetchJson(TPL_DIR+'index.json').then(function(ix){
+    var files=ix&&typeof ix==='object'&&Array.isArray(ix.templates)?ix.templates:null;
+    if(!files) throw new Error('templates/index.json should look like {"templates": ["cable-scan.json"]}');
+    return Promise.all(files.slice(0,30).map(function(f){
+      if(typeof f!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._ -]{0,80}\.json$/.test(f)||f==='index.json'){
+        return {file:String(f),ok:false,error:'the file name is not allowed (letters, numbers, spaces, - _ . and ending in .json).'};
+      }
+      return fetchJson(TPL_DIR+encodeURIComponent(f)).then(function(o){ var c=checkTemplate(o); c.file=f; return c; },
+        function(e){ return {file:f,ok:false,error:'could not be read ('+e.message+').'}; });
+    }));
+  });
+}
+function boxNote(b){
+  var p=[]; p.push(b.type==='number'?'number':b.type==='select'?'pick from a list':'scan / text');
+  if(b.required) p.push('required');
+  if(b.type!=='select'&&b.suffix) p.push('adds “'+b.suffix+'”');
+  if(b.type!=='select'&&b.prefix) p.push('strips “'+b.prefix+'”');
+  return p.join(', ');
+}
+function freshFieldId(taken){
+  var id; do{ id='f_'+uid().slice(-7); }while(taken[id]||S.retired[id]);
+  taken[id]=1; return id;
+}
+/* Put a template's boxes on this phone. A template box takes over the existing box with the same name (so its old records line up),
+   or a box with that name that was removed earlier (it comes back and its old data lines up again).
+   Existing boxes with records that the template does not have are kept as extra columns in saved files, the same as Remove does. */
+function applyTemplate(t){
+  var old=fields(), taken={}, used={}, revived=[];
+  old.forEach(function(f){ taken[f.id]=1; });
+  var nf=t.boxes.map(function(b){
+    var low=b.label.toLowerCase();
+    var m=old.filter(function(o){ return !used[o.id]&&String(o.label).trim().toLowerCase()===low; })[0];
+    var id;
+    if(m){ id=m.id; used[id]=1; }
+    else {
+      var rid=Object.keys(S.retired).filter(function(k){ return !used[k]&&String(S.retired[k]).trim().toLowerCase()===low; })[0];
+      if(rid){ id=rid; used[id]=1; revived.push(rid); } else id=freshFieldId(taken);
+    }
+    return {id:id,label:b.label,type:b.type,required:b.required,dup:b.dup,keep:b.keep,prefix:b.prefix,suffix:b.suffix,choices:b.choices};
+  });
+  revived.forEach(function(k){ delete S.retired[k]; });
+  var retired=[];
+  old.forEach(function(o){
+    if(used[o.id]) return;
+    if(S.records.some(function(r){return r.values[o.id]!=null;})){ S.retired[o.id]=o.label; retired.push(o.label); }
+  });
+  S.settings.fields=nf;
+  S.settings.template={name:t.name,file:t.file||'',sig:tplSig(nf),at:Date.now()};
+  log('TEMPLATE LOADED',t.name+(t.file?' ('+t.file+')':'')+', '+nf.length+' boxes'+(retired.length?'; old boxes kept as extra columns: '+retired.join(', '):''));
+  persist(); renderForm(); renderSettings();
+  return retired;
+}
+function renderTemplateLine(){
+  var box=$('tplLine'); if(!box) return; box.textContent='';
+  var t=S.settings.template;
+  if(!t){ box.append('No template loaded. The boxes below were set by hand.'); return; }
+  var same=t.sig===tplSig(fields());
+  box.append('Boxes from the template ',el('b',{text:t.name}),same?'.':', changed by hand since.');
+}
+async function openTemplates(){
+  $('toast').hidden=true;
+  if(location.protocol==='file:'){
+    dialog({title:'Templates need the web address',body:'Templates are read from the app’s web address. This copy was opened from a saved file, so it cannot reach them. Open the app from its web address, set the boxes by hand in Settings, or use Import template file… to load a template from a file.',buttons:[{label:'OK',value:1,esc:true}]});
+    return;
+  }
+  var chosen=null;
+  var status=el('p',{class:'muted',text:'Loading the list…'}), list=el('div',{class:'tpllist'}), body=el('div',null,status,list);
+  var p=dialog({title:'Choose a template',body:body,buttons:[{label:'Cancel',value:null,esc:true}]});
+  loadTemplateList().then(function(items){
+    if(!document.body.contains(body)) return;
+    status.textContent=items.length?TAP_WORD+' a template to see what it sets up.':'The list is empty. Add a template file and its name in templates/index.json.';
+    items.forEach(function(t){
+      if(!t.ok){ list.append(el('p',{class:'tplbad',text:'⚠ '+t.file+': '+t.error})); return; }
+      list.append(el('button',{type:'button',class:'tplitem',onclick:function(){ chosen=t; var b=document.querySelector('#overlay .btnrow button'); if(b) b.click(); }},
+        el('b',{text:t.name}),el('span',{class:'muted',text:(t.description?t.description+' · ':'')+t.boxes.length+' boxes: '+t.boxes.map(function(x){return x.label;}).join(', ')})));
+    });
+  },function(e){
+    if(!document.body.contains(body)) return;
+    status.textContent='Could not load the list ('+e.message+'). '+TPL_FAIL_NOTE;
+  });
+  await p;
+  if(!chosen) return;
+  var t=chosen;
+  var ul=el('ul',{class:'tplboxes'}); t.boxes.forEach(function(b){ ul.append(el('li',null,el('b',{text:b.label}),' — '+boxNote(b))); });
+  var typed=fields().some(hasVal);
+  var cb=el('div',null,t.description?el('p',{text:t.description}):null,ul,
+    el('p',{class:'muted',text:'This replaces the boxes on the '+SCAN_WORD+'. Records you have already saved keep their data. You can still change any box afterwards.'+(typed?' Anything typed in the boxes now will be cleared.':'')}));
+  var ok=await dialog({title:'Use “'+t.name+'”?',body:cb,focus:1,buttons:[{label:'Cancel',value:false,esc:true},{label:'Use this template',value:true,cls:'primary'}]});
+  if(!ok) return;
+  var retired=applyTemplate(t);
+  toast('Boxes set from “'+t.name+'”.'+(retired.length?' Old boxes that have records are kept as extra columns in saved files.':''),6000);
+}
+
+async function exportTemplate(){
+  $('toast').hidden=true;
+  var nm=el('input',{type:'text',placeholder:'e.g. Cable scan',maxlength:'40',autocapitalize:'sentences','aria-label':'Template name'});
+  nm.value=(S.settings.template&&S.settings.template.name)||'';
+  var ds=el('input',{type:'text',placeholder:'One line about what it is for',maxlength:'120','aria-label':'Description'});
+  var body=el('div',null,
+    el('p',{class:'muted',text:'Saves the boxes as they are now in a small file: names, order, type, required, duplicate warning, keep value, strip prefix, add suffix and choices. It holds no records.'}),
+    el('label',{text:'Template name'}),nm,el('label',{text:'Short description (optional)',style:'display:block;margin-top:8px'}),ds);
+  var saved=null;
+  var ok=await dialog({title:'Save these boxes as a template',body:body,focusEl:nm,buttons:[
+    {label:'Cancel',value:false,esc:true},
+    {label:'Save template file',value:true,cls:'primary',check:function(){
+      var name=nm.value.trim().replace(/\s+/g,' ');
+      if(!name){ nm.style.borderColor='#c0392b'; nm.focus(); return false; }
+      var file=templateSlug(name)+'.json';
+      var f=makeFile([templateFileText(name,ds.value.trim())],file,'application/json');
+      log('TEMPLATE EXPORTED',name+' ('+file+'), '+fields().length+' boxes'); persist();
+      saved={name:name,file:file}; saveOrShare(f,'Box template '+name);
+      return true;
+    }}]});
+  if(!ok||!saved) return;
+  $('toast').hidden=true;
+  dialog({title:'Template file saved',body:el('div',null,
+    el('p',null,'The file is ',el('b',{text:saved.file}),'. To put it on every phone’s list:'),
+    el('ol',null,
+      el('li',null,'Upload the file to the ',el('b',{text:'templates'}),' folder next to the app on GitHub.'),
+      el('li',null,'Add its name to ',el('b',{text:'templates/index.json'}),', for example ',el('code',{text:'"'+saved.file+'"'}),'.')),
+    el('p',{class:'muted',text:'After that it shows under Load template.'})),
+    buttons:[{label:'OK',value:1,esc:true,cls:'primary'}]});
+}
+
+/* ---------------- import files from phones ---------------- */
+/* Reads the .csv a tech shares with the phone app's Send button. Each record has a Record ID, kept on the imported record,
+   so the same file (or the same record in two files) is never added twice. Values are taken exactly as the phone saved them. */
+function readText(file){
+  return new Promise(function(res,rej){
+    var rd=new FileReader();
+    rd.onload=function(){ res(String(rd.result)); };
+    rd.onerror=function(){ rej(new Error('could not read the file')); };
+    rd.readAsText(file);
+  });
+}
+/* Plain CSV reader: quotes, doubled quotes, line breaks inside quotes, a byte-order mark, and , ; or tab as the separator. */
+function parseCsv(text){
+  if(text.charCodeAt(0)===0xFEFF) text=text.slice(1);
+  var delim=null, m=/^sep=(.)\r?\n/i.exec(text);
+  if(m){ delim=m[1]; text=text.slice(m[0].length); }
+  if(!delim){
+    var cnt={',':0,';':0,'\t':0}, q0=false;
+    for(var k=0;k<text.length;k++){
+      var ch=text.charAt(k);
+      if(ch==='"') q0=!q0;
+      else if(!q0){ if(ch==='\n'||ch==='\r') break; if(cnt[ch]!=null) cnt[ch]++; }
+    }
+    delim=','; if(cnt[';']>cnt[delim]) delim=';'; if(cnt['\t']>cnt[delim]) delim='\t';
+  }
+  var rows=[], row=[], f='', q=false, i=0, n=text.length;
+  while(i<n){
+    var c=text.charAt(i);
+    if(q){
+      if(c==='"'){ if(text.charAt(i+1)==='"'){ f+='"'; i+=2; continue; } q=false; i++; continue; }
+      f+=c; i++; continue;
+    }
+    if(c==='"'&&f===''){ q=true; i++; continue; }
+    if(c===delim){ row.push(f); f=''; i++; continue; }
+    if(c==='\r'||c==='\n'){ if(c==='\r'&&text.charAt(i+1)==='\n') i++; row.push(f); rows.push(row); row=[]; f=''; i++; continue; }
+    f+=c; i++;
+  }
+  if(f!==''||row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+/* The phone writes 2026-12-07 and 14:05:09. A file that was opened and saved again in Excel may have 12/7/2026 and 2:05 PM instead. */
+function parseImpDate(s){
+  s=String(s).trim(); var m, y, mo, d;
+  if((m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))){ y=+m[1]; mo=+m[2]; d=+m[3]; }
+  else if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(s))){
+    y=+m[3]; if(m[3].length===2) y+=2000;
+    mo=+m[1]; d=+m[2]; if(mo>12&&d<=12){ var t=mo; mo=d; d=t; }
+  } else return null;
+  var dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d) return null;
+  return y+'-'+pad(mo)+'-'+pad(d);
+}
+function parseImpTime(s){
+  var m=/^(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*([AaPp][Mm])?$/.exec(String(s).trim());
+  if(!m) return null;
+  var h=+m[1], mi=+m[2], se=m[3]?+m[3]:0;
+  if(m[4]){ var pm=m[4].toLowerCase()==='pm'; if(h<1||h>12) return null; h=h%12+(pm?12:0); }
+  if(h>23||mi>59||se>59) return null;
+  return pad(h)+':'+pad(mi)+':'+pad(se);
+}
+function impKey(s){ return String(s).trim().replace(/\s+/g,' ').toLowerCase(); }
+
+/* One file -> {name, error} or {name, cols:[{key,name,idx}], rows:[{rn,rid,date,time,ts,op,vals:{key:text}} or {rn,bad:'why'}]} */
+function analyzeCsv(name,text){
+  var info={name:name,error:'',cols:[],rows:[]};
+  var all=parseCsv(text), data=[];
+  all.forEach(function(r,i){ if(r.some(function(x){return String(x).trim()!=='';})) data.push({cells:r,rn:i+1}); });
+  if(!data.length){ info.error='the file is empty.'; return info; }
+  var head=data[0].cells.map(function(h){return String(h).trim();});
+  var pos={date:-1,time:-1,operator:-1,rid:-1};
+  head.forEach(function(h,i){
+    var k=impKey(h);
+    if(k==='date'&&pos.date<0) pos.date=i; else if(k==='time'&&pos.time<0) pos.time=i;
+    else if(k==='operator'&&pos.operator<0) pos.operator=i; else if(k==='record id'&&pos.rid<0) pos.rid=i;
+  });
+  if(pos.date<0||pos.time<0||pos.operator<0){ info.error='this does not look like a Cable Scan Log file (it needs Date, Time and Operator columns).'; return info; }
+  if(pos.rid<0){ info.error='it has no “Record ID” column, so it cannot be checked for repeats. Use a .csv made by a Send button. Excel files, and the CSV from the desktop version’s Export CSV button, have no Record ID.'; return info; }
+  var used={}, keyOf=[];
+  head.forEach(function(h,i){
+    if(i===pos.date||i===pos.time||i===pos.operator||i===pos.rid||!h) return;
+    var key=impKey(h), nm=h, again=false;
+    if(used[key]){ again=true; key=key+'\u0000'+(++used[key]); nm=h+' (another column with the same name)'; } else used[key]=1;
+    info.cols.push({key:key,name:nm,idx:i,again:again});
+  });
+  data.slice(1).forEach(function(d){
+    var c=d.cells, get=function(i){ return String(i<c.length?c[i]:'').trim(); };
+    var date=parseImpDate(get(pos.date)), time=parseImpTime(get(pos.time)), rid=get(pos.rid);
+    if(!rid){ info.rows.push({rn:d.rn,bad:'no Record ID'}); return; }
+    if(!date){ info.rows.push({rn:d.rn,bad:'the date “'+get(pos.date)+'” is not understood'}); return; }
+    if(!time){ info.rows.push({rn:d.rn,bad:'the time “'+get(pos.time)+'” is not understood'}); return; }
+    var vals={}, any=false;
+    info.cols.forEach(function(col){ var v=get(col.idx); if(v!==''){ vals[col.key]=v; any=true; } });
+    if(!any){ info.rows.push({rn:d.rn,bad:'nothing was scanned in this row'}); return; }
+    var p=date.split('-'), t=time.split(':');
+    info.rows.push({rn:d.rn,rid:rid,date:date,time:time,ts:new Date(+p[0],+p[1]-1,+p[2],+t[0],+t[1],+t[2]).getTime(),op:get(pos.operator),vals:vals});
+  });
+  return info;
+}
+
+/* Work out what an import would do, without changing anything.
+   choice[key] is 'new' (default), 'skip' or 'box:<id>' for a column whose name is not one of this program's boxes. */
+function buildImportPlan(files,choice){
+  var fs=fields(), byLabel={}, retiredBy={};
+  fs.forEach(function(f){ var k=impKey(f.label); if(!byLabel[k]) byLabel[k]=f.id; });
+  Object.keys(S.retired).forEach(function(id){ var k=impKey(S.retired[id]); if(!retiredBy[k]) retiredBy[k]=id; });
+  var known={}; S.records.forEach(function(r){ known[r.id]=1; if(r.phoneId) known[r.phoneId]=1; });
+  /* every distinct column name across the files, in the order first seen */
+  var cols=[], seenKey={};
+  files.forEach(function(f){ if(f.error) return; f.cols.forEach(function(c){
+    if(seenKey[c.key]) return; seenKey[c.key]=1;
+    var id=c.again?null:byLabel[c.key];
+    cols.push({key:c.key,name:c.name,again:c.again,matched:id||null});
+  }); });
+  var target={}, takenBy={}, conflicts=[], newBoxes=[];
+  cols.forEach(function(c){
+    var t;
+    if(c.matched) t={kind:'box',id:c.matched};
+    else {
+      var ch=choice[c.key]||(c.again?'skip':'new');
+      if(ch==='skip') t={kind:'skip'};
+      else if(ch.indexOf('box:')===0&&fs.some(function(f){return f.id===ch.slice(4);})) t={kind:'box',id:ch.slice(4)};
+      else { t={kind:'new',label:c.name,key:c.key,revive:c.again?null:(retiredBy[c.key]||null)}; newBoxes.push(t); }
+    }
+    target[c.key]=t;
+    if(t.kind==='box'){
+      if(takenBy[t.id]&&conflicts.indexOf(t.id)<0) conflicts.push(t.id);
+      takenBy[t.id]=1;
+    }
+  });
+  /* keep box names unique */
+  var labels={}; fs.forEach(function(f){ labels[impKey(f.label)]=1; });
+  newBoxes.forEach(function(b){
+    var lab=b.label, n=1;
+    while(labels[impKey(lab)]){ n++; lab=b.label+' ('+n+')'; }
+    labels[impKey(lab)]=1; b.label=lab;
+  });
+  var plan={files:[],recs:[],cols:cols,target:target,newBoxes:newBoxes,conflicts:conflicts,people:[],repeats:0,
+            nNew:0,nAlready:0,nBad:0};
+  var peopleNow=impPeople(), peopleSeen={}; (peopleNow||[]).forEach(function(p){ peopleSeen[impKey(p)]=1; });
+  files.forEach(function(f){
+    var pf={name:f.name,error:f.error,nNew:0,nAlready:0,bad:[],ops:[]}, opSeen={};
+    plan.files.push(pf);
+    if(f.error) return;
+    f.rows.forEach(function(r){
+      if(r.bad){ pf.bad.push({rn:r.rn,why:r.bad}); return; }
+      if(r.op&&!opSeen[impKey(r.op)]){ opSeen[impKey(r.op)]=1; pf.ops.push(r.op); }
+      if(known[r.rid]){ pf.nAlready++; return; }
+      var vals={}, any=false;
+      Object.keys(r.vals).forEach(function(k){
+        var t=target[k]; if(!t||t.kind==='skip') return;
+        var slot=t.kind==='box'?t.id:'new:'+t.key;
+        vals[slot]=r.vals[k]; any=true;
+      });
+      if(!any){ pf.bad.push({rn:r.rn,why:'every column with something in it was skipped'}); return; }
+      known[r.rid]=1; pf.nNew++;
+      plan.recs.push({rid:r.rid,date:r.date,time:r.time,ts:r.ts,op:r.op,vals:vals});
+    });
+    plan.nNew+=pf.nNew; plan.nAlready+=pf.nAlready; plan.nBad+=pf.bad.length;
+  });
+  plan.recs.sort(function(a,b){return a.ts-b.ts;});
+  if(peopleNow) plan.recs.forEach(function(r){ if(r.op&&!peopleSeen[impKey(r.op)]){ peopleSeen[impKey(r.op)]=1; plan.people.push(r.op); } });
+  /* repeated cable IDs / S/Ns: counted and reported, still imported */
+  var seen={};
+  S.records.forEach(function(r){ fs.forEach(function(f){ if(!f.dup) return; var v=r.values[f.id]; if(v) seen[f.id+'\u0000'+String(v).toLowerCase()]=1; }); });
+  plan.recs.forEach(function(r){
+    var rep=false;
+    fs.forEach(function(f){
+      if(!f.dup) return; var v=r.vals[f.id]; if(!v) return;
+      var k=f.id+'\u0000'+String(v).toLowerCase(); if(seen[k]) rep=true; seen[k]=1;
+    });
+    if(rep) plan.repeats++;
+  });
+  return plan;
+}
+
+function plural(n,one,many){ return n+' '+(n===1?one:many||one+'s'); }
+
+async function openImport(){
+  var fl=$('importFile'), picked=Array.prototype.slice.call(fl.files||[]); fl.value='';
+  if(!picked.length) return;
+  var files=[];
+  for(var i=0;i<picked.length;i++){
+    var f=picked[i];
+    if(/\.xlsx?$/i.test(f.name)){ files.push({name:f.name,error:'this is an Excel file. Import the .csv that a Send button makes (Excel files have no Record ID).',cols:[],rows:[]}); continue; }
+    try{ files.push(analyzeCsv(f.name,await readText(f))); }
+    catch(e){ files.push({name:f.name,error:'could not be read ('+e.message+').',cols:[],rows:[]}); }
+  }
+  var choice={};
+  var summary=el('div',null), colsBox=el('div',null), noteBox=el('div',null);
+  var body=el('div',null,summary,colsBox,noteBox);
+  var plan=null;
+  function badList(pf){
+    var ul=el('ul',{class:'impbad'});
+    pf.bad.slice(0,6).forEach(function(b){ ul.append(el('li',{text:'Row '+b.rn+': '+b.why+'.'})); });
+    if(pf.bad.length>6) ul.append(el('li',{text:'…and '+(pf.bad.length-6)+' more.'}));
+    return ul;
+  }
+  function refresh(){
+    plan=buildImportPlan(files,choice);
+    summary.textContent='';
+    plan.files.forEach(function(pf){
+      var line=el('div',{class:'impfile'});
+      line.append(el('b',{text:pf.name}));
+      if(pf.error){ line.append(el('div',{class:'impbadline',text:'⚠ Cannot be imported: '+pf.error})); }
+      else {
+        line.append(el('div',{class:'muted',text:plural(pf.nNew,'new record')+' · '+pf.nAlready+' already imported · '+plural(pf.bad.length,'problem')}));
+        if(pf.ops.length) line.append(el('div',{class:'muted',text:'From: '+pf.ops.slice(0,4).join(', ')+(pf.ops.length>4?' and '+(pf.ops.length-4)+' more':'')}));
+        if(pf.bad.length) line.append(badList(pf));
+      }
+      summary.append(line);
+    });
+    var tot=el('p',{class:'imptot'},el('b',{text:plural(plan.nNew,'new record')}),' to add, '+plan.nAlready+' already imported, '+plural(plan.nBad,'problem')+'.');
+    summary.append(tot);
+    noteBox.textContent='';
+    if(plan.nNew){
+      if(plan.repeats) noteBox.append(el('p',{class:'muted',text:plural(plan.repeats,'new record')+' repeat'+(plan.repeats===1?'s':'')+' a cable ID or S/N that was already logged. They are imported anyway.'}));
+      if(plan.people.length) noteBox.append(el('p',{class:'muted',text:'Names added to the “Scanning as” list: '+plan.people.join(', ')+'.'}));
+      noteBox.append(el('p',{class:'muted',text:'Each record keeps the date, time and name from the file. Values are imported exactly as the file has them.'}));
+    }
+    if(plan.nNew&&plan.newBoxes.length&&fields().some(hasVal)) noteBox.append(el('p',{class:'muted',text:'New boxes are being added, so anything typed in the boxes now will be cleared.'}));
+    if(plan.conflicts.length){
+      noteBox.append(el('p',{class:'imperr',text:'Two columns are going into the same box ('+plan.conflicts.map(labelOf).join(', ')+'). Change one of them above.'}));
+    }
+    var btn=document.querySelectorAll('#overlay .btnrow button')[1];
+    if(btn){ btn.textContent='Import '+plural(plan.nNew,'record'); btn.disabled=!plan.nNew||plan.conflicts.length>0; }
+  }
+  /* columns that are not boxes in this program: one choice each */
+  var pre=buildImportPlan(files,{});
+  var loose=pre.cols.filter(function(c){return !c.matched;});
+  if(pre.cols.length){
+    colsBox.append(el('h4',{text:'Columns'}));
+    var matched=pre.cols.filter(function(c){return c.matched;});
+    if(matched.length) colsBox.append(el('p',{class:'muted',text:'Matched by name: '+matched.map(function(c){return c.name;}).join(', ')+'.'}));
+    if(loose.length){
+      colsBox.append(el('p',{class:'muted',text:'These columns are not boxes here. Choose what to do with each:'}));
+      loose.forEach(function(c){
+        var sel=el('select',{'aria-label':'What to do with the column '+c.name});
+        sel.append(el('option',{value:'new',text:'Add as a new box'}));
+        sel.append(el('option',{value:'skip',text:'Skip this column'}));
+        fields().forEach(function(f){ sel.append(el('option',{value:'box:'+f.id,text:'Put in the box “'+f.label+'”'})); });
+        sel.value=c.again?'skip':'new'; choice[c.key]=sel.value;
+        sel.addEventListener('change',function(){ choice[c.key]=sel.value; refresh(); });
+        colsBox.append(el('div',{class:'row impcol'},el('b',{text:c.name}),sel));
+      });
+    }
+  }
+  var p=dialog({title:'Import files',kind:'wide',body:body,focus:0,buttons:[
+    {label:'Cancel',value:false,esc:true},
+    {label:'Import',value:true,cls:'primary',check:function(){ return !!plan&&plan.nNew>0&&!plan.conflicts.length; }}]});
+  refresh();
+  var go=await p;
+  if(!go||!plan||!plan.nNew) return;
+  doImport(plan,files);
+}
+
+function doImport(plan,files){
+  var fs=fields(), taken={}, ids={}, added=[];
+  fs.forEach(function(f){ taken[f.id]=1; });
+  plan.newBoxes.forEach(function(b){
+    var id;
+    if(b.revive&&S.retired[b.revive]&&!taken[b.revive]){ id=b.revive; delete S.retired[id]; taken[id]=1; }
+    else { do{ id='f_'+uid().slice(-7); }while(taken[id]||S.retired[id]); taken[id]=1; }
+    fs.push({id:id,label:b.label,type:'text',required:false,dup:false,keep:false,prefix:'',suffix:'',choices:''});
+    ids['new:'+b.key]=id; added.push(b.label);
+  });
+  var stamp=Date.now();
+  plan.recs.forEach(function(r){
+    var values={};
+    Object.keys(r.vals).forEach(function(k){ values[ids[k]||k]=r.vals[k]; });
+    S.records.push(impMakeRecord(r,values,stamp));
+  });
+  S.records.sort(function(a,b){return a.ts-b.ts;});
+  impAddPeople(plan.people);
+  var names=plan.files.filter(function(f){return !f.error;}).map(function(f){return f.name;}).join(', ');
+  log('PHONE FILES IMPORTED',plan.nNew+' new records ('+plan.nAlready+' already imported, '+plan.nBad+' problems) from '+names+
+      (added.length?'; new boxes: '+added.join(', '):'')+(plan.people.length?'; names added: '+plan.people.join(', '):'')+(plan.repeats?'; '+plan.repeats+' repeat a cable ID or S/N':''));
+  persist(); impAfterImport(added.length>0);
+  var msg=el('div',null,el('p',null,el('b',{text:plural(plan.nNew,'record')}),' imported.'));
+  if(added.length) msg.append(el('p',{text:'New boxes added on the Scan screen: '+added.join(', ')+'.'}));
+  if(plan.people.length) msg.append(el('p',{text:'Names added to the “Scanning as” list: '+plan.people.join(', ')+'.'}));
+  if(plan.repeats) msg.append(el('p',{text:plural(plan.repeats,'imported record')+' repeat'+(plan.repeats===1?'s':'')+' a cable ID or S/N that was already logged.'}));
+  if(plan.nAlready||plan.nBad) msg.append(el('p',{class:'muted',text:plan.nAlready+' already imported earlier (left out), '+plural(plan.nBad,'problem row')+' (left out).'}));
+  dialog({title:'Import finished',body:msg,focus:0,buttons:[{label:'OK',value:1,esc:true,cls:'primary'}]});
+}
+
+/* ---------------- what the shared import code needs from this program ---------------- */
+function impPeople(){ return null; }
+function impMakeRecord(r,values,stamp){
+  return {id:r.rid,ts:r.ts,date:r.date,time:r.time,operator:r.op,values:values,shared:stamp,importedAt:stamp};
+}
+function impAddPeople(){}
+function impAfterImport(boxesAdded){
+  if(boxesAdded) renderForm(); renderScanSide(); renderSettings(); if(currentTab==='records') renderRecords(); updateStatus();
+}
+
+/* ---------------- import a template from a file ---------------- */
+/* Import: choose a template .json file, see what it sets up, then use it. */
+async function importTemplateFrom(file){
+  var text;
+  try{ text=await readText(file); }catch(e){ dialog({title:'Could not read the file',body:'“'+file.name+'” could not be read.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
+  var o;
+  try{ o=JSON.parse(String(text).replace(/^﻿/,'')); }
+  catch(e){ dialog({title:'Not a template file',kind:'danger',body:'“'+file.name+'” is not valid JSON ('+e.message+'). Check for a missing comma, quote or bracket.',buttons:[{label:'OK',value:1,esc:true}]}); return; }
+  var t=checkTemplate(o);
+  if(!t.ok){ dialog({title:'This template has a problem',kind:'danger',body:el('div',null,el('p',null,el('b',{text:file.name}),': '+t.error),el('p',{class:'muted',text:'Nothing was changed.'})),buttons:[{label:'OK',value:1,esc:true}]}); return; }
+  t.file=file.name;
+  var ul=el('ul',{class:'tplboxes'}); t.boxes.forEach(function(b){ ul.append(el('li',null,el('b',{text:b.label}),' — '+boxNote(b))); });
+  var typed=fields().some(hasVal);
+  var cb=el('div',null,t.description?el('p',{text:t.description}):null,ul,
+    el('p',{class:'muted',text:'This replaces the boxes on the '+SCAN_WORD+'. Records you have already saved keep their data. You can still change any box afterwards.'+(typed?' Anything typed in the boxes now will be cleared.':'')}));
+  var ok=await dialog({title:'Use “'+t.name+'”?',body:cb,focus:1,buttons:[{label:'Cancel',value:false,esc:true},{label:'Use this template',value:true,cls:'primary'}]});
+  if(!ok) return;
+  var retired=applyTemplate(t);
+  var msg=el('div',null,el('p',null,'The boxes are now set from ',el('b',{text:t.name}),'.'));
+  if(retired.length) msg.append(el('p',{class:'muted',text:'Old boxes that have records are kept as extra columns in saved files: '+retired.join(', ')+'.'}));
+  dialog({title:'Template loaded',body:msg,focus:0,buttons:[{label:'OK',value:1,esc:true,cls:'primary'}]});
+}
+
+/* ---------------- wiring ---------------- */
+function showTab(t){
+  currentTab=t;
+  document.querySelectorAll('.tab').forEach(function(s){ s.hidden=(s.id!=='tab-'+t); });
+  document.querySelectorAll('.bottom button').forEach(function(b){ b.classList.toggle('on',b.dataset.tab===t); });
+  window.scrollTo(0,0);
+  if(t==='scan'){ renderScanSide(); updateStatus(); if(!S.settings.keyboard) focusCurrent(true); }
+  if(t==='records') renderRecords();
+  if(t==='settings') renderSettings();
+}
+function setKeyboard(on){ S.settings.keyboard=!!on; log('OPTION','keyboard='+S.settings.keyboard); persist(); applyKeyboardMode(); if(!on) focusCurrent(true); }
+var maxH=0;
+function checkKb(){
+  var h=window.visualViewport?window.visualViewport.height:window.innerHeight;
+  if(h>maxH) maxH=h;
+  document.body.classList.toggle('kb',h<maxH*0.78);
+}
+function wire(){
+  document.querySelectorAll('.bottom button').forEach(function(b){ b.addEventListener('click',function(){ showTab(b.dataset.tab); }); });
+  $('whoBtn').addEventListener('click',function(){ askName(!who()); });
+  $('sendTop').addEventListener('click',openSend);
+  $('sendBtn2').addEventListener('click',openSend);
+  $('saveBtn').addEventListener('click',function(){ attemptSave(false); });
+  $('clearBtn').addEventListener('click',function(){ clearForm(false); focusCurrent(true); });
+  $('undoBtn').addEventListener('click',undoLast);
+  $('kbToggle').addEventListener('change',function(){ setKeyboard($('kbToggle').checked); });
+  $('optKb').addEventListener('change',function(){ setKeyboard($('optKb').checked); });
+  $('fRange').addEventListener('change',renderRecords);
+  $('fFrom').addEventListener('change',renderRecords); $('fTo').addEventListener('change',renderRecords);
+  $('fSearch').addEventListener('input',renderRecords);
+  $('expXlsx').addEventListener('click',function(){ exportXlsx(filteredRecords()); });
+  $('expCsv').addEventListener('click',function(){ exportCsv(filteredRecords()); });
+  $('setName').addEventListener('change',function(){ if($('setName').value.trim()) setName($('setName').value); else $('setName').value=S.settings.name||''; });
+  $('setSendTo').addEventListener('change',function(){ S.settings.sendTo=$('setSendTo').value.trim(); log('OPTION','send-to address set'); persist(); });
+  $('addFieldBtn').addEventListener('click',function(){
+    fields().push({id:'f_'+uid().slice(-7),label:'New box',type:'text',required:false,dup:false,keep:false,prefix:'',suffix:'',choices:''});
+    fieldsChanged('added a box',true);
+    var rows=document.querySelectorAll('#fieldsEditor .frow'); var last=rows[rows.length-1]; if(last){ last.scrollIntoView({block:'center'}); }
+  });
+  $('tplLoadBtn').addEventListener('click',openTemplates);
+  $('tplExportBtn').addEventListener('click',exportTemplate);
+  $('tplImportBtn').addEventListener('click',function(){ $('tplFile').click(); });
+  $('tplFile').addEventListener('change',function(){ var f=$('tplFile').files[0]; $('tplFile').value=''; if(f) importTemplateFrom(f); });
+  $('importBtn').addEventListener('click',function(){ $('importFile').click(); });
+  $('importFile').addEventListener('change',openImport);
+  $('optAuto').addEventListener('change',function(){ S.settings.autoSave=$('optAuto').checked; log('OPTION','autoSave='+S.settings.autoSave); persist(); });
+  $('optSound').addEventListener('change',function(){ S.settings.sound=$('optSound').checked; persist(); if(S.settings.sound) beep('ok'); });
+  $('optVib').addEventListener('change',function(){ S.settings.vibrate=$('optVib').checked; persist(); if(S.settings.vibrate&&navigator.vibrate) navigator.vibrate(60); });
+  $('optDup').addEventListener('change',function(){ S.settings.dupScope=$('optDup').value; log('OPTION','dupScope='+S.settings.dupScope); persist(); });
+  $('backupBtn').addEventListener('click',downloadBackup);
+  $('logBtn').addEventListener('click',downloadActivity);
+  $('restoreBtn').addEventListener('click',function(){ $('restoreFile').click(); });
+  $('restoreFile').addEventListener('change',function(){ var f=$('restoreFile').files[0]; if(f) restoreFrom(f); $('restoreFile').value=''; });
+  $('clearAllBtn').addEventListener('click',clearAll);
+  $('installBtn').addEventListener('click',function(){ if(deferredInstall){ deferredInstall.prompt(); } });
+  $('optCam').addEventListener('change',function(){ S.settings.camera=$('optCam').checked; log('OPTION','camera='+S.settings.camera); persist(); applyCameraOption(); });
+  $('camBtn').addEventListener('click',openCamera);
+  $('camClose').addEventListener('click',closeCamera);
+  $('camTorch').addEventListener('click',toggleTorch);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') closeCamera(); });
+
+  /* scanner mode: tapping empty space or coming back to the app puts the cursor back in a box */
+  document.addEventListener('click',function(e){
+    if(currentTab!=='scan'||dialogOpen||S.settings.keyboard) return;
+    if(e.target.closest('input,select,textarea,button,a,label,header,nav,#toast')) return;
+    focusCurrent(false);
+  });
+  document.addEventListener('visibilitychange',function(){ updateStatus(); if(document.visibilityState==='visible') setTimeout(focusCurrentIfScan,200); });
+  window.addEventListener('pageshow',function(){ setTimeout(focusCurrentIfScan,200); });
+  document.addEventListener('focusin',updateStatus); document.addEventListener('focusout',function(){ setTimeout(updateStatus,50); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',checkKb);
+  window.addEventListener('resize',checkKb);
+  window.addEventListener('orientationchange',function(){ maxH=0; setTimeout(checkKb,400); });
+  setInterval(function(){
+    updateStatus();
+    if(currentTab!=='scan'||dialogOpen||!who()||S.settings.keyboard) return;
+    var a=document.activeElement;
+    if(!a||a===document.body) focusCurrent(false);
+  },600);
+}
+/* ---------------- Refresh (v1.4): the button next to Send. It clears what was typed and draws the screen you are on again from what is saved. It never deletes a record or changes a setting. ---------------- */
+function refreshScreen(){
+  var t=currentTab;
+  if(t==='scan'){ clearForm(false); clearMsg(); renderScanSide(); updateStatus(); if(!S.settings.keyboard) focusCurrent(true); }
+  else if(t==='records'){ $('fRange').value='today'; $('fFrom').value=''; $('fTo').value=''; $('fSearch').value=''; renderRecords(); }
+  else if(t==='settings'){ renderSettings(); }
+  window.scrollTo(0,0);
+  toast('Refreshed. Your saved records are untouched.');
+}
+function init(){
+  testStorage(); $('rfTop').replaceWith(TT.btn(refreshScreen,'Refresh','Clear what you typed and start this screen over. Your saved records are not touched.')); renderStorageWarn();
+  renderHeader(); renderForm(); applyKeyboardMode(); wire(); applyCameraOption(); renderScanSide(); renderSettings();
+  showTab('scan'); updateStatus(); checkKb(); setupOffline();
+  if(!who()) askName(true);
+}
+init();
+window.__CSL={S:function(){return S;},toCSV:toCSV,mailtoUrl:mailtoUrl,bodyText:bodyText,csvFile:csvFile,decodeImageData:decodeImageData,decodeLine:decodeLine,checkTemplate:checkTemplate,tplSig:tplSig,templateFileText:templateFileText,parseCsv:parseCsv,analyzeCsv:analyzeCsv,buildImportPlan:buildImportPlan};
+})();
+</script>
+</body>
+</html>

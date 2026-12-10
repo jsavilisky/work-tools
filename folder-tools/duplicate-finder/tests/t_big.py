@@ -3,7 +3,7 @@ The old Duplicate Finder fingerprinted only the first and last 4 MB of such file
 import os, sys, tempfile, time, io, json
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
-HTML = open(os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.1.html'), encoding='utf-8').read()
+HTML = open(os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.2.html'), encoding='utf-8').read()
 MB = int(sys.argv[1]) if len(sys.argv) > 1 else 300
 fails = []
 def check(n, ok, extra=''):

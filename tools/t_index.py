@@ -2,6 +2,8 @@
 
 It serves the repository the way GitHub Pages does (under /work-tools/), then checks that
   - every program has "Open in browser" and "Download" side by side, and the open links use a new tab
+  - the phone app's fixed address is in step with its newest page, and every program carries the current shared look
+  - every "Open in browser" address is permanent (no version number in it) and serves a page identical to the newest versioned file
   - every link on the page resolves, and every zip is a good zip
   - clicking "Open in browser" really opens a new tab, and the program loads there with no script errors
   - the page holds together at desktop and phone width, in light and dark
@@ -11,6 +13,7 @@ import http.server
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -20,6 +23,10 @@ import io
 from playwright.sync_api import sync_playwright
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_index  # the same list of programs the page is built from
+import make_downloads  # keeps the phone app's fixed address in step
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else None
 fails, passes = [], 0
 
@@ -88,6 +95,29 @@ def main():
             check(bn["x"] < bo["x"] < bs["x"], name + ": name, then the buttons, then the description")
             check(len(row.locator("td.desc").inner_text().strip()) > 20, name + ": has a description")
 
+        # the phone's fixed address carries the newest app, and every program has the shared look
+        try:
+            make_downloads.fixed_address(check_only=True)
+            check(True, "phone app: the fixed address and sw.js match the newest page")
+        except SystemExit as e:
+            check(False, "phone app: " + str(e))
+        look = subprocess.run([sys.executable, os.path.join(REPO, "tools", "brand.py"), "check"], capture_output=True, text=True)
+        check(look.returncode == 0, "every program has the current shared look (tools/brand.py check): " + look.stdout[-300:])
+
+        # permanent addresses: no version number, and the page served there is the newest versioned file, byte for byte
+        tools, _sets, _problems = make_index.resolve()
+        check(len(tools) == 12, "12 programs known to make_index, got %d" % len(tools))
+        for r in tools:
+            check(not re.search(r"_v\d", r["web"]) and r["web"].endswith("/"), r["name"] + ": open address has no version number: " + r["web"])
+            row_href = pg.locator('a.btn.open[href="%s"]' % r["web"])
+            check(row_href.count() == 1, r["name"] + ": the page links to " + r["web"])
+            served = ctx.request.get(base + r["web"])
+            check(served.status == 200, r["name"] + ": " + r["web"] + " is served: %s" % served.status)
+            if r["copy"]:
+                with open(os.path.join(REPO, r["copy"][0]), "rb") as f:
+                    check(served.body() == f.read(), r["name"] + ": the permanent page is identical to " + os.path.basename(r["copy"][0]))
+        check(not make_index.copy_problems(tools), "make_index finds every permanent copy up to date")
+
         # every link resolves; zips are good zips
         hrefs = pg.eval_on_selector_all("a[href]", "els => els.map(e => e.href)")
         seen = set()
@@ -119,6 +149,10 @@ def main():
             check(tab != pg and len(ctx.pages) == 2, name + ": opened in a new tab")
             check(len(tab.inner_text("body").strip()) > 50, name + ": the program shows something")
             check(not terr, name + ": no script errors when opened over the web: %s" % terr[:2])
+            check(not re.search(r"_v\d", tab.url), name + ": the tab's address has no version number: " + tab.url)
+            if name == "Cable Scan Log":
+                st = tab.evaluate("fetch('mobile/templates/index.json').then(r => r.status)")
+                check(st == 200, "Cable Scan Log: its template list is found beside the permanent address (mobile/templates/): %s" % st)
             if SHOTS and name in ("OTDR Trace Tools", "Cable Scan Log Mobile"):
                 tab.screenshot(path=os.path.join(SHOTS, "tab_" + re.sub(r"\W+", "_", name) + ".png"))
             tab.close()

@@ -12,7 +12,12 @@ os.chdir(HERE)  # test scripts use paths relative to the tests folder (data/...)
 
 
 def url(name):
-    return 'file://' + os.path.join(PROGRAMS, name)
+    """the newest built version of the program: url('List_Compare_v2.1.html') and url('List_Compare.html') both give it"""
+    import glob, re
+    stem = re.sub(r'(_v\d+(\.\d+)*)?\.html$', '', name)
+    found = glob.glob(os.path.join(PROGRAMS, stem + '_v*.html'))
+    key = lambda p: tuple(int(x) for x in re.search(r'_v([\d.]+)\.html$', p).group(1).split('.'))
+    return 'file://' + (max(found, key=key) if found else os.path.join(PROGRAMS, name))
 
 
 def launch(p):

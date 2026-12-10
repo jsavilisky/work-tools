@@ -2,20 +2,25 @@
 
 **Just want to download?** Go to the [front page](../README.md).
 
-- [Date Folder Creator](#date-folder-creator-v21): make year, month, week and day folders for a date range
-- [Duplicate Finder](#duplicate-finder-v21): find files that are identical byte for byte, and set the extras aside
+- [Date Folder Creator](#date-folder-creator-v22): make year, month, week and day folders for a date range
+- [Duplicate Finder](#duplicate-finder-v22): find files that are identical byte for byte, and set the extras aside
 
-## Duplicate Finder v2.1
+## Duplicate Finder v2.2
 
 Finds files that are the same **byte for byte** (same size, then a SHA-256 of the whole file, then each extra copy compared with the copy that stays), lists them in sets, saves the list as Excel, CSV or text, and can move the extras into a `Duplicates` folder. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted.
 
-Program: [`programs/Duplicate_Finder_v2.1.html`](programs/Duplicate_Finder_v2.1.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
+Program: [`programs/Duplicate_Finder_v2.2.html`](programs/Duplicate_Finder_v2.2.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
 
-## Date Folder Creator v2.1
+## Date Folder Creator v2.2
 
 Makes a tree of date folders for a date range, so you don't have to type hundreds of folder names. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it makes the folders. No install, no internet, nothing uploaded.
 
-Program: [`programs/Date_Folder_Creator_v2.1.html`](programs/Date_Folder_Creator_v2.1.html)
+Program: [`programs/Date_Folder_Creator_v2.2.html`](programs/Date_Folder_Creator_v2.2.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
+
+### What's new in v2.2: Refresh and the Tabby look
+
+- **A Refresh button** at the top right, next to the title. It puts the screen back to how it was when you opened it (the folder, the dates and the preview), so you can start another job without closing the page. If folders are being made, it asks first and then stops. Folders already made stay made. Your remembered choices (levels, name styles, week start) are kept.
+- **The Tabby Technologies look,** shared with every program in the repository.
 
 ### What's new in v2.1: progress bar and saving the preview
 
@@ -117,7 +122,7 @@ Your levels, name styles, week start and week handling are remembered in the bro
 - naming styles, custom patterns and joining words;
 - existing folders, a file blocking a name, running twice, Stop, the log, limits, warnings and remembered choices.
 
-All 58 checks pass. It has **not** been tried with Chrome's real folder picker on Windows, so test on a small range in a throw-away folder first.
+All checks pass, including the Refresh button (it asks while folders are being made, stops, and starts the screen over). It has **not** been tried with Chrome's real folder picker on Windows, so test on a small range in a throw-away folder first.
 
 To run it: `python3 folder-tools/tests/t_datefolders.py` (needs Python and `playwright` with Chromium; set `CHROME_PATH` to use a specific browser).
 

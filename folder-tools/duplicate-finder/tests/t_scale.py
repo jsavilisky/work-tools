@@ -5,7 +5,7 @@ Usage: python3 t_scale.py [sets=35000]"""
 import io, os, sys, tempfile, time, csv, openpyxl
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
-HTML = open(os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.1.html'), encoding='utf-8').read()
+HTML = open(os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.2.html'), encoding='utf-8').read()
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 35000
 NEAR, UNIQ, EMPTY = 2000, 5000, 300
 T0 = time.time(); fails = []

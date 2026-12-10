@@ -6,13 +6,14 @@ Back to the [front page](../README.md).
 
 ## From File Toolkit
 
-All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.2](../file-toolkit/README.md) unless another program is named. File Toolkit v2.1 was retired on 2026-12-09.
+All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.3](../file-toolkit/README.md) unless another program is named. File Toolkit v2.2 was retired on 2026-12-10 and v2.1 on 2026-12-09.
 
 | Retired program | Replaced by |
 |---|---|
-| [File Toolkit v2.1](file-toolkit/FileToolkit_v2.1.html?raw=true) | File Toolkit v2.2: the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte |
-| [File Toolkit v2.0](file-toolkit/FileToolkit_v2.0.html?raw=true) | File Toolkit v2.2 (v2.1 only removed the Snarky How-To tab) |
-| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.2, plus OTDR Trace Tools for its two PDF tabs |
+| [File Toolkit v2.2](file-toolkit/FileToolkit_v2.2.html?raw=true) | File Toolkit v2.3: the same tools, plus a **Refresh** button on every tab that starts only that tab over, and the Tabby Technologies look |
+| [File Toolkit v2.1](file-toolkit/FileToolkit_v2.1.html?raw=true) | File Toolkit v2.3 (the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte, and since 2.3 a **Refresh** button on every tab): the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte |
+| [File Toolkit v2.0](file-toolkit/FileToolkit_v2.0.html?raw=true) | File Toolkit v2.3 (v2.1 only removed the Snarky How-To tab) |
+| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.3, plus OTDR Trace Tools for its two PDF tabs |
 | [Smart Organizer v1.0](file-toolkit/single-tools/SmartOrganizer_v1.0.html?raw=true) | **Organizer** |
 | [Organize by List v1.0](file-toolkit/single-tools/OrganizeByList_v1.0.html?raw=true) | **Organizer**, *A list of IDs that I paste* |
 | [Flatten Folders v1.0](file-toolkit/single-tools/FlattenFolders_v1.0.html?raw=true) | **Gather Files**, *Flatten folders* |
@@ -41,25 +42,46 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [List Compare v2.0](office-tools/List_Compare_v2.0.html?raw=true) | 2026-12-09 | [List Compare v2.1](../office-tools/README.md): progress bar and **Save as** for every table |
-| [Excel Cleanup v1.0](office-tools/Excel_Cleanup_v1.0.html?raw=true) | 2026-12-09 | Excel Cleanup v1.1: progress bar and **Save as** for the preview |
-| [Workbook Merge and Split v1.0](office-tools/Workbook_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | Workbook Merge and Split v1.1: progress bar and **Save as** for the preview |
-| [PDF Merge and Split v1.0](office-tools/PDF_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | PDF Merge and Split v1.1: progress bar and **Save as** for the preview |
-| [List Compare v1.0](office-tools/List_Compare_v1.0.html?raw=true) | 2026-12-01 | [List Compare v2.1](../office-tools/README.md), *Compare two lists* |
-| [Expected vs Actual Audit v1.0](office-tools/Expected_vs_Actual_Audit_v1.0.html?raw=true) | 2026-12-01 | List Compare v2.1, *Check a folder against a list* |
+| [List Compare v2.1](office-tools/List_Compare_v2.1.html?raw=true) | 2026-12-10 | [List Compare v2.2](../office-tools/README.md): a **Refresh** button (one for each tab), and the Tabby Technologies look |
+| [List Compare v2.0](office-tools/List_Compare_v2.0.html?raw=true) | 2026-12-09 | [List Compare v2.2](../office-tools/README.md): progress bar and **Save as** for every table, **Refresh** and the new look |
+| [Excel Cleanup v1.1](office-tools/Excel_Cleanup_v1.1.html?raw=true) | 2026-12-10 | Excel Cleanup v1.2: a **Refresh** button, and the Tabby Technologies look |
+| [Excel Cleanup v1.0](office-tools/Excel_Cleanup_v1.0.html?raw=true) | 2026-12-09 | Excel Cleanup v1.2: progress bar and **Save as** for the preview, **Refresh** and the new look |
+| [Workbook Merge and Split v1.1](office-tools/Workbook_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | Workbook Merge and Split v1.2: a **Refresh** button, and the Tabby Technologies look |
+| [Workbook Merge and Split v1.0](office-tools/Workbook_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | Workbook Merge and Split v1.2: progress bar and **Save as** for the preview, **Refresh** and the new look |
+| [PDF Merge and Split v1.1](office-tools/PDF_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | PDF Merge and Split v1.2: a **Refresh** button, and the Tabby Technologies look |
+| [PDF Merge and Split v1.0](office-tools/PDF_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | PDF Merge and Split v1.2: progress bar and **Save as** for the preview, **Refresh** and the new look |
+| [Label Maker v1.0](office-tools/Label_Maker_v1.0.html?raw=true) | 2026-12-10 | Label Maker v1.1: a **Refresh** button, and the Tabby Technologies look |
+| [List Compare v1.0](office-tools/List_Compare_v1.0.html?raw=true) | 2026-12-01 | [List Compare v2.2](../office-tools/README.md), *Compare two lists* |
+| [Expected vs Actual Audit v1.0](office-tools/Expected_vs_Actual_Audit_v1.0.html?raw=true) | 2026-12-01 | List Compare v2.2, *Check a folder against a list* |
 
 ## From Folder tools
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [Date Folder Creator v2.0](folder-tools/Date_Folder_Creator_v2.0.html?raw=true) | 2026-12-09 | [Date Folder Creator v2.1](../folder-tools/README.md): better progress bar, and **Save the preview as** Excel, CSV or text |
+| [Date Folder Creator v2.1](folder-tools/Date_Folder_Creator_v2.1.html?raw=true) | 2026-12-10 | [Date Folder Creator v2.2](../folder-tools/README.md): a **Refresh** button, and the Tabby Technologies look |
+| [Date Folder Creator v2.0](folder-tools/Date_Folder_Creator_v2.0.html?raw=true) | 2026-12-09 | Date Folder Creator v2.2: better progress bar, **Save the preview as** Excel, CSV or text, **Refresh** and the new look |
+| [Duplicate Finder v2.1](folder-tools/Duplicate_Finder_v2.1.html?raw=true) | 2026-12-10 | [Duplicate Finder v2.2](../folder-tools/duplicate-finder/README.md): a **Refresh** button, and the Tabby Technologies look |
 
 ## OTDR trace tools
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [OTDR Trace Tools v2.0](otdr-trace-tools/OTDR_Trace_Tools_v2.0.html?raw=true) | 2026-12-09 | [OTDR Trace Tools v2.1](../otdr-trace-tools/README.md): better progress bar for every job, and a **Save as** choice for each preview |
-| [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.1](../otdr-trace-tools/README.md) |
+| [OTDR Trace Tools v2.1](otdr-trace-tools/OTDR_Trace_Tools_v2.1.html?raw=true) | 2026-12-10 | [OTDR Trace Tools v2.2](../otdr-trace-tools/README.md): a **Refresh** button on each tab, and the Tabby Technologies look |
+| [OTDR Trace Tools v2.0](otdr-trace-tools/OTDR_Trace_Tools_v2.0.html?raw=true) | 2026-12-09 | [OTDR Trace Tools v2.2](../otdr-trace-tools/README.md): better progress bar for every job, a **Save as** choice for each preview, **Refresh** and the new look |
+| [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.2](../otdr-trace-tools/README.md) |
+
+## From EXFO tools
+
+| Retired program | Retired | Replaced by |
+|---|---|---|
+| [EXFO Exchange Job Builder v1.0](exfo-tools/EXFO_Exchange_Job_Builder_v1.0.html?raw=true) | 2026-12-10 | [EXFO Exchange Job Builder v1.1](../exfo-tools/README.md): the version number on screen, a **Refresh** button on every tab, and the Tabby Technologies look |
+
+## From Cable Scan Log
+
+| Retired program | Retired | Replaced by |
+|---|---|---|
+| [Cable Scan Log v1.3](cable-scan-log/Cable_Scan_Log_v1.3.html?raw=true) | 2026-12-10 | [Cable Scan Log v1.4](../cable-scan-log/README.md): a **Refresh** button that never deletes data, and the Tabby Technologies look. The retired file has no `mobile/templates/` folder beside it, so its *Load template from the list* does not work from here |
+| [Cable Scan Log Mobile v1.3](cable-scan-log/Cable_Scan_Log_Mobile_v1.3.html?raw=true) | 2026-12-10 | [Cable Scan Log Mobile v1.4](../cable-scan-log/README.md), which is at the phone's fixed address and was updated there. Records saved by v1.3 open in v1.4 |
 
 ## Known problems in the old versions
 
@@ -70,6 +92,6 @@ These were fixed in the replacements, not in the files above.
 | Copy and Verify, and the same tab in File Toolkit v1.0 | Replaces a file in the second folder that has the same name but a different size |
 | PDF Collector, and the same tab in File Toolkit v1.0 | Treats two PDFs with the same name and size as duplicates even when their contents differ |
 | Excel Match | *Inside one sheet* saves the copy but writes no log file |
-| File Toolkit v2.1 and earlier, Duplicate Finder tab | The two quick modes (*same name and size*, *same size only*) can call different files duplicates, and files over 256 MB were compared by size plus their first and last 4 MB only. Version 2.2 compares every byte, and has no quick modes |
+| File Toolkit v2.1 and earlier, Duplicate Finder tab | The two quick modes (*same name and size*, *same size only*) can call different files duplicates, and files over 256 MB were compared by size plus their first and last 4 MB only. Version 2.2 and later compare every byte, and have no quick modes |
 | Duplicate Finder, No-PDF Check, Empty Folder Cleaner | If you scan, then choose a different folder, the move, copy or remove button still acts on the files from the earlier scan |
 | PDF Reader / Export tab in File Toolkit v1.0 | The field tick boxes do not appear after **Find fields** |

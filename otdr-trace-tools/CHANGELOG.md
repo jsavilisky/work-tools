@@ -1,5 +1,12 @@
 # Changelog: OTDR Trace Tools
 
+## 2.2 (2026-12-10)
+
+- **A Refresh button on each tab** (top right, beside the tab's name). It starts only that tab over; the other tabs are not touched. A busy tab asks first, then stops its job (files already moved, copied or renamed stay done).
+- **The Tabby Technologies look**, shared with every program in the repository.
+- A permanent web address with no version number: `open/otdr-trace-tools/` on the project's web page.
+- New test `tests/t_refresh.py`. **Retired:** v2.1 is in [`retired/`](../retired/README.md).
+
 ## 2.1 (2026-12-09)
 
 - **Text download.** *Download plan (Text)* on the Sort and Rename tabs and *Export to text* on the Read tab, next to Excel and CSV. Columns are lined up, one line per file, every file included.

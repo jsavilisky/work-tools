@@ -1,5 +1,5 @@
 /* ================= Tab 1: compare two lists ================= */
-(() => {
+function initLists() {
 const listA = new ListInput($('#srcA'), { label: 'A' });
 const listB = new ListInput($('#srcB'), { label: 'B' });
 const logCtl = logBox($('#logSlot'));
@@ -78,10 +78,10 @@ $('#dlBtn').addEventListener('click', safe(async () => {
   let name = $('#outName').value.trim() || 'List_Compare_Results.xlsx'; if (!/\.xlsx$/i.test(name)) name += '.xlsx';
   saveWithLog(wb, safeFileName(name), logCtl);
 }));
-})();
+}
 
 /* ================= Tab 2: check a folder against a list ================= */
-(() => {
+function initAudit() {
 const ts = new TableSource($('#srcList'), { cols: [{ key: 'id', label: 'Column with the IDs', def: 0 }, { key: 'note', label: 'Description / job column (optional)', optional: true }] });
 const logCtl = logBox($('#aLogSlot')); const prog = new Progress($('#prog'));
 let FILES = [], ROOT = '', RES = null, curTab = 'all';
@@ -244,9 +244,11 @@ $('#aDlBtn').addEventListener('click', safe(async () => {
   let name = $('#aOutName').value.trim() || 'Audit_Results.xlsx'; if (!/\.xlsx$/i.test(name)) name += '.xlsx';
   saveWithLog(await writeXlsx(sheets), safeFileName(name), logCtl);
 }));
-})();
+}
 
-/* ---- the two tabs ---- */
+/* ---- the two tabs, each with its own Refresh ---- */
+ttTab($('#tabLists'), 'Compare two lists', initLists);
+ttTab($('#tabAudit'), 'Check a folder against a list', initAudit);
 makeTabs($('#mtabs'), [{ id: 'Lists', label: 'Compare two lists' }, { id: 'Audit', label: 'Check a folder against a list (Expected vs Actual)' }], id => {
   clearError();
   for (const k of ['Lists', 'Audit']) { $('#tab' + k).hidden = k !== id; $('#how' + k).hidden = k !== id; }

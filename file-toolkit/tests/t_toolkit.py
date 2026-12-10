@@ -1,11 +1,12 @@
-"""Tests for File Toolkit v2.2: progress text / percent / time left / Stop, and saving every preview as Excel, CSV or text with ALL rows.
+"""Tests for File Toolkit: progress text / percent / time left / Stop, and saving every preview as Excel, CSV or text with ALL rows.
 Runs the real program in headless Chromium with a stand-in folder picker (the browser's private file system); expectations are worked out here in Python.
 Usage:  python3 t_toolkit.py [path-to-FileToolkit.html]"""
 import base64, csv, hashlib, io, os, re, sys, tempfile, openpyxl
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.2.html')
+PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.3.html')
+VER = re.search(r'_v([0-9.]+)\.html$', PROG).group(1)
 HTML = open(PROG, encoding='utf-8').read()
 fails = []
 def check(name, ok, extra=''):
@@ -80,8 +81,8 @@ with sync_playwright() as p:
         i = next((k for k, l in enumerate(lines) if l.startswith('-')), -1)
         body = [l for l in lines[i + 1:] if l.strip()]
         if not plain_text:
-            check(f'{label}: text file is saved', 'FILE TOOLKIT v2.2' in lines[0] and dt.suggested_filename.endswith('.txt'), lines[:3]); return rows, cr, tx
-        check(f'{label}: text has a title, the header and all {want_rows} rows', 'FILE TOOLKIT v2.2' in lines[0] and header[0] in lines[i - 1] and len(body) == want_rows and dt.suggested_filename.endswith('.txt'), (lines[:6], len(body)))
+            check(f'{label}: text file is saved', f'FILE TOOLKIT v{VER}' in lines[0] and dt.suggested_filename.endswith('.txt'), lines[:3]); return rows, cr, tx
+        check(f'{label}: text has a title, the header and all {want_rows} rows', f'FILE TOOLKIT v{VER}' in lines[0] and header[0] in lines[i - 1] and len(body) == want_rows and dt.suggested_filename.endswith('.txt'), (lines[:6], len(body)))
         if want_rows:
             first = crows(dc)[1]
             check(f'{label}: text rows are lined up with the header', any(c[:20] in body[0] for c in first if c), (body[:1], first))
@@ -89,7 +90,7 @@ with sync_playwright() as p:
 
     # ===================================================================== load
     check('page loads without errors', not errs, errs)
-    check('title and header say v2.2', pg.title() == 'File Toolkit v2.2' and 'v2.2' in pg.inner_text('h1'), (pg.title(),))
+    check('title and header say v'+VER, pg.title() == 'File Toolkit v'+VER and 'v'+VER in pg.inner_text('h1'), (pg.title(),))
     tabs = pg.evaluate("()=>[...document.querySelectorAll('#tabs button')].map(b=>b.dataset.t)")
     check('all tabs are there', tabs == ['organizer', 'gather', 'copycmp', 'report', 'check', 'rename', 'split', 'dupes', 'xlmatch', 'about', 'settings'], tabs)
     check('every tool has a Stop button, a progress bar, a status line and a hidden save bar',

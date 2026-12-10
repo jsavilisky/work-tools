@@ -4,11 +4,11 @@
 
 Reading and renaming OTDR reports and traces is a separate program: see [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
-## EXFO Exchange Job Builder v1.0
+## EXFO Exchange Job Builder v1.1
 
 Builds the job file that EXFO Exchange imports. You type or paste your jobs, cables and test types, and it writes an **Excel** file and a **CSV** file. It is **a single `.html` file**: open it in Chrome or Edge. No install, no internet, nothing uploaded.
 
-Program: [`programs/EXFO_Exchange_Job_Builder_v1.0.html`](programs/EXFO_Exchange_Job_Builder_v1.0.html)
+Program: [`programs/EXFO_Exchange_Job_Builder_v1.1.html`](programs/EXFO_Exchange_Job_Builder_v1.1.html) · In the browser at the permanent address [`open/exfo-job-builder/`](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/)
 
 The program has its own **How to** tab with pictures and worked examples. This page is the short version.
 
@@ -38,4 +38,10 @@ It saves automatically as you type, but only in the browser you used. Another br
 
 ### About this version
 
-Version 1.0 was added to this repository exactly as uploaded. The program does not show its version number on screen yet, so the number is in the file name only.
+Version 1.0 was added to this repository exactly as uploaded, with no version number on screen. Version 1.1 adds:
+
+- **The version number** next to the title (v1.1).
+- **A Refresh button** at the top right of each tab, next to its name. It clears what you have typed but not added (the cable-name and cable-ID boxes on Jobs, a new person's name on Lists) and draws the tab again from what is saved. **Your saved jobs, lists and columns are never touched.**
+- **The Tabby Technologies look,** shared with every program in the repository. The Export, Save project and Open project buttons keep working as before.
+
+Tested by [`tests/t_exfo.py`](tests/t_exfo.py): the version, a Refresh button on all four tabs, the typed-but-not-added boxes cleared while the saved data is byte-for-byte the same, saved work still there after reopening, and Export CSV and Export Excel.

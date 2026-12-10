@@ -1,0 +1,54 @@
+/* family: Cable Scan Log (desktop) and Cable Scan Log Mobile */
+:root{--bg:var(--t-bg);--card:var(--t-card);--ink:var(--t-ink);--mut:var(--t-mut);--line:var(--t-line);--blue:var(--t-teal);--blue-d:var(--t-teal-d);--green:var(--t-ok);--green-l:#E3F1E8;--red:var(--t-bad);--red-l:#FBEAE8;--amber:#8A5A00;--amber-l:var(--t-cream-l)}
+body{background:var(--t-bg)}
+/* header on slate: logo, name, version, the controls */
+header.top{background:var(--t-head);color:#fff;border:0;box-shadow:none;min-height:60px}
+header.top h1{color:#fff;font-size:19px;font-weight:700;letter-spacing:-.005em;line-height:1.2}
+header.top .ver,header.top h1 small{background:none}
+header.top .ver{background:var(--t-cream);color:var(--t-mocha-d);font-size:12.5px;font-weight:700;padding:1px 9px;margin-left:8px}
+header.top .opbox label{color:#C9D6DC;font-weight:500}
+header.top select{border:1.5px solid #fff;border-radius:8px;background:#fff;color:var(--t-ink)}
+header.top button:not(.primary):not(.tt-refresh):not([data-tab]){background:transparent;color:#fff;border:1.5px solid #4E6475}
+header.top button:not(.primary):not(.tt-refresh):not([data-tab]):hover{background:rgba(255,255,255,.08);border-color:#9FB3BC}
+header.top .primary{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+header.top .primary:hover{background:#0B6A78;border-color:#0B6A78}
+header.top input{border-color:#fff}
+header.top .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#C9D6DC;font-weight:600;padding:8px 12px}
+header.top .tabs button:hover{background:transparent;color:#fff}
+header.top .tabs button.on{background:transparent;color:#fff;border-bottom-color:#C4A58A}
+/* buttons and fields */
+button{border:1.5px solid var(--t-btn);border-radius:8px;font-weight:600}
+button:hover{background:var(--t-cream-l);border-color:var(--t-teal)}
+button.primary{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+button.primary:hover{background:var(--t-teal-d);border-color:var(--t-teal-d)}
+button.danger{color:var(--t-bad);border-color:#E2A9A5}
+button.danger:hover{background:var(--red-l)}
+.tt-refresh{background:var(--t-cream-l);border-color:#CFC8BD;color:var(--t-mocha-d)}
+.tt-refresh:hover{background:var(--t-cream);border-color:var(--t-mocha)}
+input[type=text],input[type=email],input[type=date],input[type=search],select,textarea{border:1.5px solid var(--t-field);border-radius:8px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #BFE6EC}
+header.top input:focus,header.top select:focus,header.top button:focus-visible{outline-color:#7FD6E3}
+/* panels, status bar, tags */
+.card,aside#howto{border-radius:10px;border-color:var(--t-line)}
+aside#howto h3{color:var(--t-mocha-d)}
+.pill.ready{background:var(--t-cream-l);border-color:#E6D3AC;color:var(--t-mocha-d)}
+.pill.warn,.warnbar{background:var(--t-cream-l);border-color:#E6D3AC;color:#7A5200}
+.tag{background:var(--t-cream);color:var(--t-mocha-d)}
+.chip,.person{background:#EFEAE2}
+th{background:#EFEAE2}
+.frow{background:#FBF9F5}
+.impfile{background:var(--t-cream-l)}
+.field.active input,.field.active select{border-color:var(--t-teal);box-shadow:0 0 0 3px #BFE6EC}
+.field.done input,.field.done select{border-color:#4FAE82;background:#F4FBF7}
+@keyframes flash{0%{background:#CFEBDD}100%{background:#fff}}
+.dlg{border-top-color:var(--t-mocha)}.dlg.danger{border-top-color:var(--t-bad)}
+.tt-panelhead h3{margin:0}
+/* phone */
+header.top h1 small{color:#9FB3BC;font-size:12.5px;font-weight:600;display:block}
+header.top h1 small #whoBtn{display:inline-flex;align-items:center;position:relative;min-height:44px;margin:-15px -8px;padding:0 8px;border:0;background:none;color:#E6D3AC;font-size:12.5px;font-weight:700;text-decoration:underline dotted;max-width:46vw;vertical-align:bottom}
+header.top .tt-refresh{width:44px;min-height:44px;padding:0;justify-content:center;border-radius:12px}
+header.top .tt-refresh span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.top .tt-refresh svg{width:22px;height:22px}
+.bottom button.on{color:var(--t-teal)}
+.bottom{border-top-color:var(--t-line)}
+#toast{background:var(--t-slate)}

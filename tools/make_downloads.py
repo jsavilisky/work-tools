@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files, and keep the phone app's fixed address in step.  Version 2.0
+"""Rebuild the downloads folder from the current program files, and keep the phone app's fixed address in step.  Version 2.1
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 
@@ -44,6 +44,31 @@ def write_zip(target, items):
             info.external_attr = 0o100644 << 16
             with open(source, "rb") as f:
                 z.writestr(info, f.read())
+
+
+def vtuple(v):
+    return tuple(int(x) for x in v.split("."))
+
+
+def newest_version(folder, pattern):
+    """highest version number in the names of the files matching pattern, e.g. ('FileToolkit_v*.html')"""
+    found = []
+    for p in glob.glob(os.path.join(folder, pattern)):
+        m = re.search(r"_v(\d+(?:\.\d+)*)\.[A-Za-z]+$", os.path.basename(p))
+        if m:
+            found.append((vtuple(m.group(1)), m.group(1)))
+    if not found:
+        raise SystemExit("Nothing found for %s in %s" % (pattern, folder))
+    return max(found)[1]
+
+
+def release_number():
+    """the File Toolkit bundle number, from file-toolkit/dist/VERSIONS.txt ("File Toolkit release 2.3")"""
+    with open(os.path.join(REPO, "file-toolkit", "dist", "VERSIONS.txt"), encoding="utf-8") as f:
+        m = re.search(r"release (\d+(?:\.\d+)*)", f.read())
+    if not m:
+        raise SystemExit("file-toolkit/dist/VERSIONS.txt has no release number")
+    return m.group(1)
 
 
 def html_files(folder):
@@ -128,13 +153,15 @@ def main():
     # the report and trace tools are their own program, so the drive set carries it too
     drive += [(p, "FileToolkit/Programs/" + os.path.basename(p)) for p in html_files(OTDR)]
     drive.append((None, "FileToolkit/Data/"))
-    write_zip(os.path.join(OUT, "File-Toolkit-ThumbDrive_v2.2.zip"), drive)
+    write_zip(os.path.join(OUT, "File-Toolkit-ThumbDrive_v%s.zip" % release_number()), drive)
 
-    all_in_one = os.path.join(REPO, "file-toolkit", "dist", "FileToolkit_v2.2.html")
-    write_zip(os.path.join(OUT, "File-Toolkit-AllInOne_v2.2.zip"),
+    dist = os.path.join(REPO, "file-toolkit", "dist")
+    all_in_one = os.path.join(dist, "FileToolkit_v%s.html" % newest_version(dist, "FileToolkit_v*.html"))
+    write_zip(os.path.join(OUT, "File-Toolkit-AllInOne_v%s.zip" % newest_version(dist, "FileToolkit_v*.html")),
               [(all_in_one, os.path.basename(all_in_one))])
 
-    write_zip(os.path.join(OUT, "Office-Tools_v2.1.zip"),
+    # the office set carries the highest version among its programs
+    write_zip(os.path.join(OUT, "Office-Tools_v%s.zip" % newest_version(OFFICE, "*_v*.html")),
               [(p, "OfficeTools/" + os.path.basename(p)) for p in html_files(OFFICE)])
 
     # the phone version: the page, its install files and the templates folder, kept in the same layout

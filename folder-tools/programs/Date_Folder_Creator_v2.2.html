@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Date Folder Creator v2.2</title><!--tt:icon--><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhYmJ5IFRlY2hub2xvZ2llcyI+PGRlZnM+PGNsaXBQYXRoIGlkPSJodG1vY2hhbCI+PHBhdGggZD0iTTUwLDc1LjMgTDQwLDIyIEw4OCw1MS4yIEE2Miw2MiAwIDAgMSAxMTIsNTEuMiBMMTYwLDIyIEwxNTAsNzUuMyBBNjIsNjIgMCAxIDEgNTAsNzUuMyBaIi8+PC9jbGlwUGF0aD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iNDYiIGZpbGw9IiMxRTJCMzMiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQgMjIpIHNjYWxlKC43NikiPgo8cGF0aCBkPSJNNTAsNzUuMyBMNDAsMjIgTDg4LDUxLjIgQTYyLDYyIDAgMCAxIDExMiw1MS4yIEwxNjAsMjIgTDE1MCw3NS4zIEE2Miw2MiAwIDEgMSA1MCw3NS4zIFoiIGZpbGw9IiM4QzZFNTUiLz4KPHBhdGggZD0iTTU3LDY4IEw0OCwzNyBMNzksNTYgWiBNMTQzLDY4IEwxNTIsMzcgTDEyMSw1NiBaIiBmaWxsPSIjRDhCNEE2Ii8+CjxnIGNsaXAtcGF0aD0idXJsKCNodG1vY2hhbCkiIHN0cm9rZT0iIzJGMjExOCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xMDAsNTAgVjc4IE04NCw1MiBMODgsNzggTTExNiw1MiBMMTEyLDc4Ii8+PHBhdGggZD0iTTI4LDExMiBMNTYsMTE2IE0yOCwxMzAgTDU0LDEyOSBNMTcyLDExMiBMMTQ0LDExNiBNMTcyLDEzMCBMMTQ2LDEyOSIvPjwvZz4KPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEzNyIgcng9IjIzIiByeT0iMTUiIGZpbGw9IiNFOURDQ0IiLz4KPGVsbGlwc2UgY3g9Ijc0IiBjeT0iMTA2IiByeD0iMTEuNSIgcnk9IjEyLjUiIGZpbGw9IiMxN0EyQjgiLz48ZWxsaXBzZSBjeD0iMTI2IiBjeT0iMTA2IiByeD0iMTEuNSIgcnk9IjEyLjUiIGZpbGw9IiMxN0EyQjgiLz4KPGVsbGlwc2UgY3g9Ijc0IiBjeT0iMTA2IiByeD0iMy40IiByeT0iOS41IiBmaWxsPSIjMUUyQjMzIi8+PGVsbGlwc2UgY3g9IjEyNiIgY3k9IjEwNiIgcng9IjMuNCIgcnk9IjkuNSIgZmlsbD0iIzFFMkIzMyIvPgo8Y2lyY2xlIGN4PSI3MSIgY3k9IjEwMSIgcj0iMi42IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTIzIiBjeT0iMTAxIiByPSIyLjYiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTkyLDEyOSBMMTA4LDEyOSBMMTAwLDEzOSBaIiBmaWxsPSIjMkYyMTE4Ii8+CjxwYXRoIGQ9Ik0xMDAsMTM5IFYxNDQgTTEwMCwxNDQgUTk0LDE1MCA4OCwxNDUgTTEwMCwxNDQgUTEwNiwxNTAgMTEyLDE0NSIgc3Ryb2tlPSIjMkYyMTE4IiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg=="><!--/tt:icon--><style>
+:root{--bg:#f3f5f6;--card:#fff;--ink:#14232b;--mut:#5b6b73;--line:#d5dde0;--acc:#0a7c86;--bad:#b3261e;--ok:#17754a;--warn:#8a5a00;--warnbg:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#10181c;--card:#18242a;--ink:#e4eef1;--mut:#93a6ae;--line:#2a3a41;--acc:#4cc3cc;--bad:#ff8f86;--ok:#63d39a;--warn:#f0c36a;--warnbg:#3a2f12}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}
+header{padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0}.ver{font-size:13px;font-weight:400;color:var(--mut);margin-left:6px}
+#wrap{display:flex;gap:16px;padding:16px 20px;align-items:flex-start}main{flex:1;min-width:0}
+aside{width:350px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+aside h3{margin:0 0 8px;font-size:15px}aside p,aside li{font-size:14px}aside ol,aside ul{padding-left:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+button,.btn{font:inherit;padding:7px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--acc)}.pri{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--card)!important;font-weight:600}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}input[type=checkbox]{width:auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.mut{color:var(--mut)}.small{font-size:13px}.ck{display:flex;gap:8px;align-items:center}
+.log{max-height:240px;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}.log .bad{color:var(--bad)}.log .ok{color:var(--ok)}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+@media(max-width:900px){#wrap{flex-direction:column}aside{width:100%;position:static;max-height:none}}
+/* this program */
+.lvls{display:flex;gap:10px;flex-wrap:wrap}.lvls label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer;background:var(--bg)}.lvls label:has(input:checked){border-color:var(--acc);outline:1px solid var(--acc)}
+.arrow{align-self:center;color:var(--mut)}
+.eg{margin-top:10px;padding:8px 10px;border:1px dashed var(--line);border-radius:6px;font:13px/1.5 ui-monospace,Consolas,monospace;word-break:break-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}.grid label{display:block;font-size:13px;color:var(--mut)}.grid label>*{margin-top:3px;color:var(--ink)}
+.fmt{border-top:1px solid var(--line);padding:10px 0}.fmt:first-of-type{border-top:0}.fmt b{display:block}.fmt .row{margin-top:4px}.fmt select{width:auto;min-width:210px}.fmt input{width:220px}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:8px 10px;margin-top:8px;font-size:14px}.err{color:var(--bad);margin-top:8px}
+#tree{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0 0;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre;background:var(--bg)}
+#msg .ok{color:var(--ok)}progress{width:100%;height:10px}.pgrow{display:flex;gap:10px;align-items:center;margin-top:8px}.pgrow progress{flex:1}.sv{display:inline-flex;align-items:center;gap:6px;font-size:13px}.sv select{width:auto}code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
+aside td code{white-space:nowrap}.mix{list-style:none;padding:0!important;margin:6px 0}.mix li{margin-bottom:8px}.mix code{white-space:normal;word-break:break-word}
+/*tt:css*/
+:root{--t-slate:#1E2B33;--t-slate2:#2C3E49;--t-teal:#0E7C8C;--t-teal-d:#0A5F6C;--t-aqua:#7FD6E3;--t-mocha:#8C6E55;--t-mocha-d:#6F5440;--t-cream:#F0DEC4;--t-cream-l:#F8F0E0;
+--t-bg:#F3F1EE;--t-card:#fff;--t-ink:#1E2B33;--t-mut:#5E6A70;--t-line:#DDD7CE;--t-field:#CFC8BD;--t-btn:#B8B1A6;--t-fbg:#fff;--t-acc:#0E7C8C;--t-track:#E6E0D6;--t-ok:#1F7A4D;--t-bad:#B3261E;--t-head:#1E2B33;--t-hi:#F8F0E0;--t-hov:#F8F0E0}
+body{background:var(--t-bg);color:var(--t-ink)}
+:focus-visible{outline:2px solid var(--t-teal);outline-offset:2px}
+::selection{background:#BFE6EC}
+header.tt-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--t-head);color:#fff;padding:10px 20px;min-height:60px;border:0;position:relative}
+header.tt-head .tt-logo{width:44px;height:44px;flex:none;display:block}
+header.tt-head h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.005em;color:#fff;line-height:1.2}
+header.tt-head .ver{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--t-cream);color:var(--t-mocha-d);font-size:12.5px;font-weight:700;vertical-align:2px;border:0}
+header.tt-head .tt-sub,header.tt-head .sub,header.tt-head .mut{color:#9FB3BC;font-size:13px}
+header.tt-head .tt-by{margin-left:auto;font-size:13px;color:#9FB3BC;white-space:nowrap}
+.tt-panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.tt-panelhead h2{margin:0;font-size:20px;letter-spacing:-.005em}
+.tt-refresh{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:8px;border:1.5px solid #CFC8BD;background:var(--t-cream-l);color:var(--t-mocha-d);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tt-refresh:hover{border-color:var(--t-mocha);background:var(--t-cream)}
+.tt-refresh svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tt-refresh:disabled{opacity:.45;cursor:default}
+.tt-ask{position:fixed;inset:0;z-index:300;background:rgba(30,43,51,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.tt-ask .box{background:var(--t-card);color:var(--t-ink);border-radius:12px;border-top:6px solid var(--t-mocha);padding:20px 22px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tt-ask h3{margin:0 0 8px;font-size:18px}.tt-ask p{margin:0 0 14px}
+.tt-ask .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:0}
+progress{accent-color:var(--t-teal);height:14px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:700px){header.tt-head{padding:8px 14px;gap:10px}header.tt-head .tt-by{display:none}.tt-panelhead h2{font-size:18px}}
+.tt-ask button{min-height:38px;padding:0 16px;border-radius:8px;border:1.5px solid #B8B1A6;background:#fff;color:#1E2B33;font:inherit;font-weight:600;cursor:pointer}
+.tt-ask button:hover{border-color:var(--t-teal)}
+.tt-ask .pri{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+:root{--bg:var(--t-bg);--card:var(--t-card);--ink:var(--t-ink);--mut:var(--t-mut);--line:var(--t-line);--acc:var(--t-teal);--bad:var(--t-bad);--ok:var(--t-ok);--hi:var(--t-hi)}
+@media(prefers-color-scheme:dark){:root{--t-bg:#12191D;--t-card:#1B262D;--t-ink:#E6EDF0;--t-mut:#9DB0B8;--t-line:#2E3E47;--t-field:#3A4C56;--t-btn:#4A5E69;--t-fbg:#12191D;--t-acc:#5CCBDA;--t-track:#2E3E47;--t-ok:#63D39A;--t-bad:#FF8F86;--t-head:#0F1619;--t-hi:#25343D;--t-hov:#25343D;--t-cream:#3B3226;--t-cream-l:#2B2A26;--t-mocha-d:#E0C3A5;--acc:#2BA3B5}}
+body{font-family:system-ui,"Segoe UI",sans-serif}
+#tabs{background:var(--card);border-bottom:1px solid var(--line);padding:8px 20px 0;gap:2px}
+#tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);top:0;margin-bottom:-1px;padding:10px 12px;font-weight:600;font-size:14.5px;min-height:0}
+#tabs button:hover{color:var(--ink);background:none}
+#tabs button.on{background:none;color:var(--ink);border-color:transparent;border-bottom-color:var(--t-mocha)}
+.card{border-radius:10px;padding:16px 18px;margin-bottom:14px;background:var(--card);border-color:var(--line)}
+aside{border-radius:10px;padding:16px 18px;background:var(--card);border-color:var(--line)}
+.card>b:first-child{font-size:15.5px}
+button,.btn{min-height:38px;padding:0 16px;border-radius:8px;border:1.5px solid var(--t-btn);background:var(--card);color:var(--ink);font-weight:600}
+button:hover,.btn:hover{border-color:var(--t-teal);background:var(--t-hov)}
+button.pri,.pri{background:var(--t-teal)!important;border-color:var(--t-teal)!important;color:#fff!important}
+button.pri:hover,.pri:hover{background:var(--t-teal-d)!important;border-color:var(--t-teal-d)!important}
+button:disabled{opacity:.4}
+.tt-refresh{background:var(--t-cream-l);border-color:#CFC8BD;color:var(--t-mocha-d)}
+.tt-refresh:hover{background:var(--t-cream);border-color:var(--t-mocha)}
+input,select,textarea{border:1.5px solid var(--t-field);border-radius:8px;background:var(--t-fbg);color:var(--ink);min-height:38px;padding:6px 10px}
+input[type=checkbox],input[type=radio]{min-height:0;accent-color:var(--t-teal)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-teal);outline:2px solid #BFE6EC;outline-offset:0}
+label{font-weight:600}.ck,.trow label{font-weight:400}
+th{background:var(--t-hi)}
+.log .ok{color:var(--t-ok)}.log .bad{color:var(--t-bad)}
+.tag,code{background:var(--t-cream-l)}
+.warn{background:var(--t-cream-l);color:var(--t-mocha-d);border-bottom:1px solid #E6D3AC}
+.pvbar{border-top-color:var(--line)}
+a{color:var(--t-acc)}
+header.tt-head .tt-by{padding-right:2px}
+/*/tt:css*/
+</style></head><body>
+<header class="tt-head"><!--tt:logo--><svg class="tt-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tabby Technologies"><defs><clipPath id="httt"><path d="M50,75.3 L40,22 L88,51.2 A62,62 0 0 1 112,51.2 L160,22 L150,75.3 A62,62 0 1 1 50,75.3 Z"/></clipPath></defs>
+<rect width="200" height="200" rx="46" fill="#2C3E49"/>
+<g transform="translate(24 22) scale(.76)">
+<path d="M50,75.3 L40,22 L88,51.2 A62,62 0 0 1 112,51.2 L160,22 L150,75.3 A62,62 0 1 1 50,75.3 Z" fill="#8C6E55"/>
+<path d="M57,68 L48,37 L79,56 Z M143,68 L152,37 L121,56 Z" fill="#D8B4A6"/>
+<g clip-path="url(#httt)" stroke="#2F2118" stroke-width="8" stroke-linecap="round" fill="none"><path d="M100,50 V78 M84,52 L88,78 M116,52 L112,78"/><path d="M28,112 L56,116 M28,130 L54,129 M172,112 L144,116 M172,130 L146,129"/></g>
+<ellipse cx="100" cy="137" rx="23" ry="15" fill="#E9DCCB"/>
+<ellipse cx="74" cy="106" rx="11.5" ry="12.5" fill="#17A2B8"/><ellipse cx="126" cy="106" rx="11.5" ry="12.5" fill="#17A2B8"/>
+<ellipse cx="74" cy="106" rx="3.4" ry="9.5" fill="#1E2B33"/><ellipse cx="126" cy="106" rx="3.4" ry="9.5" fill="#1E2B33"/>
+<circle cx="71" cy="101" r="2.6" fill="#fff"/><circle cx="123" cy="101" r="2.6" fill="#fff"/>
+<path d="M92,129 L108,129 L100,139 Z" fill="#2F2118"/>
+<path d="M100,139 V144 M100,144 Q94,150 88,145 M100,144 Q106,150 112,145" stroke="#2F2118" stroke-width="2.8" stroke-linecap="round" fill="none"/></g></svg><!--/tt:logo--><h1>Date Folder Creator <span class="ver">v2.2</span></h1><span class="tt-by">Tabby Technologies</span></header>
+<div id="wrap"><main>
+<div class="tt-panelhead" id="ttHead"></div>
+<div class="card"><b>1. Where to make the folders</b>
+<div class="row"><button id="pick" class="pri">Choose folder…</button><span id="path" class="mut">No folder chosen. You can still look at a preview.</span></div></div>
+
+<div class="card"><b>2. Which levels do you want?</b>
+<p class="mut small" style="margin:4px 0 8px">Tick any mix. Folders always nest in this order: Year, then Month, then Week, then Day.</p>
+<div class="lvls" id="lvls"><label><input type="checkbox" data-s id="lv-y" checked>Year</label><span class="arrow">›</span><label><input type="checkbox" data-s id="lv-m" checked>Month</label><span class="arrow">›</span><label><input type="checkbox" data-s id="lv-w" checked>Week</label><span class="arrow">›</span><label><input type="checkbox" data-s id="lv-d" checked>Day</label></div>
+<div class="row"><span class="mut small">Quick picks:</span><button data-q="ymwd">Year, Month, Week, Day</button><button data-q="ymd">Year, Month, Day</button><button data-q="mwd">Month, Week, Day</button><button data-q="ywd">Year, Week, Day</button><button data-q="md">Month, Day</button><button data-q="wd">Week, Day</button><button data-q="ym">Year, Month</button></div>
+<div class="eg" id="eg"></div></div>
+
+<div class="card"><b>3. Date range</b>
+<div class="grid"><label>First day<input type="date" id="d1" min="1900-01-01" max="2200-12-31"></label><label>Last day<input type="date" id="d2" min="1900-01-01" max="2200-12-31"></label></div>
+<div class="row"><span class="mut small">Quick ranges:</span><button data-r="month">This month</button><button data-r="year">This year</button><button data-r="next">Next year</button><button data-r="12">Next 12 months</button></div>
+<div class="grid" id="wk"><label>Weeks start on<select data-s id="ws"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label>
+<label id="cutl">When a week runs past the end of a month (or year)<select data-s id="cut"><option value="cut">Split it, so every day sits in its own month</option><option value="whole">Keep the whole week under the month it starts in</option></select></label></div></div>
+
+<div class="card"><b>4. Folder names</b>
+<p class="mut small" style="margin:4px 0 0">The examples use the first day of your range. Pick a style, or choose Custom and type your own (see the panel on the right).</p>
+<div id="fmts"></div></div>
+
+<div class="card"><b>5. Preview and create</b>
+<div class="row"><button id="pv">Preview</button><button id="go" class="pri">Create folders</button></div>
+<div id="sum" class="small" style="margin-top:8px"></div><div id="msg"></div>
+<div class="row" id="svbar" hidden><label class="sv">Save the preview as <select id="sf"><option value="x">Excel (.xlsx)</option><option value="c">CSV (.csv)</option><option value="t">Text (.txt)</option></select></label><button id="svb">Download preview</button><span class="mut small" id="svn"></span></div>
+<div class="pgrow" id="pgrow" hidden><progress id="pg" value="0" max="1"></progress><button id="stop" disabled>Stop</button><span class="mut small" id="stat"></span></div>
+<pre id="tree" hidden></pre>
+<div class="log" id="log" style="margin-top:8px"></div></div>
+</main>
+<aside><h3>How to use the Date Folder Creator</h3>
+<p><b>What it does:</b> makes a tree of date folders for you, such as <code>2026 / 2026 Nov / 2026-11-09 to 2026-11-15 / 2026-11-9</code>, so you do not have to type hundreds of folder names. It only <b>adds</b> folders. It never deletes, renames or moves anything, and folders that already exist are left alone.</p>
+<p><b>Steps</b></p>
+<ol><li>Click <b>Choose folder…</b> and pick where the folders should go. Allow the permission Chrome asks for.</li>
+<li>Tick the levels you want: Year, Month, Week, Day, in any mix. Or tap a quick pick.</li>
+<li>Set the first and last day. Tap a quick range if one fits.</li>
+<li>Pick how each level is named. Check the example line.</li>
+<li>Click <b>Preview</b>. It lists every folder it would make and counts the ones already there. To keep the whole list, choose Excel, CSV or text and click <b>Download preview</b>.</li>
+<li>Click <b>Create folders</b> and confirm. A log of everything downloads when it finishes.</li></ol>
+<p><b>Level mixes (examples)</b></p>
+<ul class="mix"><li><b>Year, Month, Week, Day</b><br><code>2026/2026 Nov/2026-11-09 to 2026-11-15/2026-11-9</code></li>
+<li><b>Year, Month, Day</b><br><code>2026/2026 Nov/2026-11-9</code></li>
+<li><b>Month, Week</b><br><code>2026 Nov/2026-11-09 to 2026-11-15</code></li>
+<li><b>Week, Day</b><br><code>2026-11-09 to 2026-11-15/2026-11-9</code></li>
+<li><b>Day only</b><br><code>2026-11-9</code></li></ul>
+<p><b>Weeks that cross a month end:</b> a week such as Nov 30 to Dec 6 belongs to two months. <i>Split</i> (the default) makes <code>2026-11-30 to 2026-11-30</code> in Nov and <code>2026-12-01 to 2026-12-06</code> in Dec, so each day is filed in its own month. <i>Keep the whole week</i> makes one folder, <code>2026-11-30 to 2026-12-06</code>, under Nov, with the December days inside it. The same applies at the end of a year when Month is not ticked. If neither Year nor Month is ticked, weeks are never cut. Weeks are not cut at the ends of your date range: the first and last week keep their full names, but only days inside your range are made.</p>
+<p><b>Custom names:</b> type a pattern made from these pieces:</p>
+<table><tr><td><code>yyyy</code></td><td>2026</td></tr><tr><td><code>yy</code></td><td>26</td></tr><tr><td><code>MMMM</code></td><td>November</td></tr><tr><td><code>MMM</code></td><td>Nov</td></tr><tr><td><code>MM</code> / <code>M</code></td><td>11 / 11 (and 03 / 3)</td></tr><tr><td><code>dddd</code></td><td>Monday</td></tr><tr><td><code>ddd</code></td><td>Mon</td></tr><tr><td><code>dd</code> / <code>d</code></td><td>09 / 9</td></tr></table>
+<p>Put plain words in square brackets, because letters like d and M are pieces. For example <code>[Day] dd</code> gives <code>Day 09</code>. For weeks, the pattern is used for the first and the last date, with the joining words between them (default <code>&nbsp;to&nbsp;</code>).</p>
+<p><b>Watch out for:</b></p>
+<ul><li><b>Shared names.</b> If two different dates would get the same folder name (for example month <code>Nov</code> with a range that covers two years), they would share one folder. The preview warns you. Tick Year, or put the year in the name.</li>
+<li>Windows does not allow <code>\ / : * ? " &lt; &gt; |</code> in names. They are swapped for a dash.</li>
+<li>Very long paths can fail on Windows (260 character limit). The preview warns when a path is long.</li>
+<li>Try a small range on a test folder first.</li>
+<li>Your choices (but not the dates) are remembered in this browser on this computer.</li></ul>
+<p><b>Log file:</b> every time you create folders a text log downloads, <code>DateFolderCreator_&lt;date&gt;_&lt;time&gt;.log.txt</code>, listing every folder as CREATED, EXISTS or FAILED. Chrome may ask once to allow downloads. A preview does not make a log.</p>
+<p><b>If something goes wrong:</b> use Chrome or Edge. Pick a folder inside Documents or Desktop, not the top of a drive. Click <b>Stop</b> to cancel part-way; what was made stays.</p>
+</aside></div>
+<script>
+/*tt:js*/
+const TT={
+rf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v5h-5"/></svg>',
+/* a Refresh button; onclick is what it does */
+btn(onclick,label,title){const b=document.createElement('button');b.type='button';b.className='tt-refresh';b.innerHTML=TT.rf+'<span>'+(label||'Refresh')+'</span>';if(title)b.title=title;b.onclick=onclick;return b},
+/* asks a question in a box on top of the page; resolves true for the OK button, false for Cancel, Esc or a click outside */
+ask(title,msg,ok){return new Promise(res=>{const d=document.createElement('div');d.className='tt-ask';d.innerHTML='<div class="box" role="alertdialog" aria-modal="true"><h3></h3><p></p><div class="row"><button type="button" class="c">Cancel</button><button type="button" class="pri o"></button></div></div>';
+d.querySelector('h3').textContent=title;d.querySelector('p').textContent=msg;const o=d.querySelector('.o');o.textContent=ok||'OK';
+const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}},done=v=>{document.removeEventListener('keydown',kd,true);d.remove();res(v)};
+d.querySelector('.c').onclick=()=>done(false);o.onclick=()=>done(true);d.onclick=e=>{if(e.target===d)done(false)};
+document.addEventListener('keydown',kd,true);document.body.append(d);d.querySelector('.c').focus()})},
+/* waits (up to ms) until isBusy() says the job has really stopped */
+async stopped(isBusy,ms){for(let t=0;t<(ms||15000)/50&&isBusy();t++)await new Promise(r=>setTimeout(r,50))}
+};
+/*/tt:js*/
+const VER='2.2',PROG='Date Folder Creator',KEY='datefolders.v2';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const LV=[['y','Year'],['m','Month'],['w','Week'],['d','Day']],DAYMS=864e5,MAXDAYS=15000,MAXFOLDERS=30000,WARNFOLDERS=5000;
+const PRESETS={
+ y:{def:'yyyy',list:['yyyy','yy']},
+ m:{def:'yyyy MMM',list:['yyyy MMM','yyyy-MM','yyyy-MM MMM','MM MMM','MMM','MMMM','yyyy MMMM']},
+ w:{def:'yyyy-MM-dd',list:['yyyy-MM-dd','yyyy-M-d','MM-dd','M-d','MMM d','MMM d, yyyy']},
+ d:{def:'yyyy-M-d',list:['yyyy-M-d','yyyy-MM-dd','dd','d','MM-dd','ddd d','yyyy-MM-dd ddd','dd ddd']}};
+/* ---- dates (all in UTC so daylight saving never shifts a day) ---- */
+const U=(y,m,d)=>Date.UTC(y,m-1,d),mk=ms=>{const t=new Date(ms);return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),w:t.getUTCDay(),ms}};
+const dim=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate(),pad=n=>String(n).padStart(2,'0'),iso=o=>`${o.y}-${pad(o.m)}-${pad(o.d)}`;
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;const y=+m[1];if(y<1900||y>2200)return null;const o=mk(U(y,+m[2],+m[3]));return o.m==+m[2]&&o.d==+m[3]?o:null};
+function fmt(p,o){return p.replace(/\[([^\]]*)\]|yyyy|yy|MMMM|MMM|MM|M|dddd|ddd|dd|d/g,(t,lit)=>{if(lit!==undefined)return lit;
+ switch(t){case'yyyy':return String(o.y).padStart(4,'0');case'yy':return pad(o.y%100);case'MMMM':return MON[o.m-1];case'MMM':return MON[o.m-1].slice(0,3);case'MM':return pad(o.m);case'M':return String(o.m);case'dddd':return DAY[o.w];case'ddd':return DAY[o.w].slice(0,3);case'dd':return pad(o.d);default:return String(o.d)}})}
+const RESERVED=/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+const clean=s=>s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').replace(/\s+/g,' ').replace(/^\s+|[\s.]+$/g,'');
+/* ---- settings from the page ---- */
+const val=id=>$('#'+id).value;
+const pat=l=>{const s=val('sel-'+l);return s=='custom'?val('txt-'+l):s};
+function settings(){const lv={};LV.forEach(([k])=>lv[k]=$('#lv-'+k).checked);
+ return{lv,pat:{y:pat('y'),m:pat('m'),w:pat('w'),d:pat('d')},join:val('join'),ws:+val('ws'),cut:val('cut')=='cut',start:parse(val('d1')),end:parse(val('d2'))}}
+const levelText=S=>LV.filter(([k])=>S.lv[k]).map(x=>x[1]).join(' > ');
+/* ---- build the plan: a tree of folder names ---- */
+function build(S){
+ const root={name:'',kids:new Map()},coll=[],cnt={y:0,m:0,w:0,d:0};let n=0,longest=0;
+ const periodLevel=S.lv.m?'m':S.lv.y?'y':null,whole=!(S.cut&&periodLevel);
+ const names={y:'Year',m:'Month',w:'Week',d:'Day'};
+ for(const l of 'ymwd')if(S.lv[l]&&!S.pat[l].trim())throw new Error(`Type a ${names[l]} pattern, or pick a style from the list.`);
+ for(let ms=S.start.ms;ms<=S.end.ms;ms+=DAYMS){
+  const d=mk(ms);let base=d,a=null,b=null;
+  if(S.lv.w){const ws=mk(ms-((d.w-S.ws+7)%7)*DAYMS),we=mk(ws.ms+6*DAYMS);a=ws;b=we;
+   if(whole)base=ws;else{const ps=periodLevel=='m'?mk(U(d.y,d.m,1)):mk(U(d.y,1,1)),pe=periodLevel=='m'?mk(U(d.y,d.m,dim(d.y,d.m))):mk(U(d.y,12,31));if(a.ms<ps.ms)a=ps;if(b.ms>pe.ms)b=pe}}
+  const path=[];
+  if(S.lv.y)path.push({l:'y',k:'y'+base.y,t:fmt(S.pat.y,mk(U(base.y,1,1)))});
+  if(S.lv.m)path.push({l:'m',k:'m'+base.y+'-'+base.m,t:fmt(S.pat.m,mk(U(base.y,base.m,1)))});
+  if(S.lv.w)path.push({l:'w',k:'w'+a.ms+'-'+b.ms,t:fmt(S.pat.w,a)+S.join+fmt(S.pat.w,b)});
+  if(S.lv.d)path.push({l:'d',k:'d'+ms,t:fmt(S.pat.d,d)});
+  let cur=root,len=0;
+  for(const p of path){const nm=clean(p.t);
+   if(!nm||nm=='.'||nm=='..')throw new Error(`The ${names[p.l]} name comes out empty for ${iso(d)}. Change the ${names[p.l]} pattern.`);
+   if(RESERVED.test(nm))throw new Error(`“${nm}” is a name Windows does not allow for a folder (${names[p.l]} level). Change the pattern.`);
+   let k=cur.kids.get(nm);if(!k){k={name:nm,l:p.l,kids:new Map(),keys:new Set()};cur.kids.set(nm,k);n++;cnt[p.l]++}
+   const had=k.keys.size;k.keys.add(p.k);if(had==1&&k.keys.size==2)coll.push(k);
+   len+=nm.length+1;cur=k}
+  if(len>longest)longest=len}
+ return{root,n,coll,cnt,longest,days:Math.round((S.end.ms-S.start.ms)/DAYMS)+1}}
+function* walk(node,depth=0,path=''){for(const k of node.kids.values()){const p=path+'/'+k.name;yield{k,depth,p};yield*walk(k,depth+1,p)}}
+const count=node=>{let c=0;for(const k of node.kids.values())c+=1+count(k);return c};
+/* ---- progress text: "12 of 40 · 30% · about 5 s left" ---- */
+const left=s=>{s=Math.round(s);return s<90?`about ${s} s left`:s<5400?`about ${Math.round(s/60)} min left`:`about ${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min left`};
+const prog={t0:0,pt:0,start(max){this.t0=performance.now();this.pt=0;$('#pgrow').hidden=false;$('#pg').max=max||1;$('#pg').value=0;$('#stat').textContent=''},
+ set(v,max,what,force){const now=performance.now();if(!force&&now-this.pt<120)return false;this.pt=now;v=Math.min(v,max);$('#pg').max=max||1;$('#pg').value=v;
+  let e=' · '+Math.floor(v/(max||1)*100)+'%';if(max>300&&v>=40&&v<max)e+=' · '+left((now-this.t0)/v*(max-v)/1000);$('#stat').textContent=`${v.toLocaleString()} of ${max.toLocaleString()} ${what}`+e;return true}};
+let wlock=null;const keepAwake=async()=>{try{wlock=await navigator.wakeLock.request('screen')}catch{}},letSleep=async()=>{try{wlock&&await wlock.release()}catch{}wlock=null};
+/* ---- save the preview as Excel, CSV or text (a tiny zip writer, so no library is needed) ---- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipBlob(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0,cds=0;
+ for(const[name,txt]of files){const nb=enc.encode(name),db=enc.encode(txt),crc=crc32(db);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,db.length,true);c.setUint32(24,db.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  parts.push(h,nb,db);cd.push(c,nb);off+=30+nb.length+db.length;cds+=46+nb.length}
+ const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cds,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,e],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const colL=i=>{let t='';for(i++;i>0;i=Math.floor((i-1)/26))t=String.fromCharCode(65+(i-1)%26)+t;return t};
+function sheetXml(H,R){const all=[H,...R],w=H.map((h,i)=>Math.min(70,Math.max(8,...all.slice(0,500).map(r=>String(r[i]??'').length))+2));
+ const row=(r,n,st)=>`<row r="${n}">`+r.map((v,i)=>typeof v=='number'?`<c r="${colL(i)}${n}"${st}><v>${v}</v></c>`:`<c r="${colL(i)}${n}" t="inlineStr"${st}><is><t xml:space="preserve">${xe(v??'')}</t></is></c>`).join('')+'</row>';
+ return'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')+'</cols><sheetData>'+row(H,1,' s="1"')+R.map((r,i)=>row(r,i+2,'')).join('')+`</sheetData><autoFilter ref="A1:${colL(H.length-1)}${R.length+1}"/></worksheet>`}
+function xlsxBlob(sheets){const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/';
+ return zipBlob([['[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+  ['_rels/.rels',X+`<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',X+`<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships"><sheets>`+sheets.map((s,i)=>`<sheet name="${xe(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+  ['xl/_rels/workbook.xml.rels',X+`<Relationships xmlns="${NS}package/2006/relationships">`+sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sheets.length+1}" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',X+`<styleSheet xmlns="${NS}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+  ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s.H,s.R)])])}
+const csvText=(H,R)=>'﻿'+[H,...R].map(r=>r.map(v=>{v=String(v??'');return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n')+'\r\n';
+const saveFile=(name,blob)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+/* ---- page state ---- */
+let dir=null,busy=false,stopFlag=false,rec=[],plan=null;
+const nm=(l)=>LV.find(x=>x[0]==l)[1];
+function buildFmts(){const h=[];const sampleD=parse(val('d1'))||mk(Date.now());
+ for(const[l,label]of LV){const P=PRESETS[l];const dd=l=='y'||l=='m'?mk(U(sampleD.y,l=='y'?1:sampleD.m,1)):sampleD;
+  const opts=P.list.map(p=>`<option value="${esc(p)}">${esc(fmt(p,dd))}</option>`).join('')+'<option value="custom">Custom…</option>';
+  h.push(`<div class="fmt" id="f-${l}"><b>${label} folder</b><div class="row"><select data-s id="sel-${l}" aria-label="${label} name style">${opts}</select><input data-s id="txt-${l}" value="${esc(P.def)}" hidden aria-label="${label} custom pattern" spellcheck="false">`+
+   (l=='w'?`<label class="small mut">Joined by <input data-s id="join" value=" to " style="width:90px" spellcheck="false"></label>`:'')+`<span class="mut small" id="ex-${l}"></span></div></div>`)}
+ $('#fmts').innerHTML=h.join('')}
+function save(){try{const o={};document.querySelectorAll('[data-s]').forEach(e=>o[e.id]=e.type=='checkbox'?e.checked:e.value);localStorage.setItem(KEY,JSON.stringify(o))}catch{}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;for(const[id,v]of Object.entries(o)){const e=document.getElementById(id);if(!e)continue;if(e.type=='checkbox')e.checked=!!v;else if(e.tagName=='SELECT'){if([...e.options].some(x=>x.value==v))e.value=v}else e.value=v}}catch{}}
+function refresh(){const S=settings(),any=LV.some(([k])=>S.lv[k]);
+ for(const[l]of LV){$('#f-'+l).hidden=!S.lv[l];$('#txt-'+l).hidden=val('sel-'+l)!='custom'}
+ $('#join').parentElement.hidden=!S.lv.w;$('#cutl').hidden=!(S.lv.w&&(S.lv.m||S.lv.y));$('#ws').parentElement.hidden=!S.lv.w;$('#wk').hidden=!S.lv.w;
+ const sd=S.start||mk(Date.now());
+ for(const[l]of LV){const dd=l=='y'||l=='m'?mk(U(sd.y,l=='y'?1:sd.m,1)):sd;const e=$('#ex-'+l);
+  [...$('#sel-'+l).options].forEach(o=>{if(o.value!='custom')o.textContent=fmt(o.value,dd)});
+  if(l=='w'){const ws=mk(sd.ms-((sd.w-S.ws+7)%7)*DAYMS),we=mk(ws.ms+6*DAYMS);e.textContent='Example: '+clean(fmt(S.pat.w,ws)+S.join+fmt(S.pat.w,we))}
+  else e.textContent='Example: '+clean(fmt(S.pat[l],dd))}
+ const eg=$('#eg');$('#pv').disabled=$('#go').disabled=!any||busy;
+ if(!any){eg.textContent='Tick at least one level.';return}
+ if(!S.start||!S.end||S.start.ms>S.end.ms){eg.textContent='Set a first and last day (the last day cannot be before the first).';return}
+ try{const one=build({...S,end:S.start});const p=[];let c=one.root;while(c.kids.size){const k=c.kids.values().next().value;p.push(k.name);c=k}
+  eg.textContent='First folder: '+p.join(' / ');}catch(e){eg.textContent=e.message}
+ save()}
+function setLevels(s){const m={y:/y/.test(s),m:/m/.test(s),w:/w/.test(s),d:/d/.test(s)};for(const k in m)$('#lv-'+k).checked=m[k];refresh()}
+function setRange(k){const t=new Date(),y=t.getFullYear(),m=t.getMonth()+1,f=(y,m,d)=>`${y}-${pad(m)}-${pad(d)}`;let a,b;
+ if(k=='month'){a=f(y,m,1);b=f(y,m,dim(y,m))}else if(k=='year'){a=f(y,1,1);b=f(y,12,31)}else if(k=='next'){a=f(y+1,1,1);b=f(y+1,12,31)}
+ else{const e=new Date(Date.UTC(y,m-1+11,1));a=f(y,m,1);b=f(e.getUTCFullYear(),e.getUTCMonth()+1,dim(e.getUTCFullYear(),e.getUTCMonth()+1))}
+ $('#d1').value=a;$('#d2').value=b;refresh()}
+const log=(t,c='')=>{const d=document.createElement('div');d.className=c;d.textContent=t;$('#log').append(d);$('#log').scrollTop=1e9};
+const setMsg=(t,c)=>{$('#msg').innerHTML=t?`<div class="${c||'warn'}">${t}</div>`:''};
+/* ---- check which folders are already there ---- */
+async function probe(node,d,path,out){for(const k of node.kids.values()){const p=path+'/'+k.name;let h=null;
+  if(d){try{h=await d.getDirectoryHandle(k.name)}catch(e){if(e.name=='TypeMismatchError')out.clash.add(p)}}
+  if(h)out.has.add(p);await probe(k,h,p,out)}}
+async function makePlan(){const S=settings();
+ if(!LV.some(([k])=>S.lv[k])){setMsg('Tick at least one level.','err');return null}
+ if(!S.start||!S.end){setMsg('Set a first and last day.','err');return null}
+ if(S.end.ms<S.start.ms){setMsg('The last day is before the first day.','err');return null}
+ const days=Math.round((S.end.ms-S.start.ms)/DAYMS)+1;if(days>MAXDAYS){setMsg(`That range is ${days.toLocaleString()} days. The most this program does at once is ${MAXDAYS.toLocaleString()} (about 41 years). Use a shorter range.`,'err');return null}
+ let P;try{P=build(S)}catch(e){setMsg(esc(e.message),'err');return null}
+ if(P.n>MAXFOLDERS){setMsg(`That would make ${P.n.toLocaleString()} folders. The most this program makes at once is ${MAXFOLDERS.toLocaleString()}. Use a shorter range or fewer levels.`,'err');return null}
+ const out={has:new Set(),clash:new Set()};await probe(P.root,dir,'',out);
+ return{S,P,out,days}}
+function summary(pl){const{P,out}=pl,fresh=P.n-out.has.size;const parts=LV.filter(([k])=>pl.S.lv[k]).map(([k,l])=>`${P.cnt[k].toLocaleString()} ${l.toLowerCase()}${P.cnt[k]==1?'':'s'}`);
+ return`${levelText(pl.S)}: ${parts.join(', ')} = <b>${P.n.toLocaleString()} folders</b> for ${pl.days.toLocaleString()} days.`+(dir?` <b>${fresh.toLocaleString()}</b> new, ${out.has.size.toLocaleString()} already there.`:' Choose a folder to see which already exist.')}
+function warnings(pl){const w=[];const{P,out}=pl;
+ if(P.coll.length){const k=P.coll[0];w.push(`${P.coll.length.toLocaleString()} folder name${P.coll.length==1?'':'s'} would be shared by different dates, for example “${k.name}”. Those dates would go in one folder. Tick Year, or put the year in the name.`)}
+ if(out.clash.size)w.push(`${out.clash.size.toLocaleString()} name${out.clash.size==1?' is':'s are'} already used by a file, so those folders (and what is inside them) cannot be made.`);
+ if(P.longest>180)w.push(`The longest path is ${P.longest} characters before the folder you chose. Windows stops at 260 in total, so some copies may fail. Use shorter names.`);
+ if(P.n>WARNFOLDERS)w.push(`That is a lot of folders (${P.n.toLocaleString()}). Check the range.`);
+ return w}
+function showTree(pl){const lines=[];let i=0;const MAX=600;
+ for(const{k,depth,p}of walk(pl.P.root)){if(i++>=MAX)break;lines.push('  '.repeat(depth)+k.name+(pl.out.clash.has(p)?'   (a FILE has this name)':pl.out.has.has(p)?'   (already there)':''))}
+ if(pl.P.n>MAX)lines.push('',`… and ${(pl.P.n-MAX).toLocaleString()} more folders`);
+ const t=$('#tree');t.textContent=lines.join('\n');t.hidden=false}
+/* the whole preview (not only the first lines shown on screen) as rows */
+const statusOf=(pl,p)=>pl.out.clash.has(p)?'A FILE has this name, so the folder cannot be made':pl.out.has.has(p)?'Already there':dir?'Will be made':'Not checked (no folder chosen)';
+function previewRows(pl){const R=[];for(const{k,depth,p}of walk(pl.P.root))R.push([nm(k.l),k.name,p.slice(1),statusOf(pl,p),depth+1]);return R}
+const PH=['Level','Folder name','Path (inside the chosen folder)','Status','Depth'];
+function previewText(pl){const S=pl.S,L=['DATE FOLDER CREATOR v'+VER+' – preview (nothing was made)','Date: '+new Date().toLocaleString(),'Folder: '+(dir?dir.name:'(none chosen)'),'Levels: '+levelText(S),`Date range: ${iso(S.start)} to ${iso(S.end)} (${pl.days} days)`,`Folders planned: ${pl.P.n.toLocaleString()}`+(dir?` (${pl.out.has.size.toLocaleString()} already there)`:''),''];
+ for(const{k,depth,p}of walk(pl.P.root)){const s=statusOf(pl,p);L.push('  '.repeat(depth)+k.name+(s=='Will be made'||s.startsWith('Not checked')?'':'   ('+s.toLowerCase()+')'))}
+ return new Blob(['﻿'+L.join('\r\n')+'\r\n'],{type:'text/plain'})}
+async function savePreview(){const pl=await preview();if(!pl)return;const f=$('#sf').value,n=`DateFolderCreator_v${VER}_preview_${ts()}.${{x:'xlsx',c:'csv',t:'txt'}[f]}`,R=previewRows(pl);
+ const sum=[['Program','Date Folder Creator v'+VER],['Date',new Date().toLocaleString()],['Folder',dir?dir.name:'(none chosen)'],['Levels',levelText(pl.S)],['First day',iso(pl.S.start)],['Last day',iso(pl.S.end)],['Days',pl.days],['Folders planned',pl.P.n],['Already there',dir?pl.out.has.size:'not checked'],['New folders',dir?pl.P.n-pl.out.has.size:'not checked']];
+ saveFile(n,f=='x'?xlsxBlob([{name:'Preview',H:PH,R},{name:'Summary',H:['Item','Value'],R:sum}]):f=='c'?new Blob([csvText(PH,R)],{type:'text/csv'}):previewText(pl));
+ $('#svn').textContent=`Saved ${n} (${R.length.toLocaleString()} folders). Nothing was made.`}
+
+async function preview(){if(busy)return;setMsg('');$('#sum').textContent='Working…';const pl=await makePlan();if(!pl){$('#sum').textContent='';$('#tree').hidden=true;$('#svbar').hidden=true;return null}
+ plan=pl;$('#sum').innerHTML=summary(pl);const w=warnings(pl);setMsg(w.map(esc).join('<br>'));showTree(pl);$('#svbar').hidden=false;$('#svn').textContent=`${pl.P.n.toLocaleString()} folders in the preview.`;return pl}
+/* ---- create ---- */
+const ts=()=>{const d=new Date();return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`};
+const download=(name,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const tick=async st=>{if(prog.set(st.made+st.had+st.bad+st.skip,st.total,'folders'))await new Promise(r=>setTimeout(r))};
+async function make(node,d,path,st){for(const k of node.kids.values()){if(stopFlag)return;const p=path+k.name;let h,had=false;
+  try{try{h=await d.getDirectoryHandle(k.name);had=true}catch(e){if(e.name!='NotFoundError')throw e;h=await d.getDirectoryHandle(k.name,{create:true})}}
+  catch(e){const why=e.name=='TypeMismatchError'?'a file with this name is already there':e.message;st.bad++;const sub=count(k);st.skip+=sub;rec.push(`FAILED   ${p}  (${why}; ${sub} folder${sub==1?'':'s'} inside it skipped)`);log(`Could not make ${p}: ${why}`,'bad');await tick(st);continue}
+  if(had)st.had++;else st.made++;rec.push((had?'EXISTS   ':'CREATED  ')+p);
+  await tick(st);
+  await make(k,h,p+'/',st)}}
+async function create(){if(busy)return;if(!dir){setMsg('Choose a folder first.','err');return}
+ const pl=await preview();if(!pl)return;const fresh=pl.P.n-pl.out.has.size,w=warnings(pl).join('\n\n');
+ if(!fresh){setMsg('Every one of those folders is already there. Nothing to make.','ok');return}
+ if(!confirm(`Make ${fresh.toLocaleString()} new folder${fresh==1?'':'s'} inside “${dir.name}”?\n\n${levelText(pl.S)}, ${iso(pl.S.start)} to ${iso(pl.S.end)}.\nNothing is deleted or changed. Folders that already exist are left alone.`+(w?`\n\nWarning:\n${w}`:'')))return;
+ busy=true;stopFlag=false;rec=[];$('#log').textContent='';$('#stop').disabled=false;$('#go').disabled=$('#pv').disabled=true;const pg=$('#pg');prog.start(pl.P.n);await keepAwake();
+ const st={made:0,had:0,bad:0,skip:0,total:pl.P.n},S=pl.S,t0=new Date();
+ const head=[`DATE FOLDER CREATOR v${VER}`,'Date: '+t0.toLocaleString(),'Folder: '+dir.name,'Levels: '+levelText(S),`Date range: ${iso(S.start)} to ${iso(S.end)} (${pl.days} days)`,
+  S.lv.w?'Weeks start on: '+DAY[S.ws]:null,S.lv.w&&(S.lv.m||S.lv.y)?'Weeks that cross a '+(S.lv.m?'month':'year')+' end: '+(S.cut?'split':'kept whole under the period they start in'):null,
+  'Name patterns: '+LV.filter(([k])=>S.lv[k]).map(([k,l])=>`${l}="${S.pat[k]}"`+(k=='w'?` joined by "${S.join}"`:'')).join(' | '),`Folders planned: ${pl.P.n} (${pl.out.has.size} already there)`,'------------------------------'].filter(x=>x!==null);
+ try{await make(pl.P.root,dir,'',st)}catch(e){log('Stopped by an error: '+e.message,'bad');rec.push('ERROR    '+e.message)}
+ const done=stopFlag?'STOPPED by the user. What was made stays.':'Finished.';
+ const line=`${done} ${st.made.toLocaleString()} created, ${st.had.toLocaleString()} already there, ${st.bad.toLocaleString()} failed`+(st.skip?`, ${st.skip.toLocaleString()} skipped because a parent failed`:'')+'.';
+ log(line,st.bad?'bad':'ok');setMsg('');$('#sum').textContent=line;prog.set(pl.P.n,pl.P.n,'folders',true);await letSleep();busy=false;$('#stop').disabled=true;refresh();
+ download(`DateFolderCreator_${ts()}.log.txt`,[...head,...rec,'------------------------------',line].join('\r\n'));
+ try{plan=null;await preview()}catch{}$('#sum').textContent=line}
+/* ---- events ---- */
+$('#pick').onclick=async()=>{try{dir=await showDirectoryPicker({mode:'readwrite'});$('#path').textContent=dir.name;$('#path').className='';setMsg('')}catch(e){if(e.name!='AbortError')setMsg(esc(e.message),'err')}};
+$('#svb').onclick=savePreview;$('#pv').onclick=()=>preview();$('#go').onclick=()=>create();$('#stop').onclick=()=>{stopFlag=true;$('#stop').disabled=true};
+document.addEventListener('input',e=>{if(e.target.matches('[data-s],#d1,#d2'))refresh()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)setLevels(b.dataset.q);if(b.dataset.r)setRange(b.dataset.r)});
+buildFmts();load();
+(()=>{const t=new Date(),y=t.getFullYear(),m=t.getMonth()+1,e=new Date(Date.UTC(y,m,1));$('#d1').value=`${y}-${pad(m)}-01`;$('#d2').value=`${e.getUTCFullYear()}-${pad(e.getUTCMonth()+1)}-${pad(dim(e.getUTCFullYear(),e.getUTCMonth()+1))}`})();
+if(!window.showDirectoryPicker)document.body.insertAdjacentHTML('afterbegin','<div style="background:#fde8e6;color:#8c1d18;padding:10px 20px">This browser can’t work with folders. Please use Google Chrome or Microsoft Edge.</div>');
+refresh();
+/* Refresh: the program starts over, the way it was when it opened (your saved choices come back) */
+{const h=$('#ttHead'),t=document.createElement('h2');t.textContent='Create date folders';
+h.append(t,TT.btn(async()=>{if(busy){if(!await TT.ask('Stop and start over?','Folders are still being made. Refresh stops it. The folders already made stay.','Stop and refresh'))return;stopFlag=true;await TT.stopped(()=>busy)}location.reload()},'Refresh','Start this program over, the way it was when you opened it.'))}
+</script></body></html>

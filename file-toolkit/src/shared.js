@@ -18,10 +18,10 @@ async function tickStep(el,i,n,what){if(el.stop)throw new Stop();pg(el,i,n,`${wh
 /* called for every entry of every folder that is read: shows "Looking through the folders…" and honours Stop */
 async function scanTick(){const el=CUR;if(!el)return;if(el.stop)throw new Stop();if(((el.sn=(el.sn||0)+1)&127)===0){busy(el,'Looking through the folders… '+num(el.sn)+' items so far');await yld()}}
 /* runs one action of a tab: the screen is kept awake, the buttons are off, Stop works, the bar ends tidy */
-async function guarded(el,fn){CUR=el;el.sn=0;el.stop=0;phase(el);let wl=null;el.querySelectorAll('[data-a]').forEach(b=>b.disabled=true);
+async function guarded(el,fn){CUR=el;el.run=1;el.sn=0;el.stop=0;phase(el);let wl=null;el.querySelectorAll('[data-a]').forEach(b=>b.disabled=true);
   try{try{wl=await navigator.wakeLock.request('screen')}catch{}await fn()}
   catch(e){log(el,e instanceof Stop?(el.real?'Stopped. What was already done stays done.':'Stopped. Nothing was changed.'):e.message,'bad')}
-  finally{try{wl&&await wl.release()}catch{}CUR=null;el.querySelectorAll('[data-a]').forEach(b=>b.disabled=false);const p=q(el,'progress');if(!p.hasAttribute('value')){p.value=0;const s=q(el,'.stat');if(s)s.textContent=''}}}
+  finally{try{wl&&await wl.release()}catch{}if(CUR===el)CUR=null;el.run=0;el.querySelectorAll('[data-a]').forEach(b=>b.disabled=false);const p=q(el,'progress');if(!p.hasAttribute('value')){p.value=0;const s=q(el,'.stat');if(s)s.textContent=''}}}
 
 /* ---- files that can be saved ---- */
 const saveBlob=(n,b)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};

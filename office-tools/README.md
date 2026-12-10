@@ -6,13 +6,13 @@ Five small desktop-style utilities for everyday office and field-office paperwor
 
 | Program | Version | What it does |
 |---|---|---|
-| [List Compare](#1-list-compare) | **v2.1** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
-| [Excel Cleanup](#2-excel-cleanup) | **v1.1** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
-| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.1** | Combines many workbooks into one sheet, or cuts one sheet into many files |
-| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.1** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
-| [Label Maker](#5-label-maker) | **v1.0** | Prints Avery-style or single-label PDFs with Code 128 barcodes or QR codes from an Excel list |
+| [List Compare](#1-list-compare) | **v2.2** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
+| [Excel Cleanup](#2-excel-cleanup) | **v1.2** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
+| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.2** | Combines many workbooks into one sheet, or cuts one sheet into many files |
+| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.2** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
+| [Label Maker](#5-label-maker) | **v1.1** | Prints Avery-style or single-label PDFs with Code 128 barcodes or QR codes from an Excel list |
 
-The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.1.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
+The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.2.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
 
 ---
 
@@ -65,6 +65,9 @@ Developed and tested with Chrome. Edge uses the same engine and is expected to b
 * **Private.** Files you open are read by the page itself. Nothing is sent to a server; there are no network calls at all.
 * **Your originals are never changed.** Programs only read what you give them and offer *new* files to download.
 * **How-to panel** on the right side of every page, written for non-technical users.
+* **A Refresh button** at the top right of each screen, next to its title. It puts what you are looking at back to how it was when you opened it, so you can start a new job without closing the page. *List Compare* has two tabs, and Refresh on one tab does not touch the other. If a job is running it asks first, and then stops it. Your original files are never changed either way.
+* **The Tabby Technologies look,** the same in every program in this repository.
+* **A permanent web address** for each program on the project's web page (for example `open/list-compare/`), with no version number in it.
 * **Version badge** next to the title, and the version is part of the file name and the browser tab title.
 * **Choose the output file name before downloading.** Every download has a name box so you can decide what the file is called.
 * **Automatic change log.** When you download results, a plain-text log (`<output name>_log.txt`) is downloaded next to them listing what was read, which options were used and what was changed. Untick *"Also download a change log"* if you do not want it, or use *Download log of last run* at any time. Logs are UTF-8 text with Windows line endings, so they open cleanly in Notepad. Programs that produce a `.zip` also include the log inside the zip.
@@ -336,11 +339,11 @@ office-tools/
 ├── THIRD_PARTY_NOTICES.md        open-source libraries used
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
-│   ├── List_Compare_v2.1.html
-│   ├── Excel_Cleanup_v1.1.html
-│   ├── Workbook_Merge_and_Split_v1.1.html
-│   ├── PDF_Merge_and_Split_v1.1.html
-│   └── Label_Maker_v1.0.html
+│   ├── List_Compare_v2.2.html
+│   ├── Excel_Cleanup_v1.2.html
+│   ├── Workbook_Merge_and_Split_v1.2.html
+│   ├── PDF_Merge_and_Split_v1.2.html
+│   └── Label_Maker_v1.1.html
 ├── source/                       what the programs are built from
 │   ├── build.js                  Node script that assembles programs/
 │   ├── programs.json             names, versions, taglines, libraries
@@ -406,6 +409,7 @@ python3 run_all.py              # generates data, then runs every test
 Needs: Python 3, `playwright` (with a Chrome/Chromium; set `CHROME_PATH` to point at one if it is not auto-detected), `openpyxl`, `reportlab`, `opencv-python`, `numpy`, `pypdf` and poppler (`pdftoppm`). None of these is needed to *use* the programs.
 
 * Most scripts **print results for a person to read** (a smoke test, not a pass/fail suite) and report any JavaScript errors the page raised. (`t_pdf.py` ends with an out-of-range page number on purpose, so its "errors" line shows that one message.)
+* `t_refresh.py` also asserts (the Refresh buttons: List Compare's two tabs are independent, a running job asks first and stops, and the four one-screen programs start over).
 * `t_progress_save.py` also asserts (progress text, Stop, and saving tables as Excel, CSV and text with every row).
 * `t_labels_verify.py` is the other exception: it renders the label PDFs and **fails if a Code 128 barcode or QR code does not scan back to the expected text**.
 * Generated data goes to `tests/data/` (git-ignored).

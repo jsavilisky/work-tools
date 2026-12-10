@@ -1,7 +1,54 @@
 [
-  { "id": "listcompare", "title": "List Compare", "ver": "2.1", "tagline": "Compare two lists, or check a folder against a list", "libs": ["jszip"] },
-  { "id": "cleanup", "title": "Excel Cleanup", "ver": "1.1", "tagline": "Trim, fix case, de-dupe, split and combine columns", "libs": ["jszip"] },
-  { "id": "mergesplit", "title": "Workbook Merge and Split", "ver": "1.1", "tagline": "Combine many workbooks into one, or split one into many", "libs": ["jszip"] },
-  { "id": "pdftool", "title": "PDF Merge and Split", "ver": "1.1", "tagline": "Combine PDFs into packets, or cut one PDF apart", "libs": ["jszip", "pdflib"] },
-  { "id": "labels", "title": "Label Maker", "ver": "1.0", "tagline": "Print labels with barcodes or QR codes from an Excel list", "libs": ["jszip", "pdflib", "qr"] }
+  {
+    "id": "listcompare",
+    "title": "List Compare",
+    "ver": "2.2",
+    "tagline": "Compare two lists, or check a folder against a list",
+    "libs": [
+      "jszip"
+    ]
+  },
+  {
+    "id": "cleanup",
+    "title": "Excel Cleanup",
+    "ver": "1.2",
+    "tagline": "Trim, fix case, de-dupe, split and combine columns",
+    "libs": [
+      "jszip"
+    ],
+    "screen": "Clean up a sheet"
+  },
+  {
+    "id": "mergesplit",
+    "title": "Workbook Merge and Split",
+    "ver": "1.2",
+    "tagline": "Combine many workbooks into one, or split one into many",
+    "libs": [
+      "jszip"
+    ],
+    "screen": "Merge or split workbooks"
+  },
+  {
+    "id": "pdftool",
+    "title": "PDF Merge and Split",
+    "ver": "1.2",
+    "tagline": "Combine PDFs into packets, or cut one PDF apart",
+    "libs": [
+      "jszip",
+      "pdflib"
+    ],
+    "screen": "Merge or split PDFs"
+  },
+  {
+    "id": "labels",
+    "title": "Label Maker",
+    "ver": "1.1",
+    "tagline": "Print labels with barcodes or QR codes from an Excel list",
+    "libs": [
+      "jszip",
+      "pdflib",
+      "qr"
+    ],
+    "screen": "Make labels"
+  }
 ]
