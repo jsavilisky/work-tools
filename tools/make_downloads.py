@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files, and keep the phone app's fixed address in step.  Version 2.1
+"""Rebuild the downloads folder from the current program files, and keep the phone app's fixed address in step.  Version 2.2
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 
@@ -23,6 +23,7 @@ PROGRAMS = os.path.join(DRIVE, "Programs")
 OFFICE = os.path.join(REPO, "office-tools", "programs")
 FOLDER = os.path.join(REPO, "folder-tools", "programs")
 EXFO = os.path.join(REPO, "exfo-tools", "programs")
+HUBS = os.path.join(REPO, "hubs", "programs")
 CABLE = os.path.join(REPO, "cable-scan-log", "programs")
 CABLE_MOBILE = os.path.join(CABLE, "mobile")
 OTDR = os.path.join(REPO, "otdr-trace-tools")
@@ -175,7 +176,7 @@ def main():
         raise SystemExit("No programs found in " + CABLE_MOBILE)
     write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v%s.zip" % version), mobile)
 
-    for p in html_files(OFFICE) + html_files(FOLDER) + html_files(EXFO) + html_files(OTDR) + html_files(CABLE) + html_files(CABLE_MOBILE):
+    for p in html_files(HUBS) + html_files(OFFICE) + html_files(FOLDER) + html_files(EXFO) + html_files(OTDR) + html_files(CABLE) + html_files(CABLE_MOBILE):
         name = os.path.basename(p)
         if name == "index.html":
             continue  # the fixed-address copy of the phone app; its own versioned file already has a download

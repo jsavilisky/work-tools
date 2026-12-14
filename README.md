@@ -32,6 +32,9 @@ The address stays the same when the app is updated. Open it once with a signal a
 <!-- tools-table:start -->
 | Program | Open or download | What it does |
 |---|---|---|
+| **EXFO Tools**<br>Version 1.0 | [Open in browser](https://jsavilisky.github.io/work-tools/open/exfo-tools/) &nbsp; [Download](downloads/single/EXFO_Tools_v1.0.zip?raw=true) | All in one page: sort, read and rename OTDR traces, build the EXFO Exchange job file, and check a folder against a list. |
+| **Folder Tools**<br>Version 1.0 | [Open in browser](https://jsavilisky.github.io/work-tools/open/folder-tools/) &nbsp; [Download](downloads/single/Folder_Tools_v1.0.zip?raw=true) | All in one page: organize, gather, copy and compare, rename, split, report on and check folders, find byte-for-byte duplicates, and make date folders. |
+| **File Tools**<br>Version 1.0 | [Open in browser](https://jsavilisky.github.io/work-tools/open/file-tools/) &nbsp; [Download](downloads/single/File_Tools_v1.0.zip?raw=true) | All in one page: Excel Match, compare two lists, Excel Cleanup, workbook and PDF merge and split, and Label Maker. |
 | **File Toolkit**<br>Version 2.3 | [Open in browser](https://jsavilisky.github.io/work-tools/open/file-toolkit/) &nbsp; [Download](downloads/File-Toolkit-AllInOne_v2.3.zip?raw=true) | Organize, copy, check, rename and match files and folders, as tabs in one program. Every tab that shows a preview can save it as Excel, CSV or text. |
 | **OTDR Trace Tools**<br>Version 2.2 | [Open in browser](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) &nbsp; [Download](downloads/single/OTDR_Trace_Tools_v2.2.zip?raw=true) | Sort .sor, .trc and PDF reports by cable ID, read their fields into Excel or CSV, and rename them. |
 | **EXFO Exchange Job Builder**<br>Version 1.1 | [Open in browser](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/) &nbsp; [Download](downloads/single/EXFO_Exchange_Job_Builder_v1.1.zip?raw=true) | Build the job file EXFO Exchange imports: jobs, cables, connectors, fibers and test types. Saves Excel and CSV. |
@@ -102,6 +105,7 @@ The other EXFO tool (tester FTP copy), PowerShell scripts, Flatten by Type, the 
 - [File Toolkit instructions](file-toolkit/docs/TOOLS.md)
 - [OTDR Trace Tools instructions](otdr-trace-tools/README.md)
 - [EXFO Exchange Job Builder instructions](exfo-tools/README.md)
+- [Combined pages instructions (EXFO Tools, Folder Tools, File Tools)](hubs/README.md)
 - [Office tools instructions](office-tools/README.md)
 - [Folder tools instructions (Date Folder Creator)](folder-tools/README.md)
 - [Cable Scan Log instructions (desktop and phone)](cable-scan-log/README.md)
