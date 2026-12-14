@@ -28,6 +28,7 @@ SOURCES = [
     ('office-tools/source/src/common.css', 'office', 'css'),
     ('office-tools/source/src/common.js', None, 'js'),
     ('office-tools/source/build.js', None, 'logo icon'),
+    ('hubs/src/shell.src.html', 'teal', 'css logo icon'),
 ]
 # hand-edited programs: the newest version of each (the glob picks the highest vX.Y)
 HAND = [
@@ -42,6 +43,7 @@ BUILT = [
     ('otdr-trace-tools/OTDR_Trace_Tools_v*.html', 'teal', 'css js logo icon'),
     ('folder-tools/programs/Duplicate_Finder_v*.html', 'teal', 'css js logo icon'),
     ('office-tools/programs/*_v*.html', 'office', 'css js logo icon'),
+    ('hubs/programs/*_v*.html', 'teal', 'css logo icon'),
 ]
 
 def rd(p): return open(p, encoding='utf-8').read()

@@ -1,0 +1,70 @@
+# Combined pages: EXFO Tools, Folder Tools and File Tools
+
+**Just want to download?** Go to the [front page](../README.md).
+
+Three web pages, each with one row of tabs, replace the pile of separate programs. Every tab is an existing program (or one tab of File Toolkit) running inside the page, so **nothing about how the tools work changed**. Each is still a single `.html` file: open it in Chrome or Edge, no install, no internet, nothing uploaded.
+
+> **Status: built and tested, not yet on the tools page.** The old programs are still where they were and still work. Nothing is retired and there are no permanent web addresses for these pages yet.
+
+| Page | File | Version |
+|---|---|---|
+| **EXFO Tools** | [`programs/EXFO_Tools_v1.0.html`](programs/EXFO_Tools_v1.0.html) | 1.0 |
+| **Folder Tools** | [`programs/Folder_Tools_v1.0.html`](programs/Folder_Tools_v1.0.html) | 1.0 |
+| **File Tools** | [`programs/File_Tools_v1.0.html`](programs/File_Tools_v1.0.html) | 1.0 |
+
+## What is on each page
+
+| Page | Group | Tabs | They come from |
+|---|---|---|---|
+| **EXFO Tools** | OTDR traces | Sort by ID · Read fields to Excel / CSV · Rename | OTDR Trace Tools 2.2 |
+| | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.1 |
+| | Checks | Check a Folder Against a List | List Compare 2.2 (its folder check) |
+| **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.3 |
+| | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.3 |
+| | Create | Date Folder Creator | Date Folder Creator 2.2 |
+| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split | File Toolkit 2.3 (Excel Match), List Compare 2.2 (its two-list compare), Excel Cleanup 1.3, Workbook Merge and Split 1.2 |
+| | PDF | PDF Merge and Split | PDF Merge and Split 1.2 |
+| | Labels | Label Maker | Label Maker 1.1 |
+
+Every page also has an **About** button at the top right. It lists the tabs, what each one does and the version of the program behind it. The Cable Scan Log (computer and phone) is not part of these pages. It stays on its own.
+
+The Duplicate Finder tab is the one inside File Toolkit. The separate Duplicate Finder 2.2 program does the same job and is not used here.
+
+## How it behaves
+
+- **Each tab keeps its work.** Fill in something on Organizer, look at Gather Files, come back: it is still there, and so is the scroll position.
+- **Refresh still works on one tab only.** The Refresh button at the top right of each tab is the program's own: it starts that tab over and leaves the others alone.
+- **The address remembers the tab.** `…/Folder_Tools_v1.0.html#dupes` opens on Duplicate Finder. Bookmark a tab and the bookmark opens on it.
+- **Programs load when you first open their tab,** so the page opens quickly even though File Tools and EXFO Tools are 2 to 3 MB.
+- **Folder pickers, downloads and the clipboard work as before.** The programs run in frames of the same page, not on another site.
+- Each program keeps its own saved settings (its remembered choices are shared with the standalone version of the same program when both are opened from the same place). The File Toolkit inside these pages always shows all of its tabs, whatever you hid in the standalone File Toolkit's Settings.
+
+## How the pages are built
+
+`hubs/hubs.json` says which program goes in each page and what each tab is. `python3 hubs/build_hubs.py` reads the **newest version** of each program from its folder, adds a few lines of style that hide the program's own title bar and tab row, and writes the page into `programs/`. The page itself is [`src/shell.src.html`](src/shell.src.html); it takes its look from `brand/` like every other program (`python3 tools/brand.py apply`).
+
+The programs are not rewritten. The only change to one is a one-line patch for File Toolkit (a separate place to save its tab settings), and the build stops with an error if that line is not found.
+
+**The version rule.** The programs inside a page, the tabs and the page itself are recorded in `parts.lock.json`. If any of them changes while the page's `version` in `hubs.json` stays the same, the build stops and asks for a new number. So when Excel Cleanup gets a new version, File Tools gets one too, and the About tab says which versions are inside.
+
+```
+python3 hubs/build_hubs.py             build every page
+python3 hubs/build_hubs.py --check     fail if a page is out of date
+python3 hubs/build_hubs.py --relock    accept a change without a new version number (only before a release)
+python3 hubs/tests/t_hubs.py           the tests
+```
+
+## Tests
+
+`tests/t_hubs.py` (172 checks, made-up data, on `file://` and on `http://`):
+
+- the pages match the programs inside them;
+- every tab opens the right program and the right inner tab, and the program's own title bar and tab row are hidden;
+- typed text and scroll position stay when you visit another tab;
+- Refresh starts only its own tab over, and reloads a one-screen program inside its frame;
+- the folder picker can be opened from inside the page, and a file downloads from inside the page;
+- the `#tab` in the address opens that tab; About lists every tab and the right versions;
+- a small job runs on each page (Excel Cleanup split at the first dash, Compare Two Lists, the Job Builder's cables, Date Folder Creator's preview);
+- dark mode follows the computer's setting.
+
+**Not tested here:** choosing a real folder in the Windows or Mac folder window. The browser used for tests cannot show it. Run a folder tab once on a real computer after a release.

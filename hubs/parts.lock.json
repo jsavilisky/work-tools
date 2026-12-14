@@ -1,0 +1,67 @@
+{
+ "exfo": {
+  "parts": {
+   "job": {
+    "file": "EXFO_Exchange_Job_Builder_v1.1.html",
+    "sha": "2235a0be3cf60860"
+   },
+   "lc": {
+    "file": "List_Compare_v2.2.html",
+    "sha": "4c7f01cda564a7d2"
+   },
+   "otdr": {
+    "file": "OTDR_Trace_Tools_v2.2.html",
+    "sha": "c37954109a29893c"
+   }
+  },
+  "shell": "89d26be7460333f4",
+  "tabs": "97dd83c22160d7a5",
+  "version": "1.0"
+ },
+ "file": {
+  "parts": {
+   "cln": {
+    "file": "Excel_Cleanup_v1.3.html",
+    "sha": "076c8d0b7f094f75"
+   },
+   "ft": {
+    "file": "FileToolkit_v2.3.html",
+    "sha": "bc1d80c28b413785"
+   },
+   "lbl": {
+    "file": "Label_Maker_v1.1.html",
+    "sha": "4401f16bac559f3c"
+   },
+   "lc": {
+    "file": "List_Compare_v2.2.html",
+    "sha": "4c7f01cda564a7d2"
+   },
+   "pdf": {
+    "file": "PDF_Merge_and_Split_v1.2.html",
+    "sha": "df408381aa7af8f5"
+   },
+   "wms": {
+    "file": "Workbook_Merge_and_Split_v1.2.html",
+    "sha": "5109115ad49bd5fc"
+   }
+  },
+  "shell": "89d26be7460333f4",
+  "tabs": "e1e11aca304be470",
+  "version": "1.0"
+ },
+ "folder": {
+  "parts": {
+   "dfc": {
+    "file": "Date_Folder_Creator_v2.2.html",
+    "sha": "eda534e68d9bae0a"
+   },
+   "ft": {
+    "file": "FileToolkit_v2.3.html",
+    "sha": "bc1d80c28b413785"
+   }
+  },
+  "shell": "89d26be7460333f4",
+  "tabs": "92ba96da6b2c2639",
+  "version": "1.0"
+ }
+}
