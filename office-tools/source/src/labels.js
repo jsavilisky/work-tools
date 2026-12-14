@@ -1,5 +1,6 @@
 const { PDFDocument, StandardFonts, rgb } = PDFLib;
 const logCtl = logBox($('#logSlot')); const prog = new Progress($('#prog'));
+const NB = TT.name.attach($('#outName'), { key: 'pdf', def: 'Labels', ext: '.pdf' });
 let curPage = 0, timer = null, PREV = null;
 
 /* ---------------- Code 128 ---------------- */
@@ -294,8 +295,7 @@ $('#make').addEventListener('click', safe(async () => {
   log.head('Warnings'); if (unknown.length) log.add('Names not found in the data (printed blank): ' + unknown.join(', ')); if (bad) log.add(bad + ' character(s) replaced with ? (not in the label font)');
   log.add(nWarn + ' label(s) had a warning, ' + nBlank + ' label(s) came out blank.'); if (nLog >= 20000) log.add('(the list above stops at 20,000 labels)');
   logCtl.set(log, 'Labels');
-  let name = $('#outName').value.trim() || 'Labels.pdf'; if (!/\.pdf$/i.test(name)) name += '.pdf';
-  saveWithLog(new Blob([await doc.save()], { type: 'application/pdf' }), safeFileName(name), logCtl);
+  saveWithLog(new Blob([await doc.save()], { type: 'application/pdf' }), NB.get(), logCtl);
   const msg = labels.length.toLocaleString() + ' label(s) on ' + pages.length + ' page(s) saved.' + (nWarn ? ' ' + nWarn + ' label(s) have warnings - see the log.' : '');
   $('#warnings').innerHTML = '<div class="' + (nWarn ? 'warnbox' : 'okbox') + '">' + esc(msg) + '</div>';
 }));

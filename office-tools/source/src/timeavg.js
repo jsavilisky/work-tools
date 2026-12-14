@@ -1,6 +1,8 @@
 const logCtl = logBox($('#logSlot'));
 let PARSED = null;      // { rows:[{no,t,cable,conn,unit}], skips:[{no,why}], units:[names] } for the columns picked now
 let SHOWN = null;       // what is on screen (for the downloads)
+const NB = TT.name.box({ key: 'xlsx', def: '{file}_time_averages_{stamp}', ext: '.xlsx', label: 'Name for the Excel file', file: () => SHOWN && SHOWN.file });
+$('#dlAll').closest('.row').insertAdjacentElement('beforebegin', NB.el);
 let lastTbl = null, lastSheetKey = '', lastUnitKey = '', pendingUnit = null;
 
 /* ================= reading dates and times =================
@@ -65,13 +67,14 @@ function readStamp(dv, tv) {
 function work(rows, capMin) {
   const byCable = new Map();
   for (const r of rows) { let c = byCable.get(r.cable); if (!c) byCable.set(r.cable, c = { id: r.cable, times: [], conns: new Set() }); c.times.push(r.t); if (r.conn) c.conns.add(r.conn); }
-  const cap = capMin > 0 ? capMin : 0; const cables = []; let sum = 0, nGaps = 0, nIgnored = 0;
+  const cap = capMin > 0 ? capMin : 0; const cables = []; let dSum = 0, dN = 0, dOne = 0, dOver = 0, dMin = null, dMax = null;
   for (const c of byCable.values()) {
-    c.times.sort((a, b) => a - b); const gaps = []; let ig = 0;
-    for (let i = 1; i < c.times.length; i++) { const m = (c.times[i] - c.times[i - 1]) / 60000; if (cap && m > cap) ig++; else gaps.push(m); }
-    const s = gaps.reduce((a, b) => a + b, 0);
-    cables.push({ id: c.id, tests: c.times.length, conns: c.conns.size, first: c.times[0], last: c.times[c.times.length - 1], avg: gaps.length ? s / gaps.length : null, min: gaps.length ? Math.min(...gaps) : null, max: gaps.length ? Math.max(...gaps) : null, counted: gaps.length, ignored: ig });
-    sum += s; nGaps += gaps.length; nIgnored += ig;
+    c.times.sort((a, b) => a - b); const n = c.times.length, first = c.times[0], last = c.times[n - 1];
+    /* the time it took to do a cable: from its first test to its last test. One test = nothing to measure. */
+    let mins = null, note = '';
+    if (n === 1) { dOne++; note = 'Only one test - no time to measure'; }
+    else { const m = (last - first) / 60000; if (cap && m > cap) { dOver++; note = 'Longer than the limit - not counted'; } else { mins = m; dSum += m; dN++; dMin = dMin == null ? m : Math.min(dMin, m); dMax = dMax == null ? m : Math.max(dMax, m); } }
+    cables.push({ id: c.id, tests: n, conns: c.conns.size, first, last, mins, note });
   }
   cables.sort((a, b) => a.first - b.first || a.last - b.last || naturalCompare(a.id, b.id));
   /* cable to cable: each cable is compared with whichever earlier cable finished last, so a cable tested inside another one's time does not hide the real gap */
@@ -86,7 +89,7 @@ function work(rows, capMin) {
     }
     if (!prev || c.last > prev.last) prev = c;
   }
-  return { cables, between, tests: rows.length, avgTests: nGaps ? sum / nGaps : null, nGaps, nIgnored, avgBetween: bN ? bSum / bN : null, bN, bOver, bIgnored, _stamps: rows.map(r => r.t) };
+  return { cables, between, tests: rows.length, avgCable: dN ? dSum / dN : null, dN, dOne, dOver, dMin, dMax, avgBetween: bN ? bSum / bN : null, bN, bOver, bIgnored, _stamps: rows.map(r => r.t) };
 }
 function spanOf(stamps) { let a = Infinity, b = -Infinity; for (const t of stamps) { if (t < a) a = t; if (t > b) b = t; } return stamps.length ? [a, b] : [null, null]; }
 
@@ -97,8 +100,8 @@ function fmtDur(min) { // 10.5 -> "10 min 30 s"
   return [hh ? hh + ' h' : '', mm ? mm + ' min' : '', ss ? ss + ' s' : ''].filter(Boolean).join(' ') || '0 s';
 }
 const fmtMin = m => m == null ? '-' : (Math.round(m * 10) / 10).toLocaleString() + ' min';
-const asDate = t => t == null ? null : new Date(t);
-function fmtStamp(t) { if (t == null) return ''; const d = new Date(t), S = d.getUTCSeconds(); return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + (S ? ':' + pad2(S) : ''); }   // a stamp as a Date whose UTC fields are the clock time (what the shared Excel writer expects)
+const asDate = t => t == null ? null : new Date(t);   // a stamp as a Date whose UTC fields are the clock time (what the shared Excel writer expects)
+function fmtStamp(t) { if (t == null) return ''; const d = new Date(t), S = d.getUTCSeconds(); return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + (S ? ':' + pad2(S) : ''); }
 
 /* ================= the file ================= */
 const COLS = [
@@ -186,7 +189,7 @@ function recompute() {
 function render() {
   const P = PARSED; if (!P) return;
   const capRaw = $('#capMin').value.trim(); const cap = capRaw === '' ? 0 : parseFloat(capRaw);
-  if (capRaw !== '' && !(cap >= 0)) { showError(new Error('"Ignore gaps longer than" needs a number of minutes, like 60. Leave it empty to count every gap.')); return; }
+  if (capRaw !== '' && !(cap >= 0)) { showError(new Error('"Leave out anything longer than" needs a number of minutes, like 60. Leave it empty to count everything.')); return; }
   clearError();
   const multi = P.units.length > 1, selVal = multi ? $('#unitSel').value : '*';
   const rows = multi && selVal !== '*' ? P.rows.filter(r => 'u:' + r.unit === selVal) : P.rows;
@@ -202,15 +205,16 @@ function render() {
   $('#unitNote').innerHTML = unitName ? '<div class="okbox">Showing: <b>' + esc(unitName) + '</b>' + (multi && selVal === '*' ? '. The tests of different units are mixed here, so cable-to-cable times may overlap. Pick one unit above for its own numbers.' : '') + '</div>' : '';
   const s = (big, label, sub) => '<div class="stat"><b>' + esc(big) + '</b><span>' + esc(label) + (sub ? '<br>' + esc(sub) : '') + '</span></div>';
   $('#stats').innerHTML = s(R.tests.toLocaleString(), 'tests used') + s(R.cables.length.toLocaleString(), 'cables') +
-    s(fmtMin(R.avgTests), 'between tests, same cable', R.avgTests == null ? '' : '= ' + fmtDur(R.avgTests)) + s(fmtMin(R.avgBetween), 'between one cable and the next', R.avgBetween == null ? '' : '= ' + fmtDur(R.avgBetween));
+    s(fmtMin(R.avgCable), 'to do one cable (average)', R.avgCable == null ? '' : '= ' + fmtDur(R.avgCable)) + s(fmtMin(R.avgBetween), 'between one cable and the next', R.avgBetween == null ? '' : '= ' + fmtDur(R.avgBetween));
   const notes = [];
-  if (R.avgTests == null) notes.push('Every cable was tested only once' + (R.nIgnored ? ' or its gaps were over the limit' : '') + ', so there is no gap between tests on the same cable.');
+  if (R.avgCable == null) notes.push('Every cable was tested only once' + (R.dOver ? ' or took longer than the limit' : '') + ', so there is no time to do a cable to measure. A cable needs at least two tests.');
+  else if (R.dOne) notes.push(plural(R.dOne, 'cable') + ' had only one test, so ' + (R.dOne === 1 ? 'its' : 'their') + ' time cannot be measured. ' + (R.dOne === 1 ? 'It is' : 'They are') + ' not in the average.');
   if (R.avgBetween == null && R.cables.length > 1) notes.push('No cable-to-cable gap could be counted (they overlap or are over the limit).');
   if (R.cables.length === 1) notes.push('Only one cable was found, so there is no cable-to-cable time.');
-  if (cap) notes.push('Left out because they were longer than ' + cap + ' min: ' + plural(R.nIgnored, 'gap') + ' between tests and ' + plural(R.bIgnored, 'cable-to-cable gap') + '.');
+  if (cap) notes.push('Left out because they were longer than ' + cap + ' min: ' + plural(R.dOver, 'cable') + ' (time to do it) and ' + plural(R.bIgnored, 'cable-to-cable gap') + '.');
   if (R.bOver) notes.push(plural(R.bOver, 'cable') + ' started before the cable before it had finished (overlap) - not counted in the cable-to-cable average.');
   $('#noGapNote').innerHTML = notes.map(n => '<div class="muted">' + esc(n) + '</div>').join('');
-  const T = tables(SHOWN, true), F = tables(SHOWN, false), nw = { 3: () => 'nw', 4: () => 'nw', 9: () => 'nw' };
+  const T = tables(SHOWN, true), F = tables(SHOWN, false), nw = { 3: () => 'nw', 4: () => 'nw', 6: () => 'nw' };
   renderTable($('#cableTbl'), T.cable.h, T.cable.rows, { classes: nw, save: { headers: F.cable.h, rows: F.cable.rows, name: 'By cable' } });
   renderTable($('#betweenTbl'), T.between.h, T.between.rows, { classes: { 2: () => 'nw', 3: () => 'nw', 5: () => 'nw' }, save: { headers: F.between.h, rows: F.between.rows, name: 'Between cables' } });
   $('#unitBlock').hidden = !byUnit.length;
@@ -220,20 +224,20 @@ function render() {
 /* the tables, as arrays - the screen and the Excel file use the same ones */
 function tables(S, text) {   // text = true: times as short text for the screen; false: real Excel dates for the file
   const R = S.R; const D = text ? fmtStamp : asDate;
-  const cable = { h: ['Cable ID', 'Tests', 'Connectors', 'First test', 'Last test', 'Average gap (min)', 'Shortest gap (min)', 'Longest gap (min)', 'Gaps counted', 'Note'],
-    rows: R.cables.map(c => [c.id, c.tests, c.conns || null, D(c.first), D(c.last), r2(c.avg), r2(c.min), r2(c.max), c.counted,
-      c.tests === 1 ? 'Only one test - no gap' : (c.ignored ? plural(c.ignored, 'gap') + ' over the limit left out' : '')]) };
+  const cable = { h: ['Cable ID', 'Tests', 'Connectors', 'Started', 'Finished', 'Minutes to do the cable', 'Note'],
+    rows: R.cables.map(c => [c.id, c.tests, c.conns || null, D(c.first), D(c.last), r2(c.mins), c.note]) };
   const between = { h: ['From cable', 'To cable', 'From cable ended', 'To cable started', 'Minutes between', 'Note'], rows: R.between.map(b => [b.from, b.to, D(b.ended), D(b.started), r2(b.mins), b.note]) };
-  const unit = { h: ['Test unit', 'Tests', 'Cables', 'Average minutes between tests', 'Average minutes between cables', 'First test', 'Last test'],
-    rows: S.byUnit.map(u => [u.unit, u.w.tests, u.w.cables.length, r2(u.w.avgTests), r2(u.w.avgBetween), D(u.a), D(u.b)]) };
+  const unit = { h: ['Test unit', 'Tests', 'Cables', 'Average minutes to do a cable', 'Average minutes between cables', 'First test', 'Last test'],
+    rows: S.byUnit.map(u => [u.unit, u.w.tests, u.w.cables.length, r2(u.w.avgCable), r2(u.w.avgBetween), D(u.a), D(u.b)]) };
   const skipped = { h: ['Sheet row', 'Why it was skipped'], rows: S.P.skips.map(k => [k.no, k.why]) };
   const colTxt = k => { const j = S.P.ci[k]; return j < 0 ? '(none)' : colLetter(j) + (ts.hasHeader && ts.sheet.rows[0] && !isBlank(ts.sheet.rows[0][j]) ? ' - ' + cellText(ts.sheet.rows[0][j]) : ''); };
   const summary = { h: ['Item', 'Value'], rows: [
     ['Source file', S.file], ['Sheet', S.sheet], ['Test unit shown', S.unitName || '(no serial number column)'],
     ['Date column', colTxt('date')], ['Time column', colTxt('time')], ['Cable ID column', colTxt('cable')], ['Connector column', colTxt('conn')], ['Unit serial column', colTxt('unit')],
-    ['Ignore gaps longer than (min)', S.cap || 'no limit'], ['', ''],
+    ['Leave out anything longer than (min)', S.cap || 'no limit'], ['', ''],
     ['Tests used', R.tests], ['Rows skipped (whole file)', S.P.skips.length], ['Cables', R.cables.length],
-    ['Average minutes between tests (same cable)', r2(R.avgTests)], ['Gaps counted', R.nGaps], ['Gaps left out (over the limit)', R.nIgnored],
+    ['Average minutes to do a cable (first test to last test)', r2(R.avgCable)], ['Cables counted', R.dN], ['Cables with one test (not counted)', R.dOne], ['Cables over the limit (not counted)', R.dOver],
+    ['Shortest cable (min)', r2(R.dMin)], ['Longest cable (min)', r2(R.dMax)],
     ['Average minutes between cables', r2(R.avgBetween)], ['Cable-to-cable gaps counted', R.bN], ['Cables that overlapped (not counted)', R.bOver], ['Cable-to-cable gaps left out (over the limit)', R.bIgnored],
     ['First test', D(R.first)], ['Last test', D(R.last)]] };
   return { cable, between, unit, skipped, summary };
@@ -243,18 +247,17 @@ function tables(S, text) {   // text = true: times as short text for the screen;
 $('#dlAll').addEventListener('click', safe(async () => {
   const S = SHOWN; if (!S) throw new Error('There are no results to download yet.');
   const T = tables(S, false); const sheets = [{ name: 'Summary', rows: [T.summary.h, ...T.summary.rows], header: true, freeze: true }];
-  sheets.push({ name: 'By cable', rows: [T.cable.h, ...T.cable.rows], header: true, freeze: true, filter: true });
-  sheets.push({ name: 'Between cables', rows: [T.between.h, ...T.between.rows], header: true, freeze: true, filter: true });
-  if (S.byUnit.length) sheets.push({ name: 'By unit', rows: [T.unit.h, ...T.unit.rows], header: true, freeze: true });
+  sheets.push({ name: 'By cable', rows: reorderRows('t.By cable', [T.cable.h, ...T.cable.rows]), header: true, freeze: true, filter: true });
+  sheets.push({ name: 'Between cables', rows: reorderRows('t.Between cables', [T.between.h, ...T.between.rows]), header: true, freeze: true, filter: true });
+  if (S.byUnit.length) sheets.push({ name: 'By unit', rows: reorderRows('t.By unit', [T.unit.h, ...T.unit.rows]), header: true, freeze: true });
   if (S.P.skips.length) sheets.push({ name: 'Skipped rows', rows: [T.skipped.h, ...T.skipped.rows], header: true, freeze: true });
   const log = new RunLog(APP.name, APP.ver);
   log.head('Input'); log.add('File: ' + S.file + ' / sheet "' + S.sheet + '"'); for (const [a, b] of T.summary.rows.slice(2, 9)) log.add(a + ': ' + cellText(b));
   log.head('Rows'); log.add('Test rows used: ' + S.P.rows.length + ' | rows skipped: ' + S.P.skips.length);
   S.P.skips.slice(0, 20000).forEach(k => log.add('   skipped row ' + k.no + ': ' + k.why));
   log.head('Results for: ' + (S.unitName || 'all rows')); for (const [a, b] of T.summary.rows.slice(10)) if (a) log.add(a + ': ' + cellText(b));
-  log.head('Each cable'); T.cable.rows.slice(0, 20000).forEach(r => log.add(cellText(r[0]) + ': ' + r[1] + ' test(s), first ' + cellText(r[3]) + ', last ' + cellText(r[4]) + ', average between tests ' + (r[5] == null ? '-' : r[5] + ' min')));
-  if (S.byUnit.length) { log.head('Each test unit'); T.unit.rows.forEach(r => log.add(cellText(r[0]) + ': ' + r[1] + ' tests, ' + r[2] + ' cables, between tests ' + (r[3] == null ? '-' : r[3] + ' min') + ', between cables ' + (r[4] == null ? '-' : r[4] + ' min'))); }
+  log.head('Each cable'); T.cable.rows.slice(0, 20000).forEach(r => log.add(cellText(r[0]) + ': ' + r[1] + ' test(s), started ' + cellText(r[3]) + ', finished ' + cellText(r[4]) + ', ' + (r[5] == null ? 'no time counted' + (r[6] ? ' (' + r[6] + ')' : '') : r[5] + ' min to do the cable')));
+  if (S.byUnit.length) { log.head('Each test unit'); T.unit.rows.forEach(r => log.add(cellText(r[0]) + ': ' + r[1] + ' tests, ' + r[2] + ' cables, to do a cable ' + (r[3] == null ? '-' : r[3] + ' min') + ', between cables ' + (r[4] == null ? '-' : r[4] + ' min'))); }
   logCtl.set(log, 'Test_Time_Averages');
-  const name = safeFileName(stripExt(S.file) + '_time_averages').replace(/\s+/g, '_') + '_' + fileStamp() + '.xlsx';
-  saveWithLog(await writeXlsx(sheets), name, logCtl);
+  saveWithLog(await writeXlsx(sheets), NB.get(), logCtl);
 }));

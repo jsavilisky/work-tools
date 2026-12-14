@@ -7,10 +7,10 @@
 <div class="card" id="optCard" hidden><h2>2 · Choose what to measure</h2>
   <div class="row">
     <label class="col" id="unitWrap" hidden>Which test unit?<select id="unitSel"></select></label>
-    <label class="col">Ignore gaps longer than (minutes)<input type="number" id="capMin" min="0" step="any" placeholder="no limit" style="width:130px"></label>
+    <label class="col">Leave out anything longer than (minutes)<input type="number" id="capMin" min="0" step="any" placeholder="no limit" style="width:130px"></label>
   </div>
   <div class="muted" id="unitHelp" hidden>This file has more than one test unit. Each unit is worked out on its own, so one unit's tests are not mixed with another's. The table at the bottom compares them all.</div>
-  <div class="muted">Use the limit to leave out lunch breaks and overnight stops. Leave it empty to count every gap.</div>
+  <div class="muted">Use the limit to leave out a cable that was stopped for lunch or overnight, and long waits between cables. Leave it empty to count everything.</div>
   <div id="readInfo"></div>
 </div>
 
@@ -18,8 +18,8 @@
   <div id="unitNote"></div>
   <div class="stats" id="stats"></div>
   <div id="noGapNote"></div>
-  <h3>Time between tests on the same cable</h3>
-  <div class="muted">One line per cable ID. The average is the mean of the gaps between that cable's tests, in minutes.</div>
+  <h3>Time to do each cable</h3>
+  <div class="muted">One line per cable ID. The time is from the cable's first test to its last test, in minutes.</div>
   <div id="cableTbl"></div>
   <h3>Time from one cable to the next</h3>
   <div class="muted">The minutes between the last test of one cable and the first test of the next cable.</div>

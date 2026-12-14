@@ -6,14 +6,16 @@ Back to the [front page](../README.md).
 
 ## From File Toolkit
 
-All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.3](../file-toolkit/README.md) unless another program is named. File Toolkit v2.2 was retired on 2026-12-10 and v2.1 on 2026-12-09.
+All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.4](../file-toolkit/README.md) unless another program is named. File Toolkit v2.3 was retired on 2026-12-14, v2.2 on 2026-12-10 and v2.1 on 2026-12-09.
 
 | Retired program | Replaced by |
 |---|---|
-| [File Toolkit v2.2](file-toolkit/FileToolkit_v2.2.html?raw=true) | File Toolkit v2.3: the same tools, plus a **Refresh** button on every tab that starts only that tab over, and the Tabby Technologies look |
-| [File Toolkit v2.1](file-toolkit/FileToolkit_v2.1.html?raw=true) | File Toolkit v2.3 (the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte, and since 2.3 a **Refresh** button on every tab): the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte |
-| [File Toolkit v2.0](file-toolkit/FileToolkit_v2.0.html?raw=true) | File Toolkit v2.3 (v2.1 only removed the Snarky How-To tab) |
-| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.3, plus OTDR Trace Tools for its two PDF tabs |
+| [File Toolkit v2.3](file-toolkit/FileToolkit_v2.3.html?raw=true) | File Toolkit v2.4: light and dark, a name for every download, a Columns order for saved previews, drag a folder in |
+| [Launcher v1.1](file-toolkit/Launcher_v1.1.html?raw=true) | Launcher v1.2: light and dark |
+| [File Toolkit v2.2](file-toolkit/FileToolkit_v2.2.html?raw=true) | File Toolkit v2.4: the same tools, plus a **Refresh** button on every tab that starts only that tab over, and the Tabby Technologies look |
+| [File Toolkit v2.1](file-toolkit/FileToolkit_v2.1.html?raw=true) | File Toolkit v2.4 (the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte, and since 2.3 a **Refresh** button on every tab): the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte |
+| [File Toolkit v2.0](file-toolkit/FileToolkit_v2.0.html?raw=true) | File Toolkit v2.4 (v2.1 only removed the Snarky How-To tab) |
+| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.4, plus OTDR Trace Tools for its two PDF tabs |
 | [Smart Organizer v1.0](file-toolkit/single-tools/SmartOrganizer_v1.0.html?raw=true) | **Organizer** |
 | [Organize by List v1.0](file-toolkit/single-tools/OrganizeByList_v1.0.html?raw=true) | **Organizer**, *A list of IDs that I paste* |
 | [Flatten Folders v1.0](file-toolkit/single-tools/FlattenFolders_v1.0.html?raw=true) | **Gather Files**, *Flatten folders* |
@@ -42,41 +44,51 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [List Compare v2.1](office-tools/List_Compare_v2.1.html?raw=true) | 2026-12-10 | [List Compare v2.2](../office-tools/README.md): a **Refresh** button (one for each tab), and the Tabby Technologies look |
-| [List Compare v2.0](office-tools/List_Compare_v2.0.html?raw=true) | 2026-12-09 | [List Compare v2.2](../office-tools/README.md): progress bar and **Save as** for every table, **Refresh** and the new look |
-| [Excel Cleanup v1.2](office-tools/Excel_Cleanup_v1.2.html?raw=true) | 2026-12-14 | [Excel Cleanup v1.3](../office-tools/README.md): the steps are written above the Find and replace box, and Split has a **Split at** drop-down (every, first, last, 2nd, 3rd) |
-| [Excel Cleanup v1.1](office-tools/Excel_Cleanup_v1.1.html?raw=true) | 2026-12-10 | Excel Cleanup v1.3: a **Refresh** button, and the Tabby Technologies look |
-| [Excel Cleanup v1.0](office-tools/Excel_Cleanup_v1.0.html?raw=true) | 2026-12-09 | Excel Cleanup v1.3: progress bar and **Save as** for the preview, **Refresh** and the new look |
-| [Workbook Merge and Split v1.1](office-tools/Workbook_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | Workbook Merge and Split v1.2: a **Refresh** button, and the Tabby Technologies look |
-| [Workbook Merge and Split v1.0](office-tools/Workbook_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | Workbook Merge and Split v1.2: progress bar and **Save as** for the preview, **Refresh** and the new look |
-| [PDF Merge and Split v1.1](office-tools/PDF_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | PDF Merge and Split v1.2: a **Refresh** button, and the Tabby Technologies look |
-| [PDF Merge and Split v1.0](office-tools/PDF_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | PDF Merge and Split v1.2: progress bar and **Save as** for the preview, **Refresh** and the new look |
-| [Label Maker v1.1](office-tools/Label_Maker_v1.1.html?raw=true) | 2026-12-14 | [Label Maker v1.2](../office-tools/README.md): a **Plain paper** sheet, where you choose how many labels go across and down a Letter page |
-| [Label Maker v1.0](office-tools/Label_Maker_v1.0.html?raw=true) | 2026-12-10 | Label Maker v1.2: a **Refresh** button, and the Tabby Technologies look |
-| [List Compare v1.0](office-tools/List_Compare_v1.0.html?raw=true) | 2026-12-01 | [List Compare v2.2](../office-tools/README.md), *Compare two lists* |
-| [Expected vs Actual Audit v1.0](office-tools/Expected_vs_Actual_Audit_v1.0.html?raw=true) | 2026-12-01 | List Compare v2.2, *Check a folder against a list* |
+| [Test Time Averages v1.0](office-tools/Test_Time_Averages_v1.0.html?raw=true) | 2026-12-14 | [Test Time Averages v1.1](../office-tools/README.md): now gives how long it takes to do a cable, and how long from one cable to the next |
+| [Label Maker v1.2](office-tools/Label_Maker_v1.2.html?raw=true) | 2026-12-14 | [Label Maker v1.3](../office-tools/README.md): light and dark, a name for the downloaded PDF |
+| [PDF Merge and Split v1.2](office-tools/PDF_Merge_and_Split_v1.2.html?raw=true) | 2026-12-14 | [PDF Merge and Split v1.3](../office-tools/README.md): light and dark, names for the downloads, drag a folder in |
+| [Workbook Merge and Split v1.2](office-tools/Workbook_Merge_and_Split_v1.2.html?raw=true) | 2026-12-14 | [Workbook Merge and Split v1.3](../office-tools/README.md): light and dark, names for the downloads, a Columns order for saved tables, drag a folder in |
+| [Excel Cleanup v1.3](office-tools/Excel_Cleanup_v1.3.html?raw=true) | 2026-12-14 | [Excel Cleanup v1.4](../office-tools/README.md): light and dark, and a name for the cleaned file |
+| [List Compare v2.2](office-tools/List_Compare_v2.2.html?raw=true) | 2026-12-14 | [List Compare v2.3](../office-tools/README.md): light and dark, names for the downloads, a Columns order for saved tables, drag a folder in |
+| [List Compare v2.1](office-tools/List_Compare_v2.1.html?raw=true) | 2026-12-10 | [List Compare v2.3](../office-tools/README.md): a **Refresh** button (one for each tab), and the Tabby Technologies look |
+| [List Compare v2.0](office-tools/List_Compare_v2.0.html?raw=true) | 2026-12-09 | [List Compare v2.3](../office-tools/README.md): progress bar and **Save as** for every table, **Refresh** and the new look |
+| [Excel Cleanup v1.2](office-tools/Excel_Cleanup_v1.2.html?raw=true) | 2026-12-14 | [Excel Cleanup v1.4](../office-tools/README.md): the steps are written above the Find and replace box, and Split has a **Split at** drop-down (every, first, last, 2nd, 3rd) |
+| [Excel Cleanup v1.1](office-tools/Excel_Cleanup_v1.1.html?raw=true) | 2026-12-10 | Excel Cleanup v1.4: a **Refresh** button, and the Tabby Technologies look |
+| [Excel Cleanup v1.0](office-tools/Excel_Cleanup_v1.0.html?raw=true) | 2026-12-09 | Excel Cleanup v1.4: progress bar and **Save as** for the preview, **Refresh** and the new look |
+| [Workbook Merge and Split v1.1](office-tools/Workbook_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | Workbook Merge and Split v1.3: a **Refresh** button, and the Tabby Technologies look |
+| [Workbook Merge and Split v1.0](office-tools/Workbook_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | Workbook Merge and Split v1.3: progress bar and **Save as** for the preview, **Refresh** and the new look |
+| [PDF Merge and Split v1.1](office-tools/PDF_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | PDF Merge and Split v1.3: a **Refresh** button, and the Tabby Technologies look |
+| [PDF Merge and Split v1.0](office-tools/PDF_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | PDF Merge and Split v1.3: progress bar and **Save as** for the preview, **Refresh** and the new look |
+| [Label Maker v1.1](office-tools/Label_Maker_v1.1.html?raw=true) | 2026-12-14 | [Label Maker v1.3](../office-tools/README.md): a **Plain paper** sheet, where you choose how many labels go across and down a Letter page |
+| [Label Maker v1.0](office-tools/Label_Maker_v1.0.html?raw=true) | 2026-12-10 | Label Maker v1.3: a **Refresh** button, and the Tabby Technologies look |
+| [List Compare v1.0](office-tools/List_Compare_v1.0.html?raw=true) | 2026-12-01 | [List Compare v2.3](../office-tools/README.md), *Compare two lists* |
+| [Expected vs Actual Audit v1.0](office-tools/Expected_vs_Actual_Audit_v1.0.html?raw=true) | 2026-12-01 | List Compare v2.3, *Check a folder against a list* |
 
 ## From Folder tools
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [Date Folder Creator v2.1](folder-tools/Date_Folder_Creator_v2.1.html?raw=true) | 2026-12-10 | [Date Folder Creator v2.2](../folder-tools/README.md): a **Refresh** button, and the Tabby Technologies look |
-| [Date Folder Creator v2.0](folder-tools/Date_Folder_Creator_v2.0.html?raw=true) | 2026-12-09 | Date Folder Creator v2.2: better progress bar, **Save the preview as** Excel, CSV or text, **Refresh** and the new look |
-| [Duplicate Finder v2.1](folder-tools/Duplicate_Finder_v2.1.html?raw=true) | 2026-12-10 | [Duplicate Finder v2.2](../folder-tools/duplicate-finder/README.md): a **Refresh** button, and the Tabby Technologies look |
+| [Duplicate Finder v2.2](folder-tools/Duplicate_Finder_v2.2.html?raw=true) | 2026-12-14 | [Duplicate Finder v2.3](../folder-tools/duplicate-finder/README.md): light and dark, names for the list and log, a Columns order, drag a folder in |
+| [Date Folder Creator v2.2](folder-tools/Date_Folder_Creator_v2.2.html?raw=true) | 2026-12-14 | [Date Folder Creator v2.3](../folder-tools/README.md): light and dark, names for the preview and log, a Columns order, drag a folder in |
+| [Date Folder Creator v2.1](folder-tools/Date_Folder_Creator_v2.1.html?raw=true) | 2026-12-10 | [Date Folder Creator v2.3](../folder-tools/README.md): a **Refresh** button, and the Tabby Technologies look |
+| [Date Folder Creator v2.0](folder-tools/Date_Folder_Creator_v2.0.html?raw=true) | 2026-12-09 | Date Folder Creator v2.3: better progress bar, **Save the preview as** Excel, CSV or text, **Refresh** and the new look |
+| [Duplicate Finder v2.1](folder-tools/Duplicate_Finder_v2.1.html?raw=true) | 2026-12-10 | [Duplicate Finder v2.3](../folder-tools/duplicate-finder/README.md): a **Refresh** button, and the Tabby Technologies look |
 
 ## OTDR trace tools
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [OTDR Trace Tools v2.1](otdr-trace-tools/OTDR_Trace_Tools_v2.1.html?raw=true) | 2026-12-10 | [OTDR Trace Tools v2.2](../otdr-trace-tools/README.md): a **Refresh** button on each tab, and the Tabby Technologies look |
-| [OTDR Trace Tools v2.0](otdr-trace-tools/OTDR_Trace_Tools_v2.0.html?raw=true) | 2026-12-09 | [OTDR Trace Tools v2.2](../otdr-trace-tools/README.md): better progress bar for every job, a **Save as** choice for each preview, **Refresh** and the new look |
-| [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.2](../otdr-trace-tools/README.md) |
+| [OTDR Trace Tools v2.2](otdr-trace-tools/OTDR_Trace_Tools_v2.2.html?raw=true) | 2026-12-14 | [OTDR Trace Tools v2.3](../otdr-trace-tools/README.md): light and dark, names for the logs and tables, a Columns order, drag a folder in |
+| [OTDR Trace Tools v2.1](otdr-trace-tools/OTDR_Trace_Tools_v2.1.html?raw=true) | 2026-12-10 | [OTDR Trace Tools v2.3](../otdr-trace-tools/README.md): a **Refresh** button on each tab, and the Tabby Technologies look |
+| [OTDR Trace Tools v2.0](otdr-trace-tools/OTDR_Trace_Tools_v2.0.html?raw=true) | 2026-12-09 | [OTDR Trace Tools v2.3](../otdr-trace-tools/README.md): better progress bar for every job, a **Save as** choice for each preview, **Refresh** and the new look |
+| [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.3](../otdr-trace-tools/README.md) |
 
 ## From EXFO tools
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [EXFO Exchange Job Builder v1.0](exfo-tools/EXFO_Exchange_Job_Builder_v1.0.html?raw=true) | 2026-12-10 | [EXFO Exchange Job Builder v1.1](../exfo-tools/README.md): the version number on screen, a **Refresh** button on every tab, and the Tabby Technologies look |
+| [EXFO Exchange Job Builder v1.1](exfo-tools/EXFO_Exchange_Job_Builder_v1.1.html?raw=true) | 2026-12-14 | [EXFO Exchange Job Builder v1.2](../exfo-tools/README.md): light and dark, names for the Excel, CSV and project files, drop a project or CSV on the page. The job file itself is unchanged |
+| [EXFO Exchange Job Builder v1.0](exfo-tools/EXFO_Exchange_Job_Builder_v1.0.html?raw=true) | 2026-12-10 | [EXFO Exchange Job Builder v1.2](../exfo-tools/README.md): the version number on screen, a **Refresh** button on every tab, and the Tabby Technologies look |
 
 ## From Cable Scan Log
 
@@ -89,7 +101,10 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.1](../hubs/README.md): a new **Test Time Averages** tab, and Label Maker 1.2 (plain paper) |
+| [EXFO Tools v1.0](hubs/EXFO_Tools_v1.0.html?raw=true) | 2026-12-14 | [EXFO Tools v1.1](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
+| [Folder Tools v1.0](hubs/Folder_Tools_v1.0.html?raw=true) | 2026-12-14 | [Folder Tools v1.1](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
+| [File Tools v1.1](hubs/File_Tools_v1.1.html?raw=true) | 2026-12-14 | [File Tools v1.2](../hubs/README.md): a **Look** button (light and dark), the newer programs inside, and the new Test Time Averages |
+| [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.2](../hubs/README.md): a new **Test Time Averages** tab, and Label Maker 1.2 (plain paper) |
 
 ## Known problems in the old versions
 

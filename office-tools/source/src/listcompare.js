@@ -3,6 +3,7 @@ function initLists() {
 const listA = new ListInput($('#srcA'), { label: 'A' });
 const listB = new ListInput($('#srcB'), { label: 'B' });
 const logCtl = logBox($('#logSlot'));
+const NB = TT.name.attach($('#outName'), { key: 'results', def: 'List_Compare_Results', ext: '.xlsx' });
 let RES = null, curTab = 'onlyA';
 
 function group(items, norm) { // key -> {display, locs:[], n}
@@ -73,10 +74,9 @@ $('#dlBtn').addEventListener('click', safe(async () => {
     ['Items in A', R.A.length], ['Unique in A', R.ga.map.size], ['Items in B', R.B.length], ['Unique in B', R.gb.map.size], ['', ''],
     ['Only in A', R.onlyA.length], ['Only in B', R.onlyB.length], ['In both', R.both.length], ['Duplicates inside A', R.dupA.length], ['Duplicates inside B', R.dupB.length], ['', ''],
     ['Ignore extra spaces', R.opts.trim], ['Ignore case', R.opts.ci], ['Separators treated the same', R.opts.seps], ['Ignore leading zeros', R.opts.zeros]];
-  const mk = (name, id) => { const d = tabData(id); return { name, rows: [d.head, ...d.rows], header: true, freeze: true, filter: true }; };
+  const mk = (name, id) => { const d = tabData(id); return { name, rows: reorderRows('t.' + name, [d.head, ...d.rows]), header: true, freeze: true, filter: true }; };
   const wb = await writeXlsx([{ name: 'Summary', rows: sum, widths: [30, 50] }, mk('Only in A', 'onlyA'), mk('Only in B', 'onlyB'), mk('In both', 'both'), mk('Duplicates in A', 'dupA'), mk('Duplicates in B', 'dupB')]);
-  let name = $('#outName').value.trim() || 'List_Compare_Results.xlsx'; if (!/\.xlsx$/i.test(name)) name += '.xlsx';
-  saveWithLog(wb, safeFileName(name), logCtl);
+  saveWithLog(wb, NB.get(), logCtl);
 }));
 }
 
@@ -84,6 +84,7 @@ $('#dlBtn').addEventListener('click', safe(async () => {
 function initAudit() {
 const ts = new TableSource($('#srcList'), { cols: [{ key: 'id', label: 'Column with the IDs', def: 0 }, { key: 'note', label: 'Description / job column (optional)', optional: true }] });
 const logCtl = logBox($('#aLogSlot')); const prog = new Progress($('#prog'));
+const NB = TT.name.attach($('#aOutName'), { key: 'audit', def: 'Audit_Results', ext: '.xlsx' });
 let FILES = [], ROOT = '', RES = null, curTab = 'all';
 const fdrop = makeDrop({
   text: 'Click here and choose the folder to check', folder: true,
@@ -237,12 +238,11 @@ $('#aDlBtn').addEventListener('click', safe(async () => {
     ['Look in', R.opts.lookIn === 'path' ? 'whole path' : 'file name'], ['Match type', R.opts.mt], ['Required types', R.opts.req.join(', ')], ['Ignore case', R.opts.ci], ['Include sub-folders', R.opts.sub]];
   const un = tabData('unmatched');
   const sheets = [{ name: 'Summary', rows: sum, widths: [30, 50] },
-    { name: 'Audit - all IDs', rows: [all.head, ...all.rows.map(styleRow)], header: true, freeze: true, filter: true },
-    { name: 'Problems', rows: [all.head, ...probs.map(styleRow)], header: true, freeze: true, filter: true },
+    { name: 'Audit - all IDs', rows: reorderRows('t.All IDs', [all.head, ...all.rows.map(styleRow)]), header: true, freeze: true, filter: true },
+    { name: 'Problems', rows: reorderRows('t.All IDs', [all.head, ...probs.map(styleRow)]), header: true, freeze: true, filter: true },
     { name: 'Matches', rows: matches, header: true, freeze: true, filter: true },
-    { name: 'Unmatched files', rows: [un.head, ...un.rows], header: true, freeze: true, filter: true }];
-  let name = $('#aOutName').value.trim() || 'Audit_Results.xlsx'; if (!/\.xlsx$/i.test(name)) name += '.xlsx';
-  saveWithLog(await writeXlsx(sheets), safeFileName(name), logCtl);
+    { name: 'Unmatched files', rows: reorderRows('t.Unmatched files', [un.head, ...un.rows]), header: true, freeze: true, filter: true }];
+  saveWithLog(await writeXlsx(sheets), NB.get(), logCtl);
 }));
 }
 

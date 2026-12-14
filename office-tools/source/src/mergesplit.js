@@ -1,5 +1,9 @@
 makeTabs($('#main'), [{ id: 'merge', label: 'Merge workbooks' }, { id: 'split', label: 'Split a workbook' }], id => { $('#paneMerge').hidden = id !== 'merge'; $('#paneSplit').hidden = id !== 'split'; });
 const logCtl = logBox($('#logSlot'));
+const NBM = TT.name.attach($('#mOut'), { key: 'merge', def: 'Merged', ext: '.xlsx' });
+$('#mFmt').addEventListener('change', () => NBM.setExt($('#mFmt').value === 'csv' ? '.csv' : '.xlsx'));
+const NBS = TT.name.attach($('#sOut'), { key: 'split', def: 'Split', ext: '.zip' });
+$('#sOutMode').addEventListener('change', () => NBS.setExt($('#sOutMode').value === 'zip' ? '.zip' : '.xlsx'));
 const mProg = new Progress($('#mProg')), sProg = new Progress($('#sProg'));
 const OKEXT = ['xlsx', 'xlsm', 'csv', 'tsv'];
 
@@ -93,9 +97,9 @@ $('#mRun').addEventListener('click', safe(async () => {
   $('#mRes').hidden = false; $('#mRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }));
 $('#mDl').addEventListener('click', safe(async () => {
-  if (!MRES) return; let name = $('#mOut').value.trim() || 'Merged';
-  if (MRES.o.fmt === 'csv') { name = stripExt(name) + '.csv'; saveWithLog(csvBlob(MRES.rows), safeFileName(name), logCtl); }
-  else { name = stripExt(name) + '.xlsx'; saveWithLog(await writeXlsx([{ name: 'Merged', rows: MRES.rows, header: true, freeze: true, filter: true }]), safeFileName(name), logCtl); }
+  if (!MRES) return;
+  if (MRES.o.fmt === 'csv') saveWithLog(csvBlob(MRES.rows), NBM.get('.csv'), logCtl);
+  else saveWithLog(await writeXlsx([{ name: 'Merged', rows: MRES.rows, header: true, freeze: true, filter: true }]), NBM.get('.xlsx'), logCtl);
 }));
 
 /* ============================ SPLIT ============================ */
@@ -128,7 +132,7 @@ $('#sRun').addEventListener('click', safe(async () => {
   log.head('Groups (' + list.length + ')'); list.forEach(g => log.add(g.name + ' - ' + g.rows.length + ' rows'));
   const mk = g => { const rows = hasH ? [header, ...g.rows] : g.rows; return rows; };
   prog(0, 'Building ...'); await tick();
-  const outName = $('#sOut').value.trim() || (outMode === 'zip' ? 'Split.zip' : 'Split.xlsx');
+  const outName = NBS.get(outMode === 'zip' ? '.zip' : '.xlsx');
   let blob, fname;
   if (outMode === 'sheets') {
     if (list.length > 250) throw new Error(list.length + ' groups is too many sheets for one workbook. Choose "separate files" instead.');

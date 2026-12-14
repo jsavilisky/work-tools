@@ -4,7 +4,7 @@
 
 A browser-based tool for sorting, renaming, checking, copying and cleaning up big piles of files and folders, and for matching Excel lists. Built for work where one folder can hold thousands of files and a silent mistake is costly.
 
-**Release 2.3** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
+**Release 2.4** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
 
 Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
@@ -12,7 +12,8 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ## Contents
 
-- [What is new in 2.3](#what-is-new-in-23)
+- [What is new in 2.4](#what-is-new-in-24)
+- [What was new in 2.3](#what-was-new-in-23)
 - [The programs and their versions](#the-programs-and-their-versions)
 - [What is in each tab](#what-is-in-each-tab)
 - [What changed in 2.0](#what-changed-in-20)
@@ -34,7 +35,18 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ---
 
-## What is new in 2.3
+## What is new in 2.4
+
+- **Look: light and dark.** A **Look** button in the header (next to the other buttons) cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**. Your choice is remembered. Printed labels and PDFs stay white.
+- **Name every download.** Each download has a name box with a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save; **Use the standard name** puts it back. This is for downloads only; files written into a folder you chose keep their own names.
+- **Choose the column order.** A **Columns…** button beside Download / Save lets you move columns up or down in the Excel, CSV and text files it saves. Order only: nothing is left out. It is remembered; **Standard order** puts it back.
+- **Browse or drop.** Wherever a program asks for a file or a folder you can click the button or drag the file or folder onto the box.
+- **Every tab that saves a preview or a log** has a name box for each file (the preview and the `.log.txt`), and the Columns button for the preview. The standard names are the same as before, so nothing changes until you type a name.
+- **Launcher 1.2:** the Look button and the dark look. Nothing else changed.
+
+Tested by `tests/t_toolkit.py` (name boxes, column order, the folder drop and the dark look added) and `tests/t_refresh.py`. A real folder dragged in from Windows cannot be tried in the test browser, so a folder in the browser's private file store is dropped instead; try a real one on your computer.
+
+## What was new in 2.3
 
 - **A Refresh button on every tab.** It sits at the top right of the tab, next to the tab's name, and starts **only that tab** over: its folders, options, preview and messages go back to how they were when you opened it. Say the Organizer is in the middle of a job and you press Refresh on Excel Match: the Organizer is not touched. If the tab you refresh is working, it asks first, and then stops that job. Files already moved or copied stay where they are.
 - **The Tabby Technologies look.** One look for every program in this repository (the slate header with the cat logo, teal buttons, the cream version badge). Nothing about how the tools work changed.
@@ -47,8 +59,8 @@ Tested by [`tests/t_refresh.py`](tests/t_refresh.py): all 11 tabs have the butto
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.3.html`](dist/FileToolkit_v2.3.html) (also in the thumb-drive `Programs/` folder) | 2.3 | Nine tool tabs, plus About and Settings |
-| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.1.html` | 1.1 | A menu for the programs on your thumb drive; add, remove, group |
+| **File Toolkit** | [`dist/FileToolkit_v2.4.html`](dist/FileToolkit_v2.4.html) (also in the thumb-drive `Programs/` folder) | 2.4 | Nine tool tabs, plus About and Settings |
+| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.2.html` | 1.2 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
 
@@ -94,18 +106,18 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.3.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.4.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.3.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.1.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.4.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.2.html` from inside it.
 
 ```
 E:\FileToolkit\
-├── Launcher_v1.1.html
+├── Launcher_v1.2.html
 ├── Programs\
-│   ├── FileToolkit_v2.3.html
-│   └── OTDR_Trace_Tools_v2.2.html
+│   ├── FileToolkit_v2.4.html
+│   └── OTDR_Trace_Tools_v2.3.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
 
@@ -173,7 +185,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.3.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.4.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -197,10 +209,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.3.html
+│   ├── FileToolkit_v2.4.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
-│       ├── Launcher_v1.1.html
-│       ├── Programs/FileToolkit_v2.3.html
+│       ├── Launcher_v1.2.html
+│       ├── Programs/FileToolkit_v2.4.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (the tabs)
@@ -255,7 +267,7 @@ All tabs live in `src/toolkit.src.html`, which is written compactly. To add one:
 
 `test-data/` has two zips of throw-away files and folders, one folder per job, each with a note that says what to expect. [`test-data/README.md`](test-data/README.md) maps each folder to its tab. Unzip a fresh copy before repeating a test, because most tools change what is in the folder.
 
-**What has been tested for 2.3.** [`tests/t_refresh.py`](tests/t_refresh.py) checks the Refresh buttons (see *What is new in 2.3*), and `tests/t_toolkit.py` was run again on 2.3 with no failures.
+**What has been tested for 2.4.** [`tests/t_refresh.py`](tests/t_refresh.py) checks the Refresh buttons (see *What was new in 2.3*), and `tests/t_toolkit.py` was run again on 2.3 with no failures.
 
 **What has been tested for 2.2.** [`tests/t_toolkit.py`](tests/t_toolkit.py) drives every tab in headless Chromium: the progress text, percent and time left, Stop (the job stops, what was done stays done, the buttons come back), and each saved preview as Excel, CSV and text, checked row for row (Excel opened with openpyxl). The Duplicate Finder tab was checked on identical, one-byte-different, same-name-different-bytes and different-format files, on the piece-by-piece path for big files, on moving, and on Stop.
 

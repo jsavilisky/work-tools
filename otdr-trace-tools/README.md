@@ -1,12 +1,12 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.2](../downloads/single/OTDR_Trace_Tools_v2.2.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.3](../downloads/single/OTDR_Trace_Tools_v2.3.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.2
+## OTDR Trace Tools v2.3
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.2.html`](OTDR_Trace_Tools_v2.2.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.3.html`](OTDR_Trace_Tools_v2.3.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
@@ -16,7 +16,14 @@ Program: [`OTDR_Trace_Tools_v2.2.html`](OTDR_Trace_Tools_v2.2.html) · Open it i
 
 Step-by-step instructions are in the panel on the right of each tab.
 
-### What's new in v2.2
+### What's new in v2.3
+
+- **Look: light and dark.** A **Look** button in the header cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and remembers your choice. Printed labels and PDFs stay white.
+- **Name every download.** A name box beside each Save / Download button holds a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save. **Use the standard name** puts it back. Files written into a folder you chose keep their own names.
+- **Choose the column order.** A **Columns…** button beside Save / Download moves columns up or down in the Excel, CSV and text files. Order only: nothing is left out. It is remembered; **Standard order** puts it back. (The saved plan, the fields table and the rename plan.)
+- **Browse or drop.** Anywhere the program asks for a file or a folder you can click the button or drag the file or folder onto the box.
+
+### What was new in v2.2
 
 - **A Refresh button on each tab**, top right, beside the tab's name. It starts only that tab over (folder, options, preview and messages). The other two tabs keep what they have. If the tab is in the middle of a job it asks first, then stops that job; files already moved, copied or renamed stay done.
 - **The Tabby Technologies look**, shared with every program in the repository. The tools work as before.
@@ -72,6 +79,7 @@ Serial number, cable ID, fibres, length, connector (or `connector-bundle-number`
 
 Run in headless Chromium, with the browser's private file system in place of the real folder picker:
 
+- **Round 2 (v2.3):** [`tests/t_round2.py`](tests/t_round2.py) checks the Look button, the name boxes, the Columns order (Excel and CSV) and dropping a folder.
 - **Refresh (v2.2):** [`tests/t_refresh.py`](tests/t_refresh.py) checks that each tab has its own button, that refreshing one tab leaves the others alone, that a busy tab asks first (Esc and Cancel change nothing) and that *Stop and refresh* stops the job.
 - **Against v1.2:** sorting, trace reading and renaming, run side by side on made-up trace files including bundle names. 60 comparisons, no differences.
 - **Against the old PDF programs** (File Toolkit v1.0), on the sample reports in the File Toolkit test data: 138 comparisons and checks, none failed. The intended differences are in the table above.
@@ -96,4 +104,4 @@ The built-in how-to text uses example serial numbers and company codes that look
 
 ## Older versions
 
-v2.1 and v1.2 are in the [retired folder](../retired/README.md).
+v2.2, v2.1 and v1.2 are in the [retired folder](../retired/README.md).

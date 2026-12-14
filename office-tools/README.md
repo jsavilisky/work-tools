@@ -6,14 +6,14 @@ Six small desktop-style utilities for everyday office and field-office paperwork
 
 | Program | Version | What it does |
 |---|---|---|
-| [List Compare](#1-list-compare) | **v2.2** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
-| [Excel Cleanup](#2-excel-cleanup) | **v1.3** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
-| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.2** | Combines many workbooks into one sheet, or cuts one sheet into many files |
-| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.2** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
-| [Label Maker](#5-label-maker) | **v1.2** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
-| [Test Time Averages](#6-test-time-averages) | **v1.0** | Reads an Excel or CSV list of test results and gives the average minutes between tests on a cable and from one cable to the next |
+| [List Compare](#1-list-compare) | **v2.3** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
+| [Excel Cleanup](#2-excel-cleanup) | **v1.4** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
+| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.3** | Combines many workbooks into one sheet, or cuts one sheet into many files |
+| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.3** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
+| [Label Maker](#5-label-maker) | **v1.3** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
+| [Test Time Averages](#6-test-time-averages) | **v1.1** | Reads an Excel or CSV list of test results and gives the average time it takes to do a cable and the average time from one cable to the next |
 
-The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.2.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
+The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.3.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
 
 ---
 
@@ -71,7 +71,10 @@ Developed and tested with Chrome. Edge uses the same engine and is expected to b
 * **The Tabby Technologies look,** the same in every program in this repository.
 * **A permanent web address** for each program on the project's web page (for example `open/list-compare/`), with no version number in it.
 * **Version badge** next to the title, and the version is part of the file name and the browser tab title.
-* **Choose the output file name before downloading.** Every download has a name box so you can decide what the file is called.
+* **Name every download.** A name box beside each Save / Download button holds a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save. **Use the standard name** puts it back. Refresh does not clear a remembered name; it is a setting.
+* **Look: light and dark.** A **Look** button in the header cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and remembers your choice. Printed labels and PDFs stay white.
+* **Choose the column order.** A **Columns…** button beside Save / Download moves columns up or down in the Excel, CSV and text files. Order only: nothing is left out. It is remembered; **Standard order** puts it back. (The saved tables of List Compare, Workbook Merge and Split and Test Time Averages. Cleaned, merged and split data, PDFs and labels are not reordered.)
+* **Browse or drop.** Anywhere the program asks for a file or a folder you can click the button or drag the file or folder onto the box.
 * **Automatic change log.** When you download results, a plain-text log (`<output name>_log.txt`) is downloaded next to them listing what was read, which options were used and what was changed. Untick *"Also download a change log"* if you do not want it, or use *Download log of last run* at any time. Logs are UTF-8 text with Windows line endings, so they open cleanly in Notepad. Programs that produce a `.zip` also include the log inside the zip.
 * **Progress you can read, and a Stop button** (List Compare 2.1, Excel Cleanup 1.1, Workbook Merge and Split 1.1, PDF Merge and Split 1.1). A long job shows what it is on, `x of y`, the percent, and about how long is left, and keeps the screen awake while it runs. **Stop** ends the job; nothing is saved or changed.
 * **Save any results table.** Above each results table, *Save this table as* Excel, CSV or text keeps the **whole** table, not only the rows shown on screen. Saving changes nothing. (Not in Label Maker, which has no results table.)
@@ -287,21 +290,21 @@ Turns a list into a PDF of labels laid out for sheet stock (Avery-style) or sing
 
 ### 6. Test Time Averages
 
-Reads an Excel or CSV list of test results and works out how long testing takes: the **average minutes between tests on the same cable**, and the **average minutes from the end of one cable to the start of the next**. Your file is only read, never changed.
+Reads an Excel or CSV list of test results and works out how long testing takes: **how long it takes to do a cable** (its first test to its last test, averaged over all the cables) and **how long it is from the end of one cable to the start of the next**. Your file is only read, never changed.
 
 **Steps**
 
 1. **Load** the file (drop it in or click the box). Pick the sheet if there is more than one (a sheet called *Data* is chosen for you). Say whether row 1 is a header.
 2. **Check the columns** the program guessed from the titles: **test date**, **test time** (choose *(none)* if the date column also holds the time), **cable ID**, **connector** (optional) and the **serial number of the test unit** (optional).
 3. If the file has more than one test unit, pick one. Each unit is worked out on its own; the bottom table puts them side by side.
-4. Optional: **ignore gaps longer than** a number of minutes (lunch, overnight). Leave it empty to count every gap.
-5. Read the results, or **Download everything as Excel** (sheets *Summary*, *By cable*, *Between cables*, *By unit*, *Skipped rows*) with a change log.
+4. Optional: **leave out anything longer than** a number of minutes (a cable stopped for lunch or overnight). Leave it empty to count everything.
+5. Read the results, or **Download everything as Excel** (sheets *Summary*, *By cable*, *Between cables*, *By unit*, *Skipped rows*) with a change log. The file name is yours to choose, and the **Columns…** button sets the column order of each sheet.
 
 **How the numbers are worked out**
 
-* *Between tests on the same cable:* the tests of each cable ID are put in time order; 3:00 PM and 3:10 PM on the same cable is a 10 minute gap. The top number is the mean of every gap across all cables. A cable tested only once has no gap of its own.
+* *Time to do a cable:* from the cable's first test to its last test; tests at 3:00 PM, 3:10 PM and 3:30 PM on one cable took 30 minutes. The top number is the mean of that across all cables. A cable with only one test has no time to measure, so it is left out of this average (and the page says how many).
 * *From one cable to the next:* cables are put in order of their first test. The gap is the first test of a cable minus the last test of whichever earlier cable finished last (cable 1 ends 4:25 PM, cable 2 starts 4:35 PM: 10 minutes). A cable that starts before that has finished (two cables tested at the same time) is listed as an overlap and not counted.
-* The **limit** leaves out any gap over that many minutes, in both averages, and the page says how many were left out.
+* The **limit** leaves out any cable that took longer than that many minutes, and any cable-to-cable gap longer than that, and the page says how many were left out.
 
 **Dates and times it reads:** real Excel dates and times; text such as `12/14/2026`, `2026-12-14`, `Dec 14, 2026`, `14-Dec-2026`, `3:05 PM`, `15:05`, `15:05:30`, `3pm`; a date and time together in one cell. `3/4/2026` is read month first (March 4); `25/12/2026` can only be day first. Times are taken as written, with no time-zone changes. A row it cannot read (blank cable ID, a time of "n/a") is skipped and listed with the reason. Old `.xls` files must be saved as `.xlsx` first.
 
@@ -364,12 +367,12 @@ office-tools/
 ├── THIRD_PARTY_NOTICES.md        open-source libraries used
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
-│   ├── List_Compare_v2.2.html
-│   ├── Excel_Cleanup_v1.3.html
-│   ├── Workbook_Merge_and_Split_v1.2.html
-│   ├── PDF_Merge_and_Split_v1.2.html
-│   ├── Label_Maker_v1.2.html
-│   └── Test_Time_Averages_v1.0.html
+│   ├── List_Compare_v2.3.html
+│   ├── Excel_Cleanup_v1.4.html
+│   ├── Workbook_Merge_and_Split_v1.3.html
+│   ├── PDF_Merge_and_Split_v1.3.html
+│   ├── Label_Maker_v1.3.html
+│   └── Test_Time_Averages_v1.1.html
 ├── source/                       what the programs are built from
 │   ├── build.js                  Node script that assembles programs/
 │   ├── programs.json             names, versions, taglines, libraries
@@ -437,6 +440,7 @@ Needs: Python 3, `playwright` (with a Chrome/Chromium; set `CHROME_PATH` to poin
 * Most scripts **print results for a person to read** (a smoke test, not a pass/fail suite) and report any JavaScript errors the page raised. (`t_pdf.py` ends with an out-of-range page number on purpose, so its "errors" line shows that one message.)
 * `t_refresh.py` also asserts (the Refresh buttons: List Compare's two tabs are independent, a running job asks first and stops, and the four one-screen programs start over).
 * `t_progress_save.py` also asserts (progress text, Stop, and saving tables as Excel, CSV and text with every row).
+* `t_round2.py` checks the Look button (Auto, Light, Dark, remembered, and the computer's own dark setting), the name boxes (standard name, a typed name with `{date}`, the file type, remembered, back to standard), the Columns box (Excel and CSV come out in the new order, remembered, back to standard) and dropping a folder.
 * `t_label_plain.py` and `t_timeavg.py` also assert (plain-paper sheets read back from the PDF; the date and time reader, the arithmetic worked by hand, the unit picker, the gap limit and the Excel download of Test Time Averages). They write their made-up data to `tests/data/`.
 * `t_labels_verify.py` is the other exception: it renders the label PDFs and **fails if a Code 128 barcode or QR code does not scan back to the expected text**.
 * Generated data goes to `tests/data/` (git-ignored).

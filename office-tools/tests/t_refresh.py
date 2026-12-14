@@ -41,7 +41,7 @@ with sync_playwright() as p:
     check('Esc closes the question; the job keeps going', not pg.query_selector('.tt-ask') and pg.is_visible('#prog .pg'))
     pg.click('#tabAudit .tt-refresh'); pg.wait_for_selector('.tt-ask'); pg.click('.tt-ask .o')
     pg.wait_for_function("()=>!document.querySelector('.tt-ask')"); pg.wait_for_timeout(500)
-    check('Stop and refresh: the progress bar is gone, the tab is back to its start', not pg.is_visible('#prog .pg') and pg.input_value('#aOutName') == 'Audit_Results.xlsx' and not pg.is_visible('#aResCard'))
+    check('Stop and refresh: the progress bar is gone, the tab is back to its start', not pg.is_visible('#prog .pg') and pg.input_value('#aOutName') == 'Mine.xlsx' and not pg.is_visible('#aResCard'))   # a remembered file name is a setting: Refresh keeps it
     pg.wait_for_timeout(1500)
     check('Stop and refresh: it stayed stopped (no results appeared later)', not pg.is_visible('#aResCard') and not pg.is_visible('#prog .pg'))
     pg.get_by_role('button', name='Compare two lists').first.click()

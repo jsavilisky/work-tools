@@ -2,6 +2,18 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.4 (2026-12-14)
+
+- **File Toolkit 2.4:**
+  - **Look: light and dark.** A **Look** button in the header (next to the other buttons) cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**. Your choice is remembered. Printed labels and PDFs stay white.
+  - **Name every download.** Each download has a name box with a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save; **Use the standard name** puts it back. This is for downloads only; files written into a folder you chose keep their own names.
+  - **Choose the column order.** A **Columns…** button beside Download / Save lets you move columns up or down in the Excel, CSV and text files it saves. Order only: nothing is left out. It is remembered; **Standard order** puts it back.
+  - **Browse or drop.** Wherever a program asks for a file or a folder you can click the button or drag the file or folder onto the box.
+  - Every tab that saves a preview or a log has a name box for each file, and a Columns button for the preview. The standard names are unchanged.
+- **Launcher 1.2:** the Look button and the dark look.
+- Tests: `tests/t_toolkit.py` extended (name boxes, column order, folder drop, dark look). `tests/t_refresh.py` now reads the newest build.
+- **Retired:** File Toolkit 2.3 and Launcher 1.1 are in [`retired/`](../retired/README.md).
+
 ## Release 2.3 (2026-12-10)
 
 - **File Toolkit 2.3:**

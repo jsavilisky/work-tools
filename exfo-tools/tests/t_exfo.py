@@ -61,6 +61,55 @@ with sync_playwright() as p:
     with pg.expect_download() as d:
         pg.get_by_role('button', name='Export Excel').click()
     check(d.value.suggested_filename.endswith('.xlsx') and os.path.getsize(d.value.path()) > 1000, 'Export Excel gives an .xlsx')
+    # ---- Round 2: file-name boxes, drag-and-drop, theme button. The job file itself must be unchanged.
+    import datetime as _dt
+    today = _dt.date.today().isoformat()
+    check(pg.locator('#nmbar .tt-name').count() == 2, 'two file-name boxes are on the page')
+    bx = pg.locator('#nmbar input')
+    check(bx.nth(0).input_value() == 'exchange-jobs-{date}' and bx.nth(1).input_value() == 'exfo-jobs-project-{date}', 'name boxes start with the standard names', [bx.nth(0).input_value(), bx.nth(1).input_value()])
+    with pg.expect_download() as d:
+        pg.get_by_role('button', name='Export CSV').click()
+    check(d.value.suggested_filename == 'exchange-jobs-' + today + '.csv', 'standard CSV name is kept', d.value.suggested_filename)
+    std_csv = open(d.value.path(), encoding='utf-8-sig').read()
+    bx.nth(0).fill('Smith Rd cables')
+    with pg.expect_download() as d:
+        pg.get_by_role('button', name='Export CSV').click()
+    check(d.value.suggested_filename == 'Smith Rd cables.csv', 'typed name is used for CSV', d.value.suggested_filename)
+    check(open(d.value.path(), encoding='utf-8-sig').read() == std_csv, 'CSV contents and column order do not change with the name')
+    with pg.expect_download() as d:
+        pg.get_by_role('button', name='Export Excel').click()
+    check(d.value.suggested_filename == 'Smith Rd cables.xlsx', 'same name box gives the Excel name', d.value.suggested_filename)
+    bx.nth(1).fill('Smith project {date}')
+    with pg.expect_download() as d:
+        pg.get_by_role('button', name='Save project').click()
+    check(d.value.suggested_filename == 'Smith project ' + today + '.json', 'project name with {date}', d.value.suggested_filename)
+    proj_json = open(d.value.path(), encoding='utf-8').read()
+    pg.reload(); pg.wait_for_timeout(300)
+    bx = pg.locator('#nmbar input')
+    check(bx.nth(0).input_value() == 'Smith Rd cables' and bx.nth(1).input_value() == 'Smith project {date}', 'names are remembered after reopening')
+    pg.locator('#nmbar .tt-rs').first.click()
+    check(pg.locator('#nmbar input').nth(0).input_value() == 'exchange-jobs-{date}', 'Use the standard name puts it back')
+    # drop a saved project and an Exchange CSV on the page (made-up data)
+    def drop(name, text, mime):
+        pg.evaluate("""([n,t,m])=>{const dt=new DataTransfer();dt.items.add(new File([t],n,{type:m}));
+          const e=new DragEvent('drop',{dataTransfer:dt,bubbles:true,cancelable:true});document.documentElement.dispatchEvent(e)}""", [name, text, mime])
+        pg.wait_for_timeout(500)
+    csv_text = 'name,assignees,company,customer,dueDate,testPointName,testConfigurations\r\nDrop Test Job,,Acme,Zeta,2026-12-20,TP-1,\r\n'
+    drop('jobs.csv', csv_text, 'text/csv')
+    check('Drop Test Job' in saved(), 'dropping an Exchange CSV imports it', saved()[:200])
+    drop('proj.json', proj_json, 'application/json')
+    check('Drop Test Job' not in saved() and 'CBL-A' in saved(), 'dropping a saved project opens it', saved()[:200])
+    # a wrong file type is refused, nothing changes
+    before = saved(); drop('notes.txt', 'hello', 'text/plain')
+    check(saved() == before, 'dropping another file type changes nothing')
+    # theme button next to the other header buttons, cycles and is remembered
+    th = pg.locator('header .tt-theme')
+    check(th.count() == 1, 'Look button is in the header')
+    th.click(); th.click()
+    check(pg.evaluate("document.documentElement.dataset.theme") == 'dark', 'Look button: Dark after two clicks', pg.evaluate("document.documentElement.dataset.theme"))
+    pg.reload(); pg.wait_for_timeout(300)
+    check(pg.evaluate("document.documentElement.dataset.theme") == 'dark', 'dark look is remembered')
+    pg.evaluate("localStorage.removeItem('tt.theme')")
     check(not errs, 'no page errors', errs)
     b.close()
 print('\nFAILED: %d' % fails if fails else '\nALL PASS'); sys.exit(1 if fails else 0)

@@ -1,18 +1,18 @@
-<p>Works out how long testing takes: the average minutes between tests on the same cable, and the average minutes from the end of one cable to the start of the next. Your file is only read - it is never changed.</p>
+<p>Works out how long testing takes: how long it takes to do a cable, and how long it is from the end of one cable to the start of the next. Your file is only read - it is never changed.</p>
 <h3>Steps</h3>
 <ol>
   <li>Drop in the Excel or CSV file of test results, or click the box to find it. Pick the sheet if the workbook has more than one (a sheet called <b>Data</b> is chosen for you).</li>
   <li>Check the column guesses: <b>test date</b>, <b>test time</b>, <b>cable ID</b>, and (if you have them) the <b>connector</b> and the <b>serial number of the test unit</b>.</li>
   <li>If the file has more than one test unit, pick one. Each unit is worked out on its own.</li>
-  <li>Optional: type a number of minutes to <b>ignore longer gaps</b>, such as lunch or overnight.</li>
+  <li>Optional: type a number of minutes to <b>leave out anything longer</b>, such as a cable stopped for lunch or overnight.</li>
   <li>Read the results. <b>Download everything as Excel</b> keeps all the tables in one workbook.</li>
 </ol>
 <h3>How the numbers are worked out</h3>
 <ul>
-  <li><b>Between tests on the same cable</b> - the tests of one cable ID are put in time order. 3:00 PM and 3:10 PM on the same cable is a 10 minute gap. The top number is the average of every one of those gaps across all cables.</li>
+  <li><b>Time to do a cable</b> - from the cable's first test to its last test. If a cable is tested at 3:00 PM and again at 3:10 PM, it took 10 minutes. The top number is the average of that across all cables.</li>
   <li><b>From one cable to the next</b> - cables are put in order of when each was first tested. If cable 1 ends at 4:25 PM and cable 2 starts at 4:35 PM, that is 10 minutes. If a cable starts before the one before it has finished (two cables tested at the same time), that pair is listed but not counted.</li>
-  <li>A cable tested only once has no gap between its own tests, so it is left out of that average (it still counts for the cable-to-cable gaps).</li>
-  <li>The <b>limit</b> leaves out any gap longer than the number you type, in both averages. The tables say how many were left out.</li>
+  <li>A cable with only one test has no time to measure, so it is left out of the first average (it still counts for the cable-to-cable gaps). The page says how many.</li>
+  <li>The <b>limit</b> leaves out any cable that took longer than the number you type, and any cable-to-cable gap longer than it. The page says how many were left out.</li>
 </ul>
 <h3>Dates and times it understands</h3>
 <ul>
