@@ -1,0 +1,87 @@
+{
+  "exfo": {
+    "title": "EXFO Tools",
+    "file": "EXFO_Tools",
+    "version": "1.0",
+    "sub": "Read and rename OTDR traces, build EXFO job files, check a folder against a list",
+    "parts": {
+      "otdr": {"name": "OTDR Trace Tools", "glob": "otdr-trace-tools/OTDR_Trace_Tools_v*.html", "css": "header.tt-head,#tabs{display:none!important}"},
+      "job":  {"name": "EXFO Exchange Job Builder", "glob": "exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html",
+               "css": "#bars header.tt-head .tt-logo,#bars header.tt-head h1,#bars nav{display:none!important}#bars header.tt-head{background:var(--t-card);color:var(--t-ink);min-height:0;padding:8px 16px;gap:8px;border-bottom:1px solid var(--t-line)}"},
+      "lc":   {"name": "List Compare", "glob": "office-tools/programs/List_Compare_v*.html", "css": "header.tt-head,#mtabs .tabs{display:none!important}"}
+    },
+    "groups": [
+      {"name": "OTDR traces", "tabs": [
+        {"id": "sort", "label": "Sort by ID", "part": "otdr", "pick": {"sel": "#tabs button[data-t=sort]"}, "desc": "Put each PDF, .sor or .trc file into a folder named for its serial number and cable ID."},
+        {"id": "read", "label": "Read fields to Excel / CSV", "part": "otdr", "pick": {"sel": "#tabs button[data-t=read]"}, "desc": "Read fields from trace files or PDF reports and save them as Excel or CSV."},
+        {"id": "rename", "label": "Rename", "part": "otdr", "pick": {"sel": "#tabs button[data-t=rename]"}, "desc": "Rename trace files and PDFs to your naming convention, or to a name built from fields inside each file."}
+      ]},
+      {"name": "Job builder", "tabs": [
+        {"id": "jobs", "label": "Jobs", "part": "job", "pick": {"sel": "#nav button", "text": "Jobs"}, "desc": "Type or paste your jobs and cables, then save the file EXFO Exchange imports."},
+        {"id": "lists", "label": "Lists", "part": "job", "pick": {"sel": "#nav button", "text": "Lists"}, "desc": "Keep your lists of people, customers and companies to pick from."},
+        {"id": "columns", "label": "Columns", "part": "job", "pick": {"sel": "#nav button", "text": "Columns"}, "desc": "Add custom job properties, test point identifiers and test type columns."},
+        {"id": "howto", "label": "How to", "part": "job", "pick": {"sel": "#nav button", "text": "How to"}, "desc": "Step-by-step help with pictures and worked examples."}
+      ]},
+      {"name": "Checks", "tabs": [
+        {"id": "audit", "label": "Check a Folder Against a List", "part": "lc", "pick": {"sel": "#mtabs .tabs button", "text": "Check a folder against a list (Expected vs Actual)"}, "desc": "Check a list of IDs against the file names that are really in a folder, and see what is missing or extra."}
+      ]}
+    ]
+  },
+  "folder": {
+    "title": "Folder Tools",
+    "file": "Folder_Tools",
+    "version": "1.0",
+    "sub": "Sort, copy, check, rename and create folders and files",
+    "parts": {
+      "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
+              "patch": [["KEY='filetoolkit.v2'", "KEY='filetoolkit.hub'"]]},
+      "dfc": {"name": "Date Folder Creator", "glob": "folder-tools/programs/Date_Folder_Creator_v*.html", "css": "header.tt-head{display:none!important}"}
+    },
+    "groups": [
+      {"name": "Move and rename", "tabs": [
+        {"id": "organizer", "label": "Organizer", "part": "ft", "pick": {"sel": "#tabs button[data-t=organizer]"}, "desc": "Put files into folders named from part of the file name, or from a pasted list of IDs."},
+        {"id": "gather", "label": "Gather Files", "part": "ft", "pick": {"sel": "#tabs button[data-t=gather]"}, "desc": "Flatten folders, collect all the PDFs, or pull the files on a list."},
+        {"id": "copycmp", "label": "Copy and Compare", "part": "ft", "pick": {"sel": "#tabs button[data-t=copycmp]"}, "desc": "Preview a copy, copy and verify it, or compare two folders."},
+        {"id": "rename", "label": "Bulk Renamer", "part": "ft", "pick": {"sel": "#tabs button[data-t=rename]"}, "desc": "Put a serial number in front, find and replace, add text, or remove characters in file names."},
+        {"id": "split", "label": "Split into Batches", "part": "ft", "pick": {"sel": "#tabs button[data-t=split]"}, "desc": "Divide a big folder into folders of N files, or into N folders."}
+      ]},
+      {"name": "Check", "tabs": [
+        {"id": "report", "label": "Folder Report", "part": "ft", "pick": {"sel": "#tabs button[data-t=report]"}, "desc": "List folder names, folder sizes, or every file, and save the list as a text file, Excel or CSV."},
+        {"id": "check", "label": "Folder Check", "part": "ft", "pick": {"sel": "#tabs button[data-t=check]"}, "desc": "Find folders with no PDF, empty folders, and names that break your rules."},
+        {"id": "dupes", "label": "Duplicate Finder", "part": "ft", "pick": {"sel": "#tabs button[data-t=dupes]"}, "desc": "Find files that are identical byte for byte and move the extra copies aside. Nothing is deleted."}
+      ]},
+      {"name": "Create", "tabs": [
+        {"id": "dates", "label": "Date Folder Creator", "part": "dfc", "pick": null, "desc": "Make year, month, week and day folders for a date range."}
+      ]}
+    ]
+  },
+  "file": {
+    "title": "File Tools",
+    "file": "File_Tools",
+    "version": "1.0",
+    "sub": "Work with Excel workbooks, lists, PDFs and labels",
+    "parts": {
+      "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
+              "patch": [["KEY='filetoolkit.v2'", "KEY='filetoolkit.hub'"]]},
+      "lc":  {"name": "List Compare", "glob": "office-tools/programs/List_Compare_v*.html", "css": "header.tt-head,#mtabs .tabs{display:none!important}"},
+      "cln": {"name": "Excel Cleanup", "glob": "office-tools/programs/Excel_Cleanup_v*.html", "css": "header.tt-head{display:none!important}"},
+      "wms": {"name": "Workbook Merge and Split", "glob": "office-tools/programs/Workbook_Merge_and_Split_v*.html", "css": "header.tt-head{display:none!important}"},
+      "pdf": {"name": "PDF Merge and Split", "glob": "office-tools/programs/PDF_Merge_and_Split_v*.html", "css": "header.tt-head{display:none!important}"},
+      "lbl": {"name": "Label Maker", "glob": "office-tools/programs/Label_Maker_v*.html", "css": "header.tt-head{display:none!important}"}
+    },
+    "groups": [
+      {"name": "Excel and lists", "tabs": [
+        {"id": "xlmatch", "label": "Excel Match", "part": "ft", "pick": {"sel": "#tabs button[data-t=xlmatch]"}, "desc": "Match values between two workbooks, or inside one sheet, and fill in or move data. Always saves a copy."},
+        {"id": "lists", "label": "Compare Two Lists", "part": "lc", "pick": {"sel": "#mtabs .tabs button", "text": "Compare two lists"}, "desc": "Compare two lists and see what is in both, only in A, and only in B."},
+        {"id": "cleanup", "label": "Excel Cleanup", "part": "cln", "pick": null, "desc": "Trim spaces, fix case, remove duplicates, find and replace, split and combine columns."},
+        {"id": "wbook", "label": "Workbook Merge and Split", "part": "wms", "pick": null, "desc": "Combine many workbooks into one, or split one workbook into many."}
+      ]},
+      {"name": "PDF", "tabs": [
+        {"id": "pdf", "label": "PDF Merge and Split", "part": "pdf", "pick": null, "desc": "Combine PDFs into packets, or cut one PDF apart."}
+      ]},
+      {"name": "Labels", "tabs": [
+        {"id": "labels", "label": "Label Maker", "part": "lbl", "pick": null, "desc": "Print labels with barcodes or QR codes from an Excel list."}
+      ]}
+    ]
+  }
+}
