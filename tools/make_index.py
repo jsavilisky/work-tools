@@ -46,7 +46,7 @@ TOOLS = [
          web="hubs/programs/File_Tools_v*.html",
          fixed="open/file-tools/",
          zip="downloads/single/File_Tools_v*.zip",
-         desc="All in one page: Excel Match, compare two lists, Excel Cleanup, workbook and PDF merge and split, and Label Maker."),
+         desc="All in one page: Excel Match, compare two lists, Excel Cleanup, workbook and PDF merge and split, Label Maker, and Test Time Averages."),
     dict(name="File Toolkit",
          web="file-toolkit/dist/FileToolkit_v*.html",
          fixed="open/file-toolkit/",
@@ -86,7 +86,7 @@ TOOLS = [
          web="office-tools/programs/Label_Maker_v*.html",
          fixed="open/label-maker/",
          zip="downloads/single/Label_Maker_v*.zip",
-         desc="Print labels with barcodes or QR codes from an Excel list."),
+         desc="Print labels with barcodes or QR codes from an Excel list, on label sheets, label rolls or plain paper."),
     dict(name="Date Folder Creator",
          web="folder-tools/programs/Date_Folder_Creator_v*.html",
          fixed="open/date-folder-creator/",
@@ -116,7 +116,7 @@ SETS = [
          desc="The Launcher menu, File Toolkit and OTDR Trace Tools, ready to copy to a drive."),
     dict(name="Office tools",
          zip="downloads/Office-Tools_v*.zip",
-         desc="List Compare, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, and Label Maker."),
+         desc="List Compare, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, Label Maker, and Test Time Averages."),
 ]
 
 # Fiber color code, in order (blue, orange, green, brown, slate, white, red, black, yellow, violet, rose, aqua).

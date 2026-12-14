@@ -42,7 +42,7 @@
   {
     "id": "labels",
     "title": "Label Maker",
-    "ver": "1.1",
+    "ver": "1.2",
     "tagline": "Print labels with barcodes or QR codes from an Excel list",
     "libs": [
       "jszip",
@@ -50,5 +50,15 @@
       "qr"
     ],
     "screen": "Make labels"
+  },
+  {
+    "id": "timeavg",
+    "title": "Test Time Averages",
+    "ver": "1.0",
+    "tagline": "Average minutes between tests and between cables",
+    "libs": [
+      "jszip"
+    ],
+    "screen": "Work out test times"
   }
 ]

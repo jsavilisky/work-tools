@@ -10,7 +10,7 @@ Three web pages, each with one row of tabs, replace the pile of separate program
 |---|---|---|---|
 | **EXFO Tools** | [`programs/EXFO_Tools_v1.0.html`](programs/EXFO_Tools_v1.0.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.0 |
 | **Folder Tools** | [`programs/Folder_Tools_v1.0.html`](programs/Folder_Tools_v1.0.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.0 |
-| **File Tools** | [`programs/File_Tools_v1.0.html`](programs/File_Tools_v1.0.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.0 |
+| **File Tools** | [`programs/File_Tools_v1.1.html`](programs/File_Tools_v1.1.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.1 |
 
 The permanent addresses have no version number, so a bookmark keeps working when a page is updated. Add `#` and a tab name to open on that tab, for example `open/file-tools/#cleanup`. `tools/make_index.py` keeps each address an exact copy of the newest page.
 
@@ -24,9 +24,9 @@ The permanent addresses have no version number, so a bookmark keeps working when
 | **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.3 |
 | | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.3 |
 | | Create | Date Folder Creator | Date Folder Creator 2.2 |
-| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split | File Toolkit 2.3 (Excel Match), List Compare 2.2 (its two-list compare), Excel Cleanup 1.3, Workbook Merge and Split 1.2 |
+| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split · Test Time Averages | File Toolkit 2.3 (Excel Match), List Compare 2.2 (its two-list compare), Excel Cleanup 1.3, Workbook Merge and Split 1.2, Test Time Averages 1.0 |
 | | PDF | PDF Merge and Split | PDF Merge and Split 1.2 |
-| | Labels | Label Maker | Label Maker 1.1 |
+| | Labels | Label Maker | Label Maker 1.2 |
 
 Every page also has an **About** button at the top right. It lists the tabs, what each one does and the version of the program behind it. The Cable Scan Log (computer and phone) is not part of these pages. It stays on its own.
 
@@ -58,7 +58,7 @@ python3 hubs/tests/t_hubs.py           the tests
 
 ## Tests
 
-`tests/t_hubs.py` (175 checks, made-up data, on `file://` and on `http://`):
+`tests/t_hubs.py` (183 checks, made-up data, on `file://` and on `http://`):
 
 - the pages match the programs inside them;
 - every tab opens the right program and the right inner tab, and the program's own title bar and tab row are hidden;
@@ -66,7 +66,7 @@ python3 hubs/tests/t_hubs.py           the tests
 - Refresh starts only its own tab over, and reloads a one-screen program inside its frame;
 - the folder picker can be opened from inside the page, and a file downloads from inside the page;
 - the `#tab` in the address opens that tab; About lists every tab and the right versions;
-- a small job runs on each page (Excel Cleanup split at the first dash, Compare Two Lists, the Job Builder's cables, Date Folder Creator's preview);
+- a small job runs on each page (Excel Cleanup split at the first dash, Compare Two Lists, Test Time Averages on a small CSV, the Job Builder's cables, Date Folder Creator's preview);
 - dark mode follows the computer's setting.
 
 **Not tested here:** choosing a real folder in the Windows or Mac folder window. The browser used for tests cannot show it. Run a folder tab once on a real computer after a release.

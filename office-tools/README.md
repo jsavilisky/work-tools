@@ -2,7 +2,7 @@
 
 **Just want to download?** Go to the [front page](../README.md).
 
-Five small desktop-style utilities for everyday office and field-office paperwork. Each one is **a single `.html` file**: double-click it, it opens in Chrome or Edge, and it works with no install, no internet and no account. Your files are processed inside the browser tab and **never uploaded anywhere**.
+Six small desktop-style utilities for everyday office and field-office paperwork. Each one is **a single `.html` file**: double-click it, it opens in Chrome or Edge, and it works with no install, no internet and no account. Your files are processed inside the browser tab and **never uploaded anywhere**.
 
 | Program | Version | What it does |
 |---|---|---|
@@ -10,7 +10,8 @@ Five small desktop-style utilities for everyday office and field-office paperwor
 | [Excel Cleanup](#2-excel-cleanup) | **v1.3** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
 | [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.2** | Combines many workbooks into one sheet, or cuts one sheet into many files |
 | [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.2** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
-| [Label Maker](#5-label-maker) | **v1.1** | Prints Avery-style or single-label PDFs with Code 128 barcodes or QR codes from an Excel list |
+| [Label Maker](#5-label-maker) | **v1.2** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
+| [Test Time Averages](#6-test-time-averages) | **v1.0** | Reads an Excel or CSV list of test results and gives the average minutes between tests on a cable and from one cable to the next |
 
 The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.2.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
 
@@ -26,6 +27,7 @@ The ready-to-use programs are in [`programs/`](programs/). The file name carries
   - [3. Workbook Merge and Split](#3-workbook-merge-and-split)
   - [4. PDF Merge and Split](#4-pdf-merge-and-split)
   - [5. Label Maker](#5-label-maker)
+  - [6. Test Time Averages](#6-test-time-averages)
 - [Technical notes](#technical-notes)
 - [Repository layout](#repository-layout)
 - [Building from source](#building-from-source)
@@ -249,7 +251,7 @@ Turns a list into a PDF of labels laid out for sheet stock (Avery-style) or sing
 2. **Design** - choose a layout; type the text for up to three lines using column names in curly braces - `{Serial}` or just `{A}`. Mix in fixed text (`SN: {B}`). Click a column chip to insert it. Each line has its own font size.
 3. **Code** - what the barcode / QR holds, e.g. `{A}` (QR codes can hold a full URL such as `https://example.com/asset/{A}`).
 4. **Copies** - one each, a fixed number (1-500), or a number taken from a column (e.g. *Qty*).
-5. **Sheet** - choose the label stock, or *Custom* (inches or millimetres).
+5. **Sheet** - choose the label stock, **Plain paper** (Letter paper, you say how many labels go across and down), or *Custom* (inches or millimetres).
 6. Check the preview (page by page), then **Create the label PDF**.
 
 **Layouts:** text on top with barcode underneath; QR on the left with text on the right; text on the left with QR on the right; text only; barcode only; QR only. Text can be left-aligned or centered; the inner margin is adjustable.
@@ -267,9 +269,12 @@ Turns a list into a PDF of labels laid out for sheet stock (Avery-style) or sing
 | Single label | 1 per page | 1-1/8" × 3-1/2" (address-label rolls) |
 | Single label | 1 per page | 2-1/4" × 1-1/4" |
 | Single label | 1 per page | 4" × 6" (shipping) |
+| **Plain paper** | you choose (1 to 12 across, 1 to 30 down) | Letter, upright. Each label is as big as fits: (8.5" − 2 × edge) ÷ across by (11" − 2 × edge) ÷ down. The edge space is 0.25" unless you change it. The outline box is ticked for you, so the page has cut lines |
 | **Custom** | any | page size, labels across/down, label size, left/top margin, pitch - in inches or mm. Choosing *Custom* pre-fills the numbers from the preset you were on |
 
 > The Avery measurements were typed in from published specs. **Always do one test print on plain paper** (tick *Draw an outline around each label*, hold it against a real sheet in front of a light) and use *Custom* to nudge the margins if needed.
+
+**Plain paper:** pick *Plain paper (Letter)* in the sheet list, then type **Labels across**, **Labels down** and the **space around the edge of the page**. A line under the boxes says how big each label will be (2 across × 5 down with a 0.25" edge gives ten labels of 4" × 2.1"). It is for printing on ordinary paper and cutting the labels apart, so the outlines are on by default; untick the box if you do not want them. Copies work as before: one number for every label, or a number taken from a column. Letter paper upright only.
 
 **Printing tips:** print at **100% / Actual size** ("Fit to page" shifts everything). **Start on label number** reuses a partly used sheet (labels count left to right, top to bottom).
 
@@ -279,6 +284,26 @@ Turns a list into a PDF of labels laid out for sheet stock (Avery-style) or sing
 * **QR code**: automatic version, error correction L / M / Q / H (M is the default); any text, in any language (UTF-8).
 * Text that does not fit shrinks (down to 4 pt) and is cut off beyond that. The warnings list lists every label affected - the preview checks the page shown, the final log checks **all** labels.
 * Text uses the PDF standard font Helvetica (WinAnsi characters). Characters it cannot show print as `?`.
+
+### 6. Test Time Averages
+
+Reads an Excel or CSV list of test results and works out how long testing takes: the **average minutes between tests on the same cable**, and the **average minutes from the end of one cable to the start of the next**. Your file is only read, never changed.
+
+**Steps**
+
+1. **Load** the file (drop it in or click the box). Pick the sheet if there is more than one (a sheet called *Data* is chosen for you). Say whether row 1 is a header.
+2. **Check the columns** the program guessed from the titles: **test date**, **test time** (choose *(none)* if the date column also holds the time), **cable ID**, **connector** (optional) and the **serial number of the test unit** (optional).
+3. If the file has more than one test unit, pick one. Each unit is worked out on its own; the bottom table puts them side by side.
+4. Optional: **ignore gaps longer than** a number of minutes (lunch, overnight). Leave it empty to count every gap.
+5. Read the results, or **Download everything as Excel** (sheets *Summary*, *By cable*, *Between cables*, *By unit*, *Skipped rows*) with a change log.
+
+**How the numbers are worked out**
+
+* *Between tests on the same cable:* the tests of each cable ID are put in time order; 3:00 PM and 3:10 PM on the same cable is a 10 minute gap. The top number is the mean of every gap across all cables. A cable tested only once has no gap of its own.
+* *From one cable to the next:* cables are put in order of their first test. The gap is the first test of a cable minus the last test of whichever earlier cable finished last (cable 1 ends 4:25 PM, cable 2 starts 4:35 PM: 10 minutes). A cable that starts before that has finished (two cables tested at the same time) is listed as an overlap and not counted.
+* The **limit** leaves out any gap over that many minutes, in both averages, and the page says how many were left out.
+
+**Dates and times it reads:** real Excel dates and times; text such as `12/14/2026`, `2026-12-14`, `Dec 14, 2026`, `14-Dec-2026`, `3:05 PM`, `15:05`, `15:05:30`, `3pm`; a date and time together in one cell. `3/4/2026` is read month first (March 4); `25/12/2026` can only be day first. Times are taken as written, with no time-zone changes. A row it cannot read (blank cable ID, a time of "n/a") is skipped and listed with the reason. Old `.xls` files must be saved as `.xlsx` first.
 
 ---
 
@@ -343,7 +368,8 @@ office-tools/
 │   ├── Excel_Cleanup_v1.3.html
 │   ├── Workbook_Merge_and_Split_v1.2.html
 │   ├── PDF_Merge_and_Split_v1.2.html
-│   └── Label_Maker_v1.1.html
+│   ├── Label_Maker_v1.2.html
+│   └── Test_Time_Averages_v1.0.html
 ├── source/                       what the programs are built from
 │   ├── build.js                  Node script that assembles programs/
 │   ├── programs.json             names, versions, taglines, libraries
@@ -367,7 +393,7 @@ Only needed if you want to change a program. Requires **Node.js** (any recent ve
 
 ```bash
 cd office-tools
-node source/build.js            # rebuild all five programs into programs/
+node source/build.js            # rebuild all six programs into programs/
 node source/build.js listcompare # rebuild just one (use the id from programs.json)
 ```
 
@@ -411,6 +437,7 @@ Needs: Python 3, `playwright` (with a Chrome/Chromium; set `CHROME_PATH` to poin
 * Most scripts **print results for a person to read** (a smoke test, not a pass/fail suite) and report any JavaScript errors the page raised. (`t_pdf.py` ends with an out-of-range page number on purpose, so its "errors" line shows that one message.)
 * `t_refresh.py` also asserts (the Refresh buttons: List Compare's two tabs are independent, a running job asks first and stops, and the four one-screen programs start over).
 * `t_progress_save.py` also asserts (progress text, Stop, and saving tables as Excel, CSV and text with every row).
+* `t_label_plain.py` and `t_timeavg.py` also assert (plain-paper sheets read back from the PDF; the date and time reader, the arithmetic worked by hand, the unit picker, the gap limit and the Excel download of Test Time Averages). They write their made-up data to `tests/data/`.
 * `t_labels_verify.py` is the other exception: it renders the label PDFs and **fails if a Code 128 barcode or QR code does not scan back to the expected text**.
 * Generated data goes to `tests/data/` (git-ignored).
 

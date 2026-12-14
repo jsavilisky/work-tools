@@ -1,0 +1,34 @@
+<style>.nw{white-space:nowrap}</style>
+<div class="card"><h2>1 · Load the test results</h2>
+  <div id="tsSlot"></div>
+  <div class="muted">Say which column holds each item. The program guesses from the column titles, so check the guesses. Excel (.xlsx) and CSV files both work.</div>
+</div>
+
+<div class="card" id="optCard" hidden><h2>2 · Choose what to measure</h2>
+  <div class="row">
+    <label class="col" id="unitWrap" hidden>Which test unit?<select id="unitSel"></select></label>
+    <label class="col">Ignore gaps longer than (minutes)<input type="number" id="capMin" min="0" step="any" placeholder="no limit" style="width:130px"></label>
+  </div>
+  <div class="muted" id="unitHelp" hidden>This file has more than one test unit. Each unit is worked out on its own, so one unit's tests are not mixed with another's. The table at the bottom compares them all.</div>
+  <div class="muted">Use the limit to leave out lunch breaks and overnight stops. Leave it empty to count every gap.</div>
+  <div id="readInfo"></div>
+</div>
+
+<div class="card" id="resCard" hidden><h2>Results</h2>
+  <div id="unitNote"></div>
+  <div class="stats" id="stats"></div>
+  <div id="noGapNote"></div>
+  <h3>Time between tests on the same cable</h3>
+  <div class="muted">One line per cable ID. The average is the mean of the gaps between that cable's tests, in minutes.</div>
+  <div id="cableTbl"></div>
+  <h3>Time from one cable to the next</h3>
+  <div class="muted">The minutes between the last test of one cable and the first test of the next cable.</div>
+  <div id="betweenTbl"></div>
+  <div id="unitBlock" hidden>
+    <h3>All test units side by side</h3>
+    <div id="unitTbl"></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="primary" id="dlAll">Download everything as Excel</button>
+    <span class="muted">One workbook with a sheet for the summary, each table and any skipped rows.</span></div>
+  <div id="logSlot"></div>
+</div>

@@ -58,7 +58,7 @@
   "file": {
     "title": "File Tools",
     "file": "File_Tools",
-    "version": "1.0",
+    "version": "1.1",
     "sub": "Work with Excel workbooks, lists, PDFs and labels",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
@@ -67,14 +67,16 @@
       "cln": {"name": "Excel Cleanup", "glob": "office-tools/programs/Excel_Cleanup_v*.html", "css": "header.tt-head{display:none!important}"},
       "wms": {"name": "Workbook Merge and Split", "glob": "office-tools/programs/Workbook_Merge_and_Split_v*.html", "css": "header.tt-head{display:none!important}"},
       "pdf": {"name": "PDF Merge and Split", "glob": "office-tools/programs/PDF_Merge_and_Split_v*.html", "css": "header.tt-head{display:none!important}"},
-      "lbl": {"name": "Label Maker", "glob": "office-tools/programs/Label_Maker_v*.html", "css": "header.tt-head{display:none!important}"}
+      "lbl": {"name": "Label Maker", "glob": "office-tools/programs/Label_Maker_v*.html", "css": "header.tt-head{display:none!important}"},
+      "tta": {"name": "Test Time Averages", "glob": "office-tools/programs/Test_Time_Averages_v*.html", "css": "header.tt-head{display:none!important}"}
     },
     "groups": [
       {"name": "Excel and lists", "tabs": [
         {"id": "xlmatch", "label": "Excel Match", "part": "ft", "pick": {"sel": "#tabs button[data-t=xlmatch]"}, "desc": "Match values between two workbooks, or inside one sheet, and fill in or move data. Always saves a copy."},
         {"id": "lists", "label": "Compare Two Lists", "part": "lc", "pick": {"sel": "#mtabs .tabs button", "text": "Compare two lists"}, "desc": "Compare two lists and see what is in both, only in A, and only in B."},
         {"id": "cleanup", "label": "Excel Cleanup", "part": "cln", "pick": null, "desc": "Trim spaces, fix case, remove duplicates, find and replace, split and combine columns."},
-        {"id": "wbook", "label": "Workbook Merge and Split", "part": "wms", "pick": null, "desc": "Combine many workbooks into one, or split one workbook into many."}
+        {"id": "wbook", "label": "Workbook Merge and Split", "part": "wms", "pick": null, "desc": "Combine many workbooks into one, or split one workbook into many."},
+        {"id": "timeavg", "label": "Test Time Averages", "part": "tta", "pick": null, "desc": "Find the average minutes between tests on a cable, and from one cable to the next, from an Excel or CSV list of test results."}
       ]},
       {"name": "PDF", "tabs": [
         {"id": "pdf", "label": "PDF Merge and Split", "part": "pdf", "pick": null, "desc": "Combine PDFs into packets, or cut one PDF apart."}

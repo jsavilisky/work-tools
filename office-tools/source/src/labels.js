@@ -53,20 +53,43 @@ const PRESETS = {
 (function fillPresets() {
   const sel = $('#preset'); const g1 = h('optgroup', { label: 'Sheets (US Letter, 8.5" x 11")' }), g2 = h('optgroup', { label: 'One label per page (label printers)' }), g3 = h('optgroup', { label: 'Other' });
   for (const [k, p] of Object.entries(PRESETS)) (k.startsWith('s_') ? g2 : g1).append(h('option', { value: k }, p.name));
-  g3.append(h('option', { value: 'custom' }, 'Custom - type my own measurements'));
+  g3.append(h('option', { value: 'plain' }, 'Plain paper - I choose how many labels go across and down (Letter)'), h('option', { value: 'custom' }, 'Custom - type my own measurements'));
   sel.append(g1, g2, g3); sel.value = '5160';
 })();
-let lastPreset = '5160';
+let lastPreset = '5160', outlinesTouched = false;
+$('#outlines').addEventListener('change', () => { outlinesTouched = true; });
 $('#preset').addEventListener('change', () => {
-  const v = $('#preset').value; $('#customBox').hidden = v !== 'custom';
-  if (v === 'custom' && PRESETS[lastPreset]) { $('#unit').value = 'in'; const p = PRESETS[lastPreset]; for (const k of ['pw', 'ph', 'cols', 'rows', 'lw', 'lh', 'ml', 'mt', 'px', 'py']) $('#c_' + k).value = +(+p[k]).toFixed(4); }
+  const v = $('#preset').value; $('#customBox').hidden = v !== 'custom'; $('#plainBox').hidden = v !== 'plain';
+  if (v === 'custom') { // start from the sheet that was showing, so the numbers are a good starting point
+    let p = null; try { p = lastPreset === 'plain' ? plainSheet() : PRESETS[lastPreset]; } catch (e) { p = PRESETS['5160']; }
+    if (p) { $('#unit').value = 'in'; for (const k of ['pw', 'ph', 'cols', 'rows', 'lw', 'lh', 'ml', 'mt', 'px', 'py']) $('#c_' + k).value = +(+p[k]).toFixed(4); }
+  }
+  // plain paper has no sticky backing to line up with, so show the outlines (cut lines) unless the person chose otherwise
+  if (!outlinesTouched) $('#outlines').checked = v === 'plain';
   if (v !== 'custom') lastPreset = v;
 });
 $('#unit').addEventListener('change', () => { // convert shown numbers when the unit changes
   const toMm = $('#unit').value === 'mm'; for (const k of ['pw', 'ph', 'lw', 'lh', 'ml', 'mt', 'px', 'py']) { const el = $('#c_' + k); const v = parseFloat(el.value); if (!isNaN(v)) el.value = +(toMm ? v * 25.4 : v / 25.4).toFixed(3); }
 });
+/* Plain paper: Letter, upright. N across and M down, each label as big as fits inside the margin. */
+function plainSheet() {
+  const cols = parseInt($('#p_cols').value, 10), rows = parseInt($('#p_rows').value, 10), m = parseFloat($('#p_margin').value);
+  if (!(cols >= 1 && cols <= 12) || !(rows >= 1 && rows <= 30)) throw new Error('Plain paper: labels across must be 1 to 12 and labels down 1 to 30.');
+  if (!(m >= 0 && m <= 2)) throw new Error('Plain paper: the space around the edge must be between 0 and 2 inches.');
+  const lw = (8.5 - 2 * m) / cols, lh = (11 - 2 * m) / rows;
+  if (lw < 0.4 || lh < 0.3) throw new Error('Plain paper: ' + cols + ' across and ' + rows + ' down makes labels smaller than 0.4" x 0.3". Use fewer labels or a smaller edge space.');
+  return { key: 'plain', name: 'Plain paper (Letter) - ' + cols + ' across x ' + rows + ' down', pw: 8.5, ph: 11, cols, rows, lw, lh, ml: m, mt: m, px: lw, py: lh };
+}
+function showPlainInfo(P) {
+  const box = $('#plainInfo'); if (!box) return;
+  const f = x => String(+x.toFixed(2));
+  box.className = P ? 'okbox' : 'warnbox';
+  box.textContent = P ? 'Each label will be ' + f(P.lw) + '" wide x ' + f(P.lh) + '" tall, ' + (P.cols * P.rows) + ' per page. Print at 100% on Letter paper, then cut along the lines.' : '';
+}
 function getSheet() {
-  const v = $('#preset').value; if (v !== 'custom') return Object.assign({ key: v }, PRESETS[v]);
+  const v = $('#preset').value;
+  if (v === 'plain') { try { const P = plainSheet(); showPlainInfo(P); return P; } catch (e) { showPlainInfo(null); $('#plainInfo').textContent = e.message.replace(/^Plain paper: /, ''); throw e; } }
+  if (v !== 'custom') return Object.assign({ key: v }, PRESETS[v]);
   const u = $('#unit').value === 'mm' ? 1 / 25.4 : 1; const g = k => parseFloat($('#c_' + k).value);
   const P = { key: 'custom', name: 'Custom', pw: g('pw') * u, ph: g('ph') * u, cols: parseInt($('#c_cols').value, 10), rows: parseInt($('#c_rows').value, 10), lw: g('lw') * u, lh: g('lh') * u, ml: g('ml') * u, mt: g('mt') * u, px: g('px') * u, py: g('py') * u };
   for (const k of ['pw', 'ph', 'lw', 'lh', 'px', 'py']) if (!(P[k] > 0)) throw new Error('Custom sheet: please fill in every measurement with a number above zero.');

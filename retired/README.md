@@ -51,7 +51,8 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 | [Workbook Merge and Split v1.0](office-tools/Workbook_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | Workbook Merge and Split v1.2: progress bar and **Save as** for the preview, **Refresh** and the new look |
 | [PDF Merge and Split v1.1](office-tools/PDF_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | PDF Merge and Split v1.2: a **Refresh** button, and the Tabby Technologies look |
 | [PDF Merge and Split v1.0](office-tools/PDF_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | PDF Merge and Split v1.2: progress bar and **Save as** for the preview, **Refresh** and the new look |
-| [Label Maker v1.0](office-tools/Label_Maker_v1.0.html?raw=true) | 2026-12-10 | Label Maker v1.1: a **Refresh** button, and the Tabby Technologies look |
+| [Label Maker v1.1](office-tools/Label_Maker_v1.1.html?raw=true) | 2026-12-14 | [Label Maker v1.2](../office-tools/README.md): a **Plain paper** sheet, where you choose how many labels go across and down a Letter page |
+| [Label Maker v1.0](office-tools/Label_Maker_v1.0.html?raw=true) | 2026-12-10 | Label Maker v1.2: a **Refresh** button, and the Tabby Technologies look |
 | [List Compare v1.0](office-tools/List_Compare_v1.0.html?raw=true) | 2026-12-01 | [List Compare v2.2](../office-tools/README.md), *Compare two lists* |
 | [Expected vs Actual Audit v1.0](office-tools/Expected_vs_Actual_Audit_v1.0.html?raw=true) | 2026-12-01 | List Compare v2.2, *Check a folder against a list* |
 
@@ -83,6 +84,12 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 |---|---|---|
 | [Cable Scan Log v1.3](cable-scan-log/Cable_Scan_Log_v1.3.html?raw=true) | 2026-12-10 | [Cable Scan Log v1.4](../cable-scan-log/README.md): a **Refresh** button that never deletes data, and the Tabby Technologies look. The retired file has no `mobile/templates/` folder beside it, so its *Load template from the list* does not work from here |
 | [Cable Scan Log Mobile v1.3](cable-scan-log/Cable_Scan_Log_Mobile_v1.3.html?raw=true) | 2026-12-10 | [Cable Scan Log Mobile v1.4](../cable-scan-log/README.md), which is at the phone's fixed address and was updated there. Records saved by v1.3 open in v1.4 |
+
+## From the combined pages
+
+| Retired program | Retired | Replaced by |
+|---|---|---|
+| [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.1](../hubs/README.md): a new **Test Time Averages** tab, and Label Maker 1.2 (plain paper) |
 
 ## Known problems in the old versions
 
