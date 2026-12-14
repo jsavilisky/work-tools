@@ -173,6 +173,8 @@ with sync_playwright() as p:
     pg.click('button[data-id=gather]'); wait_inner(pg, 'ft', {'pick': {'sel': '#tabs button[data-t=gather]'}})
     if g_val is not None:
         check(poke(fr).input_value() == g_val, 'Folder Tools: refreshing Organizer left Gather Files alone')
+    pg.click('button[data-id=dupes]'); wait_inner(pg, 'ft', {'pick': {'sel': '#tabs button[data-t=dupes]'}})
+    check('byte for byte' in fr.locator('#help').inner_text(), 'Folder Tools: the Duplicate Finder tab is the byte-for-byte one (its help says so)')
     # Date Folder Creator: its own frame; Preview works; the folder picker call is not blocked by the frame
     pg.click('button[data-id=dates]'); pg.wait_for_timeout(600)
     dfc = inner_frame(pg, 'dfc')

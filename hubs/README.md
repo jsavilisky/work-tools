@@ -28,7 +28,7 @@ Three web pages, each with one row of tabs, replace the pile of separate program
 
 Every page also has an **About** button at the top right. It lists the tabs, what each one does and the version of the program behind it. The Cable Scan Log (computer and phone) is not part of these pages. It stays on its own.
 
-The Duplicate Finder tab is the one inside File Toolkit. The separate Duplicate Finder 2.2 program does the same job and is not used here.
+The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-256 of the whole file, then every extra copy compared with the copy that stays, **byte for byte**. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted. There is no separate Duplicate Finder program in these pages, and none is planned. The standalone Duplicate Finder 2.2 is still in the repository, untouched, until it is retired.
 
 ## How it behaves
 
@@ -56,7 +56,7 @@ python3 hubs/tests/t_hubs.py           the tests
 
 ## Tests
 
-`tests/t_hubs.py` (172 checks, made-up data, on `file://` and on `http://`):
+`tests/t_hubs.py` (175 checks, made-up data, on `file://` and on `http://`):
 
 - the pages match the programs inside them;
 - every tab opens the right program and the right inner tab, and the program's own title bar and tab row are hidden;
