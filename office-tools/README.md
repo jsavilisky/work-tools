@@ -7,7 +7,7 @@ Five small desktop-style utilities for everyday office and field-office paperwor
 | Program | Version | What it does |
 |---|---|---|
 | [List Compare](#1-list-compare) | **v2.2** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
-| [Excel Cleanup](#2-excel-cleanup) | **v1.2** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
+| [Excel Cleanup](#2-excel-cleanup) | **v1.3** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
 | [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.2** | Combines many workbooks into one sheet, or cuts one sheet into many files |
 | [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.2** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
 | [Label Maker](#5-label-maker) | **v1.1** | Prints Avery-style or single-label PDFs with Code 128 barcodes or QR codes from an Excel list |
@@ -173,12 +173,12 @@ IDs listed twice are flagged ("times in list"). The Excel report has these sheet
 | Hidden junk | Non-breaking spaces (from web pages/PDFs), line breaks and tabs inside a cell, zero-width and other invisible characters |
 | Trim | Removes spaces before/after and doubled spaces inside |
 | Case | UPPER, lower or Title Case. Title Case turns `JOHN SMITH` into `John Smith`; names like `O'Neil` become `O'neil` and `McDonald` becomes `Mcdonald`, so check them |
-| Find and replace | One rule per line: `find => replace`. An empty right side deletes the text. Options: match upper/lower case exactly; only when the whole cell equals the text |
+| Find and replace | One rule per line: `find => replace`. An empty right side deletes the text. The steps and two examples (`Sch => School`, `N/A =>`) are written in a box **above** the rules box. Options: match upper/lower case exactly; only when the whole cell equals the text |
 | Leading zeros | Pads number-only codes to a length you choose (`42` → `000042`) and stores them as text so Excel keeps the zeros |
 | Numbers stored as text | Converts text that is really a number (the green triangle in Excel). Codes starting with `0` and anything over 15 digits are deliberately left alone; a second tick-box lets you convert zero-led codes too |
 | Blank rows / columns | Removes completely empty rows and columns |
 | Duplicates | Choose the columns that define a duplicate (blank = the entire row), keep the first or the last one, optionally ignore case. Removed rows can go on a separate sheet so nothing is lost |
-| Split | e.g. `Smith, John` into two columns - at a comma, semicolon, space, dash, underscore or your own text; optionally limit the number of pieces and keep the original column. New columns go right after the original |
+| Split | e.g. `Smith, John` into two columns - at a comma, semicolon, space, dash, underscore or your own text. The **Split at** drop-down picks which separator to cut at: **every one** (optionally limit the number of pieces), **the first one only**, **the last one only**, **the 2nd one only** or **the 3rd one only**. `AB-12-34` split at the first `-` gives `AB` and `12-34`; at the last `-` it gives `AB-12` and `34`. A cell without that many separators stays whole in the first new column. Examples are written above the fields. Optionally keep the original column. New columns go right after the original |
 | Combine | Joins columns with a separator into a new last column (title of your choice); blank cells are skipped; the original columns can be removed |
 
 **Order of work:** cell fixes → blank rows → duplicates → split/combine → blank columns last.
@@ -340,7 +340,7 @@ office-tools/
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
 │   ├── List_Compare_v2.2.html
-│   ├── Excel_Cleanup_v1.2.html
+│   ├── Excel_Cleanup_v1.3.html
 │   ├── Workbook_Merge_and_Split_v1.2.html
 │   ├── PDF_Merge_and_Split_v1.2.html
 │   └── Label_Maker_v1.1.html

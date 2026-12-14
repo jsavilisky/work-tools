@@ -10,6 +10,7 @@ const loadDrop = makeDrop({ text: 'Drop an Excel or CSV file here', accept: '.xl
   $('#outName').value = stripExt(TBL.name) + '_cleaned.xlsx';
 }) });
 $('#loadSlot').append(loadDrop.el);
+$('#splitWhich').addEventListener('change', () => { $('#splitMaxWrap').hidden = $('#splitWhich').value !== 'every'; });
 for (const [chk, box] of [['opFind', 'findBox'], ['opDedup', 'dedupBox'], ['opSplit', 'splitBox'], ['opCombine', 'combBox']]) $('#' + chk).addEventListener('change', () => { $('#' + box).hidden = !$('#' + chk).checked; });
 $('#scopeCols').addEventListener('focus', () => { $('#scopeSome').checked = true; });
 
@@ -47,7 +48,13 @@ function cleanCell(old, o) {
   } else if (typeof v === 'number' && o.pad && Number.isInteger(v) && v >= 0 && String(v).length < o.padN) { v = String(v).padStart(o.padN, '0'); tags.push('leading zeros'); }
   return { v, tags, changed: tags.length > 0 && v !== old };
 }
-function splitPieces(s, delim, max) {
+function splitPieces(s, delim, max, which) {
+  if (which && which !== 'every') {   // split in just one place: 2 pieces at the first, last, 2nd or 3rd separator
+    let i = -1;
+    if (which === 'last') i = s.lastIndexOf(delim);
+    else { const n = which === 'first' ? 1 : parseInt(which, 10); for (let k = 0; k < n; k++) { i = s.indexOf(delim, i < 0 ? 0 : i + delim.length); if (i < 0) break; } }
+    return i < 0 ? [s] : [s.slice(0, i), s.slice(i + delim.length)];
+  }
   let parts = s.split(delim);
   if (max > 0 && parts.length > max) parts = [...parts.slice(0, max - 1), parts.slice(max - 1).join(delim)];
   return parts;
@@ -58,7 +65,7 @@ function readOptions() {
     pad: $('#opPad').checked, padN: Math.max(2, parseInt($('#padN').value, 10) || 6), num: $('#opNum').checked, numZeros: $('#numZeros').checked,
     blankRows: $('#opBlankRows').checked, blankCols: $('#opBlankCols').checked,
     dedup: $('#opDedup').checked, dupCase: $('#dupCase').checked, dupMove: $('#dupMove').checked, dupKeep: $('#dupKeep').value,
-    split: $('#opSplit').checked, splitMax: parseInt($('#splitMax').value, 10) || 0, splitKeep: $('#splitKeep').checked,
+    split: $('#opSplit').checked, splitWhich: $('#splitWhich').value, splitMax: $('#splitWhich').value === 'every' ? (parseInt($('#splitMax').value, 10) || 0) : 0, splitKeep: $('#splitKeep').checked,
     combine: $('#opCombine').checked, combSep: $('#combSep').value, combName: $('#combName').value || 'Combined', combDel: $('#combDel').checked,
     hdr: $('#hdr').checked, scopeAll: $('#scopeAll').checked,
   };
@@ -119,8 +126,8 @@ function processSheet(sh, o, ctx) { // ctx: {log, stats, changes, logCount}
     const sc = o.split ? o.splitIdx : -1; const delSet = o.combine && o.combDel ? new Set(o.combCols) : new Set();
     let nParts = 0, pieces = null;
     if (o.split) {
-      pieces = rows.map((r, i) => { if (i < start) return null; const v = r[sc]; if (isBlank(v)) return []; return splitPieces(cellText(v), o.splitDelim, o.splitMax).map(x => { x = x.trim(); if (o.num) { const n = parseNum(x, o.numZeros); if (n !== null) return n; } return x === '' ? null : x; }); });
-      nParts = o.splitMax > 0 ? o.splitMax : pieces.reduce((m, p) => Math.max(m, p ? p.length : 0), 0); nParts = Math.max(nParts, 1);
+      pieces = rows.map((r, i) => { if (i < start) return null; const v = r[sc]; if (isBlank(v)) return []; return splitPieces(cellText(v), o.splitDelim, o.splitMax, o.splitWhich).map(x => { x = x.trim(); if (o.num) { const n = parseNum(x, o.numZeros); if (n !== null) return n; } return x === '' ? null : x; }); });
+      nParts = o.splitWhich !== 'every' ? 2 : (o.splitMax > 0 ? o.splitMax : pieces.reduce((m, p) => Math.max(m, p ? p.length : 0), 0)); nParts = Math.max(nParts, 1);
       st.splitCells += pieces.filter(p => p && p.length > 1).length;
     }
     outRows = rows.map((r, i) => {
@@ -135,7 +142,7 @@ function processSheet(sh, o, ctx) { // ctx: {log, stats, changes, logCount}
       if (o.combine) out.push(isH ? o.combName : o.combCols.map(j => cellText(r[j]).trim()).filter(x => x !== '').join(o.combSep) || null);
       return out;
     });
-    if (o.split) { newCols += nParts - (o.splitKeep ? 0 : 1); ctx.log.add(sh.name + ': split column ' + colLetter(sc) + ' into ' + nParts + ' columns at "' + (o.splitDelim === '\t' ? 'TAB' : o.splitDelim) + '"'); }
+    if (o.split) { newCols += nParts - (o.splitKeep ? 0 : 1); ctx.log.add(sh.name + ': split column ' + colLetter(sc) + ' into ' + nParts + ' columns at ' + ({ every: 'every', first: 'the first', last: 'the last', 2: 'the 2nd', 3: 'the 3rd' }[o.splitWhich]) + ' "' + (o.splitDelim === '\t' ? 'TAB' : o.splitDelim) + '"'); }
     if (o.combine) ctx.log.add(sh.name + ': combined columns ' + o.combCols.map(colLetter).join(', ') + ' into a new last column "' + o.combName + '"' + (o.combDel ? ' and removed the originals' : ''));
   }
   let removedCols = 0;

@@ -44,8 +44,9 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 |---|---|---|
 | [List Compare v2.1](office-tools/List_Compare_v2.1.html?raw=true) | 2026-12-10 | [List Compare v2.2](../office-tools/README.md): a **Refresh** button (one for each tab), and the Tabby Technologies look |
 | [List Compare v2.0](office-tools/List_Compare_v2.0.html?raw=true) | 2026-12-09 | [List Compare v2.2](../office-tools/README.md): progress bar and **Save as** for every table, **Refresh** and the new look |
-| [Excel Cleanup v1.1](office-tools/Excel_Cleanup_v1.1.html?raw=true) | 2026-12-10 | Excel Cleanup v1.2: a **Refresh** button, and the Tabby Technologies look |
-| [Excel Cleanup v1.0](office-tools/Excel_Cleanup_v1.0.html?raw=true) | 2026-12-09 | Excel Cleanup v1.2: progress bar and **Save as** for the preview, **Refresh** and the new look |
+| [Excel Cleanup v1.2](office-tools/Excel_Cleanup_v1.2.html?raw=true) | 2026-12-14 | [Excel Cleanup v1.3](../office-tools/README.md): the steps are written above the Find and replace box, and Split has a **Split at** drop-down (every, first, last, 2nd, 3rd) |
+| [Excel Cleanup v1.1](office-tools/Excel_Cleanup_v1.1.html?raw=true) | 2026-12-10 | Excel Cleanup v1.3: a **Refresh** button, and the Tabby Technologies look |
+| [Excel Cleanup v1.0](office-tools/Excel_Cleanup_v1.0.html?raw=true) | 2026-12-09 | Excel Cleanup v1.3: progress bar and **Save as** for the preview, **Refresh** and the new look |
 | [Workbook Merge and Split v1.1](office-tools/Workbook_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | Workbook Merge and Split v1.2: a **Refresh** button, and the Tabby Technologies look |
 | [Workbook Merge and Split v1.0](office-tools/Workbook_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | Workbook Merge and Split v1.2: progress bar and **Save as** for the preview, **Refresh** and the new look |
 | [PDF Merge and Split v1.1](office-tools/PDF_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | PDF Merge and Split v1.2: a **Refresh** button, and the Tabby Technologies look |

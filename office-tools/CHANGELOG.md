@@ -2,6 +2,12 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-14 - Excel Cleanup v1.3
+
+* **Excel Cleanup v1.3:** the **Find and replace** instructions are now written in a box **above** the rules box, with the steps and two examples (`Sch => School` and `N/A =>`), so a new tech does not have to guess the `find => replace` format.
+* **Split columns** has a new **Split at** drop-down under it: every one (as before), the first one only, the last one only, the 2nd one only, the 3rd one only. Short examples sit above the fields. The "Most pieces" box only shows for "every one". A cell that does not have that many separators is left whole in the first new column.
+* The other four programs did not change. Excel Cleanup v1.2 is in [`retired/office-tools/`](../retired/README.md). New test `tests/t_cleanup_split.py`.
+
 ## 2026-12-10 - Refresh button and the Tabby look
 
 * **List Compare v2.2, Excel Cleanup v1.2, Workbook Merge and Split v1.2, PDF Merge and Split v1.2 and Label Maker v1.1** each have a **Refresh** button at the top right of the screen, next to its title. It puts the screen back to how it was when you opened it. In **List Compare** each of the two tabs has its own Refresh, and one tab never touches the other. If a job is running, Refresh asks first and then stops it. Your original files are never changed.

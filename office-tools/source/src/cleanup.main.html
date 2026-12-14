@@ -1,3 +1,11 @@
+<style>
+.howbox{background:#f8f0e0;border-left:4px solid #8c6e55;border-radius:6px;padding:8px 14px;margin:8px 0;font-size:14px;line-height:1.45}
+.howbox b{color:#6f5440}
+.howbox ol,.howbox ul{margin:4px 0 4px 20px;padding:0}
+.howbox li{margin:3px 0}
+.howbox p{margin:4px 0}
+.howbox code{background:#fff;border:1px solid #ddd7ce;border-radius:4px;padding:0 4px}
+</style>
 <div class="card"><h2>1 · Load the workbook</h2>
   <div id="loadSlot"></div>
   <div class="muted" id="loadInfo"></div>
@@ -25,7 +33,18 @@
     <select id="opCase"><option value="none">Leave as is</option><option value="upper">UPPER CASE</option><option value="lower">lower case</option><option value="title">Title Case</option></select></label></div>
   <div class="row"><label class="chk"><input type="checkbox" id="opFind"> Find and replace</label></div>
   <div id="findBox" hidden>
-    <textarea id="findTxt" rows="4" placeholder="One rule per line:   find => replace with&#10;Example:   N/A =>&#10;Example:   Sch => School"></textarea>
+    <div class="howbox" id="findHelp">
+      <b>How to use Find and replace</b>
+      <ol>
+        <li>Type <b>one rule per line</b>, in this order: the text to find, then <code>=&gt;</code>, then what it should become.</li>
+        <li>Example: <code>Sch =&gt; School</code> changes <i>Sch</i> to <i>School</i> everywhere it appears in a cell.</li>
+        <li>To delete the text, leave the right side empty. Example: <code>N/A =&gt;</code> removes every <i>N/A</i>.</li>
+        <li>Need several changes? Put each on its own line. Rules run from the top down.</li>
+      </ol>
+      <p>The two boxes below the rules are optional. Leave them empty if you are not sure: then <i>sch</i> and <i>Sch</i> count as the same, and the text is changed even when it is only part of a cell.</p>
+    </div>
+    <label class="col" style="align-items:stretch;display:flex;width:100%">Your rules (one per line)
+      <textarea id="findTxt" rows="4" placeholder="find => replace with"></textarea></label>
     <div class="row"><label class="chk"><input type="checkbox" id="findCase"> Match upper/lower case exactly</label>
       <label class="chk"><input type="checkbox" id="findWhole"> Only when the whole cell equals the text</label></div>
   </div>
@@ -46,12 +65,24 @@
 
   <h3>Split and combine columns</h3>
   <div class="row"><label class="chk"><input type="checkbox" id="opSplit"> Split one column into several</label></div>
-  <div id="splitBox" hidden class="row">
-    <label class="col">Column to split<input type="text" class="letter" id="splitCol" placeholder="B"></label>
-    <label class="col">At every<select id="splitDelim"><option value=",">comma ,</option><option value=";">semicolon ;</option><option value=" ">space</option><option value="-">dash -</option><option value="_">underscore _</option><option value="/">slash /</option><option value="|">pipe |</option><option value="\t">tab</option><option value="custom">other text...</option></select></label>
-    <label class="col">Other text<input type="text" id="splitCustom" size="8"></label>
-    <label class="col">At most this many pieces (0 = all)<input type="number" id="splitMax" value="0" min="0" max="50"></label>
-    <label class="chk"><input type="checkbox" id="splitKeep"> Keep the original column too</label>
+  <div id="splitBox" hidden>
+    <div class="howbox" id="splitHelp">
+      <b>How to use Split</b>
+      <p>Pick the column, the separator to split at, and <b>which ones</b> to split at. It reads like a sentence: <i>Split column B at <u>every</u> <u>comma</u></i>.</p>
+      <ul>
+        <li><code>AB-12-34</code> split at <b>every</b> dash gives <code>AB</code> | <code>12</code> | <code>34</code>.</li>
+        <li>At <b>the first one only</b> it gives <code>AB</code> | <code>12-34</code>. At <b>the last one only</b> it gives <code>AB-12</code> | <code>34</code>.</li>
+        <li>If a cell does not have that many separators, it is left whole in the first new column.</li>
+      </ul>
+    </div>
+    <div class="row">
+      <label class="col">Column to split<input type="text" class="letter" id="splitCol" placeholder="B"></label>
+      <label class="col">Split at<select id="splitWhich"><option value="every">every one</option><option value="first">the first one only</option><option value="last">the last one only</option><option value="2">the 2nd one only</option><option value="3">the 3rd one only</option></select></label>
+      <label class="col">This separator<select id="splitDelim"><option value=",">comma ,</option><option value=";">semicolon ;</option><option value=" ">space</option><option value="-">dash -</option><option value="_">underscore _</option><option value="/">slash /</option><option value="|">pipe |</option><option value="\t">tab</option><option value="custom">other text...</option></select></label>
+      <label class="col">Other text<input type="text" id="splitCustom" size="8"></label>
+      <label class="col" id="splitMaxWrap">Most pieces (0 = no limit)<input type="number" id="splitMax" value="0" min="0" max="50"></label>
+      <label class="chk"><input type="checkbox" id="splitKeep"> Keep the original column too</label>
+    </div>
   </div>
   <div class="row"><label class="chk"><input type="checkbox" id="opCombine"> Combine several columns into one new column (added at the far right)</label></div>
   <div id="combBox" hidden class="row">
