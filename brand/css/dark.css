@@ -1,0 +1,15 @@
+/* Light and dark look (Round 2). Each line is ONE rule, written once; tools/brand.py turns it into two: one for "Dark" picked with the Look button, one for "Auto" when this computer is set to dark.
+   Used by every program EXCEPT the Cable Scan Logs. The dark colours are the ones from the Organizer (File Toolkit). Edit here, then run: python3 tools/brand.py apply */
+@raw :root{color-scheme:light dark}
+@raw :root[data-theme=light]{color-scheme:light}
+@raw :root[data-theme=dark]{color-scheme:dark}
+:root{--t-bg:#12191D;--t-card:#1B262D;--t-ink:#E6EDF0;--t-mut:#9DB0B8;--t-line:#2E3E47;--t-field:#3A4C56;--t-btn:#4A5E69;--t-fbg:#12191D;--t-acc:#5CCBDA;--t-track:#2E3E47;--t-ok:#63D39A;--t-bad:#FF8F86;--t-head:#0F1619;--t-hi:#25343D;--t-hov:#25343D;--t-cream:#3B3226;--t-cream-l:#2B2A26;--t-mocha-d:#E0C3A5;--acc:#2BA3B5;--accent:#2BA3B5;--accent-d:#5CCBDA}
+:root{--t-th:#25343D;--t-zebra:#202D35;--t-rule:#2A3841;--t-code:#25343D;--t-over:#23353D;--t-warn:#E0B15C;--t-warnbg:#3B3226;--t-warnbd:#5A4A33;--t-okbg:#17302A;--t-okbd:#2E5A48;--t-errbg:#3A1F1F;--t-errfg:#FFB4AB;--t-errbd:#6B3330;--t-notebg:#1E3328;--t-notefg:#B8E0C2;--t-notebd:#2E5A48;--t-focus:rgba(92,203,218,.45);--t-h3:#C9D6DB}
+::selection{background:#1F5560;color:#fff}
+.tt-refresh{border-color:var(--t-btn)}
+.warn{border-bottom-color:var(--t-warnbd)}
+input:focus,select:focus,textarea:focus{outline-color:var(--t-focus)}
+.tt-ask button{background:var(--t-card);color:var(--t-ink);border-color:var(--t-btn)}
+.tt-ask button.pri{background:var(--t-teal);border-color:var(--t-teal);color:#fff}
+.tt-name .tt-rs,button.link{color:var(--t-acc)}
+header.tt-head .tt-theme{border-color:var(--t-btn)}

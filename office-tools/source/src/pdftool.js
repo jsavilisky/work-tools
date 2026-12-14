@@ -1,6 +1,8 @@
 const { PDFDocument, PDFName, PDFHexString } = PDFLib;
 makeTabs($('#main'), [{ id: 'merge', label: 'Merge PDFs' }, { id: 'split', label: 'Split a PDF' }], id => { $('#paneMerge').hidden = id !== 'merge'; $('#paneSplit').hidden = id !== 'split'; });
 const logCtl = logBox($('#logSlot'));
+const NBM = TT.name.attach($('#mOut'), { key: 'merge', def: 'Merged', ext: '.pdf' });
+TT.name.attach($('#sName'), { key: 'split', def: '{name}_{pages}', plain: true });
 const mProg = new Progress($('#mProg')), sProg = new Progress($('#sProg'));
 
 function addOutline(doc, marks) { // marks: [{title, page}] (page = zero-based index)
@@ -82,7 +84,7 @@ $('#mRun').addEventListener('click', safe(async () => {
   }
   await finish(); mProg.done();
   if (!parts.length) throw new Error('None of the PDFs could be read, so nothing was combined. See the list below.');
-  let base = stripExt($('#mOut').value.trim() || 'Merged'); base = safeFileName(base);
+  let base = stripExt(NBM.get('')); base = safeFileName(base);
   const files = parts.length === 1 ? [{ name: base + '.pdf', bytes: parts[0].bytes }] : parts.map((p, i) => ({ name: base + '_part' + String(i + 1).padStart(2, '0') + '.pdf', bytes: p.bytes }));
   log.head('Output'); parts.forEach((p, i) => log.add(files[i].name + ' - ' + plural(p.files, 'file') + ', ' + plural(p.pages, 'page') + ', ' + fmtBytes(p.bytes.length)));
   log.head('Totals'); log.add('PDFs added: ' + okFiles); log.add('PDFs skipped: ' + failed.length); log.add('Pages: ' + totalPages);
@@ -106,7 +108,7 @@ $('#sDrop').append(makeDrop({ text: 'Drop a PDF here', accept: '.pdf,application
   SF = fs[0]; $('#sInfo').textContent = 'Reading ...'; SDOC = await loadPdf(SF);
   $('#sInfo').textContent = SF.name + ' - ' + plural(SDOC.getPageCount(), 'page') + ', ' + fmtBytes(SF.size); SRES = null; $('#sRes').hidden = true;
 }) }).el);
-$$('[data-tok]').forEach(b => b.addEventListener('click', () => { const i = $('#sName'); i.value += b.dataset.tok; i.focus(); }));
+$$('[data-tok]').forEach(b => b.addEventListener('click', () => { const i = $('#sName'); i.value += b.dataset.tok; i.dispatchEvent(new Event('input')); i.focus(); }));
 $('#sN').addEventListener('focus', () => { $('#sEvery').checked = true; });
 $('#sRangeTxt').addEventListener('focus', () => { $('#sRanges').checked = true; });
 $('#sRemoveTxt').addEventListener('focus', () => { $('#sRemove').checked = true; });

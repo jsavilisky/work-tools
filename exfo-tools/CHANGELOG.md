@@ -2,6 +2,13 @@
 
 Newest first. The version number is in each program's file name.
 
+## EXFO Exchange Job Builder v1.2 - 2026-12-14
+
+- **Look: light and dark** (Auto, Light, Dark), remembered.
+- **Name the files:** a name box for the Excel / CSV and one for the project file, remembered. The job file's contents and column order are unchanged and there is no Columns button, because EXFO Exchange needs that exact layout.
+- **Drop to open:** drag a saved project (`.json`) or an Exchange CSV onto the page.
+- Tests: `tests/t_exfo.py` now also checks the names, that the CSV is the same whatever the name, dropping a project and a CSV, and the Look button. **Retired:** v1.1 is in [`retired/`](../retired/README.md).
+
 ## EXFO Exchange Job Builder v1.1 - 2026-12-10
 
 - **The version number is now on screen** (header badge).

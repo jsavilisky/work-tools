@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""brand.py v1.0 - keeps the Tabby Technologies look the same in every program.
+"""brand.py v1.1 - keeps the Tabby Technologies look the same in every program.
 
 The look lives in brand/ (css/base.css, css/<family>.css, the logo svg files).
 Each program source carries up to three marked regions that this script rewrites:
 
     /*tt:css*/ ... /*/tt:css*/            the shared styles  (inside a <style> or a .css file)
-    /*tt:js*/ ... /*/tt:js*/              the Refresh button and question box helpers (inside a <script>)
+    /*tt:js*/ ... /*/tt:js*/              the Refresh button and question box helpers (inside a <script>); every program
+                                         except the Cable Scan Logs also gets js/ext.js (Look button, file names, column order, drop areas)
     <!--tt:logo--> ... <!--/tt:logo-->     the logo tile shown in the header
-    <!--tt:icon--> ... <!--/tt:icon-->     the browser-tab icon
+    <!--tt:icon--> ... <!--/tt:icon-->     the browser-tab icon (programs other than the Cable Scan Logs also get the light/dark lines here)
+
+The two Cable Scan Logs (family 'csl') are left exactly as they were: no ext.js, no ext.css, no dark.css, no theme lines.
 
     python3 tools/brand.py apply    rewrite the regions in every registered source file
     python3 tools/brand.py check    exit 1 if any source or newest built program is out of date
@@ -28,7 +31,7 @@ SOURCES = [
     ('office-tools/source/src/common.css', 'office', 'css'),
     ('office-tools/source/src/common.js', None, 'js'),
     ('office-tools/source/build.js', None, 'logo icon'),
-    ('hubs/src/shell.src.html', 'teal', 'css logo icon'),
+    ('hubs/src/shell.src.html', 'teal', 'css js logo icon'),
 ]
 # hand-edited programs: the newest version of each (the glob picks the highest vX.Y)
 HAND = [
@@ -43,7 +46,7 @@ BUILT = [
     ('otdr-trace-tools/OTDR_Trace_Tools_v*.html', 'teal', 'css js logo icon'),
     ('folder-tools/programs/Duplicate_Finder_v*.html', 'teal', 'css js logo icon'),
     ('office-tools/programs/*_v*.html', 'office', 'css js logo icon'),
-    ('hubs/programs/*_v*.html', 'teal', 'css logo icon'),
+    ('hubs/programs/*_v*.html', 'teal', 'css js logo icon'),
 ]
 
 def rd(p): return open(p, encoding='utf-8').read()
@@ -68,23 +71,61 @@ def strip_js(s):
     s = re.sub(r'^/\*.*?\*/\n', '', s, count=1, flags=re.S)   # the file's own title comment
     return s.strip()
 
+def plain(family):
+    """True for every program except the Cable Scan Logs (family None = a source file that only carries js, logo or icon)"""
+    return family != 'csl'
+
+def split_selectors(sel):
+    out, depth, cur = [], 0, ''
+    for ch in sel:
+        if ch in '([': depth += 1
+        if ch in ')]': depth -= 1
+        if ch == ',' and depth == 0: out.append(cur.strip()); cur = ''
+        else: cur += ch
+    out.append(cur.strip())
+    return [x for x in out if x]
+
+def dark_rules(src):
+    """dark.css has one rule per line. Each becomes a rule for data-theme=dark and one for 'Auto' with a dark computer."""
+    fixed, dk, auto = [], [], []
+    for line in strip_css(src).splitlines():
+        if line.startswith('@raw '): fixed.append(line[5:]); continue
+        if '{' not in line or not line.endswith('}'): raise ValueError('dark.css: one complete rule per line: ' + line)
+        sel, body = line.split('{', 1)
+        sels = split_selectors(sel)
+        def pre(x, base): return base if x == ':root' else base + ' ' + x
+        dk.append(','.join(pre(x, ':root[data-theme=dark]') for x in sels) + '{' + body)
+        auto.append(','.join(pre(x, ':root:not([data-theme=light])') for x in sels) + '{' + body)
+    return '\n'.join(fixed + dk + ['@media(prefers-color-scheme:dark){'] + auto + ['}'])
+
 def css_block(family):
     s = strip_css(rd(B + '/css/base.css'))
     if family: s += '\n' + strip_css(rd(B + '/css/%s.css' % family))
+    if plain(family):
+        s += '\n' + strip_css(rd(B + '/css/ext.css')) + '\n' + dark_rules(rd(B + '/css/dark.css'))
     return s
 
 def logo_svg():
     return rd(B + '/tabby-tile-header.svg').strip().replace('<svg ', '<svg class="tt-logo" ', 1)
 
-def icon_link():
+PREPAINT = ('<meta name="color-scheme" content="light dark">'
+            '<script>try{var t=JSON.parse(localStorage.getItem("tt.theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
+
+def icon_link(family):
     b = base64.b64encode(rd(B + '/tabby-tile.svg').strip().encode()).decode()
-    return '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,' + b + '">'
+    s = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,' + b + '">'
+    return s + PREPAINT if plain(family) else s
+
+def js_block(family):
+    s = strip_js(rd(B + '/js/tt.js'))
+    if plain(family): s += '\n' + strip_js(rd(B + '/js/ext.js'))
+    return s
 
 def region(kind, family):
     if kind == 'css': return ('/*tt:css*/', '/*/tt:css*/', '\n' + css_block(family) + '\n')
-    if kind == 'js': return ('/*tt:js*/', '/*/tt:js*/', '\n' + strip_js(rd(B + '/js/tt.js')) + '\n')
+    if kind == 'js': return ('/*tt:js*/', '/*/tt:js*/', '\n' + js_block(family) + '\n')
     if kind == 'logo': return ('<!--tt:logo-->', '<!--/tt:logo-->', logo_svg())
-    if kind == 'icon': return ('<!--tt:icon-->', '<!--/tt:icon-->', icon_link())
+    if kind == 'icon': return ('<!--tt:icon-->', '<!--/tt:icon-->', icon_link(family))
     raise ValueError(kind)
 
 def swap(text, kind, family):

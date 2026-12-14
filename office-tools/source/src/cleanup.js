@@ -1,5 +1,7 @@
 const logCtl = logBox($('#logSlot')); const prog = new Progress($('#prog'));
 let TBL = null, RESULT = null;
+const NB = TT.name.attach($('#outName'), { key: 'cleaned', def: '{file}_cleaned', ext: '.xlsx', file: () => TBL && TBL.name });
+$('#outFmt').addEventListener('change', () => NB.setExt($('#outFmt').value === 'csv' ? '.csv' : '.xlsx'));
 const loadDrop = makeDrop({ text: 'Drop an Excel or CSV file here', accept: '.xlsx,.xlsm,.csv,.tsv', onFiles: safe(async fs => {
   $('#loadInfo').textContent = 'Reading ' + fs[0].name + ' ...';
   TBL = await loadTable(fs[0]); RESULT = null; $('#dlBtn').disabled = true; $('#resCard').hidden = true;
@@ -7,7 +9,7 @@ const loadDrop = makeDrop({ text: 'Drop an Excel or CSV file here', accept: '.xl
   TBL.sheets.forEach((s, i) => { const c = h('input', { type: 'checkbox', 'data-i': i }); c.checked = s.rows.length > 0; box.append(h('label', { class: 'chk' }, c, ' ' + s.name + ' (' + s.rows.length.toLocaleString() + ' rows x ' + s.width + ' cols)')); });
   $('#sheetBox').hidden = false;
   $('#loadInfo').textContent = TBL.name + ' loaded.';
-  $('#outName').value = stripExt(TBL.name) + '_cleaned.xlsx';
+  NB.refresh();
 }) });
 $('#loadSlot').append(loadDrop.el);
 $('#splitWhich').addEventListener('change', () => { $('#splitMaxWrap').hidden = $('#splitWhich').value !== 'every'; });
@@ -214,7 +216,7 @@ function show(ctx) {
 }
 $('#dlBtn').addEventListener('click', safe(async () => {
   if (!RESULT) return;
-  const fmt = $('#outFmt').value; let name = $('#outName').value.trim() || 'Cleaned';
-  if (fmt === 'csv') { if (!/\.csv$/i.test(name)) name = stripExt(name) + '.csv'; const s = RESULT.sheets.find(x => !x._unchanged) || RESULT.sheets[0]; saveWithLog(csvBlob(s.rows), safeFileName(name), logCtl); }
-  else { if (!/\.xlsx$/i.test(name)) name = stripExt(name) + '.xlsx'; saveWithLog(await writeXlsx(RESULT.sheets), safeFileName(name), logCtl); }
+  const fmt = $('#outFmt').value; const name = NB.get(fmt === 'csv' ? '.csv' : '.xlsx');
+  if (fmt === 'csv') { const s = RESULT.sheets.find(x => !x._unchanged) || RESULT.sheets[0]; saveWithLog(csvBlob(s.rows), name, logCtl); }
+  else saveWithLog(await writeXlsx(RESULT.sheets), name, logCtl);
 }));

@@ -2,12 +2,12 @@
   "exfo": {
     "title": "EXFO Tools",
     "file": "EXFO_Tools",
-    "version": "1.0",
+    "version": "1.1",
     "sub": "Read and rename OTDR traces, build EXFO job files, check a folder against a list",
     "parts": {
       "otdr": {"name": "OTDR Trace Tools", "glob": "otdr-trace-tools/OTDR_Trace_Tools_v*.html", "css": "header.tt-head,#tabs{display:none!important}"},
       "job":  {"name": "EXFO Exchange Job Builder", "glob": "exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html",
-               "css": "#bars header.tt-head .tt-logo,#bars header.tt-head h1,#bars nav{display:none!important}#bars header.tt-head{background:var(--t-card);color:var(--t-ink);min-height:0;padding:8px 16px;gap:8px;border-bottom:1px solid var(--t-line)}"},
+               "css": "#bars header.tt-head .tt-logo,#bars header.tt-head h1,#bars header.tt-head .tt-theme,#bars nav{display:none!important}#bars header.tt-head{background:var(--t-card);color:var(--t-ink);min-height:0;padding:8px 16px;gap:8px;border-bottom:1px solid var(--t-line)}"},
       "lc":   {"name": "List Compare", "glob": "office-tools/programs/List_Compare_v*.html", "css": "header.tt-head,#mtabs .tabs{display:none!important}"}
     },
     "groups": [
@@ -30,7 +30,7 @@
   "folder": {
     "title": "Folder Tools",
     "file": "Folder_Tools",
-    "version": "1.0",
+    "version": "1.1",
     "sub": "Sort, copy, check, rename and create folders and files",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
@@ -58,7 +58,7 @@
   "file": {
     "title": "File Tools",
     "file": "File_Tools",
-    "version": "1.1",
+    "version": "1.2",
     "sub": "Work with Excel workbooks, lists, PDFs and labels",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
@@ -76,7 +76,7 @@
         {"id": "lists", "label": "Compare Two Lists", "part": "lc", "pick": {"sel": "#mtabs .tabs button", "text": "Compare two lists"}, "desc": "Compare two lists and see what is in both, only in A, and only in B."},
         {"id": "cleanup", "label": "Excel Cleanup", "part": "cln", "pick": null, "desc": "Trim spaces, fix case, remove duplicates, find and replace, split and combine columns."},
         {"id": "wbook", "label": "Workbook Merge and Split", "part": "wms", "pick": null, "desc": "Combine many workbooks into one, or split one workbook into many."},
-        {"id": "timeavg", "label": "Test Time Averages", "part": "tta", "pick": null, "desc": "Find the average minutes between tests on a cable, and from one cable to the next, from an Excel or CSV list of test results."}
+        {"id": "timeavg", "label": "Test Time Averages", "part": "tta", "pick": null, "desc": "Find how long a cable takes to test (first test to last test) and how long it is from one cable to the next, from an Excel or CSV list of test results."}
       ]},
       {"name": "PDF", "tabs": [
         {"id": "pdf", "label": "PDF Merge and Split", "part": "pdf", "pick": null, "desc": "Combine PDFs into packets, or cut one PDF apart."}

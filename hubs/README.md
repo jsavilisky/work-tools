@@ -8,9 +8,9 @@ Three web pages, each with one row of tabs, replace the pile of separate program
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
-| **EXFO Tools** | [`programs/EXFO_Tools_v1.0.html`](programs/EXFO_Tools_v1.0.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.0 |
-| **Folder Tools** | [`programs/Folder_Tools_v1.0.html`](programs/Folder_Tools_v1.0.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.0 |
-| **File Tools** | [`programs/File_Tools_v1.1.html`](programs/File_Tools_v1.1.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.1 |
+| **EXFO Tools** | [`programs/EXFO_Tools_v1.1.html`](programs/EXFO_Tools_v1.1.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.1 |
+| **Folder Tools** | [`programs/Folder_Tools_v1.1.html`](programs/Folder_Tools_v1.1.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.1 |
+| **File Tools** | [`programs/File_Tools_v1.2.html`](programs/File_Tools_v1.2.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.2 |
 
 The permanent addresses have no version number, so a bookmark keeps working when a page is updated. Add `#` and a tab name to open on that tab, for example `open/file-tools/#cleanup`. `tools/make_index.py` keeps each address an exact copy of the newest page.
 
@@ -18,15 +18,17 @@ The permanent addresses have no version number, so a bookmark keeps working when
 
 | Page | Group | Tabs | They come from |
 |---|---|---|---|
-| **EXFO Tools** | OTDR traces | Sort by ID · Read fields to Excel / CSV · Rename | OTDR Trace Tools 2.2 |
-| | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.1 |
-| | Checks | Check a Folder Against a List | List Compare 2.2 (its folder check) |
-| **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.3 |
-| | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.3 |
-| | Create | Date Folder Creator | Date Folder Creator 2.2 |
-| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split · Test Time Averages | File Toolkit 2.3 (Excel Match), List Compare 2.2 (its two-list compare), Excel Cleanup 1.3, Workbook Merge and Split 1.2, Test Time Averages 1.0 |
-| | PDF | PDF Merge and Split | PDF Merge and Split 1.2 |
-| | Labels | Label Maker | Label Maker 1.2 |
+| **EXFO Tools** | OTDR traces | Sort by ID · Read fields to Excel / CSV · Rename | OTDR Trace Tools 2.3 |
+| | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.2 |
+| | Checks | Check a Folder Against a List | List Compare 2.3 (its folder check) |
+| **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.4 |
+| | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.4 |
+| | Create | Date Folder Creator | Date Folder Creator 2.3 |
+| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split · Test Time Averages | File Toolkit 2.4 (Excel Match), List Compare 2.3 (its two-list compare), Excel Cleanup 1.4, Workbook Merge and Split 1.3, Test Time Averages 1.1 |
+| | PDF | PDF Merge and Split | PDF Merge and Split 1.3 |
+| | Labels | Label Maker | Label Maker 1.3 |
+
+Every page has a **Look** button next to the **About** button. It cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and one click switches every tab together; your choice is remembered. Inside the tabs, every download has a name box, saved tables have a **Columns…** button for the column order, and folders and files can be dragged onto their boxes (see each program's page).
 
 Every page also has an **About** button at the top right. It lists the tabs, what each one does and the version of the program behind it. The Cable Scan Log (computer and phone) is not part of these pages. It stays on its own.
 
@@ -36,7 +38,7 @@ The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-2
 
 - **Each tab keeps its work.** Fill in something on Organizer, look at Gather Files, come back: it is still there, and so is the scroll position.
 - **Refresh still works on one tab only.** The Refresh button at the top right of each tab is the program's own: it starts that tab over and leaves the others alone.
-- **The address remembers the tab.** `…/Folder_Tools_v1.0.html#dupes` opens on Duplicate Finder. Bookmark a tab and the bookmark opens on it.
+- **The address remembers the tab.** `…/Folder_Tools_v1.1.html#dupes` opens on Duplicate Finder. Bookmark a tab and the bookmark opens on it.
 - **Programs load when you first open their tab,** so the page opens quickly even though File Tools and EXFO Tools are 2 to 3 MB.
 - **Folder pickers, downloads and the clipboard work as before.** The programs run in frames of the same page, not on another site.
 - Each program keeps its own saved settings (its remembered choices are shared with the standalone version of the same program when both are opened from the same place). The File Toolkit inside these pages always shows all of its tabs, whatever you hid in the standalone File Toolkit's Settings.
@@ -58,7 +60,7 @@ python3 hubs/tests/t_hubs.py           the tests
 
 ## Tests
 
-`tests/t_hubs.py` (183 checks, made-up data, on `file://` and on `http://`):
+`tests/t_hubs.py` (217 checks, made-up data, on `file://` and on `http://`):
 
 - the pages match the programs inside them;
 - every tab opens the right program and the right inner tab, and the program's own title bar and tab row are hidden;
@@ -67,6 +69,8 @@ python3 hubs/tests/t_hubs.py           the tests
 - the folder picker can be opened from inside the page, and a file downloads from inside the page;
 - the `#tab` in the address opens that tab; About lists every tab and the right versions;
 - a small job runs on each page (Excel Cleanup split at the first dash, Compare Two Lists, Test Time Averages on a small CSV, the Job Builder's cables, Date Folder Creator's preview);
-- dark mode follows the computer's setting.
+- dark mode follows the computer's setting;
+- the one **Look** button next to About switches the page and every tab to Light and Dark and back to Auto, a tab opened later starts in the same look, and the choice is remembered; the programs' own Look buttons are hidden;
+- the file-name boxes (Excel Cleanup, the Job Builder, File Toolkit) are there inside the pages.
 
 **Not tested here:** choosing a real folder in the Windows or Mac folder window. The browser used for tests cannot show it. Run a folder tab once on a real computer after a release.

@@ -1,6 +1,5 @@
 /* family: File Toolkit, OTDR Trace Tools, Duplicate Finder, Date Folder Creator */
 :root{--bg:var(--t-bg);--card:var(--t-card);--ink:var(--t-ink);--mut:var(--t-mut);--line:var(--t-line);--acc:var(--t-teal);--bad:var(--t-bad);--ok:var(--t-ok);--hi:var(--t-hi)}
-@media(prefers-color-scheme:dark){:root{--t-bg:#12191D;--t-card:#1B262D;--t-ink:#E6EDF0;--t-mut:#9DB0B8;--t-line:#2E3E47;--t-field:#3A4C56;--t-btn:#4A5E69;--t-fbg:#12191D;--t-acc:#5CCBDA;--t-track:#2E3E47;--t-ok:#63D39A;--t-bad:#FF8F86;--t-head:#0F1619;--t-hi:#25343D;--t-hov:#25343D;--t-cream:#3B3226;--t-cream-l:#2B2A26;--t-mocha-d:#E0C3A5;--acc:#2BA3B5}}
 body{font-family:system-ui,"Segoe UI",sans-serif}
 /* tabs */
 #tabs{background:var(--card);border-bottom:1px solid var(--line);padding:8px 20px 0;gap:2px}

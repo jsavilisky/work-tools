@@ -1,10 +1,10 @@
 <style>
-.howbox{background:#f8f0e0;border-left:4px solid #8c6e55;border-radius:6px;padding:8px 14px;margin:8px 0;font-size:14px;line-height:1.45}
-.howbox b{color:#6f5440}
+.howbox{background:var(--t-cream-l);border-left:4px solid #8c6e55;border-radius:6px;padding:8px 14px;margin:8px 0;font-size:14px;line-height:1.45}
+.howbox b{color:var(--t-mocha-d)}
 .howbox ol,.howbox ul{margin:4px 0 4px 20px;padding:0}
 .howbox li{margin:3px 0}
 .howbox p{margin:4px 0}
-.howbox code{background:#fff;border:1px solid #ddd7ce;border-radius:4px;padding:0 4px}
+.howbox code{background:var(--t-card);border:1px solid var(--t-line);border-radius:4px;padding:0 4px}
 </style>
 <div class="card"><h2>1 · Load the workbook</h2>
   <div id="loadSlot"></div>
@@ -96,7 +96,7 @@
 
 <div class="card"><h2>4 · Run</h2>
   <div class="row">
-    <label class="col">Name for the cleaned file<input type="text" id="outName" size="34" value="Cleaned.xlsx"></label>
+    <label class="col">Name for the cleaned file<input type="text" id="outName" size="34" value="{file}_cleaned"></label>
     <label class="col">Save as<select id="outFmt"><option value="xlsx">Excel (.xlsx) - all sheets</option><option value="csv">CSV - first cleaned sheet only</option></select></label>
   </div>
   <div class="row"><button class="primary" id="run">Clean it</button><button id="dlBtn" disabled>Download the cleaned file</button></div>

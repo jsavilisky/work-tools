@@ -1,5 +1,13 @@
 # Changelog: OTDR Trace Tools
 
+## 2.3 (2026-12-14)
+
+- **Look: light and dark.** A Look button in the header (Auto, Light, Dark) follows the computer's own setting until you choose; it is remembered.
+- **Name every download.** Each tab has a name box for the log and one for the saved table (plan, fields, rename plan). Standard names are the same as before; `{date}`, `{time}`, `{stamp}` are filled in when you save.
+- **Columns…** beside the Excel, CSV and text buttons sets the column order of the saved table. Order only; remembered.
+- **Browse or drop:** a folder can be dragged onto each folder box.
+- New test `tests/t_round2.py`. **Retired:** v2.2 is in [`retired/`](../retired/README.md).
+
 ## 2.2 (2026-12-10)
 
 - **A Refresh button on each tab** (top right, beside the tab's name). It starts only that tab over; the other tabs are not touched. A busy tab asks first, then stops its job (files already moved, copied or renamed stay done).

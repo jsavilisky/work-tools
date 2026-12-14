@@ -233,7 +233,7 @@ with sync_playwright() as p:
     with pg.expect_download() as d: pf.click('#mDl')
     outp = os.path.join(tmp, 'merged.pdf'); d.value.save_as(outp)
     check(len(pypdf.PdfReader(outp).pages) == 5, 'File Tools: PDF Merge and Split combines two PDFs (2 + 3 pages = 5) inside the page')
-    # Test Time Averages: a small made-up CSV (cable K1 tested at 9:00, 9:10, 9:30; cable K2 at 9:40) -> 15 min between tests, 10 min between cables
+    # Test Time Averages: a small made-up CSV (cable K1 tested at 9:00, 9:10, 9:30; cable K2 at 9:40) -> K1 takes 30 min (first test to last test), 10 min between cables
     csvp = os.path.join(tmp, 'times.csv')
     open(csvp, 'w', encoding='utf-8').write('Date,Time,Cable ID\n12/14/2026,9:00 AM,K1\n12/14/2026,9:10 AM,K1\n12/14/2026,9:30 AM,K1\n12/14/2026,9:40 AM,K2\n')
     pg.click('button[data-id=timeavg]'); pg.wait_for_timeout(900)
@@ -241,7 +241,7 @@ with sync_playwright() as p:
     check(pg.locator('iframe[data-part=tta].on').count() == 1 and ta.locator('header.tt-head:visible').count() == 0, 'File Tools: the Test Time Averages tab opens with the program title bar hidden')
     ta.locator('#tsSlot input[type=file]').set_input_files(csvp); pg.wait_for_timeout(900)
     st = ta.locator('#stats').inner_text().replace('\n', ' ')
-    check('4 tests used' in st and '15 min' in st and '10 min' in st, 'File Tools: Test Time Averages works out 15 min between tests and 10 min between cables from a CSV', st)
+    check('4 tests used' in st and '30 min to do one cable' in st and '10 min between one cable and the next' in st, 'File Tools: Test Time Averages works out 30 min to do a cable and 10 min between cables from a CSV', st)
     ta.locator('#ttHead .tt-refresh').click(); pg.wait_for_timeout(700)
     ta = inner_frame(pg, 'tta')
     check(ta.locator('#resCard:visible').count() == 0 and ta.locator('#ttHead').count() == 1, 'File Tools: Refresh starts Test Time Averages over')
@@ -276,6 +276,45 @@ with sync_playwright() as p:
     pg.goto(addr('file', 'file')); pg.wait_for_timeout(600)
     bg = pg.evaluate("getComputedStyle(document.body).backgroundColor")
     check(bg != 'rgb(243, 241, 238)', 'dark mode: the page background changes (%s)' % bg, bg); ctx.close()
+
+    # ---- Round 2: one Look button next to About switches every tab; name boxes, Columns and drop areas are inside the frames ----
+    for hub, tag in (('file', 'File Tools'), ('folder', 'Folder Tools'), ('exfo', 'EXFO Tools')):
+        ctx, pg, errs = fresh(hub, 'http')
+        th = pg.locator('header .tt-theme')
+        check(th.count() == 1 and pg.locator('header .ab + .tt-theme').count() == 1, tag + ': one Look button, right next to About')
+        ids = [x.get_attribute('data-id') for x in pg.locator('#tabs button[data-id]').all()]
+        for i in ids:
+            pg.click('#tabs button[data-id=%s]' % i); pg.wait_for_timeout(500)
+        frs = [f for f in pg.frames if f != pg.main_frame]
+        check(len(frs) >= 1, tag + ': the tabs are loaded (%d frames)' % len(frs))
+        label = lambda: th.inner_text().strip()
+        check('Auto' in label(), tag + ': Look starts on Auto (%s)' % label(), label())
+        th.click(); pg.wait_for_timeout(250)
+        check(pg.evaluate("document.documentElement.dataset.theme") == 'light' and all(f.evaluate("document.documentElement.dataset.theme") == 'light' for f in frs), tag + ': one click on Look sets the page and every tab to Light')
+        th.click(); pg.wait_for_timeout(250)
+        check(pg.evaluate("document.documentElement.dataset.theme") == 'dark' and all(f.evaluate("document.documentElement.dataset.theme") == 'dark' for f in frs), tag + ': a second click sets the page and every tab to Dark')
+        bgs = [f.evaluate("getComputedStyle(document.body).backgroundColor") for f in frs if f.evaluate("document.body.offsetHeight") > 0]
+        check(bgs and all(c != 'rgb(243, 241, 238)' and c != 'rgb(255, 255, 255)' for c in bgs), tag + ': in Dark the tabs have a dark background', bgs)
+        pg.reload(); pg.wait_for_timeout(700)
+        check(pg.evaluate("document.documentElement.dataset.theme") == 'dark', tag + ': Dark is remembered after reopening')
+        pg.click('#tabs button[data-id=%s]' % ids[-1]); pg.wait_for_timeout(700)
+        fr = [f for f in pg.frames if f != pg.main_frame]
+        check(fr and all(f.evaluate("document.documentElement.dataset.theme") == 'dark' for f in fr), tag + ': a tab opened after the switch starts in Dark')
+        th = pg.locator('header .tt-theme'); th.click(); pg.wait_for_timeout(250)
+        check(pg.evaluate("document.documentElement.dataset.theme") is None and all(f.evaluate("document.documentElement.dataset.theme") is None for f in [f for f in pg.frames if f != pg.main_frame]), tag + ': the third click goes back to Auto in the page and every tab')
+        if hub == 'file':
+            pg.click('#tabs button[data-id=cleanup]'); pg.wait_for_timeout(500)
+            fr = inner_frame(pg, 'cln')
+            check(fr.locator('#outName').input_value() == '{file}_cleaned' and fr.locator('.tt-theme:visible').count() == 0, tag + ': Excel Cleanup has its file-name box and no second Look button')
+        if hub == 'folder':
+            pg.click('button[data-id=report]'); wait_inner(pg, 'ft', {'pick': {'sel': '#tabs button[data-t=report]'}})
+            fr = inner_frame(pg, 'ft')
+            check(fr.locator('.nmrow .tt-name').count() >= 1 and fr.locator('.tt-zone').count() >= 1, tag + ': Folder Report has file-name boxes and a drop area')
+        if hub == 'exfo':
+            pg.click('button[data-id=jobs]'); pg.wait_for_timeout(600)
+            fr = inner_frame(pg, 'job')
+            check(fr.locator('#nmbar .tt-name:visible').count() == 2 and fr.locator('.tt-theme:visible').count() == 0, tag + ': the job builder has its two file-name boxes and no second Look button')
+        check(not errs, tag + ': no errors in the Round 2 checks', errs[:3]); ctx.close()
     b.close()
 
 print('\nALL PASS' if not fails else '\n%d FAILED' % fails)

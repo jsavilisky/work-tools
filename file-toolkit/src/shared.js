@@ -53,13 +53,21 @@ const nameStamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`${
 const dirp=p=>String(p||'').replace(/\/$/,'')||'(main folder)';
 function setPrev(el,title,H,R,opt){opt=opt||{};if(!R.length&&!(opt.extra&&opt.extra.length))return noPrev(el);el.pv={title,H,R,opt};const b=q(el,'.pvbar');if(!b)return;b.hidden=false;q(el,'.pvn').textContent=`${num(R.length)} ${R.length==1?'row':'rows'} in the preview.`}
 const noPrev=el=>{el.pv=null;const b=q(el,'.pvbar');if(b)b.hidden=true};
-async function savePrev(el,p,f){const ext={x:'xlsx',c:'csv',t:'txt'}[f],n=`FileToolkit_${el.tn.replace(/[^A-Za-z0-9]+/g,'')}_${p.title}_${nameStamp()}.${ext}`,when=new Date().toLocaleString(),fo=p.opt.src||(el.fd?el.fd.name:''),f2=el.f2?el.f2.name:'',what=p.opt.src?'Workbook':'Folder',more=p.opt.extra||[];
+async function savePrev(el,p,f){const ext={x:'xlsx',c:'csv',t:'txt'}[f],n=el.nbs.prev.get('.'+ext),oc=TT.cols.apply(prevKey(el,p),p.H,p.R);p={...p,H:oc.H,R:oc.R};const when=new Date().toLocaleString(),fo=p.opt.src||(el.fd?el.fd.name:''),f2=el.f2?el.f2.name:'',what=p.opt.src?'Workbook':'Folder',more=p.opt.extra||[];
   const sum=[['Program','File Toolkit v'+VER],['Tool',el.tn],['List',p.title],[what,fo],...(f2?[['Second folder',f2]]:[]),['Date',when],['Rows',p.R.length],['Nothing was changed by saving this list','']];
   if(f==='x')saveBlob(n,await xlsxBook(p.opt.sheets?p.opt.sheets():[{name:p.title,H:p.H,R:p.R},...more,{name:"Summary",H:["Item","Value"],R:sum}]));
   else if(f==='c')saveBlob(n,csvBlob(p.H,p.R));
   else saveBlob(n,p.opt.text?p.opt.text():textTable(['FILE TOOLKIT v'+VER+' – '+el.tn+' – '+p.title,what+': '+fo+(f2?'   Second folder: '+f2:''),'Date: '+when,num(p.R.length)+(p.R.length==1?' row':' rows')+'. Nothing was changed by saving this list.'],p.H,p.R,more));
   q(el,'.pvn').textContent=`Saved ${n} (${num(p.R.length)} ${p.R.length==1?'row':'rows'}).`}
+const prevKey=(el,p)=>'pv.'+el.tn+'.'+(p?p.H.join('|'):'');
 const PVBAR='<div class="pvbar row" hidden><label class="sv">Save the preview as <select class="pvf"><option value="x">Excel (.xlsx)<option value="c">CSV (.csv)<option value="t">Text (.txt)</select></label><button class="pvb">Download preview</button><span class="pvn mut small"></span></div>';
 /* the progress card that mk() and mkx() put at the bottom of every tab */
-const PROGCARD='<div class="card"><div class="row"><progress value="0" max="1"></progress><button class="stop">Stop</button><span class="stat mut"></span></div>'+PVBAR+'<div class="log"></div></div>';
-function wirePrev(el){q(el,'.stop').onclick=()=>el.stop=1;q(el,'.pvb').onclick=async()=>{const p=el.pv,b=q(el,'.pvb');if(!p)return;b.disabled=true;try{await savePrev(el,p,q(el,'.pvf').value)}catch(e){log(el,e.message,'bad')}finally{b.disabled=false}}}
+const PROGCARD='<div class="card"><div class="row"><progress value="0" max="1"></progress><button class="stop">Stop</button><span class="stat mut"></span></div><div class="nmrow"></div>'+PVBAR+'<div class="log"></div></div>';
+/* the name boxes of a tab sit together above the preview bar: el.nbs.log (the run log), el.nbs.prev (the saved preview), and any a tab adds with nameBox() */
+const tnClean=el=>el.tn.replace(/[^A-Za-z0-9]+/g,'');
+function nameBox(el,key,o){const nb=TT.name.box({key:key+'.'+tnClean(el),label:'File name',...o});(el.nbs=el.nbs||{})[key]=nb;q(el,'.nmrow').append(nb.el);return nb}
+function wirePrev(el){q(el,'.stop').onclick=()=>el.stop=1;q(el,'.pvb').onclick=async()=>{const p=el.pv,b=q(el,'.pvb');if(!p)return;b.disabled=true;try{await savePrev(el,p,q(el,'.pvf').value)}catch(e){log(el,e.message,'bad')}finally{b.disabled=false}};
+  el.nbs={};nameBox(el,'log',{label:'Name for the log file',def:'FileToolkit_'+tnClean(el)+'_{datetime}',ext:'.log.txt'});
+  const np=TT.name.box({key:'prev.'+tnClean(el),label:'Name for the saved preview',def:'FileToolkit_'+tnClean(el)+'_{list}_{datetime}',ext:'.xlsx',tokens:()=>({list:el.pv?el.pv.title:'Preview'})});el.nbs.prev=np;
+  q(el,'.pvbar').append(np.el);q(el,'.pvf').onchange=()=>np.setExt('.'+{x:'xlsx',c:'csv',t:'txt'}[q(el,'.pvf').value]);
+  q(el,'.pvb').after(TT.cols.button({key:()=>prevKey(el,el.pv),headers:()=>el.pv?el.pv.H:[]}))}

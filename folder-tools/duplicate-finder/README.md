@@ -4,7 +4,9 @@
 
 Finds files that are identical **byte for byte**, shows them in sets with the copy that stays (KEEP) and the extras, saves the list as Excel, CSV or text, and can move the extras aside. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it works. No install, no internet, nothing uploaded.
 
-Program: [`../programs/Duplicate_Finder_v2.2.html`](../programs/Duplicate_Finder_v2.2.html) · **Version 2.2** · In the browser at the permanent address [`open/duplicate-finder/`](https://jsavilisky.github.io/work-tools/open/duplicate-finder/)
+Program: [`../programs/Duplicate_Finder_v2.3.html`](../programs/Duplicate_Finder_v2.3.html) · **Version 2.3** · In the browser at the permanent address [`open/duplicate-finder/`](https://jsavilisky.github.io/work-tools/open/duplicate-finder/)
+
+**New in 2.3:** a **Look** button (Auto, Light, Dark), a name box for the saved list and one for the log, a **Columns…** button for the order of the list's columns, and drag-and-drop for the folder box. See the [change log](../CHANGELOG.md).
 
 **New in 2.2:** a **Refresh** button at the top right, next to the title. It puts the screen back to how it was when you opened it, so you can start another scan without closing the page. If a scan is running it asks first and then stops it. Refresh changes nothing in your folders, and files already moved to `Duplicates` stay there. The program also has the Tabby Technologies look now.
 

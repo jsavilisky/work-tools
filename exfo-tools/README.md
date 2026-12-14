@@ -4,11 +4,11 @@
 
 Reading and renaming OTDR reports and traces is a separate program: see [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
-## EXFO Exchange Job Builder v1.1
+## EXFO Exchange Job Builder v1.2
 
 Builds the job file that EXFO Exchange imports. You type or paste your jobs, cables and test types, and it writes an **Excel** file and a **CSV** file. It is **a single `.html` file**: open it in Chrome or Edge. No install, no internet, nothing uploaded.
 
-Program: [`programs/EXFO_Exchange_Job_Builder_v1.1.html`](programs/EXFO_Exchange_Job_Builder_v1.1.html) · In the browser at the permanent address [`open/exfo-job-builder/`](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/)
+Program: [`programs/EXFO_Exchange_Job_Builder_v1.2.html`](programs/EXFO_Exchange_Job_Builder_v1.2.html) · In the browser at the permanent address [`open/exfo-job-builder/`](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/)
 
 The program has its own **How to** tab with pictures and worked examples. This page is the short version.
 
@@ -37,6 +37,12 @@ The program has its own **How to** tab with pictures and worked examples. This p
 It saves automatically as you type, but only in the browser you used. Another browser or computer, or clearing browser data, will not have it. Press **Save project** at the end of each day to keep a backup file.
 
 ### About this version
+
+Version 1.2 adds:
+
+- **Look: light and dark.** A **Look** button in the header (Auto, Light, Dark) follows the computer's own setting until you choose; it is remembered.
+- **Name the files.** Two name boxes under the title bar: one for the Excel and CSV (standard `exchange-jobs-{date}`) and one for the project file (standard `exfo-jobs-project-{date}`). They are remembered. **The job file itself is unchanged: its columns and their order are exactly what EXFO Exchange needs, and there is no Columns button.**
+- **Drop to open.** Drag a saved project (`.json`) or an Exchange CSV anywhere on the page to open or import it (the same checks and the same question as the buttons).
 
 Version 1.0 was added to this repository exactly as uploaded, with no version number on screen. Version 1.1 adds:
 

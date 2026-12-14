@@ -1,0 +1,36 @@
+/* Round 2 additions: the Look button, file name box, Columns box and drop areas. Used by every program EXCEPT the Cable Scan Logs. Edit here, then run: python3 tools/brand.py apply */
+:root{--t-th:#EFEAE2;--t-zebra:#FCFBF8;--t-rule:#EEEEEE;--t-code:#EEE8DA;--t-over:#FFF4E8;--t-warn:#8A5A00;--t-warnbg:#FFF6DD;--t-warnbd:#E6D3AC;--t-okbg:#E8F5EC;--t-okbd:#A9D6B5;--t-errbg:#FDE8E6;--t-errfg:#7A1A14;--t-errbd:#F2B8B3;--t-notebg:#E6F1E4;--t-notefg:#244A1D;--t-notebd:#B9D6B3;--t-focus:#BFE6EC;--t-h3:#444444}
+/* the Look button in the header: Auto / Light / Dark */
+header.tt-head .tt-theme{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:8px;border:1.5px solid #4A5E69;background:transparent;color:#fff;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+header.tt-head .tt-theme:hover{border-color:var(--t-aqua);background:rgba(255,255,255,.08)}
+header.tt-head .tt-theme svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+header.tt-head .tt-by+.tt-theme{margin-left:0}
+header.tt-head .tt-theme{margin-left:auto}
+header.tt-head .tt-by~.tt-theme{margin-left:0}
+/* file name box */
+.tt-name{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:8px 0;font-size:13px}
+.tt-name label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:600}
+.tt-nm{font-weight:400}
+.tt-name input{width:min(360px,70vw);min-height:34px;padding:4px 9px}
+.tt-name .tt-ex{color:var(--t-mut);font-weight:400}
+.savebar .tt-name,.row>.tt-name,.pvbar>.tt-name{flex:1 1 100%;margin:2px 0}
+.tt-name .tt-pv,.tt-hint{color:var(--t-mut);font-size:12.5px}
+.tt-name .tt-rs{border:0;background:none;color:var(--t-teal-d);text-decoration:underline;min-height:0;padding:0 2px;font-size:12.5px;font-weight:400;cursor:pointer}
+.tt-name .tt-rs:hover{background:none;color:var(--t-teal)}
+.tt-name .tt-rs[hidden]{display:none}
+.tt-hint{margin:0 4px 0 8px}
+/* Columns box */
+.tt-ask .tt-colbox{max-width:480px;max-height:88vh;display:flex;flex-direction:column}
+.tt-collist{overflow:auto;margin:0 0 14px;border:1px solid var(--t-line);border-radius:8px;min-height:60px}
+.tt-colrow{display:flex;align-items:center;gap:8px;padding:5px 8px;border-bottom:1px solid var(--t-line)}
+.tt-colrow:last-child{border-bottom:0}
+.tt-colrow .n{width:24px;text-align:right;color:var(--t-mut);font-size:12.5px}
+.tt-colrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-ask .tt-colrow button{min-height:30px;min-width:34px;padding:0 8px;font-size:12px}
+.tt-ask .tt-colbox .row{margin-top:0}
+.tt-cols{white-space:nowrap}
+/* drop areas */
+.tt-zone{position:relative}
+.tt-zone.tt-over{outline:2px dashed var(--t-teal);outline-offset:-3px;background-color:var(--t-over)}
+.tt-dropmsg{background:var(--t-warnbg);border:1px solid var(--t-warnbd);color:var(--t-ink);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13px}
+@media(max-width:700px){header.tt-head .tt-theme{padding:0 9px}header.tt-head .tt-theme span{display:none}}

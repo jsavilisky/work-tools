@@ -2,6 +2,14 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Date Folder Creator v2.3 and Duplicate Finder v2.3 - 2026-12-14
+
+- **Look: light and dark.** A Look button in the header (Auto, Light, Dark) follows the computer's own setting until you choose; it is remembered.
+- **Name every download.** A name box for the saved preview / list and one for the log file, each with a standard name you can change (remembered; `{date}`, `{time}`, `{stamp}` are filled in when you save).
+- **Columns…** sets the column order of the saved preview (Date Folder Creator) or duplicate list (Duplicate Finder). Order only; remembered.
+- **Browse or drop:** a folder can be dragged onto the folder box.
+- New test `tests/t_round2.py` (both programs). **Retired:** the 2.2 versions are in [`retired/folder-tools/`](../retired/README.md).
+
 ## Date Folder Creator v2.2 and Duplicate Finder v2.2 - 2026-12-10
 
 - **A Refresh button** at the top right of each program, next to its title. It puts the screen back to how it was when you opened it. If folders are being made (or a scan is running) it asks first, and then stops. Folders already made, and files already moved, stay as they are. Date Folder Creator keeps your remembered choices.

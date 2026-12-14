@@ -2,6 +2,16 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-14 - Round 2: Look, file names, column order, drop
+
+* **Look: light and dark** in every program. A **Look** button in the header (Auto, Light, Dark) follows the computer's own setting until you choose; your choice is remembered. Printed labels and PDFs stay white.
+* **Name every download.** A name box with a standard name you can change, remembered, with `{date}`, `{time}` and `{stamp}` filled in when you save. Excel Cleanup: `{file}_cleaned`. Label Maker: `Labels`. List Compare: `List_Compare_Results` and `Audit_Results`. Workbook Merge and Split: `Merged` and `Split`. PDF Merge and Split: `Merged`, and the split names. Every saved table (**Save this table as**) has its own box. Refresh keeps a remembered name.
+* **Choose the column order** with a **Columns…** button beside Download on every saved table (List Compare, Workbook Merge and Split, Test Time Averages). Order only; remembered.
+* **Browse or drop.** A folder can now be dragged onto the folder boxes (List Compare's folder check, and the whole-folder boxes in Workbook Merge and Split and PDF Merge and Split). Files could already be dropped; they still can..
+* **Test Time Averages v1.1** now gives **how long it takes to do a cable** (first test to last test, averaged) and **how long from one cable to the next**. Version 1.0's "average minutes between tests" is gone. A cable with one test is left out of the first average and counted; the limit leaves out any cable or gap longer than it.
+* New versions: List Compare 2.3, Excel Cleanup 1.4, Workbook Merge and Split 1.3, PDF Merge and Split 1.3, Label Maker 1.3, Test Time Averages 1.1. The old versions are in [`retired/`](../retired/README.md).
+* New test `tests/t_round2.py`.
+
 ## 2026-12-14 - Test Time Averages v1.0 and Label Maker v1.2
 
 * **New: Test Time Averages v1.0.** Reads an Excel or CSV list of test results and gives the average minutes between tests on the same cable, and between one cable and the next. You choose which column holds the date, the time, the cable ID, the connector and the serial number of the test unit; with more than one test unit you pick one. Optional limit to ignore long gaps (lunch, overnight). Saves everything as one Excel workbook, with a log. It is a tab in File Tools 1.1, and is in the Office tools zip. New test `tests/t_timeavg.py`.
