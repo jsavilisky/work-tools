@@ -1,4 +1,4 @@
-"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.1
+"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.2
 Run from the repository folder:  py tools\\make_index.py   (Windows)
 
 index.html is the page at https://jsavilisky.github.io/work-tools/ . Each program is a row: name, then
@@ -26,12 +26,27 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.1"
+PAGE_VERSION = "1.2"
 
 # web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
 # zip: the download.
 # extra: optional second download, as (label, pattern).
 TOOLS = [
+    dict(name="EXFO Tools",
+         web="hubs/programs/EXFO_Tools_v*.html",
+         fixed="open/exfo-tools/",
+         zip="downloads/single/EXFO_Tools_v*.zip",
+         desc="All in one page: sort, read and rename OTDR traces, build the EXFO Exchange job file, and check a folder against a list."),
+    dict(name="Folder Tools",
+         web="hubs/programs/Folder_Tools_v*.html",
+         fixed="open/folder-tools/",
+         zip="downloads/single/Folder_Tools_v*.zip",
+         desc="All in one page: organize, gather, copy and compare, rename, split, report on and check folders, find byte-for-byte duplicates, and make date folders."),
+    dict(name="File Tools",
+         web="hubs/programs/File_Tools_v*.html",
+         fixed="open/file-tools/",
+         zip="downloads/single/File_Tools_v*.zip",
+         desc="All in one page: Excel Match, compare two lists, Excel Cleanup, workbook and PDF merge and split, and Label Maker."),
     dict(name="File Toolkit",
          web="file-toolkit/dist/FileToolkit_v*.html",
          fixed="open/file-toolkit/",

@@ -4,13 +4,15 @@
 
 Three web pages, each with one row of tabs, replace the pile of separate programs. Every tab is an existing program (or one tab of File Toolkit) running inside the page, so **nothing about how the tools work changed**. Each is still a single `.html` file: open it in Chrome or Edge, no install, no internet, nothing uploaded.
 
-> **Status: built and tested, not yet on the tools page.** The old programs are still where they were and still work. Nothing is retired and there are no permanent web addresses for these pages yet.
+> **Status: on the tools page for testing.** The old programs are still listed and still work. Nothing is retired until the owner says so.
 
-| Page | File | Version |
-|---|---|---|
-| **EXFO Tools** | [`programs/EXFO_Tools_v1.0.html`](programs/EXFO_Tools_v1.0.html) | 1.0 |
-| **Folder Tools** | [`programs/Folder_Tools_v1.0.html`](programs/Folder_Tools_v1.0.html) | 1.0 |
-| **File Tools** | [`programs/File_Tools_v1.0.html`](programs/File_Tools_v1.0.html) | 1.0 |
+| Page | File | In the browser (permanent address) | Version |
+|---|---|---|---|
+| **EXFO Tools** | [`programs/EXFO_Tools_v1.0.html`](programs/EXFO_Tools_v1.0.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.0 |
+| **Folder Tools** | [`programs/Folder_Tools_v1.0.html`](programs/Folder_Tools_v1.0.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.0 |
+| **File Tools** | [`programs/File_Tools_v1.0.html`](programs/File_Tools_v1.0.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.0 |
+
+The permanent addresses have no version number, so a bookmark keeps working when a page is updated. Add `#` and a tab name to open on that tab, for example `open/file-tools/#cleanup`. `tools/make_index.py` keeps each address an exact copy of the newest page.
 
 ## What is on each page
 
