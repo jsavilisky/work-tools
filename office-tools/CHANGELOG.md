@@ -2,6 +2,12 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-14 - Test Time Averages v1.0 and Label Maker v1.2
+
+* **New: Test Time Averages v1.0.** Reads an Excel or CSV list of test results and gives the average minutes between tests on the same cable, and between one cable and the next. You choose which column holds the date, the time, the cable ID, the connector and the serial number of the test unit; with more than one test unit you pick one. Optional limit to ignore long gaps (lunch, overnight). Saves everything as one Excel workbook, with a log. It is a tab in File Tools 1.1, and is in the Office tools zip. New test `tests/t_timeavg.py`.
+* **Label Maker v1.2:** a new sheet choice, **Plain paper**. It prints on ordinary Letter paper: you type how many labels go **across** and **down** (and the space around the page edge), the labels fill the page, and cut lines are drawn by default. The copies options are unchanged. Label Maker v1.1 is in [`retired/office-tools/`](../retired/README.md). New test `tests/t_label_plain.py`.
+* The other four programs did not change.
+
 ## 2026-12-14 - Excel Cleanup v1.3
 
 * **Excel Cleanup v1.3:** the **Find and replace** instructions are now written in a box **above** the rules box, with the steps and two examples (`Sch => School` and `N/A =>`), so a new tech does not have to guess the `find => replace` format.

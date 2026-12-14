@@ -40,6 +40,15 @@
     <select id="preset"></select></label>
     <label class="col">Start on label number<input type="number" id="startAt" value="1" min="1"></label>
     <label class="chk"><input type="checkbox" id="outlines"> Draw an outline around each label (for test prints on plain paper)</label></div>
+  <div id="plainBox" hidden>
+    <div class="muted" style="margin:6px 0">Plain Letter paper (8.5" x 11", upright). Say how many labels go across and down; each label is made as big as will fit.</div>
+    <div class="row">
+      <label class="col">Labels across<input type="number" id="p_cols" value="2" min="1" max="12" step="1"></label>
+      <label class="col">Labels down<input type="number" id="p_rows" value="5" min="1" max="30" step="1"></label>
+      <label class="col">Space around the edge of the page (in)<input type="number" id="p_margin" value="0.25" min="0" max="2" step="0.05"></label>
+    </div>
+    <div class="okbox" id="plainInfo" style="margin-top:8px"></div>
+  </div>
   <div id="customBox" hidden>
     <div class="row"><label class="col">Measurements in<select id="unit"><option value="in">inches</option><option value="mm">millimetres</option></select></label></div>
     <div class="row">
