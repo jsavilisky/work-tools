@@ -8,7 +8,7 @@ Reading and renaming OTDR reports and traces is a separate program: see [OTDR Tr
 
 Builds the job file that EXFO Exchange imports. You type or paste your jobs, cables and test types, and it writes an **Excel** file and a **CSV** file. It is **a single `.html` file**: open it in Chrome or Edge. No install, no internet, nothing uploaded.
 
-Program: [`programs/EXFO_Exchange_Job_Builder_v1.2.html`](programs/EXFO_Exchange_Job_Builder_v1.2.html) · In the browser at the permanent address [`open/exfo-job-builder/`](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/)
+Program: [`programs/EXFO_Exchange_Job_Builder_v1.3.html`](programs/EXFO_Exchange_Job_Builder_v1.3.html) · In the browser at the permanent address [`open/exfo-job-builder/`](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/)
 
 The program has its own **How to** tab with pictures and worked examples. This page is the short version.
 
@@ -38,7 +38,9 @@ It saves automatically as you type, but only in the browser you used. Another br
 
 ### About this version
 
-Version 1.2 adds:
+Version 1.3 has no change you will notice: it carries the same shared code as the other programs (it has no skipped files, and its job file keeps the layout EXFO Exchange needs, so there is no Columns button).
+
+Version 1.2 added:
 
 - **Look: light and dark.** A **Look** button in the header (Auto, Light, Dark) follows the computer's own setting until you choose; it is remembered.
 - **Name the files.** Two name boxes under the title bar: one for the Excel and CSV (standard `exchange-jobs-{date}`) and one for the project file (standard `exfo-jobs-project-{date}`). They are remembered. **The job file itself is unchanged: its columns and their order are exactly what EXFO Exchange needs, and there is no Columns button.**

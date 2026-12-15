@@ -41,7 +41,7 @@ with sync_playwright() as p:
     pg.wait_for_function("()=>document.querySelector('#path').textContent.includes('dfc1')")
     check(True, 'Date Folder Creator: dropping a folder chooses it')
     pg.click('#pv'); pg.wait_for_selector('#svbar:not([hidden])'); pg.wait_for_timeout(300)
-    check(pg.locator('#svbar .tt-name').count() == 1 and pg.locator('#nm .tt-name').count() == 1 and pg.locator('#svbar .tt-cols').count() == 1, 'Date Folder Creator: name boxes for the preview and the log, and a Columns button')
+    check(pg.locator('#svbar .tt-name').count() == 1 and pg.locator('#nm .tt-name').count() == 2 and pg.locator('#svbar .tt-cols').count() == 1, 'Date Folder Creator: name boxes for the preview and the log (plus the skipped-folders log), and a Columns button')
     std = pg.input_value('#svbar .tt-name input'); stdl = pg.input_value('#nm .tt-name input')
     check(std.startswith('DateFolderCreator_v') and '{datetime}' in std and stdl == 'DateFolderCreator_{datetime}', 'Date Folder Creator: standard names', (std, stdl))
     with pg.expect_download() as d: pg.click('#svb')

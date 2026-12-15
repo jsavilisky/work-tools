@@ -13,7 +13,7 @@ Six small desktop-style utilities for everyday office and field-office paperwork
 | [Label Maker](#5-label-maker) | **v1.3** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
 | [Test Time Averages](#6-test-time-averages) | **v1.1** | Reads an Excel or CSV list of test results and gives the average time it takes to do a cable and the average time from one cable to the next |
 
-The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.3.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
+The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.4.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
 
 ---
 
@@ -70,6 +70,7 @@ Developed and tested with Chrome. Edge uses the same engine and is expected to b
 * **A Refresh button** at the top right of each screen, next to its title. It puts what you are looking at back to how it was when you opened it, so you can start a new job without closing the page. *List Compare* has two tabs, and Refresh on one tab does not touch the other. If a job is running it asks first, and then stops it. Your original files are never changed either way.
 * **The Tabby Technologies look,** the same in every program in this repository.
 * **A permanent web address** for each program on the project's web page (for example `open/list-compare/`), with no version number in it.
+* **Drag to sort the columns.** In the **Columns…** box (List Compare, Workbook Merge and Split, Test Time Averages) drag a column to where you want it: mouse anywhere on the row, touch with the dots at the left. The arrows stay.
 * **Version badge** next to the title, and the version is part of the file name and the browser tab title.
 * **Name every download.** A name box beside each Save / Download button holds a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save. **Use the standard name** puts it back. Refresh does not clear a remembered name; it is a setting.
 * **Look: light and dark.** A **Look** button in the header cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and remembers your choice. Printed labels and PDFs stay white.
@@ -367,12 +368,12 @@ office-tools/
 ├── THIRD_PARTY_NOTICES.md        open-source libraries used
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
-│   ├── List_Compare_v2.3.html
-│   ├── Excel_Cleanup_v1.4.html
-│   ├── Workbook_Merge_and_Split_v1.3.html
-│   ├── PDF_Merge_and_Split_v1.3.html
-│   ├── Label_Maker_v1.3.html
-│   └── Test_Time_Averages_v1.1.html
+│   ├── List_Compare_v2.4.html
+│   ├── Excel_Cleanup_v1.5.html
+│   ├── Workbook_Merge_and_Split_v1.4.html
+│   ├── PDF_Merge_and_Split_v1.4.html
+│   ├── Label_Maker_v1.4.html
+│   └── Test_Time_Averages_v1.2.html
 ├── source/                       what the programs are built from
 │   ├── build.js                  Node script that assembles programs/
 │   ├── programs.json             names, versions, taglines, libraries

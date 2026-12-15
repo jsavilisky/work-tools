@@ -2,6 +2,12 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-15 - Round 3: drag to sort columns
+
+* **Drag to sort the columns.** In the **Columns…** box you can drag a column to where you want it (mouse: anywhere on the row; touch: the dots at the left). The up and down arrows stay.
+* New versions: List Compare 2.4, Excel Cleanup 1.5, Workbook Merge and Split 1.4, PDF Merge and Split 1.4, Label Maker 1.4 and Test Time Averages 1.2. Only the programs with a Columns box show the change; the others carry the same shared code, so you will not notice anything. The old versions are in [`retired/`](../retired/README.md).
+* These programs do not move or rename files, so the skipped-files choice (File Toolkit, OTDR Trace Tools, Folder Tools) does not apply to them.
+
 ## 2026-12-14 - Round 2: Look, file names, column order, drop
 
 * **Look: light and dark** in every program. A **Look** button in the header (Auto, Light, Dark) follows the computer's own setting until you choose; your choice is remembered. Printed labels and PDFs stay white.

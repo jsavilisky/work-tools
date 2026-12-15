@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-15 - Round 3: EXFO Tools 1.2, Folder Tools 1.2, File Tools 1.3
+
+* **Drag to sort the columns** in every tab's **Columns…** box (mouse anywhere on the row, touch with the dots at the left); the arrows stay.
+* **You decide what happens to skipped files** in the tabs that move, copy or rename files (Sort by ID, Organizer, Gather Files, Copy and Compare, Bulk Renamer, Split into Batches, Duplicate Finder): leave them where they are, or put them in a folder named **Skipped** (editable, remembered), with an Excel log of every skipped file and why. Date Folder Creator and Excel Match only make a log (nothing is moved).
+* New versions inside: File Toolkit 2.5, OTDR Trace Tools 2.4, EXFO Exchange Job Builder 1.3, List Compare 2.4, Excel Cleanup 1.5, Workbook Merge and Split 1.4, PDF Merge and Split 1.4, Label Maker 1.4, Test Time Averages 1.2, Date Folder Creator 2.4, Duplicate Finder 2.4.
+* EXFO Tools 1.1, Folder Tools 1.1 and File Tools 1.2 are in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-14 - Round 2: EXFO Tools 1.1, Folder Tools 1.1, File Tools 1.2
 
 * A **Look** button next to **About** on every page (Auto, Light, Dark). One click switches every tab together and the choice is remembered. Auto follows the computer's own setting.

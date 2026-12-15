@@ -26,7 +26,7 @@ with sync_playwright() as p:
     pg.on('dialog', lambda d: d.accept())
 
     # ================= Look button =================
-    pg.goto(url('List_Compare_v2.3.html')); pg.wait_for_timeout(400)
+    pg.goto(url('List_Compare_v2.4.html')); pg.wait_for_timeout(400)
     th = pg.locator('header .tt-theme')
     check('Look button is in the header, once', th.count() == 1)
     check('Look starts on Auto, the page follows the computer', 'Auto' in th.inner_text() and pg.evaluate("document.documentElement.dataset.theme") is None, th.inner_text())
@@ -40,12 +40,12 @@ with sync_playwright() as p:
     pg.locator('header .tt-theme').click()
     check('Look: third click = back to Auto', pg.evaluate("document.documentElement.dataset.theme") is None)
     # the computer's own dark setting is followed while on Auto
-    pg2 = ctx.new_page(); pg2.emulate_media(color_scheme='dark'); pg2.goto(url('List_Compare_v2.3.html')); pg2.wait_for_timeout(300)
+    pg2 = ctx.new_page(); pg2.emulate_media(color_scheme='dark'); pg2.goto(url('List_Compare_v2.4.html')); pg2.wait_for_timeout(300)
     check('On Auto the computer\'s dark setting is followed', pg2.evaluate("getComputedStyle(document.body).backgroundColor") == bg_dark, pg2.evaluate("getComputedStyle(document.body).backgroundColor"))
     pg2.close()
 
     # ================= Compare Two Lists: name box + Columns on the saved table =================
-    pg.goto(url('List_Compare_v2.3.html')); pg.wait_for_timeout(300)
+    pg.goto(url('List_Compare_v2.4.html')); pg.wait_for_timeout(300)
     run_lc(pg)
     bar = pg.locator('#resTable .savebar').first
     check('the saved-table bar has Download, Columns and a name box', bar.locator('button', has_text='Download').count() == 1 and bar.locator('button', has_text='Columns').count() == 1 and bar.locator('.tt-name input').count() == 1)
@@ -103,7 +103,7 @@ with sync_playwright() as p:
     check('Use the standard name puts the name back', re.fullmatch(r'List_Compare_.*_\d{8}_\d{6}\.xlsx', d.value.suggested_filename) is not None, d.value.suggested_filename)
 
     # ================= Excel Cleanup: name box =================
-    pg.goto(url('Excel_Cleanup_v1.4.html')); pg.wait_for_timeout(300)
+    pg.goto(url('Excel_Cleanup_v1.5.html')); pg.wait_for_timeout(300)
     check('Excel Cleanup: the name box starts as {file}_cleaned', pg.locator('#outName').input_value() == '{file}_cleaned', pg.locator('#outName').input_value())
     pg.locator('input[type=file]').first.set_input_files(D + '/clean.xlsx'); pg.wait_for_timeout(700)
     check('Excel Cleanup: the line under the box says what the file will be called', re.search(r'Saves as clean_cleaned\.(xlsx|csv)', pg.inner_text('body')) is not None)
@@ -116,7 +116,7 @@ with sync_playwright() as p:
     # ================= dropping a folder (OPFS folder + synthetic drop) =================
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(type('Q', (http.server.SimpleHTTPRequestHandler,), {'log_message': lambda *x: None}), directory=PROGRAMS))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    pg.goto('http://127.0.0.1:%d/%s' % (srv.server_address[1], os.path.basename(url('List_Compare_v2.3.html')))); pg.wait_for_timeout(300)
+    pg.goto('http://127.0.0.1:%d/%s' % (srv.server_address[1], os.path.basename(url('List_Compare_v2.4.html')))); pg.wait_for_timeout(300)
     pg.get_by_role('button', name='Check a folder against a list (Expected vs Actual)').click()
     made = pg.evaluate("""async()=>{const r=await navigator.storage.getDirectory();try{await r.removeEntry('r2drop',{recursive:true})}catch(e){}
       const d=await r.getDirectoryHandle('r2drop',{create:true});const s=await d.getDirectoryHandle('inner',{create:true});

@@ -2,22 +2,29 @@
 
 **Just want to download?** Go to the [front page](../README.md).
 
-- [Date Folder Creator](#date-folder-creator-v23): make year, month, week and day folders for a date range
-- [Duplicate Finder](#duplicate-finder-v23): find files that are identical byte for byte, and set the extras aside
+- [Date Folder Creator](#date-folder-creator-v24): make year, month, week and day folders for a date range
+- [Duplicate Finder](#duplicate-finder-v24): find files that are identical byte for byte, and set the extras aside
 
-## Duplicate Finder v2.3
+## Duplicate Finder v2.4
 
 Finds files that are the same **byte for byte** (same size, then a SHA-256 of the whole file, then each extra copy compared with the copy that stays), lists them in sets, saves the list as Excel, CSV or text, and can move the extras into a `Duplicates` folder. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted.
 
-Program: [`programs/Duplicate_Finder_v2.3.html`](programs/Duplicate_Finder_v2.3.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
+Program: [`programs/Duplicate_Finder_v2.4.html`](programs/Duplicate_Finder_v2.4.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
 
-## Date Folder Creator v2.3
+## Date Folder Creator v2.4
 
 Makes a tree of date folders for a date range, so you don't have to type hundreds of folder names. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it makes the folders. No install, no internet, nothing uploaded.
 
-Program: [`programs/Date_Folder_Creator_v2.3.html`](programs/Date_Folder_Creator_v2.3.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
+Program: [`programs/Date_Folder_Creator_v2.4.html`](programs/Date_Folder_Creator_v2.4.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
 
-### What's new in v2.3 (both programs)
+### What's new in v2.4 (both programs)
+
+- **Drag to sort the columns.** In the **Columns…** box (every program that has one) you can now drag a column to where you want it. A mouse can grab anywhere on the row; on a touch screen use the dots (⋮⋮) at the left of the row. The up and down arrows are still there. The list scrolls by itself when you drag near its top or bottom.
+- **Duplicate Finder: skipped files.** A file that changed after the comparison, or whose KEEP copy changed or went missing, is not moved as a duplicate. Under **Files the program skips** you choose to **leave it where it is** or **put it in a folder** (default `Skipped`, inside the folder you chose; editable and remembered; it keeps the file's folder path). An Excel log says which files and why: it downloads when you leave them and is saved in the Skipped folder when you put them there. The Skipped folder is not searched again.
+- **Date Folder Creator: skipped folders.** A folder that can't be made (for example a file with that name is already there) is listed in an Excel log (`Skipped_files_{stamp}.xlsx`, with a name box) with the reason. Nothing is moved, so there is no folder choice.
+- Tests: new `tests/t_round3.py` (both programs).
+
+### What was new in v2.3 (both programs)
 
 - **Look: light and dark.** A **Look** button in the header cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and remembers your choice.
 - **Name every download.** A name box beside the save button (and one for the log file) holds a standard name you can change; it is remembered. `{date}`, `{time}` and `{stamp}` are filled in when you save. **Use the standard name** puts it back.

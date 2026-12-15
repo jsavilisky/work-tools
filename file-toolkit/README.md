@@ -12,7 +12,8 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ## Contents
 
-- [What is new in 2.4](#what-is-new-in-24)
+- [What is new in 2.5](#what-is-new-in-25)
+- [What was new in 2.4](#what-was-new-in-24)
 - [What was new in 2.3](#what-was-new-in-23)
 - [The programs and their versions](#the-programs-and-their-versions)
 - [What is in each tab](#what-is-in-each-tab)
@@ -35,7 +36,18 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ---
 
-## What is new in 2.4
+## What is new in 2.5
+
+- **Drag to sort the columns.** In the **Columns…** box (every program that has one) you can now drag a column to where you want it. A mouse can grab anywhere on the row; on a touch screen use the dots (⋮⋮) at the left of the row. The up and down arrows are still there. The list scrolls by itself when you drag near its top or bottom.
+- **You decide what happens to skipped files.** Wherever a program skips a file (a name clash, an identical copy, a file with no usable ID, a file that changed while it was working) there is now a **Files the program skips** choice: **Leave them where they are**, or **Put them in a folder** (named **Skipped** by default, inside the destination; you can rename it and the name is remembered). Either way you get an Excel log (`Skipped_files_{stamp}.xlsx`, with a name box) with a row for every skipped file: its name, the folder it was in, why it was skipped, what was done, and where it is now, plus an *About this run* sheet. With **Leave**, nothing in your folders changes and the log downloads. With **Put them in a folder**, each file is copied there (keeping its subfolder path), checked byte for byte, and only then removed from where it was; the log is saved in that folder. Programs and modes that only copy (Copy and Compare, or Copy mode) copy the skipped file and the original stays. Files are never deleted.
+  - **Organizer, Gather Files, Split into Batches, Bulk Renamer, Copy and Compare, Duplicate Finder:** the choice sits under *Settings* on each tab. The reason is specific (for example *a file named “X” is already in the folder “Y”*, or *the file changed after the comparison*). The old “Unsorted” choice in Organizer is part of this now.
+  - **Excel Match:** no file is moved, so there is no folder choice. Cells that were kept because they already held something are listed in an Excel log (cell, workbook, why, what was done).
+  - A folder called **Skipped** (or the name you chose) is not searched again by Gather Files, Duplicate Finder or the Dupes tab.
+- **Launcher 1.3:** nothing you will notice (it carries the same shared code).
+
+Tested by `tests/t_round3.py` (every tab that skips files: leave, put in a folder, copy only, a custom folder name, the log's rows, that the Skipped folder is not read again, and the Columns drag with mouse and touch), plus `tests/t_toolkit.py`, `tests/t_refresh.py` and `tests/t_round2.py` again with no failures. A real drag on a touch screen, and a real folder dragged in from Windows, cannot be tried in the test browser: try both on your computer.
+
+## What was new in 2.4
 
 - **Look: light and dark.** A **Look** button in the header (next to the other buttons) cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**. Your choice is remembered. Printed labels and PDFs stay white.
 - **Name every download.** Each download has a name box with a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save; **Use the standard name** puts it back. This is for downloads only; files written into a folder you chose keep their own names.
@@ -59,8 +71,8 @@ Tested by [`tests/t_refresh.py`](tests/t_refresh.py): all 11 tabs have the butto
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.4.html`](dist/FileToolkit_v2.4.html) (also in the thumb-drive `Programs/` folder) | 2.4 | Nine tool tabs, plus About and Settings |
-| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.2.html` | 1.2 | A menu for the programs on your thumb drive; add, remove, group |
+| **File Toolkit** | [`dist/FileToolkit_v2.5.html`](dist/FileToolkit_v2.5.html) (also in the thumb-drive `Programs/` folder) | 2.5 | Nine tool tabs, plus About and Settings |
+| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.3.html` | 1.3 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
 
@@ -106,18 +118,18 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.4.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.5.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.4.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.2.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.5.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.3.html` from inside it.
 
 ```
 E:\FileToolkit\
-├── Launcher_v1.2.html
+├── Launcher_v1.3.html
 ├── Programs\
-│   ├── FileToolkit_v2.4.html
-│   └── OTDR_Trace_Tools_v2.3.html
+│   ├── FileToolkit_v2.5.html
+│   └── OTDR_Trace_Tools_v2.4.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
 
@@ -185,7 +197,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.4.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.5.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -209,10 +221,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.4.html
+│   ├── FileToolkit_v2.5.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
-│       ├── Launcher_v1.2.html
-│       ├── Programs/FileToolkit_v2.4.html
+│       ├── Launcher_v1.3.html
+│       ├── Programs/FileToolkit_v2.5.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (the tabs)
@@ -266,6 +278,8 @@ All tabs live in `src/toolkit.src.html`, which is written compactly. To add one:
 ## Testing
 
 `test-data/` has two zips of throw-away files and folders, one folder per job, each with a note that says what to expect. [`test-data/README.md`](test-data/README.md) maps each folder to its tab. Unzip a fresh copy before repeating a test, because most tools change what is in the folder.
+
+**What has been tested for 2.5.** `tests/t_round3.py` checks the new Columns drag and the skipped-files choice on every tab that moves, copies or renames files, and the older tests were run again with no failures.
 
 **What has been tested for 2.4.** [`tests/t_refresh.py`](tests/t_refresh.py) checks the Refresh buttons (see *What was new in 2.3*), and `tests/t_toolkit.py` was run again on 2.3 with no failures.
 

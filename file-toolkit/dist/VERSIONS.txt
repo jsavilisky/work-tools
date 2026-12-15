@@ -1,5 +1,5 @@
-File Toolkit release 2.4
+File Toolkit release 2.5
 Programs and their current versions (built by build.py)
 
-FileToolkit_v2.4.html
-Launcher_v1.2.html
+FileToolkit_v2.5.html
+Launcher_v1.3.html
