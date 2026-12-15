@@ -1,12 +1,12 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.3](../downloads/single/OTDR_Trace_Tools_v2.3.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.4](../downloads/single/OTDR_Trace_Tools_v2.4.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.3
+## OTDR Trace Tools v2.4
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.3.html`](OTDR_Trace_Tools_v2.3.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.4.html`](OTDR_Trace_Tools_v2.4.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
@@ -16,7 +16,15 @@ Program: [`OTDR_Trace_Tools_v2.3.html`](OTDR_Trace_Tools_v2.3.html) · Open it i
 
 Step-by-step instructions are in the panel on the right of each tab.
 
-### What's new in v2.3
+### What's new in v2.4
+
+- **Drag to sort the columns.** In the **Columns…** box (every program that has one) you can now drag a column to where you want it. A mouse can grab anywhere on the row; on a touch screen use the dots (⋮⋮) at the left of the row. The up and down arrows are still there. The list scrolls by itself when you drag near its top or bottom.
+- **Files with no usable ID: you decide.** Under *3. Settings* on the Sort tab, **Files the program skips** is **Leave them where they are** or **Put them in a folder** (it used to be only *Unsorted*; folders already called Unsorted stay where they are). The folder is called `Skipped` by default, you can rename it and the name is remembered; it is made inside the destination, with a folder named after the folder each file came from. **Move** mode copies the file there, checks it byte for byte, and only then removes the original; **Copy** mode copies it and the original stays. The default is *Put them in a folder*, as before.
+- **An Excel log of every skipped file** (`Skipped_files_{stamp}.xlsx`, with a name box): its name, the folder it was in, why it was skipped (for example *no serial number in the file name or inside*, or *the file changed after it was read*), what was done and where it went, plus an *About this run* sheet. When the files are left where they are, the log downloads; when they go in a folder, the log is saved in that folder too.
+- The Skipped folder is not read again by the next preview.
+- Tests: new `tests/t_round3.py`.
+
+### What was new in v2.3
 
 - **Look: light and dark.** A **Look** button in the header cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and remembers your choice. Printed labels and PDFs stay white.
 - **Name every download.** A name box beside each Save / Download button holds a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save. **Use the standard name** puts it back. Files written into a folder you chose keep their own names.
@@ -79,6 +87,7 @@ Serial number, cable ID, fibres, length, connector (or `connector-bundle-number`
 
 Run in headless Chromium, with the browser's private file system in place of the real folder picker:
 
+- **Round 3 (v2.4):** [`tests/t_round3.py`](tests/t_round3.py) checks Sort by ID with the skipped files left, put in a folder (copy and move), a custom folder name, the log's rows and that the Skipped folder is not read again.
 - **Round 2 (v2.3):** [`tests/t_round2.py`](tests/t_round2.py) checks the Look button, the name boxes, the Columns order (Excel and CSV) and dropping a folder.
 - **Refresh (v2.2):** [`tests/t_refresh.py`](tests/t_refresh.py) checks that each tab has its own button, that refreshing one tab leaves the others alone, that a busy tab asks first (Esc and Cancel change nothing) and that *Stop and refresh* stops the job.
 - **Against v1.2:** sorting, trace reading and renaming, run side by side on made-up trace files including bundle names. 60 comparisons, no differences.

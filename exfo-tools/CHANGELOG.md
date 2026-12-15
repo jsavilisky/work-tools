@@ -2,6 +2,10 @@
 
 Newest first. The version number is in each program's file name.
 
+## EXFO Exchange Job Builder v1.3 - 2026-12-15
+
+- Shared code update, nothing you will notice. **Retired:** v1.2 is in [`retired/`](../retired/README.md).
+
 ## EXFO Exchange Job Builder v1.2 - 2026-12-14
 
 - **Look: light and dark** (Auto, Light, Dark), remembered.

@@ -164,6 +164,14 @@ header.tt-head .tt-by~.tt-theme{margin-left:0}
 .tt-collist{overflow:auto;margin:0 0 14px;border:1px solid var(--t-line);border-radius:8px;min-height:60px}
 .tt-colrow{display:flex;align-items:center;gap:8px;padding:5px 8px;border-bottom:1px solid var(--t-line)}
 .tt-colrow:last-child{border-bottom:0}
+.tt-colrow{position:relative;background:var(--t-card,var(--t-bg,#fff));cursor:grab;user-select:none;-webkit-user-select:none}
+.tt-colrow .grip{width:14px;flex:none;color:var(--t-mut);font-size:15px;line-height:1;letter-spacing:-2px;touch-action:none;cursor:grab;text-align:center}
+.tt-sorting .tt-colrow{transition:transform .12s ease}
+.tt-sorting .tt-colrow.tt-dragging{transition:none;z-index:2;cursor:grabbing;box-shadow:0 4px 14px rgba(0,0,0,.22);outline:2px solid var(--t-teal)}
+.tt-sorting{cursor:grabbing}
+.tt-colrow.tt-dropped{animation:tt-drop .5s ease}
+@keyframes tt-drop{0%{background:var(--t-over)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.tt-sorting .tt-colrow{transition:none}.tt-colrow.tt-dropped{animation:none}}
 .tt-colrow .n{width:24px;text-align:right;color:var(--t-mut);font-size:12.5px}
 .tt-colrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tt-ask .tt-colrow button{min-height:30px;min-width:34px;padding:0 8px;font-size:12px}
@@ -173,6 +181,12 @@ header.tt-head .tt-by~.tt-theme{margin-left:0}
 .tt-zone.tt-over{outline:2px dashed var(--t-teal);outline-offset:-3px;background-color:var(--t-over)}
 .tt-dropmsg{background:var(--t-warnbg);border:1px solid var(--t-warnbd);color:var(--t-ink);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13px}
 @media(max-width:700px){header.tt-head .tt-theme{padding:0 9px}header.tt-head .tt-theme span{display:none}}
+.tt-skip{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--t-line)}
+.tt-skip>label{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-weight:600;font-size:13px;margin:0}
+.tt-skip select,.tt-skip input{min-height:34px}
+.tt-skip>label[hidden]{display:none}
+.tt-skip .tt-name{flex:1 1 100%;margin:0}
+.tt-skipnote{flex:1 1 100%;color:var(--t-mut);font-size:12.5px}
 :root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}

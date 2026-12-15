@@ -2,6 +2,18 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.5 (2026-12-15)
+
+- **File Toolkit 2.5:**
+  - **Drag to sort the columns.** In the **Columns…** box you can drag a column to where you want it (mouse: anywhere on the row; touch: the dots at the left). The up and down arrows stay.
+  - **You decide what happens to skipped files.** Under *Settings* on Organizer, Gather Files, Split into Batches, Bulk Renamer, Copy and Compare and Duplicate Finder: **Leave them where they are** or **Put them in a folder** (default name `Skipped`, inside the destination, editable, remembered). Either way an Excel log (`Skipped_files_{stamp}.xlsx`, with a name box) has a row for every skipped file: name, the folder it was in, why it was skipped, what was done, where it is now. Leave: the log downloads and no folder changes. Put in a folder: each file is copied there, checked byte for byte, then removed from where it was (copy-only jobs copy it and the original stays); the log is saved in that folder. Nothing is deleted.
+  - **Organizer:** the old *Unsorted* choice is folded into this; folders already called Unsorted stay where they are.
+  - **Excel Match:** log only (cells kept because they already held something).
+  - A folder called Skipped is not searched again (Gather Files when putting files in a folder, Duplicate Finder, the Dupes tab).
+- **Launcher 1.3:** shared code update, nothing you will notice.
+- Tests: new `tests/t_round3.py`; the others were run again.
+- **Retired:** File Toolkit 2.4 and Launcher 1.2 are in [`retired/`](../retired/README.md).
+
 ## Release 2.4 (2026-12-14)
 
 - **File Toolkit 2.4:**

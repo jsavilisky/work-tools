@@ -1,5 +1,13 @@
 # Changelog: OTDR Trace Tools
 
+## 2.4 (2026-12-15)
+
+- **Drag to sort the columns** in the Columns… box (mouse: anywhere on the row; touch: the dots at the left). The arrows stay.
+- **Skipped files: you decide.** *Files the program skips* in the Sort settings: leave them where they are, or put them in a folder (default `Skipped`, editable, remembered, made inside the destination with a folder named after where each file came from). Move copies, checks byte for byte, then removes the original; Copy leaves the original. This replaces the old *Unsorted* choice (folders already called Unsorted stay).
+- **An Excel log of every skipped file** with the name, the folder it was in, why, what was done and where it went. It downloads when the files are left, and is saved in the Skipped folder when they are put there. Its name can be changed.
+- The Skipped folder is not read again by a new preview.
+- New test `tests/t_round3.py`. **Retired:** v2.3 is in [`retired/`](../retired/README.md).
+
 ## 2.3 (2026-12-14)
 
 - **Look: light and dark.** A Look button in the header (Auto, Light, Dark) follows the computer's own setting until you choose; it is remembered.

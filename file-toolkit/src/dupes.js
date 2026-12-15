@@ -78,7 +78,7 @@ function dupes(el){const D=DUP,CFG=D.CFG,pl=(n,w,w2)=>`${num(n)} ${n===1?w:(w2||
   fresh=()=>({sets:[],near:[],lost:[],stats:null,opts:null}),cache=new Map();
 let S=fresh();
 const tf=()=>clean(q(el,'.tf').value.trim())||'Duplicates',
-  opts=()=>{const ex=q(el,'.ex').value.split(/[\s,;]+/).map(s=>s.replace(/^[.*]+/,'').toLowerCase()).filter(Boolean);return{kp:q(el,'.kp').value,tf:tf(),ex:ex.length?new Set(ex):null,exText:ex.join(', '),ne:q(el,'.ne').checked}},
+  opts=()=>{const ex=q(el,'.ex').value.split(/[\s,;]+/).map(s=>s.replace(/^[.*]+/,'').toLowerCase()).filter(Boolean);return{kp:q(el,'.kp').value,tf:tf(),sk:SK.mode()=='put'?SK.folder():null,ex:ex.length?new Set(ex):null,exText:ex.join(', '),ne:q(el,'.ne').checked}},
   dirOf=x=>x.p.replace(/\/$/,'')||'(main folder)',
   lab=g=>{const L=new Map();g.forEach(x=>{if(!L.has(x.hash))L.set(x.hash,String.fromCharCode(65+L.size%26))});return L};
 /* the lists that can be saved (all of them, however many show on screen) */
@@ -97,7 +97,7 @@ const offer=()=>{if(!S.stats||!S.sets.length&&!S.near.length)return noPrev(el);
 const find=async()=>{clr(el);const o=opts();S=fresh();S.opts=o;noPrev(el);log(el,`Looking in “${el.fd.name}”.`);
   const files=[];let n=0;phase(el);
   const w=async(d,p)=>{for await(const[name,h]of d.entries()){if(el.stop)throw new Stop();
-    if(h.kind==='directory'){if(!p&&name.toLowerCase()===o.tf.toLowerCase())continue;await w(h,p+name+'/')}
+    if(h.kind==='directory'){if(!p&&(name.toLowerCase()===o.tf.toLowerCase()||o.sk&&name.toLowerCase()===o.sk.toLowerCase()))continue;await w(h,p+name+'/')}
     else{if(o.ex&&!o.ex.has(D.extOf(name).slice(1).toLowerCase()))continue;files.push({d,n:name,h,p});if(++n%200===0){busy(el,'Step 1 of 4: listing the files… '+num(n));await yld()}}}};
   await w(el.fd,'');log(el,`${pl(files.length,'file')} found${o.ex?` (only ${o.exText})`:''}.`);
   /* step 2: sizes */
@@ -143,16 +143,16 @@ const find=async()=>{clr(el);const o=opts();S=fresh();S.opts=o;noPrev(el);log(el
   offer()};
 /* moving the extra copies: nothing is ever deleted; each one goes into the Duplicates folder and keeps its folder path */
 const move=async()=>{if(!S.sets.length)return log(el,'Click “Find duplicates” first. There is nothing to move yet.','bad');
-  const t=S.opts.tf,jobs=[];for(const s of S.sets){s.ok=null;for(const x of s.files.slice(1))if(!/^(Moved|Copied)/.test(x.res||''))jobs.push({x,s})}
+  const t=S.opts.tf,jobs=[],SL=SK.list();for(const s of S.sets){s.ok=null;for(const x of s.files.slice(1))if(!/^(Moved|Copied)/.test(x.res||''))jobs.push({x,s})}
   if(!jobs.length)return log(el,'Nothing left to move. Click “Find duplicates” again to check.','ok');const bytes=jobs.reduce((a,j)=>a+j.x.size,0);
-  if(!confirm(`Move ${pl(jobs.length,'extra copy','extra copies')} (${fmt(bytes)}) into the folder “${t}” inside “${el.fd.name}”?\n\n• In each set the KEEP copy stays where it is.\n• Each file keeps its folder path inside “${t}”, so it is easy to put back.\n• Nothing is deleted. A file is skipped if it changed after the comparison.`))return log(el,'Cancelled. Nothing was changed.');
+  if(!confirm(`Move ${pl(jobs.length,'extra copy','extra copies')} (${fmt(bytes)}) into the folder “${t}” inside “${el.fd.name}”?\n\n• In each set the KEEP copy stays where it is.\n• Each file keeps its folder path inside “${t}”, so it is easy to put back.\n• Nothing is deleted. A file is skipped if it changed after the comparison.`+(SK.mode()=='put'?`\n• A skipped file is moved into “${SK.folder()}”, with a log of why.`:'')))return log(el,'Cancelled. Nothing was changed.');
   el.real=1;
   const keepOK=s=>s.ok||(s.ok=(async()=>{try{const k=s.files[0],f=await k.h.getFile();return f.size===k.size&&f.lastModified===k.t}catch{return false}})());
   const dirs=new Map(),dirFor=p=>{let r=dirs.get(p);if(!r){r=(async()=>{let d=await el.fd.getDirectoryHandle(t,{create:true});for(const s of p.split('/').filter(Boolean))d=await d.getDirectoryHandle(s,{create:true});return d})();dirs.set(p,r)}return r};
   let n=0,moved=0,there=0,changed=0,keepBad=0,fail=0,mb=0;log(el,`Moving ${pl(jobs.length,'file')}…`);phase(el);
   await D.pool(jobs,4,async({x,s})=>{const was=x.p+x.n;
-    try{if(!await keepOK(s)){keepBad++;x.res='Not moved: the KEEP copy changed or is missing';el.rec.push(`SKIPPED  ${was}  (the KEEP copy ${s.files[0].p}${s.files[0].n} changed or is missing)`);return}
-      const f0=await x.h.getFile();if(f0.size!==x.size||f0.lastModified!==x.t){changed++;x.res='Not moved: the file changed after the comparison';el.rec.push(`SKIPPED  ${was}  (the file changed after the comparison; run Find again)`);return}
+    try{if(!await keepOK(s)){keepBad++;x.res='Not moved: the KEEP copy changed or is missing';el.rec.push(`SKIPPED  ${was}  (the KEEP copy ${s.files[0].p}${s.files[0].n} changed or is missing)`);SL.add({n:x.n,p:x.p,d:x.d,h:x.h,why:`the KEEP copy (${s.files[0].p}${s.files[0].n}) changed or is missing, so this copy was not treated as a duplicate`});return}
+      const f0=await x.h.getFile();if(f0.size!==x.size||f0.lastModified!==x.t){changed++;x.res='Not moved: the file changed after the comparison';el.rec.push(`SKIPPED  ${was}  (the file changed after the comparison; run Find again)`);SL.add({n:x.n,p:x.p,d:x.d,h:x.h,why:'the file changed after the comparison, so it was not moved as a duplicate'});return}
       const dir=await dirFor(x.p);let name=x.n,note='';const eh=await D.fileOf(dir,name);
       if(eh){if(await D.sameFile(f0,await eh.getFile())){await x.d.removeEntry(x.n);there++;mb+=x.size;x.res=`Moved: an identical file was already in ${t}/${x.p}${name}, so only the original was removed`;el.rec.push(`MOVED    ${was}  →  ${t}/${x.p}${name}  (an identical file was already there, so only the original was removed)  [set ${s.n}, same as ${s.files[0].p}${s.files[0].n}]`);return}name=await D.uniqName(dir,x.n);note=`  (name already used, saved as ${name})`}
       else if(await D.exists(dir,name)){name=await D.uniqName(dir,x.n);note=`  (name already used, saved as ${name})`}
@@ -162,11 +162,13 @@ const move=async()=>{if(!S.sets.length)return log(el,'Click “Find duplicates�
       moved++;mb+=x.size;x.res=(tail?'Copied, original NOT removed: ':'Moved to ')+`${t}/${x.p}${name}`;el.rec.push(`${tail?'COPIED  ':'MOVED   '} ${was}  →  ${t}/${x.p}${name}${note}  [set ${s.n}, same as ${s.files[0].p}${s.files[0].n}]${tail}`)}
     catch(e){fail++;x.res='FAILED: '+(e.message||e);log(el,`Problem with ${was}: ${e.message||e}`,'bad');el.rec.push(`FAILED   ${was}  – ${e.message||e}`)}
     finally{pg(el,++n,jobs.length,`Moving file ${num(n)} of ${num(jobs.length)}`);await yld()}},el);
+  await skipEnd(el,SK,SL,{root:el.fd,moves:true});
   log(el,`${pl(moved+there,'file')} moved into “${t}” (${fmt(mb)})${there?`, ${there} of them were already there`:''}.${changed?` ${changed} skipped because they changed.`:''}${keepBad?` ${keepBad} skipped because the KEEP copy changed or is missing.`:''}${fail?` ${fail} had problems (see the log).`:''}`,fail?'bad':'ok');
   if(el.stop){log(el,'Stopped. What was already moved stays moved. Click “Find duplicates” again to see what is left.','bad');el.rec.push('STOPPED by the user')}
   else log(el,'Click “Find duplicates” again to check that nothing is left.');
   offer()};
 mk(el,`<div class="card"><b>Settings</b><div class="grid"><label>Which copy stays where it is<select class="kp"><option value="clean">Cleanest name (no “(2)” or “Copy”), then shortest<option value="path">First by folder and name (A to Z)<option value="old">The oldest<option value="new">The newest</select></label><label>Move the extra copies into this folder<input class="tf" value="Duplicates"></label><label>Only look at these file types (empty = every file)<input class="ex" placeholder="for example: trc, sor, pdf"></label><label class="ck"><input type="checkbox" class="ne" checked> Ignore empty (0 byte) files</label></div></div>`,
   `<button data-a="sc" class="pri">Find duplicates</button><button data-a="mv">Move the extra copies</button>`,{sc:find,mv:move});
+const SK=skipBox(el,'dupes',{moves:()=>true});
 el.onfolder=()=>{S=fresh();cache.clear();noPrev(el)};
 el.querySelectorAll('.kp,.tf,.ex,.ne').forEach(c=>c.onchange=()=>{if(S.stats){S=fresh();noPrev(el);log(el,'A setting changed, so the list was cleared. Click “Find duplicates” again.')}})}

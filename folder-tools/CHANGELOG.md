@@ -2,6 +2,13 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Date Folder Creator v2.4 and Duplicate Finder v2.4 - 2026-12-15
+
+- **Drag to sort the columns** in the Columns… box (mouse: anywhere on the row; touch: the dots at the left). The arrows stay.
+- **Duplicate Finder: you decide what happens to skipped files.** A file that changed after the comparison, or whose KEEP copy changed or went missing, is left where it is or put in a folder, as you choose (default `Skipped`, inside the folder you chose, editable, remembered). An Excel log (`Skipped_files_{stamp}.xlsx`) lists each one with the reason. The Skipped folder is not searched again.
+- **Date Folder Creator: a log of folders that could not be made** (an Excel file with the folder, where it was to go and why). Nothing is moved, so there is no folder choice.
+- New test `tests/t_round3.py`. **Retired:** the 2.3 versions are in [`retired/folder-tools/`](../retired/README.md).
+
 ## Date Folder Creator v2.3 and Duplicate Finder v2.3 - 2026-12-14
 
 - **Look: light and dark.** A Look button in the header (Auto, Light, Dark) follows the computer's own setting until you choose; it is remembered.
