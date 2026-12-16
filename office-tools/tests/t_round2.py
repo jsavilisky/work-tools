@@ -26,7 +26,7 @@ with sync_playwright() as p:
     pg.on('dialog', lambda d: d.accept())
 
     # ================= Look button =================
-    pg.goto(url('List_Compare_v2.4.html')); pg.wait_for_timeout(400)
+    pg.goto(url('List_Compare_v2.5.html')); pg.wait_for_timeout(400)
     th = pg.locator('header .tt-theme')
     check('Look button is in the header, once', th.count() == 1)
     check('Look starts on Auto, the page follows the computer', 'Auto' in th.inner_text() and pg.evaluate("document.documentElement.dataset.theme") is None, th.inner_text())
@@ -40,12 +40,12 @@ with sync_playwright() as p:
     pg.locator('header .tt-theme').click()
     check('Look: third click = back to Auto', pg.evaluate("document.documentElement.dataset.theme") is None)
     # the computer's own dark setting is followed while on Auto
-    pg2 = ctx.new_page(); pg2.emulate_media(color_scheme='dark'); pg2.goto(url('List_Compare_v2.4.html')); pg2.wait_for_timeout(300)
+    pg2 = ctx.new_page(); pg2.emulate_media(color_scheme='dark'); pg2.goto(url('List_Compare_v2.5.html')); pg2.wait_for_timeout(300)
     check('On Auto the computer\'s dark setting is followed', pg2.evaluate("getComputedStyle(document.body).backgroundColor") == bg_dark, pg2.evaluate("getComputedStyle(document.body).backgroundColor"))
     pg2.close()
 
     # ================= Compare Two Lists: name box + Columns on the saved table =================
-    pg.goto(url('List_Compare_v2.4.html')); pg.wait_for_timeout(300)
+    pg.goto(url('List_Compare_v2.5.html')); pg.wait_for_timeout(300)
     run_lc(pg)
     bar = pg.locator('#resTable .savebar').first
     check('the saved-table bar has Download, Columns and a name box', bar.locator('button', has_text='Download').count() == 1 and bar.locator('button', has_text='Columns').count() == 1 and bar.locator('.tt-name input').count() == 1)
@@ -94,7 +94,7 @@ with sync_playwright() as p:
     d.value.save_as(D + '/r2_ord2.xlsx')
     check('the column order is remembered after reopening', [c.value for c in openpyxl.load_workbook(D + '/r2_ord2.xlsx').worksheets[0][1]] == H1)
     # Standard order + Use the standard name put things back
-    bar.locator('button', has_text='Columns').click(); pg.locator('.tt-colbox').get_by_role('button', name=re.compile('Standard order')).click(); pg.wait_for_timeout(100)
+    bar.locator('button', has_text='Columns').click(); pg.locator('.tt-colbox').get_by_role('button', name=re.compile('Standard columns')).click(); pg.wait_for_timeout(100)
     pg.locator('.tt-colbox').get_by_role('button', name='Done').click(); pg.wait_for_timeout(100)
     bar.locator('.tt-rs').click(); pg.wait_for_timeout(100)
     with pg.expect_download() as d: bar.locator('button', has_text='Download').click()
@@ -116,7 +116,7 @@ with sync_playwright() as p:
     # ================= dropping a folder (OPFS folder + synthetic drop) =================
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(type('Q', (http.server.SimpleHTTPRequestHandler,), {'log_message': lambda *x: None}), directory=PROGRAMS))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    pg.goto('http://127.0.0.1:%d/%s' % (srv.server_address[1], os.path.basename(url('List_Compare_v2.4.html')))); pg.wait_for_timeout(300)
+    pg.goto('http://127.0.0.1:%d/%s' % (srv.server_address[1], os.path.basename(url('List_Compare_v2.5.html')))); pg.wait_for_timeout(300)
     pg.get_by_role('button', name='Check a folder against a list (Expected vs Actual)').click()
     made = pg.evaluate("""async()=>{const r=await navigator.storage.getDirectory();try{await r.removeEntry('r2drop',{recursive:true})}catch(e){}
       const d=await r.getDirectoryHandle('r2drop',{create:true});const s=await d.getDirectoryHandle('inner',{create:true});

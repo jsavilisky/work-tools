@@ -2,6 +2,10 @@
 
 Newest first. The version number is in each program's file name.
 
+## EXFO Exchange Job Builder v1.4 - 2026-12-16
+
+- Shared code update (the Columns tick boxes and result tabs added elsewhere). Nothing you will notice here: the job file has no Columns button, because EXFO Exchange needs that exact column order. **Retired:** v1.3 is in [`retired/`](../retired/README.md).
+
 ## EXFO Exchange Job Builder v1.3 - 2026-12-15
 
 - Shared code update, nothing you will notice. **Retired:** v1.2 is in [`retired/`](../retired/README.md).

@@ -2,6 +2,15 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.7 (2026-12-16)
+
+- **File Toolkit 2.7:**
+  - **Leave out the columns you do not need.** Every column in the **Columns…** box has a tick box; an unticked column is left out of the saved Excel, CSV or text file. The button says how many are left out, the choice is remembered, and at least one column always stays. *Standard order* is now **Standard columns** (ticks everything, first order).
+  - The results of this program are log lines and a saved preview, so there are no result tabs here.
+- **Launcher 1.4:** shared code update, nothing you will notice.
+- Tests: new `tests/t_round5.py`; the others were run again.
+- **Retired:** File Toolkit 2.6 and Launcher 1.3 are in [`retired/`](../retired/README.md).
+
 ## Release 2.6 (2026-12-16)
 
 - **File Toolkit 2.6:**

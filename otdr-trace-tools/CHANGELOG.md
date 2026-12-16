@@ -1,5 +1,11 @@
 # Changelog: OTDR Trace Tools
 
+## 2.5 (2026-12-16)
+
+- **Leave out the columns you do not need.** Every column in the Columns… box has a tick box; an unticked column is left out of the saved file and, on Read fields, out of the preview table. The button says how many are left out. *Standard order* is now **Standard columns**.
+- **The Sort by ID report has two tabs:** *What it would do* and *Things to check (n)* (only when there is something to check).
+- New test `tests/t_round5.py`. **Retired:** v2.4 is in [`retired/`](../retired/README.md).
+
 ## 2.4 (2026-12-15)
 
 - **Drag to sort the columns** in the Columns… box (mouse: anywhere on the row; touch: the dots at the left). The arrows stay.

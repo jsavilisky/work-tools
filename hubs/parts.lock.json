@@ -2,70 +2,70 @@
  "exfo": {
   "parts": {
    "job": {
-    "file": "EXFO_Exchange_Job_Builder_v1.3.html",
-    "sha": "894fe3e9e06ded95"
+    "file": "EXFO_Exchange_Job_Builder_v1.4.html",
+    "sha": "8e5cccef5515692b"
    },
    "lc": {
-    "file": "List_Compare_v2.4.html",
-    "sha": "19bc0461ea0e82d7"
+    "file": "List_Compare_v2.5.html",
+    "sha": "3e54f1b85243d2ce"
    },
    "otdr": {
-    "file": "OTDR_Trace_Tools_v2.4.html",
-    "sha": "c3722d7579904c0e"
+    "file": "OTDR_Trace_Tools_v2.5.html",
+    "sha": "ddfd0cca343e02d3"
    }
   },
-  "shell": "b182c6390ace4c30",
+  "shell": "c8927ef6616dfa37",
   "tabs": "97dd83c22160d7a5",
-  "version": "1.2"
+  "version": "1.3"
  },
  "file": {
   "parts": {
    "cln": {
-    "file": "Excel_Cleanup_v1.6.html",
-    "sha": "af7dd09c1da6ac13"
+    "file": "Excel_Cleanup_v1.7.html",
+    "sha": "dafcc43bba5208f9"
    },
    "ft": {
-    "file": "FileToolkit_v2.6.html",
-    "sha": "eb073b56f05ae58c"
+    "file": "FileToolkit_v2.7.html",
+    "sha": "de59f9b2cd0cc325"
    },
    "lbl": {
-    "file": "Label_Maker_v1.4.html",
-    "sha": "ae5437da64c7788a"
+    "file": "Label_Maker_v1.5.html",
+    "sha": "6bc6fed3f879e18c"
    },
    "lc": {
-    "file": "List_Compare_v2.4.html",
-    "sha": "19bc0461ea0e82d7"
+    "file": "List_Compare_v2.5.html",
+    "sha": "3e54f1b85243d2ce"
    },
    "pdf": {
-    "file": "PDF_Merge_and_Split_v1.4.html",
-    "sha": "235967a7ce4145d5"
+    "file": "PDF_Merge_and_Split_v1.5.html",
+    "sha": "72c32aac9964e17c"
    },
    "tta": {
-    "file": "Test_Time_Averages_v1.2.html",
-    "sha": "58849eec7433bcab"
+    "file": "Test_Time_Averages_v1.3.html",
+    "sha": "5192788f0f32d387"
    },
    "wms": {
-    "file": "Workbook_Merge_and_Split_v1.4.html",
-    "sha": "ec1bb60babecd057"
+    "file": "Workbook_Merge_and_Split_v1.5.html",
+    "sha": "aa08ec2a55e7625f"
    }
   },
-  "shell": "b182c6390ace4c30",
+  "shell": "c8927ef6616dfa37",
   "tabs": "7378bf1a86e35395",
-  "version": "1.4"
+  "version": "1.5"
  },
  "folder": {
   "parts": {
    "dfc": {
-    "file": "Date_Folder_Creator_v2.4.html",
-    "sha": "a816f2357d85a504"
+    "file": "Date_Folder_Creator_v2.5.html",
+    "sha": "4169ed6d1438f7e4"
    },
    "ft": {
-    "file": "FileToolkit_v2.6.html",
-    "sha": "eb073b56f05ae58c"
+    "file": "FileToolkit_v2.7.html",
+    "sha": "de59f9b2cd0cc325"
    }
   },
-  "shell": "b182c6390ace4c30",
+  "shell": "c8927ef6616dfa37",
   "tabs": "92ba96da6b2c2639",
-  "version": "1.3"
+  "version": "1.4"
  }
 }

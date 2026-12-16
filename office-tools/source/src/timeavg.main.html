@@ -18,15 +18,10 @@
   <div id="unitNote"></div>
   <div class="stats" id="stats"></div>
   <div id="noGapNote"></div>
-  <h3>Time to do each cable</h3>
-  <div class="muted">One line per cable ID. The time is from the cable's first test to its last test, in minutes.</div>
-  <div id="cableTbl"></div>
-  <h3>Time from one cable to the next</h3>
-  <div class="muted">The minutes between the last test of one cable and the first test of the next cable.</div>
-  <div id="betweenTbl"></div>
-  <div id="unitBlock" hidden>
-    <h3>All test units side by side</h3>
-    <div id="unitTbl"></div>
+  <div id="resTabs">
+    <div id="cableBox"><div class="muted">One line per cable ID. The time is from the cable's first test to its last test, in minutes.</div><div id="cableTbl"></div></div>
+    <div id="betweenBox"><div class="muted">The minutes between the last test of one cable and the first test of the next cable.</div><div id="betweenTbl"></div></div>
+    <div id="unitBlock"><div class="muted">Every test unit side by side.</div><div id="unitTbl"></div></div>
   </div>
   <div class="row" style="margin-top:14px"><button class="primary" id="dlAll">Download everything as Excel</button>
     <span class="muted">One workbook with a sheet for the summary, each table and any skipped rows.</span></div>

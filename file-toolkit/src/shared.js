@@ -51,7 +51,7 @@ const nameStamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`${
 
 /* ---- "Save the preview as": every tab that shows a preview hands its WHOLE list (not only the lines shown on screen) to setPrev ---- */
 const dirp=p=>String(p||'').replace(/\/$/,'')||'(main folder)';
-function setPrev(el,title,H,R,opt){opt=opt||{};if(!R.length&&!(opt.extra&&opt.extra.length))return noPrev(el);el.pv={title,H,R,opt};const b=q(el,'.pvbar');if(!b)return;b.hidden=false;q(el,'.pvn').textContent=`${num(R.length)} ${R.length==1?'row':'rows'} in the preview.`}
+function setPrev(el,title,H,R,opt){opt=opt||{};if(!R.length&&!(opt.extra&&opt.extra.length))return noPrev(el);el.pv={title,H,R,opt};const b=q(el,'.pvbar');if(!b)return;b.hidden=false;const cb=q(b,'.tt-cols');if(cb)cb.dispatchEvent(new Event('pointerenter'));q(el,'.pvn').textContent=`${num(R.length)} ${R.length==1?'row':'rows'} in the preview.`}
 const noPrev=el=>{el.pv=null;const b=q(el,'.pvbar');if(b)b.hidden=true};
 async function savePrev(el,p,f){const ext={x:'xlsx',c:'csv',t:'txt'}[f],n=el.nbs.prev.get('.'+ext),oc=TT.cols.apply(prevKey(el,p),p.H,p.R);p={...p,H:oc.H,R:oc.R};const when=new Date().toLocaleString(),fo=p.opt.src||(el.fd?el.fd.name:''),f2=el.f2?el.f2.name:'',what=p.opt.src?'Workbook':'Folder',more=p.opt.extra||[];
   const sum=[['Program','File Toolkit v'+VER],['Tool',el.tn],['List',p.title],[what,fo],...(f2?[['Second folder',f2]]:[]),['Date',when],['Rows',p.R.length],['Nothing was changed by saving this list','']];

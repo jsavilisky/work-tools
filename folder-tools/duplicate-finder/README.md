@@ -4,7 +4,7 @@
 
 Finds files that are identical **byte for byte**, shows them in sets with the copy that stays (KEEP) and the extras, saves the list as Excel, CSV or text, and can move the extras aside. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it works. No install, no internet, nothing uploaded.
 
-Program: [`../programs/Duplicate_Finder_v2.4.html`](../programs/Duplicate_Finder_v2.4.html) · **Version 2.4** · In the browser at the permanent address [`open/duplicate-finder/`](https://jsavilisky.github.io/work-tools/open/duplicate-finder/)
+Program: [`../programs/Duplicate_Finder_v2.5.html`](../programs/Duplicate_Finder_v2.5.html) · **Version 2.5** · In the browser at the permanent address [`open/duplicate-finder/`](https://jsavilisky.github.io/work-tools/open/duplicate-finder/)
 
 **New in 2.4:** drag a column to reorder it in the **Columns…** box, and **Files the program skips**: a file that changed after the comparison, or whose KEEP copy changed or went missing, is left where it is or put in a folder named `Skipped` (inside the folder you chose; you can rename it), with an Excel log of every skipped file and why. The Skipped folder is not searched again.
 

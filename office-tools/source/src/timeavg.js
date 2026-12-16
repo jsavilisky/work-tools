@@ -217,10 +217,13 @@ function render() {
   const T = tables(SHOWN, true), F = tables(SHOWN, false), nw = { 3: () => 'nw', 4: () => 'nw', 6: () => 'nw' };
   renderTable($('#cableTbl'), T.cable.h, T.cable.rows, { classes: nw, save: { headers: F.cable.h, rows: F.cable.rows, name: 'By cable' } });
   renderTable($('#betweenTbl'), T.between.h, T.between.rows, { classes: { 2: () => 'nw', 3: () => 'nw', 5: () => 'nw' }, save: { headers: F.between.h, rows: F.between.rows, name: 'Between cables' } });
-  $('#unitBlock').hidden = !byUnit.length;
+  RT.hide(2, !byUnit.length); RT.select(0);
   if (byUnit.length) renderTable($('#unitTbl'), T.unit.h, T.unit.rows, { classes: { 5: () => 'nw', 6: () => 'nw' }, save: { headers: F.unit.h, rows: F.unit.rows, name: 'By unit' } });
 }
 
+/* the results have tabs: the time to do each cable, the time between cables, and (with more than one test unit) all the units side by side. The totals stay above them. */
+const RT = TT.tabs.make([{ label: 'Time to do each cable', node: $('#cableBox') }, { label: 'Time from one cable to the next', node: $('#betweenBox') }, { label: 'All test units', node: $('#unitBlock') }], { label: 'Results' });
+$('#resTabs').replaceWith(RT.el);
 /* the tables, as arrays - the screen and the Excel file use the same ones */
 function tables(S, text) {   // text = true: times as short text for the screen; false: real Excel dates for the file
   const R = S.R; const D = text ? fmtStamp : asDate;

@@ -6,14 +6,14 @@ Six small desktop-style utilities for everyday office and field-office paperwork
 
 | Program | Version | What it does |
 |---|---|---|
-| [List Compare](#1-list-compare) | **v2.4** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
-| [Excel Cleanup](#2-excel-cleanup) | **v1.6** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
-| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.4** | Combines many workbooks into one sheet, or cuts one sheet into many files |
-| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.4** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
-| [Label Maker](#5-label-maker) | **v1.4** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
-| [Test Time Averages](#6-test-time-averages) | **v1.2** | Reads an Excel or CSV list of test results and gives the average time it takes to do a cable and the average time from one cable to the next |
+| [List Compare](#1-list-compare) | **v2.5** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
+| [Excel Cleanup](#2-excel-cleanup) | **v1.7** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
+| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.5** | Combines many workbooks into one sheet, or cuts one sheet into many files |
+| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.5** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
+| [Label Maker](#5-label-maker) | **v1.5** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
+| [Test Time Averages](#6-test-time-averages) | **v1.3** | Reads an Excel or CSV list of test results and gives the average time it takes to do a cable and the average time from one cable to the next |
 
-The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.4.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
+The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.5.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
 
 ---
 
@@ -71,10 +71,11 @@ Developed and tested with Chrome. Edge uses the same engine and is expected to b
 * **The Tabby Technologies look,** the same in every program in this repository.
 * **A permanent web address** for each program on the project's web page (for example `open/list-compare/`), with no version number in it.
 * **Drag to sort the columns.** In the **Columns…** box (List Compare, Workbook Merge and Split, Test Time Averages) drag a column to where you want it: mouse anywhere on the row, touch with the dots at the left. The arrows stay.
+* **Result tabs.** Where a program shows two or more separate results, they are tabs: Excel Cleanup (*What changed* and *Preview*) and Test Time Averages (*Time to do each cable*, *Time from one cable to the next* and, when the file has more than one test unit, *All test units*). The first tab opens first, and the tabs are reachable with the arrow keys. Programs with one list or one table (List Compare, Workbook Merge and Split, PDF Merge and Split, Label Maker) have nothing to split, so they have no result tabs.
 * **Version badge** next to the title, and the version is part of the file name and the browser tab title.
 * **Name every download.** A name box beside each Save / Download button holds a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save. **Use the standard name** puts it back. Refresh does not clear a remembered name; it is a setting.
 * **Look: light and dark.** A **Look** button in the header cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and remembers your choice. Printed labels and PDFs stay white.
-* **Choose the column order.** A **Columns…** button beside Save / Download moves columns up or down in the Excel, CSV and text files. Order only: nothing is left out. It is remembered; **Standard order** puts it back. (The saved tables of List Compare, Workbook Merge and Split and Test Time Averages. Cleaned, merged and split data, PDFs and labels are not reordered.)
+* **Choose the column order, and leave out the ones you do not need.** A **Columns…** button beside Save / Download moves columns up or down, and every column has a tick box: an unticked column is left out of the Excel, CSV and text files, and out of the table on the screen. The button says how many are left out. It is remembered; **Standard columns** puts it back. (The saved tables of List Compare, Workbook Merge and Split and Test Time Averages. Cleaned, merged and split data, PDFs and labels are not reordered.)
 * **Browse or drop.** Anywhere the program asks for a file or a folder you can click the button or drag the file or folder onto the box.
 * **Automatic change log.** When you download results, a plain-text log (`<output name>_log.txt`) is downloaded next to them listing what was read, which options were used and what was changed. Untick *"Also download a change log"* if you do not want it, or use *Download log of last run* at any time. Logs are UTF-8 text with Windows line endings, so they open cleanly in Notepad. Programs that produce a `.zip` also include the log inside the zip.
 * **Progress you can read, and a Stop button** (List Compare 2.1, Excel Cleanup 1.1, Workbook Merge and Split 1.1, PDF Merge and Split 1.1). A long job shows what it is on, `x of y`, the percent, and about how long is left, and keeps the screen awake while it runs. **Stop** ends the job; nothing is saved or changed.
@@ -369,12 +370,12 @@ office-tools/
 ├── THIRD_PARTY_NOTICES.md        open-source libraries used
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
-│   ├── List_Compare_v2.4.html
-│   ├── Excel_Cleanup_v1.6.html
-│   ├── Workbook_Merge_and_Split_v1.4.html
-│   ├── PDF_Merge_and_Split_v1.4.html
-│   ├── Label_Maker_v1.4.html
-│   └── Test_Time_Averages_v1.2.html
+│   ├── List_Compare_v2.5.html
+│   ├── Excel_Cleanup_v1.7.html
+│   ├── Workbook_Merge_and_Split_v1.5.html
+│   ├── PDF_Merge_and_Split_v1.5.html
+│   ├── Label_Maker_v1.5.html
+│   └── Test_Time_Averages_v1.3.html
 ├── source/                       what the programs are built from
 │   ├── build.js                  Node script that assembles programs/
 │   ├── programs.json             names, versions, taglines, libraries

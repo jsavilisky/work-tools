@@ -2,6 +2,12 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Date Folder Creator v2.5 and Duplicate Finder v2.5 - 2026-12-16
+
+- **Leave out the columns you do not need.** Every column in the Columns… box has a tick box; an unticked column is left out of the saved list or preview. The button says how many are left out. *Standard order* is now **Standard columns**.
+- **Duplicate Finder: result tabs** (*Identical sets*, *Look alike, NOT duplicates*, *Could not be read*), with the summary above them. Date Folder Creator has one table, so no tabs.
+- New test `duplicate-finder/tests/t_round5.py`. **Retired:** the 2.4 versions are in [`retired/folder-tools/`](../retired/README.md).
+
 ## Date Folder Creator v2.4 and Duplicate Finder v2.4 - 2026-12-15
 
 - **Drag to sort the columns** in the Columns… box (mouse: anywhere on the row; touch: the dots at the left). The arrows stay.

@@ -69,24 +69,32 @@ TT.name={
   const nb=TT.name.attach(inp,o);nb.el=wrap;return nb}
 };
 
-/* ================= column order for Excel and CSV downloads ================= */
+/* ================= column order, and which columns to keep, for Excel and CSV downloads ================= */
 const hkeys=H=>{const seen={};return H.map(h=>{const b=String(h==null?'':h);seen[b]=(seen[b]||0)+1;return seen[b]>1?b+'#'+seen[b]:b})};
 TT.cols={
  /* the saved order, as a list of positions in H (new headings not in the saved list go last, in their own order) */
  order(key,H){const k=hkeys(H),sv=S.get('cols.'+prog()+'.'+key,null),out=[];if(Array.isArray(sv))for(const n of sv){const i=k.indexOf(n);if(i>=0&&!out.includes(i))out.push(i)}for(let i=0;i<H.length;i++)if(!out.includes(i))out.push(i);return out},
- /* {H, R} in the saved order. Rows may be arrays. Nothing is left out. */
- apply(key,H,R){const o=TT.cols.order(key,H);if(o.every((v,i)=>v===i))return{H,R};return{H:o.map(i=>H[i]),R:R.map(r=>o.map(i=>r[i]))}},
- /* the "Columns" button: o = {key, headers:()=>[...], onChange} */
- button(o){const b=el('button',(o.cls?o.cls+' ':'')+'tt-cols','Columns…');b.type='button';b.title='Choose the order of the columns in the saved file';b.onclick=()=>TT.cols.dialog(o);return b},
- dialog(o){const KEY=typeof o.key==='function'?o.key():o.key,H=o.headers().map(h=>String(h==null?'':h)),k=hkeys(H);let ord=TT.cols.order(KEY,o.headers());
-  const d=el('div','tt-ask'),box=el('div','box tt-colbox','<h3>Order of the columns</h3><p>Drag a column to where you want it, or use the arrows. The saved file follows this order. Nothing is left out.</p><div class="tt-collist"></div><div class="row"><button type="button" class="rs">Standard order</button><button type="button" class="pri ok">Done</button></div>');
+ /* the positions in H the person unticked in the Columns box ("left out") */
+ off(key,H){const k=hkeys(H),sv=S.get('hide.'+prog()+'.'+key,null);return Array.isArray(sv)?k.map((n,i)=>sv.includes(n)?i:-1).filter(i=>i>=0):[]},
+ /* the positions to keep, in the saved order, without the columns that were left out. Never empty: if every column was left out, all are kept. */
+ show(key,H){const o=TT.cols.order(key,H),f=TT.cols.off(key,H),s=o.filter(i=>f.indexOf(i)<0);return s.length?s:o},
+ /* {H, R} in the saved order and without the columns that were left out. Rows may be arrays. */
+ apply(key,H,R){const o=TT.cols.show(key,H);if(o.length===H.length&&o.every((v,i)=>v===i))return{H,R};return{H:o.map(i=>H[i]),R:R.map(r=>o.map(i=>r[i]))}},
+ /* the "Columns" button: o = {key, headers:()=>[...], onChange}. Its text says how many columns are left out. */
+ button(o){const b=el('button',(o.cls?o.cls+' ':'')+'tt-cols','Columns…');b.type='button';b.title='Choose the order of the columns in the saved file, and leave out the ones you do not need';
+  const lab=()=>{let n=0;try{const H=o.headers().map(h=>String(h==null?'':h)),K=typeof o.key==='function'?o.key():o.key;n=H.length-TT.cols.show(K,H).length}catch(e){}b.textContent=n>0?'Columns… ('+n+' left out)':'Columns…'};
+  b.onclick=()=>TT.cols.dialog({...o,onChange:()=>{lab();o.onChange&&o.onChange()}});b.addEventListener('pointerenter',lab);b.addEventListener('focus',lab);lab();return b},
+ dialog(o){const KEY=typeof o.key==='function'?o.key():o.key,H=o.headers().map(h=>String(h==null?'':h)),k=hkeys(H);let ord=TT.cols.order(KEY,o.headers());const gone=new Set(TT.cols.off(KEY,o.headers()));
+  const d=el('div','tt-ask'),box=el('div','box tt-colbox','<h3>Columns</h3><p>Tick the columns you want. Drag a column to where you want it, or use the arrows. The saved file follows this order. Columns you untick are left out of the saved file, and out of the table on the screen where one is shown.</p><div class="tt-collist"></div><p class="tt-colnote" role="status"></p><div class="row"><button type="button" class="rs">Standard columns</button><button type="button" class="pri ok">Done</button></div>');
   box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');d.append(box);const list=box.querySelector('.tt-collist');
-  const draw=()=>{list.innerHTML='';ord.forEach((i,p)=>{const r=el('div','tt-colrow'),nm=el('span','nm'),gr=el('span','grip','⋮⋮');nm.textContent=H[i]===''?'(no title)':H[i];gr.setAttribute('aria-hidden','true');r.title='Drag to move this column, or use the arrows';
+  const note=()=>{const n=ord.length-gone.size;box.querySelector('.tt-colnote').textContent=n?(n===ord.length?'All '+n+' columns will be saved.':n+' of '+ord.length+' columns will be saved. '+(ord.length-n)+' left out.'):'Tick at least one column.';box.querySelector('.ok').disabled=!n};
+  const draw=()=>{list.innerHTML='';ord.forEach((i,p)=>{const r=el('div','tt-colrow'+(gone.has(i)?' off':'')),nm=el('span','nm'),gr=el('span','grip','⋮⋮');nm.textContent=H[i]===''?'(no title)':H[i];gr.setAttribute('aria-hidden','true');r.title='Drag to move this column, or use the arrows';
+   const kp=el('input','on');kp.type='checkbox';kp.checked=!gone.has(i);kp.setAttribute('aria-label','Save the column '+nm.textContent);kp.onchange=()=>{if(kp.checked)gone.delete(i);else gone.add(i);r.classList.toggle('off',!kp.checked);note()};
    const up=el('button','small','▲'),dn=el('button','small','▼');up.type=dn.type='button';up.title='Move up';dn.title='Move down';up.setAttribute('aria-label','Move '+nm.textContent+' up');dn.setAttribute('aria-label','Move '+nm.textContent+' down');up.disabled=p===0;dn.disabled=p===ord.length-1;
    up.onclick=()=>{[ord[p-1],ord[p]]=[ord[p],ord[p-1]];draw();list.children[p-1].querySelector('.small').focus()};dn.onclick=()=>{[ord[p+1],ord[p]]=[ord[p],ord[p+1]];draw();list.children[p+1].querySelector('.small:last-child').focus()};
-   r.append(gr,el('span','n',String(p+1)),nm,up,dn);r.addEventListener('pointerdown',e=>drag(e,p,r));list.append(r)})};
+   r.append(gr,el('span','n',String(p+1)),kp,nm,up,dn);r.addEventListener('pointerdown',e=>drag(e,p,r));list.append(r)});note()};
   /* drag and drop: grab a row (the dots on a touch screen) and drop it where it belongs; the arrows still work */
-  const drag=(e,p,row)=>{if(e.button>0||e.target.closest('button'))return;if(e.pointerType==='touch'&&!e.target.closest('.grip'))return;
+  const drag=(e,p,row)=>{if(e.button>0||e.target.closest('button,input'))return;if(e.pointerType==='touch'&&!e.target.closest('.grip'))return;
    const rows=[...list.children],top=rows.map(r=>r.offsetTop),h=row.offsetHeight,y0=e.clientY,sc0=list.scrollTop,id=e.pointerId;let on=false,to=p,last=e.clientY;
    const place=()=>{const dy=last-y0+(list.scrollTop-sc0),mid=top[p]+h/2+dy;let t=0;rows.forEach((r,i)=>{if(i!==p&&top[i]+r.offsetHeight/2<mid)t++});to=t;
     row.style.transform='translateY('+dy+'px)';rows.forEach((r,i)=>{if(i===p)return;const sh=(to<p&&i>=to&&i<p)?h:(to>p&&i>p&&i<=to)?-h:0;r.style.transform=sh?'translateY('+sh+'px)':''})};
@@ -96,9 +104,28 @@ TT.cols={
     if(!on)return;try{row.releasePointerCapture(id)}catch(x){}const ok=ev.type==='pointerup'&&to!==p;if(ok){const[m]=ord.splice(p,1);ord.splice(to,0,m)}draw();if(ok){const b=list.children[to];b&&b.classList.add('tt-dropped');setTimeout(()=>b&&b.classList.remove('tt-dropped'),600)}};
    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end)};
   const close=()=>{document.removeEventListener('keydown',kd,true);d.remove()},kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};
-  box.querySelector('.rs').onclick=()=>{ord=H.map((_,i)=>i);draw()};
-  box.querySelector('.ok').onclick=()=>{const names=ord.map(i=>k[i]);if(ord.every((v,i)=>v===i))S.del('cols.'+prog()+'.'+KEY);else S.set('cols.'+prog()+'.'+KEY,names);close();o.onChange&&o.onChange()};
+  box.querySelector('.rs').onclick=()=>{ord=H.map((_,i)=>i);gone.clear();draw()};
+  box.querySelector('.ok').onclick=()=>{if(gone.size>=ord.length)return;const names=ord.map(i=>k[i]),hide=ord.filter(i=>gone.has(i)).map(i=>k[i]);if(ord.every((v,i)=>v===i))S.del('cols.'+prog()+'.'+KEY);else S.set('cols.'+prog()+'.'+KEY,names);if(hide.length)S.set('hide.'+prog()+'.'+KEY,hide);else S.del('hide.'+prog()+'.'+KEY);close();o.onChange&&o.onChange()};
   d.onclick=e=>{if(e.target===d)close()};document.addEventListener('keydown',kd,true);draw();document.body.append(d);box.querySelector('.ok').focus()}
+};
+
+/* ================= tabs: two or more views of one result, with the totals kept above them ================= */
+let tabSeq=0;
+TT.tabs={
+ /* tabs = [{label, node}] (node may be one element or a list). Each node is moved into its own panel, so the code that fills it keeps working.
+    o = {label (what a screen reader calls the group), start (the tab open first, default 0), onSelect(i)}.
+    Returns {el, select(i), name(i,text), hide(i,yes), at()}. Put .el where the first node was. */
+ make(tabs,o){o=o||{};const id='tt-tabs-'+(++tabSeq),root=el('div','tt-tabs'),bar=el('div','tt-tabbar'),bt=[],pn=[];let cur=-1;
+  bar.setAttribute('role','tablist');if(o.label)bar.setAttribute('aria-label',o.label);
+  const vis=()=>bt.map((b,i)=>i).filter(i=>!bt[i].hidden);
+  const sel=(i,focus)=>{if(!vis().length)return;if(bt[i]==null||bt[i].hidden)i=vis()[0];cur=i;bt.forEach((b,j)=>{const on=j===i;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;b.classList.toggle('on',on);pn[j].hidden=!on});if(focus)bt[i].focus();o.onSelect&&o.onSelect(i)};
+  tabs.forEach((t,i)=>{const b=el('button','tt-tab'),p=el('div','tt-pane');b.type='button';b.id=id+'-t'+i;p.id=id+'-p'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);b.textContent=t.label;
+   [].concat(t.node).forEach(n=>n&&p.append(n));
+   b.onclick=()=>sel(i);
+   b.onkeydown=e=>{const v=vis(),at=v.indexOf(i);let to=-1;if(e.key==='ArrowRight'||e.key==='ArrowDown')to=v[(at+1)%v.length];else if(e.key==='ArrowLeft'||e.key==='ArrowUp')to=v[(at-1+v.length)%v.length];else if(e.key==='Home')to=v[0];else if(e.key==='End')to=v[v.length-1];if(to>=0){e.preventDefault();sel(to,true)}};
+   bt.push(b);pn.push(p);bar.append(b)});
+  root.append(bar);pn.forEach(p=>root.append(p));sel(o.start||0);bar.hidden=vis().length<2;
+  return{el:root,select:i=>sel(i),at:()=>cur,name(i,text){bt[i].textContent=text},hide(i,yes){bt[i].hidden=!!yes;if(yes&&cur===i)sel(0);else if(cur<0||bt[cur].hidden)sel(0);bar.hidden=vis().length<2}}}
 };
 
 /* ================= an Excel file with no outside library (used for the skipped-files log) ================= */
@@ -416,18 +443,18 @@ function textTable(headers, rows, title) {
   const ln = r => headers.map((_, c) => cl(r[c]).padEnd(w[c])).join('  ').trimEnd();
   return [title, 'Date: ' + stamp(), plural(rows.length, 'row') + '.', '', ln(headers), w.map(n => '-'.repeat(n)).join('  '), ...rows.map(ln)].join('\r\n') + '\r\n';
 }
-/* column order: the person's saved order for a table (see the Columns button). rows start with the headings: reorderRows(key, [headings, ...rows]) */
+/* column order and the columns left out: the person's choice for a table (see the Columns button). rows start with the headings: reorderRows(key, [headings, ...rows]) */
 function reorderRows(key, rows) {
   if (!rows.length) return rows;
-  const o = TT.cols.order(key, rows[0]);
-  return o.every((v, i) => v === i) ? rows : rows.map(r => o.map(i => r[i]));
+  const o = TT.cols.show(key, rows[0]);
+  return o.length === rows[0].length && o.every((v, i) => v === i) ? rows : rows.map(r => o.map(i => r[i]));
 }
-function saveBar(headers, rows, name) {
+function saveBar(headers, rows, name, onChange) {
   if (!rows.length) return null;
   const sel = h('select', { 'aria-label': 'File type' }, h('option', { value: 'xlsx' }, 'Excel (.xlsx)'), h('option', { value: 'csv' }, 'CSV (.csv)'), h('option', { value: 'txt' }, 'Text (.txt)'));
   const note = h('span', { class: 'muted' });
   const btn = h('button', { class: 'small', type: 'button' }, 'Download');
-  const colsBtn = TT.cols.button({ key: 't.' + name, headers: () => headers, cls: 'small' });
+  const colsBtn = TT.cols.button({ key: 't.' + name, headers: () => headers, cls: 'small', onChange });
   const nb = TT.name.box({ key: 't.' + name, def: APP.name.replace(/\s+/g, '_') + '_' + name.replace(/\s+/g, '_') + '_{stamp}', ext: '.xlsx' });
   sel.addEventListener('change', () => nb.setExt('.' + sel.value));
   btn.addEventListener('click', safe(async () => {
@@ -445,13 +472,17 @@ function saveBar(headers, rows, name) {
 function renderTable(root, headers, rows, opts = {}) { // opts.save = false (no save bar) or {headers, rows, name} to save something other than what is shown
   const max = opts.max || 1000; const cls = opts.classes || {};
   const shown = rows.slice(0, max);
-  let html = '<div class="tbl-wrap"><table class="t"><thead><tr>' + headers.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>';
-  for (const r of shown) html += '<tr>' + r.map((c, i) => { const k = cls[i] ? cls[i](c, r) : ''; return '<td' + (k ? ' class="' + k + '"' : '') + '>' + esc(cellText(c)) + '</td>'; }).join('') + '</tr>';
+  /* columns the person left out in the Columns box are not shown either (they match the saved table by position) */
+  const sv0 = opts.save === false ? null : (opts.save || { headers, rows, name: opts.name || 'Table' });
+  let keep = headers.map((_, i) => i);
+  if (sv0 && sv0.headers.length >= headers.length) { const k = TT.cols.show('t.' + sv0.name, sv0.headers); keep = keep.filter(i => k.indexOf(i) >= 0); }
+  let html = '<div class="tbl-wrap"><table class="t"><thead><tr>' + keep.map(i => '<th>' + esc(headers[i]) + '</th>').join('') + '</tr></thead><tbody>';
+  for (const r of shown) html += '<tr>' + keep.map(i => { const c = r[i]; const k = cls[i] ? cls[i](c, r) : ''; return '<td' + (k ? ' class="' + k + '"' : '') + '>' + esc(cellText(c)) + '</td>'; }).join('') + '</tr>';
   html += '</tbody></table></div>';
   if (rows.length > max) html += '<div class="muted">Showing the first ' + max.toLocaleString() + ' of ' + rows.length.toLocaleString() + ' rows - the download has everything.</div>';
   if (!rows.length) html = '<div class="muted">Nothing to show.</div>';
   root.innerHTML = html;
-  if (opts.save !== false) { const sv = opts.save || { headers, rows, name: opts.name || 'Table' }; const bar = saveBar(sv.headers, sv.rows, sv.name); if (bar) root.prepend(bar); }
+  if (sv0) { const bar = saveBar(sv0.headers, sv0.rows, sv0.name, () => renderTable(root, headers, rows, opts)); if (bar) root.prepend(bar); }
 }
 
 /* ====================== CSV ====================== */

@@ -81,7 +81,7 @@ with sync_playwright() as p:
     panel().locator('button.tt-cols').click(); pg.wait_for_selector('.tt-colbox')
     first = pg.locator('.tt-colbox .tt-colrow').first.locator('.nm').inner_text()
     check(first == H0[-1], 'the column order is remembered after reopening', first)
-    pg.get_by_role('button', name=re.compile('Standard order')).click(); pg.get_by_role('button', name='Done').click()
+    pg.get_by_role('button', name=re.compile('Standard columns')).click(); pg.get_by_role('button', name='Done').click()
     check(not errs, 'no page errors', errs[:3])
     b.close()
 print('\nALL PASS' if not fails else '\nFAILED: %d' % fails); sys.exit(1 if fails else 0)

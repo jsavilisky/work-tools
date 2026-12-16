@@ -87,7 +87,7 @@ with sync_playwright() as p:
     fn, raw = save(pg2, '#chgTable', 'csv'); cs = list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
     check('Cleanup: the changes list is saved with its 5 columns', cs[0] == ['Sheet', 'Cell', 'Before', 'After', 'What was done'] and len(cs) > 1 and 'Changes' in fn, (cs[:2], fn))
     nchg = pg2.locator('#chgTable tbody tr').count()
-    fn, raw = save(pg2, '#preview', 'csv'); cs = list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
+    pg2.get_by_role('tab', name='Preview').click(); fn, raw = save(pg2, '#preview', 'csv'); cs = list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
     check('Cleanup: the cleaned-sheet preview saves the WHOLE cleaned sheet (header + 300 rows, cleaned), not only the 15 shown', pg2.locator('#preview tbody tr').count() <= 15 and len(cs) == 301 and cs[0] == ['Name', 'Code'] and cs[1][0] == 'John Smith 1' and cs[300][0] == 'John Smith 300', (len(cs), cs[:2]))
     pg2.close()
 

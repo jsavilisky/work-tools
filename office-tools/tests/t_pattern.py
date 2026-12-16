@@ -14,7 +14,7 @@ ROWS = [['Cable', 'Note'], ['R131C0026', 'first'], ['r132c0027', 'lower case'], 
 with open(SRC, 'w', newline='', encoding='utf-8') as f: csv.writer(f).writerows(ROWS)
 
 def cleaned(pg, rules, case=False, adv=False, whole=False, rx=False):
-    pg.goto(url('Excel_Cleanup_v1.6.html')); pg.wait_for_timeout(300)
+    pg.goto(url('Excel_Cleanup_v1.7.html')); pg.wait_for_timeout(300)
     pg.locator('#loadSlot input[type=file]').set_input_files(SRC); pg.wait_for_timeout(500)
     pg.uncheck('#opOdd'); pg.uncheck('#opTrim')
     pg.check('#opPat'); pg.fill('#patTxt', rules)
@@ -36,7 +36,7 @@ with sync_playwright() as p:
     pg.on('dialog', lambda d: d.accept())
 
     # ---- the section opens like Find and replace does, and it is off by default
-    pg.goto(url('Excel_Cleanup_v1.6.html')); pg.wait_for_timeout(300)
+    pg.goto(url('Excel_Cleanup_v1.7.html')); pg.wait_for_timeout(300)
     check('the pattern section is closed to start with', pg.locator('#patBox').is_hidden() and not pg.locator('#opPat').is_checked())
     pg.check('#opPat'); check('ticking "Find and replace by pattern" opens the section', pg.locator('#patBox').is_visible())
     check('the instructions sit above the rules box and show the example', pg.locator('#patHelp').is_visible() and 'R###C#### => R###-C####' in pg.inner_text('#patHelp')
@@ -91,7 +91,7 @@ with sync_playwright() as p:
     out, _ = cleaned(pg, 'Cost # => Cost no. ', adv=True, rx=True); col = [r[0] for r in out]
     check('in regular expression mode # is just a #', col[7] == 'Cost no.5', col)
     # ---- the log and the changes list name the rule
-    pg.goto(url('Excel_Cleanup_v1.6.html')); pg.wait_for_timeout(300)
+    pg.goto(url('Excel_Cleanup_v1.7.html')); pg.wait_for_timeout(300)
     pg.locator('#loadSlot input[type=file]').set_input_files(SRC); pg.wait_for_timeout(500)
     pg.check('#opPat'); pg.fill('#patTxt', 'R###C#### => R###-C####'); pg.click('#run'); pg.wait_for_timeout(600)
     st = pg.inner_text('#stats')

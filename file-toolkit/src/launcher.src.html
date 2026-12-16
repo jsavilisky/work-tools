@@ -99,6 +99,22 @@ header.tt-head .tt-by~.tt-theme{margin-left:0}
 .tt-skip>label[hidden]{display:none}
 .tt-skip .tt-name{flex:1 1 100%;margin:0}
 .tt-skipnote{flex:1 1 100%;color:var(--t-mut);font-size:12.5px}
+.tt-colrow .on{flex:none;margin:0 2px 0 0;width:18px;height:18px;min-height:0;accent-color:var(--t-teal);cursor:pointer}
+.tt-colrow.off .nm,.tt-colrow.off .n{opacity:.5;text-decoration:line-through}
+.tt-colrow.off{background:var(--t-over,var(--t-card))}
+.tt-colnote{margin:-6px 0 12px;font-size:13px;color:var(--t-mut)}
+.tt-ask .pri:disabled{opacity:.5;cursor:not-allowed}
+.tt-tabs{margin-top:12px}
+.tt-tabbar{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--t-line);margin:0 0 12px}
+.tt-tabbar[hidden]{display:none}
+.tt-tab{min-height:0;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:var(--t-mut);padding:9px 16px;margin-bottom:-1px;font:inherit;font-weight:600;cursor:pointer}
+.tt-tab:hover{background:transparent;color:var(--t-ink)}
+.tt-tab.on{color:var(--t-ink);border-bottom-color:var(--t-mocha)}
+.tt-tab[hidden],.tt-pane[hidden]{display:none!important}
+.tt-pane>:first-child{margin-top:0}
+@media(max-width:560px){.tt-tab{padding:8px 11px}}
+.rep.tt-has-tabs{overflow:visible;max-height:none}
+.rep.tt-has-tabs .tt-pane{overflow:auto;max-height:480px}
 :root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
