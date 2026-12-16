@@ -12,7 +12,8 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ## Contents
 
-- [What is new in 2.6](#what-is-new-in-26)
+- [What is new in 2.7](#what-is-new-in-27)
+- [What was new in 2.6](#what-was-new-in-26)
 - [What was new in 2.5](#what-was-new-in-25)
 - [What was new in 2.4](#what-was-new-in-24)
 - [What was new in 2.3](#what-was-new-in-23)
@@ -37,12 +38,20 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ---
 
-## What is new in 2.6
+## What is new in 2.7
+
+- **Leave out the columns you do not need.** Every column in the **Columns…** box (beside **Download preview** on every tab that saves a preview, and beside the Folder Report and Folder Check saves) has a tick box. Untick a column and it is left out of the saved Excel, CSV or text file. The button says how many are left out (for example *Columns… (1 left out)*), the choice is remembered, and at least one column always stays. **Standard columns** (it was *Standard order*) ticks everything and puts the columns back in the first order. In this program the results are log lines and a saved preview, so the choice changes the saved file only.
+- **Launcher 1.4:** nothing you will notice (it carries the same shared code).
+- No tab has two separate result sections, so none of the tabs here got result tabs. The programs that do (Excel Cleanup, Test Time Averages, Duplicate Finder, OTDR Trace Tools) have them, and the two hubs that carry those programs show them.
+
+Tested by `tests/t_round5.py` (a Bulk Renamer preview saved as CSV, Excel and text with a column left out, the button's label, the new order together with a left-out column, remembered after reopening the page, **Standard columns**, and that no file was renamed), plus `tests/t_toolkit.py`, `tests/t_refresh.py`, `tests/t_round2.py`, `tests/t_round3.py` and `tests/t_round4.py` again with no failures.
+
+## What was new in 2.6
 
 - **Bulk Renamer: Find and replace by pattern.** A new choice under *What to do* for names whose shape stays the same, such as a cable ID. In **Find**, `#` is any one digit and `@` any one letter; in **Replace with**, each `#` or `@` is filled with the next digit or letter that was found. Find `R###C####` and Replace with `R###-C####` renames `R131C0026_trace.sor` to `R131-C0026_trace.sor`. The file ending is never changed. Use the same number of `#` and `@` in both boxes (a mismatch is stopped with a plain message). Instructions with examples are shown above the boxes.
 - **Advanced options** (a tick box under the pattern boxes): *Only a complete ID* (leave a match alone when it is stuck to more letters or digits), *Use regular expressions* (Find becomes a regular expression and Replace with may use `$1`, `$2`) and a **legend of every command**.
 - Files that do not match are skipped like any other skipped file, with the reason *the pattern “…” is not in the name*, and the choice from 2.5 (leave them, or put them in a Skipped folder) applies.
-- **Launcher 1.3** is unchanged.
+- **Launcher 1.3** was unchanged.
 
 Tested by `tests/t_round4.py` (the example above, match case, mismatched counts, `@`, only a complete ID, regular expressions, the legend), plus `tests/t_toolkit.py`, `tests/t_refresh.py`, `tests/t_round2.py` and `tests/t_round3.py` again with no failures.
 
@@ -61,7 +70,7 @@ Tested by `tests/t_round3.py` (every tab that skips files: leave, put in a folde
 
 - **Look: light and dark.** A **Look** button in the header (next to the other buttons) cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**. Your choice is remembered. Printed labels and PDFs stay white.
 - **Name every download.** Each download has a name box with a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save; **Use the standard name** puts it back. This is for downloads only; files written into a folder you chose keep their own names.
-- **Choose the column order.** A **Columns…** button beside Download / Save lets you move columns up or down in the Excel, CSV and text files it saves. Order only: nothing is left out. It is remembered; **Standard order** puts it back.
+- **Choose the column order, and leave out the ones you do not need.** A **Columns…** button beside Download / Save lets you move columns up or down and untick the ones you do not want in the Excel, CSV and text files it saves. It is remembered; **Standard columns** puts everything back.
 - **Browse or drop.** Wherever a program asks for a file or a folder you can click the button or drag the file or folder onto the box.
 - **Every tab that saves a preview or a log** has a name box for each file (the preview and the `.log.txt`), and the Columns button for the preview. The standard names are the same as before, so nothing changes until you type a name.
 - **Launcher 1.2:** the Look button and the dark look. Nothing else changed.
@@ -81,8 +90,8 @@ Tested by [`tests/t_refresh.py`](tests/t_refresh.py): all 11 tabs have the butto
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.6.html`](dist/FileToolkit_v2.6.html) (also in the thumb-drive `Programs/` folder) | 2.6 | Nine tool tabs, plus About and Settings |
-| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.3.html` | 1.3 | A menu for the programs on your thumb drive; add, remove, group |
+| **File Toolkit** | [`dist/FileToolkit_v2.7.html`](dist/FileToolkit_v2.7.html) (also in the thumb-drive `Programs/` folder) | 2.7 | Nine tool tabs, plus About and Settings |
+| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.4.html` | 1.4 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
 
@@ -128,17 +137,17 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.6.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.7.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.6.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.3.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.7.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.4.html` from inside it.
 
 ```
 E:\FileToolkit\
-├── Launcher_v1.3.html
+├── Launcher_v1.4.html
 ├── Programs\
-│   ├── FileToolkit_v2.6.html
+│   ├── FileToolkit_v2.7.html
 │   └── OTDR_Trace_Tools_v2.4.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
@@ -207,7 +216,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.6.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.7.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -231,10 +240,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.6.html
+│   ├── FileToolkit_v2.7.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
-│       ├── Launcher_v1.3.html
-│       ├── Programs/FileToolkit_v2.6.html
+│       ├── Launcher_v1.4.html
+│       ├── Programs/FileToolkit_v2.7.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (the tabs)
@@ -288,6 +297,8 @@ All tabs live in `src/toolkit.src.html`, which is written compactly. To add one:
 ## Testing
 
 `test-data/` has two zips of throw-away files and folders, one folder per job, each with a note that says what to expect. [`test-data/README.md`](test-data/README.md) maps each folder to its tab. Unzip a fresh copy before repeating a test, because most tools change what is in the folder.
+
+**What has been tested for 2.7.** `tests/t_round5.py` checks the Columns tick boxes on a saved Bulk Renamer preview (CSV, Excel and text), and the older tests were run again with no failures.
 
 **What has been tested for 2.5.** `tests/t_round3.py` checks the new Columns drag and the skipped-files choice on every tab that moves, copies or renames files, and the older tests were run again with no failures.
 

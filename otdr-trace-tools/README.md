@@ -1,12 +1,12 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.4](../downloads/single/OTDR_Trace_Tools_v2.4.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.5](../downloads/single/OTDR_Trace_Tools_v2.5.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.4
+## OTDR Trace Tools v2.5
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.4.html`](OTDR_Trace_Tools_v2.4.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.5.html`](OTDR_Trace_Tools_v2.5.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
@@ -16,7 +16,14 @@ Program: [`OTDR_Trace_Tools_v2.4.html`](OTDR_Trace_Tools_v2.4.html) · Open it i
 
 Step-by-step instructions are in the panel on the right of each tab.
 
-### What's new in v2.4
+### What's new in v2.5
+
+- **Leave out the columns you do not need.** Every column in the **Columns…** box has a tick box. An unticked column is left out of the saved Excel, CSV or text file (the plan, the fields table, the rename plan) and, on **Read fields**, out of the preview table. The button says how many are left out, the choice is remembered, and at least one column always stays. **Standard columns** (it was *Standard order*) ticks everything and puts the columns back in the first order.
+- **The Sort by ID report has two tabs.** **What it would do** (the summary, the kinds of file, the folders, files with no usable ID, exact copies) opens first. **Things to check (n)** (typos, serial numbers in several folders, names that do not match the file, other things to know) appears only when there is something to check. The arrow keys move between the tabs.
+- Read fields and Rename show one table, so they have no tabs.
+- Tests: new `tests/t_round5.py`.
+
+### What was new in v2.4
 
 - **Drag to sort the columns.** In the **Columns…** box (every program that has one) you can now drag a column to where you want it. A mouse can grab anywhere on the row; on a touch screen use the dots (⋮⋮) at the left of the row. The up and down arrows are still there. The list scrolls by itself when you drag near its top or bottom.
 - **Files with no usable ID: you decide.** Under *3. Settings* on the Sort tab, **Files the program skips** is **Leave them where they are** or **Put them in a folder** (it used to be only *Unsorted*; folders already called Unsorted stay where they are). The folder is called `Skipped` by default, you can rename it and the name is remembered; it is made inside the destination, with a folder named after the folder each file came from. **Move** mode copies the file there, checks it byte for byte, and only then removes the original; **Copy** mode copies it and the original stays. The default is *Put them in a folder*, as before.
@@ -28,7 +35,7 @@ Step-by-step instructions are in the panel on the right of each tab.
 
 - **Look: light and dark.** A **Look** button in the header cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and remembers your choice. Printed labels and PDFs stay white.
 - **Name every download.** A name box beside each Save / Download button holds a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save. **Use the standard name** puts it back. Files written into a folder you chose keep their own names.
-- **Choose the column order.** A **Columns…** button beside Save / Download moves columns up or down in the Excel, CSV and text files. Order only: nothing is left out. It is remembered; **Standard order** puts it back. (The saved plan, the fields table and the rename plan.)
+- **Choose the column order, and leave out the ones you do not need.** A **Columns…** button beside Save / Download moves columns up or down, and every column has a tick box: an unticked column is left out of the saved files. It is remembered; **Standard columns** puts it back. (The saved plan, the fields table and the rename plan.)
 - **Browse or drop.** Anywhere the program asks for a file or a folder you can click the button or drag the file or folder onto the box.
 
 ### What was new in v2.2

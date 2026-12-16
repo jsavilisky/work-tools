@@ -2,6 +2,12 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-16 - Round 5: leave out columns, result tabs (List Compare 2.5, Excel Cleanup 1.7, Workbook Merge and Split 1.5, PDF Merge and Split 1.5, Label Maker 1.5, Test Time Averages 1.3)
+
+* **Leave out the columns you do not need.** Every column in the **Columns…** box has a tick box. An unticked column is left out of the saved Excel, CSV or text file **and** out of the table on the screen (the screen keeps the original order). The button says how many are left out, the choice is remembered, and at least one column always stays. *Standard order* is now **Standard columns** (ticks everything, first order). A table of Workbook Merge and Split's merge option can now drop *Source file* and *Source sheet* when you do not need them.
+* **Result tabs** in two programs: **Excel Cleanup** (*What changed* opens first, then *Preview*) and **Test Time Averages** (*Time to do each cable*, *Time from one cable to the next*, and *All test units* only when the file has more than one). List Compare already had its own tabs; the others show one list or table, so there is nothing to split.
+* New test `tests/t_round5.py`. The other office tests were updated for the new wording and tabs and run again. **Retired:** the previous versions are in [`retired/`](../retired/README.md).
+
 ## 2026-12-16 - Round 4: Excel Cleanup 1.6, find and replace by pattern
 
 * **New in Excel Cleanup:** **Find and replace by pattern.** A new tick box opens a section like Find and replace. In a rule, `#` is any one digit and `@` any one letter; on the right of `=>` each `#` or `@` is filled with the next digit or letter found: `R###C#### => R###-C####` turns `R131C0026` into `R131-C0026` everywhere in a cell, even inside longer text. Instructions with examples sit above the rules box. Tick **Advanced options** for regular expressions (`(R\d{3})(C\d{4}) => $1-$2`), *Only a complete ID*, and a legend of every command. Off by default. A mismatch in the number of `#` or `@` is stopped with a plain message.

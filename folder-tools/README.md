@@ -2,22 +2,28 @@
 
 **Just want to download?** Go to the [front page](../README.md).
 
-- [Date Folder Creator](#date-folder-creator-v24): make year, month, week and day folders for a date range
-- [Duplicate Finder](#duplicate-finder-v24): find files that are identical byte for byte, and set the extras aside
+- [Date Folder Creator](#date-folder-creator-v25): make year, month, week and day folders for a date range
+- [Duplicate Finder](#duplicate-finder-v25): find files that are identical byte for byte, and set the extras aside
 
-## Duplicate Finder v2.4
+## Duplicate Finder v2.5
 
 Finds files that are the same **byte for byte** (same size, then a SHA-256 of the whole file, then each extra copy compared with the copy that stays), lists them in sets, saves the list as Excel, CSV or text, and can move the extras into a `Duplicates` folder. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted.
 
-Program: [`programs/Duplicate_Finder_v2.4.html`](programs/Duplicate_Finder_v2.4.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
+Program: [`programs/Duplicate_Finder_v2.5.html`](programs/Duplicate_Finder_v2.5.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
 
-## Date Folder Creator v2.4
+## Date Folder Creator v2.5
 
 Makes a tree of date folders for a date range, so you don't have to type hundreds of folder names. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it makes the folders. No install, no internet, nothing uploaded.
 
-Program: [`programs/Date_Folder_Creator_v2.4.html`](programs/Date_Folder_Creator_v2.4.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
+Program: [`programs/Date_Folder_Creator_v2.5.html`](programs/Date_Folder_Creator_v2.5.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
 
-### What's new in v2.4 (both programs)
+### What's new in v2.5 (both programs)
+
+- **Leave out the columns you do not need.** Every column in the **Columns…** box has a tick box. An unticked column is left out of the saved list or preview (Excel, CSV or text). The button says how many are left out, the choice is remembered, and at least one column always stays. **Standard columns** (it was *Standard order*) ticks everything and puts the columns back in the first order.
+- **Duplicate Finder: result tabs.** The result lists are tabs: **Identical sets (n)**, **Look alike, NOT duplicates (n)** and **Could not be read (n)**. The summary stays above them, a tab that is empty is not shown, and the tab you chose stays chosen when you press *Show the next 100 sets*. Date Folder Creator shows one preview table, so it has no tabs.
+- Tests: new `tests/t_round5.py` in `duplicate-finder/tests/`.
+
+### What was new in v2.4 (both programs)
 
 - **Drag to sort the columns.** In the **Columns…** box (every program that has one) you can now drag a column to where you want it. A mouse can grab anywhere on the row; on a touch screen use the dots (⋮⋮) at the left of the row. The up and down arrows are still there. The list scrolls by itself when you drag near its top or bottom.
 - **Duplicate Finder: skipped files.** A file that changed after the comparison, or whose KEEP copy changed or went missing, is not moved as a duplicate. Under **Files the program skips** you choose to **leave it where it is** or **put it in a folder** (default `Skipped`, inside the folder you chose; editable and remembered; it keeps the file's folder path). An Excel log says which files and why: it downloads when you leave them and is saved in the Skipped folder when you put them there. The Skipped folder is not searched again.
@@ -28,7 +34,7 @@ Program: [`programs/Date_Folder_Creator_v2.4.html`](programs/Date_Folder_Creator
 
 - **Look: light and dark.** A **Look** button in the header cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and remembers your choice.
 - **Name every download.** A name box beside the save button (and one for the log file) holds a standard name you can change; it is remembered. `{date}`, `{time}` and `{stamp}` are filled in when you save. **Use the standard name** puts it back.
-- **Choose the column order** of the saved preview or list with the **Columns…** button. Order only; remembered. **Standard order** puts it back.
+- **Choose the column order** of the saved preview or list with the **Columns…** button, and (from v2.5) leave out the ones you do not need. Remembered. **Standard columns** puts it back.
 - **Browse or drop:** drag a folder onto the folder box instead of clicking **Choose folder…**.
 - Tests: `tests/t_round2.py` (both programs).
 

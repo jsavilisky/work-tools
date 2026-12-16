@@ -219,8 +219,12 @@ $('#run').addEventListener('click', safe(async () => {
   show(ctx);
 }));
 
+/* the result has two tabs: what changed, and a preview of the cleaned sheet (the totals stay above them) */
+const RT = TT.tabs.make([{ label: 'What changed', node: $('#chgBox') }, { label: 'Preview', node: $('#prevBox') }], { label: 'Result' });
+$('#resTabs').replaceWith(RT.el);
 function show(ctx) {
-  const R = RESULT, st = R.stats; $('#resCard').hidden = false;
+  const R = RESULT, st = R.stats; $('#resCard').hidden = false; RT.select(0);
+  RT.name(0, 'What changed (' + st.cells.toLocaleString() + ' ' + (st.cells === 1 ? 'cell' : 'cells') + ')');
   const s = (n, label, cls) => '<div class="stat ' + (cls || '') + '"><b>' + n.toLocaleString() + '</b><span>' + label + '</span></div>';
   $('#stats').innerHTML = s(st.cells, 'cells changed', st.cells ? 'good' : '') + Object.entries(st.tags).map(([t, n]) => s(n, t)).join('') +
     (R.o.blankRows ? s(st.blankRows, 'blank rows removed') : '') + (R.o.dedup ? s(st.dups, 'duplicate rows removed') : '') + (R.o.blankCols ? s(st.blankCols, 'blank columns removed') : '');

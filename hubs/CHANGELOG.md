@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-16 - Round 5: EXFO Tools 1.3, Folder Tools 1.4, File Tools 1.5
+
+* **Leave out the columns you do not need** in every tab's **Columns…** box: each column has a tick box, and an unticked column is left out of the saved Excel, CSV or text file (and off the screen where the screen shows the same table). The button says how many are left out. *Standard order* is now **Standard columns**.
+* **Result tabs** where a tab has two or more separate results: Excel Cleanup (*What changed* | *Preview*) and Test Time Averages in File Tools, Duplicate Finder (*Identical sets* | *Look alike* | *Could not be read*) in Folder Tools, and the Sort by ID report (*What it would do* | *Things to check*) in EXFO Tools. Tabs with one list or table have no result tabs.
+* New versions inside: OTDR Trace Tools 2.5, EXFO Exchange Job Builder 1.4, File Toolkit 2.7, Date Folder Creator 2.5, Duplicate Finder 2.5, List Compare 2.5, Excel Cleanup 1.7, Workbook Merge and Split 1.5, PDF Merge and Split 1.5, Label Maker 1.5, Test Time Averages 1.3.
+* EXFO Tools 1.2, Folder Tools 1.3 and File Tools 1.4 are in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-16 - Round 4: Folder Tools 1.3, File Tools 1.4
 
 * **Find and replace by pattern** in two tabs: **Bulk Renamer** (Folder Tools, for file names) and **Excel Cleanup** (File Tools, for cells). `#` is any one digit and `@` any one letter, and the right side is filled in order: `R###C#### => R###-C####` turns `R131C0026` into `R131-C0026`. Tick **Advanced options** for regular expressions, *Only a complete ID* and a legend of every command.

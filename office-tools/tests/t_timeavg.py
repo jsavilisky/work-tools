@@ -66,8 +66,8 @@ def colsel(pg): return {k: pg.locator('#tsSlot .colpick').nth(i).locator('select
 with sync_playwright() as p:
     b = launch(p); ctx = b.new_context(accept_downloads=True); pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    pg.goto(url('Test_Time_Averages_v1.2.html')); pg.wait_for_timeout(700)
-    check('program opens with its name and version', 'Test Time Averages' in pg.inner_text('header') and '1.2' in pg.inner_text('header'), pg.inner_text('header'))
+    pg.goto(url('Test_Time_Averages_v1.3.html')); pg.wait_for_timeout(700)
+    check('program opens with its name and version', 'Test Time Averages' in pg.inner_text('header') and '1.3' in pg.inner_text('header'), pg.inner_text('header'))
 
     # ---- the date/time reader, many formats
     def rs(dv, tv='__none__'): return pg.evaluate("([d,t]) => readStamp(d, t === '__none__' ? undefined : t)", [dv, tv])
@@ -122,6 +122,7 @@ with sync_playwright() as p:
     check('single-test cable is flagged (no time to measure)', 'Only one test - no time to measure' in tbl and 'C-003' in tbl)
     bt = pg.locator('#betweenTbl table.t').first.inner_text()
     check('between-cables table lists the overlap and the 915 minute gap', 'Overlaps - not counted' in bt and '915' in bt, bt[:400])
+    pg.get_by_role('tab', name='All test units').click()
     check('per-unit table lists both units', pg.is_visible('#unitTbl') and 'UNIT-A' in pg.inner_text('#unitTbl') and 'UNIT-B' in pg.inner_text('#unitTbl'))
 
     pg.fill('#capMin', '60'); pg.wait_for_timeout(500); s = stats(pg)

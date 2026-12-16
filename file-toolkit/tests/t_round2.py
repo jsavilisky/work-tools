@@ -6,7 +6,7 @@ import base64, csv, hashlib, io, os, re, sys, tempfile, openpyxl
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.6.html')
+PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.7.html')
 VER = re.search(r'_v([0-9.]+)\.html$', PROG).group(1)
 HTML = open(PROG, encoding='utf-8').read()
 fails = []
@@ -125,7 +125,7 @@ with sync_playwright() as p:
     check('the typed name is remembered after reopening', pg.locator(f'{SEC} .pvbar .tt-name input').input_value() == 'Folder sizes {date}')
     d = save_prev('x'); rows3, _ = xrows(d)
     check('the column order is remembered after reopening', rows3[0] == rows1[0], rows3[0])
-    pg.click(f'{SEC} .pvbar .tt-cols'); pg.get_by_role('button', name=re.compile('Standard order')).click(); pg.get_by_role('button', name='Done').click(); pg.wait_for_timeout(100)
+    pg.click(f'{SEC} .pvbar .tt-cols'); pg.get_by_role('button', name=re.compile('Standard columns')).click(); pg.get_by_role('button', name='Done').click(); pg.wait_for_timeout(100)
     pg.locator(f'{SEC} .pvbar .tt-name .tt-rs').click()
     d = save_prev('x'); rows4, _ = xrows(d)
     check('Standard order and Use the standard name put both back', rows4[0] == H0 and re.fullmatch(r'FileToolkit_.*\.xlsx', d.suggested_filename) is not None and '{' not in d.suggested_filename, (rows4[0], d.suggested_filename))
