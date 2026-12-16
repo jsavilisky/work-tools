@@ -30,7 +30,7 @@
   "folder": {
     "title": "Folder Tools",
     "file": "Folder_Tools",
-    "version": "1.2",
+    "version": "1.3",
     "sub": "Sort, copy, check, rename and create folders and files",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
@@ -58,7 +58,7 @@
   "file": {
     "title": "File Tools",
     "file": "File_Tools",
-    "version": "1.3",
+    "version": "1.4",
     "sub": "Work with Excel workbooks, lists, PDFs and labels",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",

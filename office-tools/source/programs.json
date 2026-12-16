@@ -11,7 +11,7 @@
   {
     "id": "cleanup",
     "title": "Excel Cleanup",
-    "ver": "1.5",
+    "ver": "1.6",
     "tagline": "Trim, fix case, de-dupe, split and combine columns",
     "libs": [
       "jszip"

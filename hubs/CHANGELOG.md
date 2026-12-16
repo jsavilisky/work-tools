@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-16 - Round 4: Folder Tools 1.3, File Tools 1.4
+
+* **Find and replace by pattern** in two tabs: **Bulk Renamer** (Folder Tools, for file names) and **Excel Cleanup** (File Tools, for cells). `#` is any one digit and `@` any one letter, and the right side is filled in order: `R###C#### => R###-C####` turns `R131C0026` into `R131-C0026`. Tick **Advanced options** for regular expressions, *Only a complete ID* and a legend of every command.
+* New versions inside: File Toolkit 2.6 and Excel Cleanup 1.6. EXFO Tools 1.2 is unchanged.
+* Folder Tools 1.2 and File Tools 1.3 are in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-15 - Round 3: EXFO Tools 1.2, Folder Tools 1.2, File Tools 1.3
 
 * **Drag to sort the columns** in every tab's **Columns…** box (mouse anywhere on the row, touch with the dots at the left); the arrows stay.

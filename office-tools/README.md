@@ -6,12 +6,12 @@ Six small desktop-style utilities for everyday office and field-office paperwork
 
 | Program | Version | What it does |
 |---|---|---|
-| [List Compare](#1-list-compare) | **v2.3** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
-| [Excel Cleanup](#2-excel-cleanup) | **v1.4** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
-| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.3** | Combines many workbooks into one sheet, or cuts one sheet into many files |
-| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.3** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
-| [Label Maker](#5-label-maker) | **v1.3** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
-| [Test Time Averages](#6-test-time-averages) | **v1.1** | Reads an Excel or CSV list of test results and gives the average time it takes to do a cable and the average time from one cable to the next |
+| [List Compare](#1-list-compare) | **v2.4** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
+| [Excel Cleanup](#2-excel-cleanup) | **v1.6** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
+| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.4** | Combines many workbooks into one sheet, or cuts one sheet into many files |
+| [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.4** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
+| [Label Maker](#5-label-maker) | **v1.4** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
+| [Test Time Averages](#6-test-time-averages) | **v1.2** | Reads an Excel or CSV list of test results and gives the average time it takes to do a cable and the average time from one cable to the next |
 
 The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.4.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
 
@@ -180,6 +180,7 @@ IDs listed twice are flagged ("times in list"). The Excel report has these sheet
 | Trim | Removes spaces before/after and doubled spaces inside |
 | Case | UPPER, lower or Title Case. Title Case turns `JOHN SMITH` into `John Smith`; names like `O'Neil` become `O'neil` and `McDonald` becomes `Mcdonald`, so check them |
 | Find and replace | One rule per line: `find => replace`. An empty right side deletes the text. The steps and two examples (`Sch => School`, `N/A =>`) are written in a box **above** the rules box. Options: match upper/lower case exactly; only when the whole cell equals the text |
+| Find and replace by pattern | For text whose *shape* stays the same, such as a cable ID. In the rule, `#` is any one digit and `@` any one letter, and each `#` or `@` on the right of `=>` is filled with the next digit or letter that was found: `R###C#### => R###-C####` turns `R131C0026` into `R131-C0026` wherever it appears in a cell. Use the same number of `#` and `@` on both sides (a mismatch is stopped with a plain message so no digit is lost). The steps and examples sit above the rules box. **Advanced options** (a tick box) opens: *Only a complete ID* (skip a match stuck to more letters or digits), *Use regular expressions* (the left side becomes a regular expression and the right side may use `$1`, `$2`) and a legend of every command. Off by default; runs after the normal Find and replace; listed in the log as `pattern replace` |
 | Leading zeros | Pads number-only codes to a length you choose (`42` → `000042`) and stores them as text so Excel keeps the zeros |
 | Numbers stored as text | Converts text that is really a number (the green triangle in Excel). Codes starting with `0` and anything over 15 digits are deliberately left alone; a second tick-box lets you convert zero-led codes too |
 | Blank rows / columns | Removes completely empty rows and columns |
@@ -369,7 +370,7 @@ office-tools/
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
 │   ├── List_Compare_v2.4.html
-│   ├── Excel_Cleanup_v1.5.html
+│   ├── Excel_Cleanup_v1.6.html
 │   ├── Workbook_Merge_and_Split_v1.4.html
 │   ├── PDF_Merge_and_Split_v1.4.html
 │   ├── Label_Maker_v1.4.html

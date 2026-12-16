@@ -5,6 +5,10 @@
 .howbox li{margin:3px 0}
 .howbox p{margin:4px 0}
 .howbox code{background:var(--t-card);border:1px solid var(--t-line);border-radius:4px;padding:0 4px}
+.legend{border-collapse:collapse;width:100%;margin:6px 0;font-size:13.5px}
+.legend th{text-align:left;padding:4px 8px;border-bottom:2px solid var(--t-line)}
+.legend td{padding:3px 8px;border-bottom:1px solid var(--t-line);vertical-align:top}
+.legend td:first-child{white-space:nowrap;width:1%}
 </style>
 <div class="card"><h2>1 · Load the workbook</h2>
   <div id="loadSlot"></div>
@@ -47,6 +51,62 @@
       <textarea id="findTxt" rows="4" placeholder="find => replace with"></textarea></label>
     <div class="row"><label class="chk"><input type="checkbox" id="findCase"> Match upper/lower case exactly</label>
       <label class="chk"><input type="checkbox" id="findWhole"> Only when the whole cell equals the text</label></div>
+  </div>
+  <div class="row"><label class="chk"><input type="checkbox" id="opPat"> Find and replace by pattern (for example R131C0026 becomes R131-C0026)</label></div>
+  <div id="patBox" hidden>
+    <div class="howbox" id="patHelp">
+      <b>How to use Find and replace by pattern</b>
+      <ol>
+        <li>Use this when the text changes but its <b>shape</b> stays the same, such as a cable ID. Type <b>one rule per line</b>: the shape to find, then <code>=&gt;</code>, then what it should become.</li>
+        <li>In the shape, <code>#</code> stands for <b>any one digit</b> and <code>@</code> for <b>any one letter</b>. Everything else is found exactly as you type it.</li>
+        <li>On the right of <code>=&gt;</code>, each <code>#</code> is filled with the next digit that was found, and each <code>@</code> with the next letter, in order. Use the <b>same number</b> of <code>#</code> and <code>@</code> on both sides. Letters and dashes you type on the right are used as typed.</li>
+        <li>Example: <code>R###C#### =&gt; R###-C####</code> changes <i>R131C0026</i> into <i>R131-C0026</i> wherever it appears in a cell, even inside longer text.</li>
+        <li>Example: <code>SN-@@#### =&gt; SN@@####</code> removes the dash from <i>SN-AB1234</i>.</li>
+        <li>Need several changes? Put each on its own line. Rules run from the top down, after the normal Find and replace above.</li>
+      </ol>
+      <p>Tick <b>Advanced options</b> below for regular expressions, a legend of every command, and more choices.</p>
+    </div>
+    <label class="col" style="align-items:stretch;display:flex;width:100%">Your pattern rules (one per line)
+      <textarea id="patTxt" rows="4" placeholder="R###C#### => R###-C####"></textarea></label>
+    <div class="row"><label class="chk"><input type="checkbox" id="patCase"> Match upper/lower case exactly</label>
+      <label class="chk"><input type="checkbox" id="patAdv"> Advanced options</label></div>
+    <div id="patAdvBox" hidden>
+      <div class="howbox" id="patAdvHelp">
+        <b>Advanced options</b>
+        <ol>
+          <li><b>Only a complete ID</b> leaves a match alone when it is stuck to more letters or digits. With it on, <i>R131C00261</i> is not changed by <code>R###C####</code>, but <i>R131C0026_test</i> still is.</li>
+          <li><b>Use regular expressions</b> reads the left side as a regular expression, a more powerful way to describe text. Then <code>#</code> and <code>@</code> no longer mean digit and letter: use the commands in the legend below.</li>
+          <li>Example: <code>(R\d{3})(C\d{4}) =&gt; $1-$2</code> does the same as <code>R###C#### =&gt; R###-C####</code>.</li>
+          <li>Every change is listed in the log, so you can check what was changed.</li>
+        </ol>
+      </div>
+      <div class="row"><label class="chk"><input type="checkbox" id="patWhole"> Only a complete ID (not stuck to more letters or digits)</label>
+        <label class="chk"><input type="checkbox" id="patRx"> Use regular expressions</label></div>
+      <div class="howbox" id="patLegend"><b>Legend of commands</b>
+        <table class="legend"><thead><tr><th colspan="2">Simple pattern commands (the default)</th></tr></thead><tbody>
+          <tr><td><code>#</code></td><td>any one digit (0 to 9)</td></tr>
+          <tr><td><code>@</code></td><td>any one letter (A to Z)</td></tr>
+          <tr><td><code>?</code></td><td>any one character at all</td></tr>
+          <tr><td><code>*</code></td><td>any amount of text, even none</td></tr>
+          <tr><td><code>\</code> then a symbol</td><td>the symbol itself. <code>\#</code> finds a real # and does not mean a digit.</td></tr>
+          <tr><td>anything else</td><td>found exactly as you type it (letters, dashes, spaces, dots)</td></tr>
+          <tr><td>on the right of <code>=&gt;</code></td><td>each <code>#</code> <code>@</code> <code>?</code> <code>*</code> is filled with the next one found on the left, in order</td></tr></tbody></table>
+        <table class="legend"><thead><tr><th colspan="2">Regular expression commands (only when "Use regular expressions" is ticked)</th></tr></thead><tbody>
+          <tr><td><code>\d</code></td><td>one digit</td></tr>
+          <tr><td><code>[A-Z]</code> or <code>[A-Za-z]</code></td><td>one capital letter, or one letter of either case</td></tr>
+          <tr><td><code>\w</code></td><td>one letter, digit or underscore</td></tr>
+          <tr><td><code>.</code></td><td>any one character</td></tr>
+          <tr><td><code>{3}</code> or <code>{2,4}</code></td><td>the thing before it exactly 3 times, or 2 to 4 times. <code>\d{4}</code> is four digits.</td></tr>
+          <tr><td><code>+</code> <code>*</code> <code>?</code></td><td>one or more, zero or more, zero or one of the thing before it</td></tr>
+          <tr><td><code>[abc]</code></td><td>one of the characters inside the brackets</td></tr>
+          <tr><td><code>a|b</code></td><td>a or b</td></tr>
+          <tr><td><code>^</code> and <code>$</code></td><td>the start and the end of the cell. <code>^</code> on its own finds the very start, so <code>^ =&gt; X-</code> adds X- to the front.</td></tr>
+          <tr><td><code>\b</code></td><td>the edge of a word</td></tr>
+          <tr><td><code>( )</code></td><td>remembers what is inside. Use <code>$1</code>, <code>$2</code> on the right of <code>=&gt;</code> for the first and second remembered part.</td></tr>
+          <tr><td><code>$&amp;</code> and <code>$$</code></td><td>on the right: everything that was found, and a real $ sign</td></tr>
+          <tr><td><code>\</code> then a symbol</td><td>the symbol itself, for example <code>\.</code> is a real dot and <code>\(</code> a real bracket</td></tr></tbody></table>
+      </div>
+    </div>
   </div>
   <div class="row"><label class="chk"><input type="checkbox" id="opPad"> Add leading zeros to number-only codes so they are <input type="number" id="padN" value="6" min="2" max="30"> digits long</label></div>
   <div class="row"><label class="chk"><input type="checkbox" id="opNum"> Turn numbers stored as text into real numbers (codes like 007 stay text)</label>
