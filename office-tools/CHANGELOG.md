@@ -2,6 +2,11 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-16 - Round 4: Excel Cleanup 1.6, find and replace by pattern
+
+* **New in Excel Cleanup:** **Find and replace by pattern.** A new tick box opens a section like Find and replace. In a rule, `#` is any one digit and `@` any one letter; on the right of `=>` each `#` or `@` is filled with the next digit or letter found: `R###C#### => R###-C####` turns `R131C0026` into `R131-C0026` everywhere in a cell, even inside longer text. Instructions with examples sit above the rules box. Tick **Advanced options** for regular expressions (`(R\d{3})(C\d{4}) => $1-$2`), *Only a complete ID*, and a legend of every command. Off by default. A mismatch in the number of `#` or `@` is stopped with a plain message.
+* New test `tests/t_pattern.py` (made-up IDs). The shared pattern engine is `brand/js/pattern.js`; the other office programs do not change. **Retired:** Excel Cleanup 1.5 is in [`retired/`](../retired/README.md).
+
 ## 2026-12-15 - Round 3: drag to sort columns
 
 * **Drag to sort the columns.** In the **Columns…** box you can drag a column to where you want it (mouse: anywhere on the row; touch: the dots at the left). The up and down arrows stay.

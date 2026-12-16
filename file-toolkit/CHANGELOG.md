@@ -2,6 +2,16 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.6 (2026-12-16)
+
+- **File Toolkit 2.6:**
+  - **Bulk Renamer: Find and replace by pattern.** `#` is any one digit and `@` any one letter in Find; in Replace with each `#` or `@` is filled with the next digit or letter found: `R###C####` → `R###-C####` renames `R131C0026_trace.sor` to `R131-C0026_trace.sor`. Same number of `#` and `@` in both boxes, or it stops with a plain message. Instructions and examples above the boxes.
+  - **Advanced options:** *Only a complete ID*, *Use regular expressions* (`$1`, `$2`), and a legend of every command.
+  - Files that do not match are skipped with the reason and follow the skipped-files choice from 2.5.
+- **Launcher 1.3:** unchanged.
+- Tests: new `tests/t_round4.py`; the others were run again. The shared pattern engine is `brand/js/pattern.js` (also used by Excel Cleanup).
+- **Retired:** File Toolkit 2.5 is in [`retired/`](../retired/README.md).
+
 ## Release 2.5 (2026-12-15)
 
 - **File Toolkit 2.5:**

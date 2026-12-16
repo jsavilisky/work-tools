@@ -1,3 +1,4 @@
+/*PATTERN*/
 const logCtl = logBox($('#logSlot')); const prog = new Progress($('#prog'));
 let TBL = null, RESULT = null;
 const NB = TT.name.attach($('#outName'), { key: 'cleaned', def: '{file}_cleaned', ext: '.xlsx', file: () => TBL && TBL.name });
@@ -13,7 +14,7 @@ const loadDrop = makeDrop({ text: 'Drop an Excel or CSV file here', accept: '.xl
 }) });
 $('#loadSlot').append(loadDrop.el);
 $('#splitWhich').addEventListener('change', () => { $('#splitMaxWrap').hidden = $('#splitWhich').value !== 'every'; });
-for (const [chk, box] of [['opFind', 'findBox'], ['opDedup', 'dedupBox'], ['opSplit', 'splitBox'], ['opCombine', 'combBox']]) $('#' + chk).addEventListener('change', () => { $('#' + box).hidden = !$('#' + chk).checked; });
+for (const [chk, box] of [['opFind', 'findBox'], ['opPat', 'patBox'], ['patAdv', 'patAdvBox'], ['opDedup', 'dedupBox'], ['opSplit', 'splitBox'], ['opCombine', 'combBox']]) $('#' + chk).addEventListener('change', () => { $('#' + box).hidden = !$('#' + chk).checked; });
 $('#scopeCols').addEventListener('focus', () => { $('#scopeSome').checked = true; });
 
 function changeCase(s, mode) {
@@ -44,6 +45,12 @@ function cleanCell(old, o) {
         if (t !== s) { if (!tags.includes('find/replace')) tags.push('find/replace'); s = t; }
       }
     }
+    if (o.pat) {
+      for (const p of o.patRules) {
+        const t = p.c.apply(s);
+        if (t !== s) { if (!tags.includes('pattern replace')) tags.push('pattern replace'); s = t; }
+      }
+    }
     if (o.pad && /^\d+$/.test(s) && s.length < o.padN) { s = s.padStart(o.padN, '0'); tags.push('leading zeros'); }
     if (o.num) { const n = parseNum(s, o.numZeros); if (n !== null) { v = n; tags.push('text to number'); } else v = s; } else v = s;
     if (v === '') v = null;
@@ -64,6 +71,7 @@ function splitPieces(s, delim, max, which) {
 function readOptions() {
   const o = {
     odd: $('#opOdd').checked, trim: $('#opTrim').checked, caseMode: $('#opCase').value, find: $('#opFind').checked, findCase: $('#findCase').checked, findWhole: $('#findWhole').checked,
+    pat: $('#opPat').checked, patCase: $('#patCase').checked, patWhole: $('#patAdv').checked && $('#patWhole').checked, patRx: $('#patAdv').checked && $('#patRx').checked,
     pad: $('#opPad').checked, padN: Math.max(2, parseInt($('#padN').value, 10) || 6), num: $('#opNum').checked, numZeros: $('#numZeros').checked,
     blankRows: $('#opBlankRows').checked, blankCols: $('#opBlankCols').checked,
     dedup: $('#opDedup').checked, dupCase: $('#dupCase').checked, dupMove: $('#dupMove').checked, dupKeep: $('#dupKeep').value,
@@ -84,6 +92,16 @@ function readOptions() {
       o.pairs.push({ f, r, re: new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), o.findCase ? 'g' : 'gi') });
     });
     if (!o.pairs.length) throw new Error('Find and replace is ticked but no rules were typed.');
+  }
+  o.patRules = [];
+  if (o.pat) {
+    $('#patTxt').value.split(/\r?\n/).forEach((line, i) => {
+      if (!line.trim()) return; const k = line.indexOf('=>'); if (k < 0) throw new Error('Pattern rule ' + (i + 1) + ' needs "=>" in it. Example:  R###C#### => R###-C####');
+      const f = line.slice(0, k).trim(), r = line.slice(k + 2).trim(); if (!f) throw new Error('Pattern rule ' + (i + 1) + ' has nothing to the left of =>');
+      try { o.patRules.push({ f, r, c: TTPAT.compile(f, r, { cs: o.patCase, whole: o.patWhole, rx: o.patRx }) }); }
+      catch (e) { throw new Error('Pattern rule ' + (i + 1) + ': ' + e.message); }
+    });
+    if (!o.patRules.length) throw new Error('Find and replace by pattern is ticked but no rules were typed.');
   }
   return o;
 }
@@ -168,6 +186,7 @@ $('#run').addEventListener('click', safe(async () => {
   log.add('Applies to: ' + (o.scopeAll ? 'every column' : 'columns ' + o.scopeCols.map(colLetter).join(', ')) + ' | header row protected: ' + o.hdr);
   const on = [];
   if (o.odd) on.push('hidden junk'); if (o.trim) on.push('trim'); if (o.caseMode !== 'none') on.push('case: ' + o.caseMode); if (o.find) on.push('find/replace (' + o.pairs.map(p => p.f + ' => ' + p.r).join(' ; ') + ')');
+  if (o.pat) on.push('pattern replace (' + o.patRules.map(p => p.f + ' => ' + p.r).join(' ; ') + ')' + (o.patRx ? ' [regular expressions]' : '') + (o.patWhole ? ' [complete IDs only]' : '') + (o.patCase ? ' [match case]' : ''));
   if (o.pad) on.push('leading zeros to ' + o.padN + ' digits'); if (o.num) on.push('text to number' + (o.numZeros ? ' (even with leading zeros)' : ''));
   if (o.blankRows) on.push('remove blank rows'); if (o.dedup) on.push('remove duplicates (' + (o.dupCols.length ? 'columns ' + o.dupCols.map(colLetter).join(',') : 'whole row') + ', keep ' + o.dupKeep + ')');
   if (o.split) on.push('split column ' + colLetter(o.splitIdx)); if (o.combine) on.push('combine columns'); if (o.blankCols) on.push('remove blank columns');

@@ -12,7 +12,8 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ## Contents
 
-- [What is new in 2.5](#what-is-new-in-25)
+- [What is new in 2.6](#what-is-new-in-26)
+- [What was new in 2.5](#what-was-new-in-25)
 - [What was new in 2.4](#what-was-new-in-24)
 - [What was new in 2.3](#what-was-new-in-23)
 - [The programs and their versions](#the-programs-and-their-versions)
@@ -36,7 +37,16 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ---
 
-## What is new in 2.5
+## What is new in 2.6
+
+- **Bulk Renamer: Find and replace by pattern.** A new choice under *What to do* for names whose shape stays the same, such as a cable ID. In **Find**, `#` is any one digit and `@` any one letter; in **Replace with**, each `#` or `@` is filled with the next digit or letter that was found. Find `R###C####` and Replace with `R###-C####` renames `R131C0026_trace.sor` to `R131-C0026_trace.sor`. The file ending is never changed. Use the same number of `#` and `@` in both boxes (a mismatch is stopped with a plain message). Instructions with examples are shown above the boxes.
+- **Advanced options** (a tick box under the pattern boxes): *Only a complete ID* (leave a match alone when it is stuck to more letters or digits), *Use regular expressions* (Find becomes a regular expression and Replace with may use `$1`, `$2`) and a **legend of every command**.
+- Files that do not match are skipped like any other skipped file, with the reason *the pattern “…” is not in the name*, and the choice from 2.5 (leave them, or put them in a Skipped folder) applies.
+- **Launcher 1.3** is unchanged.
+
+Tested by `tests/t_round4.py` (the example above, match case, mismatched counts, `@`, only a complete ID, regular expressions, the legend), plus `tests/t_toolkit.py`, `tests/t_refresh.py`, `tests/t_round2.py` and `tests/t_round3.py` again with no failures.
+
+## What was new in 2.5
 
 - **Drag to sort the columns.** In the **Columns…** box (every program that has one) you can now drag a column to where you want it. A mouse can grab anywhere on the row; on a touch screen use the dots (⋮⋮) at the left of the row. The up and down arrows are still there. The list scrolls by itself when you drag near its top or bottom.
 - **You decide what happens to skipped files.** Wherever a program skips a file (a name clash, an identical copy, a file with no usable ID, a file that changed while it was working) there is now a **Files the program skips** choice: **Leave them where they are**, or **Put them in a folder** (named **Skipped** by default, inside the destination; you can rename it and the name is remembered). Either way you get an Excel log (`Skipped_files_{stamp}.xlsx`, with a name box) with a row for every skipped file: its name, the folder it was in, why it was skipped, what was done, and where it is now, plus an *About this run* sheet. With **Leave**, nothing in your folders changes and the log downloads. With **Put them in a folder**, each file is copied there (keeping its subfolder path), checked byte for byte, and only then removed from where it was; the log is saved in that folder. Programs and modes that only copy (Copy and Compare, or Copy mode) copy the skipped file and the original stays. Files are never deleted.
@@ -71,7 +81,7 @@ Tested by [`tests/t_refresh.py`](tests/t_refresh.py): all 11 tabs have the butto
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.5.html`](dist/FileToolkit_v2.5.html) (also in the thumb-drive `Programs/` folder) | 2.5 | Nine tool tabs, plus About and Settings |
+| **File Toolkit** | [`dist/FileToolkit_v2.6.html`](dist/FileToolkit_v2.6.html) (also in the thumb-drive `Programs/` folder) | 2.6 | Nine tool tabs, plus About and Settings |
 | **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.3.html` | 1.3 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
@@ -85,7 +95,7 @@ The version number is in the file name, the page title, the page header and ever
 | **Copy and Compare** | Preview a copy; copy and verify; verify only; compare two folders and download the differences | Copy and Verify, Merge Folders, Compare Two Folders |
 | **Folder Report** | Folder names to a `.txt`; folder sizes; every file to Excel or CSV | Folder Name List, Folder Size Report, Inventory Export |
 | **Folder Check** | Folders with no PDF; empty folders; names that break your rules | No-PDF Check, Empty Folder Cleaner, Name Pattern Checker |
-| **Bulk Renamer** | Serial number to the front; find and replace; add text; remove characters | Bulk Renamer |
+| **Bulk Renamer** | Serial number to the front; find and replace; find and replace by pattern (`R###C####` → `R###-C####`); add text; remove characters | Bulk Renamer |
 | **Split into Batches** | Folders of N files, or N folders | Split into Batches |
 | **Duplicate Finder** | Find files that are identical byte for byte; move the extras aside; save the list | Duplicate Finder |
 | **Excel Match** | Between two workbooks, or inside one sheet | Excel Match |
@@ -118,17 +128,17 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.5.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.6.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.5.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.3.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.6.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.3.html` from inside it.
 
 ```
 E:\FileToolkit\
 ├── Launcher_v1.3.html
 ├── Programs\
-│   ├── FileToolkit_v2.5.html
+│   ├── FileToolkit_v2.6.html
 │   └── OTDR_Trace_Tools_v2.4.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
@@ -197,7 +207,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.5.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.6.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -221,10 +231,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.5.html
+│   ├── FileToolkit_v2.6.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
 │       ├── Launcher_v1.3.html
-│       ├── Programs/FileToolkit_v2.5.html
+│       ├── Programs/FileToolkit_v2.6.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (the tabs)
