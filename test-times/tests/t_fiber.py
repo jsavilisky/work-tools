@@ -1,4 +1,4 @@
-"""Test Times by Fiber Count 1.0. Run:  python3 test-times/tests/t_fiber.py
+"""Test Times by Fiber Count 1.1. Run:  python3 test-times/tests/t_fiber.py
 The PDFs are made up (reportlab). Each has a Locations section with "Serial number ..." (1111111 = unit 1, 2222222 = unit 2).
 Every number checked below is worked out by hand from the times written here."""
 import base64, glob, io, os, re, sys, tempfile, csv
@@ -50,7 +50,7 @@ def pdf(cable, fiber, date, time, serial, mark='x', style='plain', page2=False):
     else: loc(y - 10)
     c.showPage(); c.save(); return b.getvalue()
 
-SRC, SRC2 = 'srcT', 'srcN'
+SRC, SRC2, SRC3 = 'srcT', 'srcN', 'srcM'
 files = []
 def add(folder, path, data): files.append((folder, path, data))
 def nm(cable, conn, f): return f'{cable}_{f}F_22M_connector{conn}_FB_MP_BE.pdf' if f else f'{cable}_22M_connector{conn}_FB_MP_BE.pdf'
@@ -75,6 +75,16 @@ CX = '3926000%04d-R140-C0001' % 3000
 for n, t in enumerate(('09:00', '09:30'), 1):                         # a second pile where no PDF has a serial number
     add(SRC2, f'x/{nm(CX, n, 16)}', pdf(CX, f'connector{n}', D, f'{t}:00 AM', None, f'X{n}'))
 
+# a third pile, for the fiber count from the connectors: I has no fiber count in its names, 4 connectors, tested on both units (2 and 2);
+# J has none and no connector number in its PDFs; K says 16F in its names but has 6 connectors (6 x 2 = 12, the name must win)
+CI, CJ, CK = ('39260009%03d-R150-C%04d' % (i, i) for i in (1, 2, 3))
+for n, (t, u) in enumerate((('09:00', U1), ('09:10', U1), ('09:20', U2), ('09:40', U2)), 1):
+    add(SRC3, f'i/{nm(CI, n, 0)}', pdf(CI, f'connector{n}', D, f'{t}:00 AM', u, f'I{n}', 'plain'))
+for n, t in enumerate(('10:00', '10:20'), 1):
+    add(SRC3, f'j/{nm(CJ, n, 0)}', pdf(CJ, 'unknown', D, f'{t}:00 AM', U1, f'J{n}', 'plain'))
+for n, t in enumerate(('11:00', '11:10', '11:20', '11:30', '11:40', '11:50'), 1):
+    add(SRC3, f'k/{nm(CK, n, 16)}', pdf(CK, f'connector{n}', D, f'{t}:00 AM', U1, f'K{n}', 'plain'))
+
 PUT = """async([dir,path,b64])=>{const r=await navigator.storage.getDirectory();const d=await r.getDirectoryHandle(dir,{create:true});const ps=path.split('/');let c=d;for(const s of ps.slice(0,-1))c=await c.getDirectoryHandle(s,{create:true});
   const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);const w=await(await c.getFileHandle(ps[ps.length-1],{create:true})).createWritable();await w.write(u);await w.close()}"""
 CLEAR = """async(names)=>{const r=await navigator.storage.getDirectory();for(const n of names){try{await r.removeEntry(n,{recursive:true})}catch(e){}await r.getDirectoryHandle(n,{create:true})}}"""
@@ -87,7 +97,7 @@ with sync_playwright() as p:
     pg.add_init_script("window.__next=[];window.showDirectoryPicker=async()=>{const n=window.__next.shift();let d=await navigator.storage.getDirectory();return d.getDirectoryHandle(n,{create:true})}")
     def put(dirn, path, data): pg.evaluate(PUT, [dirn, path, base64.b64encode(data).decode()])
     def fresh():
-        pg.evaluate(CLEAR, [SRC, SRC2])
+        pg.evaluate(CLEAR, [SRC, SRC2, SRC3])
         for f, path, data in files: put(f, path, data)
         pg.evaluate("()=>{try{localStorage.clear()}catch(e){}}")
         pg.reload(); pg.wait_for_timeout(500)
@@ -116,10 +126,10 @@ with sync_playwright() as p:
 
     # ---- the page: two tabs, an i next to every setting
     fresh()
-    check('the page says version 1.0', 'v1.0' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
+    check('the page says version 1.1', 'v1.1' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
     check('there are exactly two tabs, Settings and Results', [t.inner_text().replace('\n', ' ').strip() for t in pg.locator('#tabs button').all()] == ['1 Settings', '2 Results'], [t.inner_text() for t in pg.locator('#tabs button').all()])
     check('it opens on Settings', pg.locator('#pSet').is_visible() and pg.locator('#pRes').is_hidden())
-    labs = {'PDF folders': 'folders', 'Test unit': 'unit', 'Leave out anything longer than (minutes)': 'limit', 'A PDF with no usable Cable ID': 'nfb', 'Old PDFs with only a serial number': 'join'}
+    labs = {'PDF folders': 'folders', 'Test unit': 'unit', 'Leave out anything longer than (minutes)': 'limit', 'A PDF with no usable Cable ID': 'nfb', 'Old PDFs with only a serial number': 'join', 'Work out the fiber count from the connectors': 'fromconn', 'Fibers per connector': 'fpc'}
     miss = [l for l in labs if pg.locator('#pSet .fld', has=pg.locator('label', has_text=l)).locator('.ti').count() != 1 and not (l == 'PDF folders')]
     check('every setting has an i button next to it', not miss and pg.locator('#pSet .card', has_text='PDF folders').first.locator('.ti').count() >= 1, miss)
     check('the saved-file name and the log tick box have one too', pg.locator('#pSet .nmhost .ti').count() == 1 and pg.locator('#pSet .card', has_text='Saved files').locator('.ti').count() == 2, pg.locator('#pSet .ti').count())
@@ -279,6 +289,118 @@ with sync_playwright() as p:
     check('with the log ticked off only the file is saved, with the name typed', len(names) == 1 and re.match(r'My_times_\d{4}-\d{2}-\d{2}\.csv$', names[0]), names)
     pg.reload(); pg.wait_for_timeout(500)
     check('the settings and the file name are remembered after a reload', pg.locator('#pSet .logck').is_checked() is False and pg.locator('#pSet .tt-name input').first.input_value() == 'My_times_{date}', pg.locator('#pSet .tt-name input').first.input_value())
+
+
+    # ---- 1.1: the fiber count worked out from the connectors
+    fresh(); pick(SRC); go()
+    pg.locator('#tabs button[data-t=set]').click(); pg.wait_for_timeout(100)
+    check('the new setting starts off, and the number box says 2 but waits until the box is ticked', not pg.locator('#pSet input.conn').is_checked() and pg.locator('#pSet input.fpc').input_value() == '2' and pg.locator('#pSet input.fpc').is_disabled())
+    shot('10_settings_connectors')
+    pg.locator('#pSet .fld', has=pg.locator('label', has_text='Work out the fiber count')).locator('.ti').click(); pg.wait_for_timeout(120)
+    check('its i button says the file name wins and what a partly tested cable does', 'file name always wins' in pop.inner_text() and '22F' in pop.inner_text() and 'Fibers per connector' in pop.inner_text(), pop.inner_text())
+    pg.keyboard.press('Escape')
+    pg.locator('#pSet .fld', has=pg.locator('label', has_text='Fibers per connector')).locator('.ti').click(); pg.wait_for_timeout(120)
+    check('and the other i says 2 is duplex, 8 connectors = 16F, 12 = 24F', 'duplex' in pop.inner_text() and '16F' in pop.inner_text() and '24F' in pop.inner_text(), pop.inner_text())
+    pg.keyboard.press('Escape')
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    check('off: cable G is in the (not in the file name) row, as before', rowof('(not in the file name)') is not None and rowof('(not in the file name)')[1] == '1' and rowof('4F') is None, table())
+
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.conn').check(); pg.wait_for_timeout(500)
+    check('ticking the box turns the number box on', pg.locator('#pSet input.fpc').is_enabled())
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    rowsl = [r[0] for r in table()[1:]]
+    check('ticked (2 per connector): G (2 connectors) moves to a 4F row, and the not-in-the-name row is gone', rowsl == ['4F', '8F', '16F', '24F', 'All fiber counts together'], rowsl)
+    r4 = rowof('4F')
+    check('4F: 1 cable, 1 counted, 30 minutes, 15 per connector, 30 to 30', r4[1:3] == ['1', '1'] and near(r4[3], 30) and near(r4[5], 15) and near(r4[6], 30) and near(r4[7], 30), r4)
+    check('the name wins: 8F still has only C and D, and 16F still has A, B and H (A has 4 connectors, which would be 8F)', rowof('8F')[1:3] == ['2', '2'] and rowof('16F')[1:3] == ['3', '2'] and near(rowof('16F')[3], 37.5), (rowof('8F'), rowof('16F')))
+    check('the overall numbers do not change', nums() == ['30.8min', '10.2min', '91.7min'] and rowof('All fiber counts together')[1:3] == ['7', '6'], nums())
+    txt = pg.locator('#pRes').inner_text()
+    check('a note says how many cables were worked out from connectors and warns about partly tested cables', '1 cable had no fiber count in the file name' in txt and 'multiplied by 2 fibers per connector' in txt and 'gives 22F' in txt, txt[-700:])
+    pg.locator('#pRes table.rt th').first.locator('.ti').click(); pg.wait_for_timeout(100)
+    check('the Fiber count heading i explains the connector rule', 'connectors' in pop.inner_text() and '24F' in pop.inner_text(), pop.inner_text())
+    pg.keyboard.press('Escape')
+    shot('11_results_connectors')
+
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.fpc').fill('4'); pg.wait_for_timeout(600)
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    rowsl = [r[0] for r in table()[1:]]
+    r8 = rowof('8F')
+    check('4 fibers per connector: G (2 connectors) is now 8F, with C and D (3 cables, 3 counted, average 20, 10 per connector, 10 to 30)', rowsl == ['8F', '16F', '24F', 'All fiber counts together'] and r8[1:3] == ['3', '3'] and near(r8[3], 20) and near(r8[5], 10) and near(r8[6], 10) and near(r8[7], 30), (rowsl, r8))
+    check('the note follows the number (4 per connector, 11 connectors = 44F)', 'multiplied by 4 fibers per connector' in pg.locator('#pRes').inner_text() and 'gives 44F' in pg.locator('#pRes').inner_text())
+
+    pg.locator('#tabs button[data-t=set]').click()
+    for bad in ('0', '2.5', ''):
+        pg.locator('#pSet input.fpc').fill(bad); pg.wait_for_timeout(400)
+        check(f'"{bad}" fibers per connector gets a plain message', pg.locator('#pSet .fpcErr').is_visible() and 'whole number' in pg.locator('#pSet .fpcErr').inner_text(), pg.locator('#pSet .fpcErr').inner_text())
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    check('while the number is not allowed the old results stay (nothing is guessed)', rowof('8F') is not None and rowof('8F')[1] == '3', table())
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.fpc').fill('1'); pg.wait_for_timeout(600)
+    check('a good number takes the message away', pg.locator('#pSet .fpcErr').is_hidden())
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    check('1 fiber per connector (simplex): G is 2F, and the note says "1 fiber"', rowof('2F') is not None and rowof('2F')[1] == '1' and 'multiplied by 1 fiber per connector' in pg.locator('#pRes').inner_text(), table())
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.fpc').fill('4'); pg.wait_for_timeout(500)
+
+    # the saved files follow the setting
+    pg.locator('#pSet .logck').check(); pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    n0 = len(downloads); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(900)
+    xd = [d for d in downloads[n0:] if d.suggested_filename.endswith('.xlsx')][0]
+    wb = openpyxl.load_workbook(saved(xd)); ov = {r[0]: r[1] for r in wb['Overall average'].iter_rows(values_only=True) if r[0]}
+    check('the Excel summary says the setting is on, with the number, and how many cables used it', ov.get('Fiber count from the connectors') == 'on, 4 fibers per connector (the file name wins)' and ov.get('Cables whose fiber count was worked out from the connectors') == 1, ov)
+    bf = {r[0]: r for r in wb['By fiber count'].iter_rows(values_only=True)}
+    check('the By fiber count sheet has the 8F row with 3 cables', '8F' in bf and bf['8F'][1] == 3 and '4F' not in bf, list(bf))
+    lg = open(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.log.txt')][0]), encoding='utf-8-sig').read()
+    check('the log names the setting and marks the cable that used it', 'Fiber count from the connectors: on, 4 fibers per connector' in lg and re.search(r'CABLE\s+' + re.escape(CG) + r'.*8F \(from the connectors\)', lg), lg[:900])
+    n0 = len(downloads); pg.locator('#pRes .st').click(); pg.wait_for_timeout(900)
+    tt = open(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.txt') and not d.suggested_filename.endswith('.log.txt')][0]), encoding='utf-8-sig').read()
+    check('the text file names the setting and has the 8F row', 'Fiber count from the connectors: on, 4 fibers per connector' in tt and re.search(r'^8F\s+3\s+3', tt, re.M), tt[:900])
+    n0 = len(downloads); pg.locator('#pRes .sp2').click(); pg.wait_for_timeout(1500)
+    ptxt = '\n'.join(x.extract_text() for x in pypdf.PdfReader(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.pdf')][0])).pages)
+    check('the PDF report says the setting and the note', 'Fiber count from the connectors: 4 per connector' in ptxt and 'gives 44F' in ptxt.replace('\n', ' '), ptxt[:500])
+
+    # remembered
+    pg.reload(); pg.wait_for_timeout(500)
+    check('the tick box and the number are remembered after a reload', pg.locator('#pSet input.conn').is_checked() and pg.locator('#pSet input.fpc').input_value() == '4' and pg.locator('#pSet input.fpc').is_enabled(), pg.locator('#pSet input.fpc').input_value())
+    pick(SRC); go()
+    check('and a new read uses them straight away (G is 8F)', rowof('8F') is not None and rowof('8F')[1] == '3', table())
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.fpc').fill(''); pg.wait_for_timeout(300); pg.locator('#pSet input.conn').uncheck(); pg.wait_for_timeout(500)
+    check('un-ticking with a bad number typed hides the message and turns the number box off', pg.locator('#pSet .fpcErr').is_hidden() and pg.locator('#pSet input.fpc').is_disabled())
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    check('and the results go back to the file names only', rowof('(not in the file name)') is not None and rowof('8F')[1] == '2', table())
+    n0 = len(downloads); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(900)
+    xd = [d for d in downloads[n0:] if d.suggested_filename.endswith('.xlsx')][0]
+    ov = {r[0]: r[1] for r in openpyxl.load_workbook(saved(xd))['Overall average'].iter_rows(values_only=True) if r[0]}
+    check('the Excel summary says off, and has no count line', ov.get('Fiber count from the connectors') == 'off' and 'Cables whose fiber count was worked out from the connectors' not in ov, ov)
+
+    # a cable tested on both units, a cable with no connector number, and a name that disagrees with the connectors
+    fresh(); pick(SRC3); go()
+    check('the third pile: 3 cables, 2 test units', '3 cables' in pg.locator('#pRes .sumline').inner_text() and pg.locator('#pSet select.unit').is_enabled(), pg.locator('#pRes .sumline').inner_text())
+    nf = rowof('(not in the file name)')
+    check('off: I and J (no fiber count in their names) share the (not in the file name) row, K is 16F', nf is not None and nf[1:3] == ['2', '2'] and near(nf[3], 30) and near(nf[5], 10) and rowof('16F')[1] == '1', table())
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.conn').check(); pg.wait_for_timeout(500)
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    check('on: I (4 connectors) is 8F, K keeps its name (16F, not 12F), J has no connector number so it is in the no fiber count found row', [r[0] for r in table()[1:]] == ['8F', '16F', '(no fiber count found)', 'All fiber counts together'], [r[0] for r in table()[1:]])
+    r8, r16, rx, ra = rowof('8F'), rowof('16F'), rowof('(no fiber count found)'), rowof('All fiber counts together')
+    check('8F is cable I: 40 minutes from its first to its last test across both units, 10 per connector', r8[1:3] == ['1', '1'] and near(r8[3], 40) and near(r8[5], 10), r8)
+    check('16F is cable K: 50 minutes, 8.33 per connector', r16[1:3] == ['1', '1'] and near(r16[3], 50) and near(r16[5], 50 / 6), r16)
+    check('the no fiber count row is cable J: 20 minutes and no per-connector time', rx[1:3] == ['1', '1'] and near(rx[3], 20) and rx[5] == '', rx)
+    check('all together: 3 cables, average 36.67, per connector (10 + 8.33) / 2', ra[1:3] == ['3', '3'] and near(ra[3], 110 / 3) and near(ra[5], (10 + 50 / 6) / 2), ra)
+    txt = pg.locator('#pRes').inner_text()
+    check('the notes say 1 cable was worked out from the connectors and 1 has nothing to go on', '1 cable had no fiber count in the file name' in txt and '1 cable has no fiber count in the file name and no connector number in the PDF' in txt, txt[-800:])
+    shot('12_results_connectors_units')
+    # the row must not depend on which unit is picked (I has 2 connectors on each unit, 4 in all)
+    pg.locator('#tabs button[data-t=set]').click(); choose(f'u:{U2}')
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    r8 = rowof('8F')
+    check('unit 2 only: cable I is still 8F (all 4 connectors count), timed on unit 2 alone: 20 minutes, 10 per connector', [r[0] for r in table()[1:]] == ['8F', 'All fiber counts together'] and near(r8[3], 20) and near(r8[5], 10), table())
+    pg.locator('#tabs button[data-t=set]').click(); choose(f'u:{U1}')
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    r8 = rowof('8F')
+    check('unit 1 only: cable I is 8F again, 10 minutes, 5 per connector; K and J are there', near(r8[3], 10) and near(r8[5], 5) and rowof('16F') is not None and rowof('(no fiber count found)') is not None, table())
+    # the PDF report with the other label
+    pg.locator('#tabs button[data-t=set]').click(); choose('*'); pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    n0 = len(downloads); pg.locator('#pRes .sp2').click(); pg.wait_for_timeout(1500)
+    pr = pypdf.PdfReader(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.pdf')][0])); ptxt = '\n'.join(x.extract_text() for x in pr.pages)
+    check('the PDF report has the no fiber count found row in full and is one page', len(pr.pages) == 1 and '(no fiber count found)' in ptxt and '8F' in ptxt, ptxt[:600])
 
     # ---- Refresh clears the folders and the results
     fresh(); pick(SRC); go()

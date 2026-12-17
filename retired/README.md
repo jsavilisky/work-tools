@@ -113,6 +113,12 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 | [OTDR Trace Tools v2.0](otdr-trace-tools/OTDR_Trace_Tools_v2.0.html?raw=true) | 2026-12-09 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): better progress bar for every job, a **Save as** choice for each preview, **Refresh** and the new look |
 | [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md) |
 
+## Test Times by Fiber Count
+
+| Retired program | Retired | Replaced by |
+|---|---|---|
+| [Test Times by Fiber Count v1.0](test-times/Test_Times_by_Fiber_Count_v1.0.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.1](../test-times/README.md): a setting that works out the fiber count from the connectors when the file name has none |
+
 ## From EXFO tools
 
 | Retired program | Retired | Replaced by |
