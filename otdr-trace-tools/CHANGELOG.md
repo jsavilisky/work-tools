@@ -1,5 +1,11 @@
 # Changelog: OTDR Trace Tools
 
+## 2.7 (2026-12-17)
+
+- **New tab: Test times.** Reads the Cable ID, Fiber ID, test date and test time inside each PDF and shows, for each cable: first test, last test, time to do the cable (first to last, retests included), connectors (different connectors tested), tests, retests, minutes per connector and the connectors found. **By connector count** and **By fiber count** (from the file name, for example `_16F_`) tabs give the averages for cables of the same size. **From one cable to the next** has an optional limit in minutes. A last tab lists the PDFs that could not be used and why.
+- One Excel file with every table on its own sheet, or CSV and text for the table on screen; *Columns…* works on each table. The same test found twice is counted once.
+- New test `tests/t_times.py`; `t_refresh.py`, `t_round2.py` and `t_join.py` updated for five tabs. **Retired:** v2.6 is in [`retired/`](../retired/README.md).
+
 ## 2.6 (2026-12-17)
 
 - **New tab: Join PDFs by cable.** One PDF per serial number and cable ID, holding all of that cable's PDFs in connector order (bundle, connector, then test time), with a bookmark for each connector. Add as many folders as you like; they are searched, never changed. Cables that are already joined and have nothing new are skipped; a cable with new PDFs is made again in order; a joined PDF whose old PDFs are not all in the folders you added, or one this program did not make, is left alone. Exact copies are joined once. PDFs with no usable ID follow the skipped-files choice. Preview, plan (Excel, CSV, text) and a log.
