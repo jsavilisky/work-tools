@@ -10,13 +10,13 @@
     "sha": "3e54f1b85243d2ce"
    },
    "otdr": {
-    "file": "OTDR_Trace_Tools_v2.7.html",
-    "sha": "ce91688578547194"
+    "file": "OTDR_Trace_Tools_v2.8.html",
+    "sha": "fd7cce99cc258574"
    }
   },
   "shell": "c8927ef6616dfa37",
   "tabs": "2a10838e9e5cafef",
-  "version": "1.5"
+  "version": "1.6"
  },
  "file": {
   "parts": {
