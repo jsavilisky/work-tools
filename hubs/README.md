@@ -8,7 +8,7 @@ Three web pages, each with one row of tabs, replace the pile of separate program
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
-| **EXFO Tools** | [`programs/EXFO_Tools_v1.3.html`](programs/EXFO_Tools_v1.3.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.3 |
+| **EXFO Tools** | [`programs/EXFO_Tools_v1.4.html`](programs/EXFO_Tools_v1.4.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.4 |
 | **Folder Tools** | [`programs/Folder_Tools_v1.4.html`](programs/Folder_Tools_v1.4.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.4 |
 | **File Tools** | [`programs/File_Tools_v1.6.html`](programs/File_Tools_v1.6.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.6 |
 
@@ -18,7 +18,7 @@ The permanent addresses have no version number, so a bookmark keeps working when
 
 | Page | Group | Tabs | They come from |
 |---|---|---|---|
-| **EXFO Tools** | OTDR traces | Sort by ID · Read fields to Excel / CSV · Rename | OTDR Trace Tools 2.5 |
+| **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Read fields to Excel / CSV · Rename | OTDR Trace Tools 2.6 |
 | | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.4 |
 | | Checks | Check a Folder Against a List | List Compare 2.5 (its folder check) |
 | **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.7 |

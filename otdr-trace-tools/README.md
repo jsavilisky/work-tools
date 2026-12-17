@@ -1,22 +1,30 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.5](../downloads/single/OTDR_Trace_Tools_v2.5.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.6](../downloads/single/OTDR_Trace_Tools_v2.6.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.5
+## OTDR Trace Tools v2.6
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.5.html`](OTDR_Trace_Tools_v2.5.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.6.html`](OTDR_Trace_Tools_v2.6.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
 | **Sort by ID** | Reads the Cable ID inside each file and puts it in a folder for that serial number and cable ID. Copy or move, exact-copy handling, typo warnings, downloadable plan. | PDF, `.sor`, `.trc` |
+| **Join PDFs by cable** | Joins every PDF of one cable into one PDF, in connector order, with a bookmark for each connector. Looks through all the folders you add and only makes the cables that are not done. | PDF |
 | **Read fields to Excel / CSV** | Choose columns, preview, save column presets, export. | Trace files (`.sor`, `.trc`) or PDF reports |
 | **Rename** | Your naming convention, or a name you build from fields inside each file. Preview, downloadable plan, saved recipes. | Convention: PDF, `.sor`, `.trc`. Own name: trace files or PDF reports |
 
 Step-by-step instructions are in the panel on the right of each tab.
 
-### What's new in v2.5
+### What's new in v2.6
+
+- **A new tab, Join PDFs by cable.** Add every folder that holds your test PDFs (subfolders are searched, the PDFs are only read) and choose one folder for the results. It reads the Cable ID inside each PDF, the same way as Sort by ID, and writes **one PDF per cable** (for example `39260002224-R133-C0022.pdf`) holding all of that cable's PDFs **in connector order**: bundle first when a cable has bundles, then connector 1, 2, 3 and so on, and a retest right after the first test of its connector. Each connector gets a bookmark in the list at the side of the PDF (you can turn that off).
+- **Only the cables that are not done.** A joined PDF carries a hidden list of the PDFs it was made from. On the next run a cable with nothing new is skipped, and a cable that has new PDFs (a late connector, a retest) is made again in order. A joined PDF whose old PDFs are not all in the folders you added this time is left alone, and so is a PDF of the same name that this program did not make. A PDF found twice (a copied folder) is joined once. PDFs with no usable ID follow the same *Files the program skips* choice as Sort by ID.
+- **Preview first.** The preview lists every cable, the connectors found (for example `1-10, 12`, so a gap is easy to see), and what would happen; the plan downloads as Excel, CSV or text, and a log is saved with every run. Nothing is checked against a connector count.
+- New test `tests/t_join.py` (made-up PDFs). `t_refresh.py` and `t_round2.py` now expect four tabs. The build now also embeds pdf-lib (to write PDFs). **Retired:** v2.5 is in [`retired/`](../retired/README.md).
+
+### What was new in v2.5
 
 - **Leave out the columns you do not need.** Every column in the **Columns…** box has a tick box. An unticked column is left out of the saved Excel, CSV or text file (the plan, the fields table, the rename plan) and, on **Read fields**, out of the preview table. The button says how many are left out, the choice is remembered, and at least one column always stays. **Standard columns** (it was *Standard order*) ticks everything and puts the columns back in the first order.
 - **The Sort by ID report has two tabs.** **What it would do** (the summary, the kinds of file, the folders, files with no usable ID, exact copies) opens first. **Things to check (n)** (typos, serial numbers in several folders, names that do not match the file, other things to know) appears only when there is something to check. The arrow keys move between the tabs.
@@ -94,6 +102,7 @@ Serial number, cable ID, fibres, length, connector (or `connector-bundle-number`
 
 Run in headless Chromium, with the browser's private file system in place of the real folder picker:
 
+- **Join (v2.6):** [`tests/t_join.py`](tests/t_join.py) makes up PDFs for cables whose connectors are shuffled over two folders (twelve connectors, a retest, bundles, one single-PDF cable, an exact copy, a PDF with no ID, a damaged file) and checks the order of the pages and bookmarks, that a second run changes nothing, that late PDFs rebuild only their cable in order, that a cable whose old joined file holds PDFs from a folder that is no longer added is left alone, that a PDF made by hand is never replaced, the plan file, the skipped-files choice, and a results folder inside a source folder.
 - **Round 3 (v2.4):** [`tests/t_round3.py`](tests/t_round3.py) checks Sort by ID with the skipped files left, put in a folder (copy and move), a custom folder name, the log's rows and that the Skipped folder is not read again.
 - **Round 2 (v2.3):** [`tests/t_round2.py`](tests/t_round2.py) checks the Look button, the name boxes, the Columns order (Excel and CSV) and dropping a folder.
 - **Refresh (v2.2):** [`tests/t_refresh.py`](tests/t_refresh.py) checks that each tab has its own button, that refreshing one tab leaves the others alone, that a busy tab asks first (Esc and Cancel change nothing) and that *Stop and refresh* stops the job.
