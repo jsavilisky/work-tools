@@ -1,5 +1,10 @@
 # Changelog: OTDR Trace Tools
 
+## 2.9 (2026-12-17)
+
+- **The Test times tab is taken out.** It is now its own program, Test Times by Fiber Count. OTDR Trace Tools is back to four tabs. Nothing else changed.
+- Tests: `t_times.py` and `t_units.py` moved to the new program (as `t_fiber.py`); `t_refresh.py`, `t_round2.py` and `t_join.py` expect four tabs again. **Retired:** v2.8 is in [`retired/`](../retired/README.md).
+
 ## 2.8 (2026-12-17)
 
 - **Test times knows the test unit.** Reads the Serial number under Location in each PDF. With more than one unit there is a *Test unit* drop-down (one unit, or all together) and a new *By unit* tab; every table, the Excel, CSV and text downloads follow the pick. Time from one cable to the next is worked out for each unit on its own, then averaged. A cable tested on two units is timed first test to last test across both. A PDF with no serial number is left out and listed; if none has one, everything is counted together.

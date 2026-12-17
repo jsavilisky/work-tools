@@ -233,18 +233,6 @@ with sync_playwright() as p:
     with pg.expect_download() as d: pf.click('#mDl')
     outp = os.path.join(tmp, 'merged.pdf'); d.value.save_as(outp)
     check(len(pypdf.PdfReader(outp).pages) == 5, 'File Tools: PDF Merge and Split combines two PDFs (2 + 3 pages = 5) inside the page')
-    # Test Time Averages: a small made-up CSV (cable K1 tested at 9:00, 9:10, 9:30; cable K2 at 9:40) -> K1 takes 30 min (first test to last test), 10 min between cables
-    csvp = os.path.join(tmp, 'times.csv')
-    open(csvp, 'w', encoding='utf-8').write('Date,Time,Cable ID\n12/14/2026,9:00 AM,K1\n12/14/2026,9:10 AM,K1\n12/14/2026,9:30 AM,K1\n12/14/2026,9:40 AM,K2\n')
-    pg.click('button[data-id=timeavg]'); pg.wait_for_timeout(900)
-    ta = inner_frame(pg, 'tta')
-    check(pg.locator('iframe[data-part=tta].on').count() == 1 and ta.locator('header.tt-head:visible').count() == 0, 'File Tools: the Test Time Averages tab opens with the program title bar hidden')
-    ta.locator('#tsSlot input[type=file]').set_input_files(csvp); pg.wait_for_timeout(900)
-    st = ta.locator('#stats').inner_text().replace('\n', ' ')
-    check('4 tests used' in st and '30 min to do one cable' in st and '10 min between one cable and the next' in st, 'File Tools: Test Time Averages works out 30 min to do a cable and 10 min between cables from a CSV', st)
-    ta.locator('#ttHead .tt-refresh').click(); pg.wait_for_timeout(700)
-    ta = inner_frame(pg, 'tta')
-    check(ta.locator('#resCard:visible').count() == 0 and ta.locator('#ttHead').count() == 1, 'File Tools: Refresh starts Test Time Averages over')
     # Label Maker 1.2 is inside: the plain-paper sheet is offered
     pg.click('button[data-id=labels]'); pg.wait_for_timeout(900)
     lm = inner_frame(pg, 'lbl')

@@ -25,6 +25,7 @@ SOURCES = [
     ('file-toolkit/src/toolkit.src.html', 'teal', 'css js logo icon'),
     ('file-toolkit/src/launcher.src.html', 'teal', 'css logo icon'),
     ('otdr-trace-tools/src/otdr.src.html', 'teal', 'css js logo icon'),
+    ('test-times/src/times.src.html', 'teal', 'css js logo icon'),
     ('folder-tools/duplicate-finder/src/style.css', 'teal', 'css'),
     ('folder-tools/duplicate-finder/src/app.js', None, 'js'),
     ('folder-tools/duplicate-finder/src/dup.tpl.html', None, 'logo icon'),
@@ -44,6 +45,7 @@ HAND = [
 BUILT = [
     ('file-toolkit/dist/FileToolkit_v*.html', 'teal', 'css js logo icon'),
     ('otdr-trace-tools/OTDR_Trace_Tools_v*.html', 'teal', 'css js logo icon'),
+    ('test-times/Test_Times_by_Fiber_Count_v*.html', 'teal', 'css js logo icon'),
     ('folder-tools/programs/Duplicate_Finder_v*.html', 'teal', 'css js logo icon'),
     ('office-tools/programs/*_v*.html', 'office', 'css js logo icon'),
     ('hubs/programs/*_v*.html', 'teal', 'css js logo icon'),
