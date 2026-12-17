@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-17 - EXFO Tools 1.4
+
+* **New tab: Join PDFs by cable**, in the OTDR traces group. It joins every PDF of one cable into one PDF in connector order, and skips the cables that are already done. It is OTDR Trace Tools 2.6 inside.
+* Folder Tools 1.4 and File Tools 1.6 do not change. EXFO Tools 1.3 is in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-17 - Round 6: File Tools 1.6
 
 * **Leave columns out of the files you download.** **Excel Cleanup** (the cleaned file) and **Workbook Merge and Split** (the merged file and every split file) have a **Preview and columns** tab with a tick box for each column and a preview of the first rows. The choice is remembered by column heading, and the note above the tabs and the change log name what was left out.

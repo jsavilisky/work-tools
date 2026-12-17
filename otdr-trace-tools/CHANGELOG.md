@@ -1,5 +1,10 @@
 # Changelog: OTDR Trace Tools
 
+## 2.6 (2026-12-17)
+
+- **New tab: Join PDFs by cable.** One PDF per serial number and cable ID, holding all of that cable's PDFs in connector order (bundle, connector, then test time), with a bookmark for each connector. Add as many folders as you like; they are searched, never changed. Cables that are already joined and have nothing new are skipped; a cable with new PDFs is made again in order; a joined PDF whose old PDFs are not all in the folders you added, or one this program did not make, is left alone. Exact copies are joined once. PDFs with no usable ID follow the skipped-files choice. Preview, plan (Excel, CSV, text) and a log.
+- Embeds pdf-lib to write the PDFs. New test `tests/t_join.py`; `t_refresh.py` and `t_round2.py` updated for four tabs. **Retired:** v2.5 is in [`retired/`](../retired/README.md).
+
 ## 2.5 (2026-12-16)
 
 - **Leave out the columns you do not need.** Every column in the Columns… box has a tick box; an unticked column is left out of the saved file and, on Read fields, out of the preview table. The button says how many are left out. *Standard order* is now **Standard columns**.

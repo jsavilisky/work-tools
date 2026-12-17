@@ -2,8 +2,8 @@
   "exfo": {
     "title": "EXFO Tools",
     "file": "EXFO_Tools",
-    "version": "1.3",
-    "sub": "Read and rename OTDR traces, build EXFO job files, check a folder against a list",
+    "version": "1.4",
+    "sub": "Read, rename and join OTDR traces and PDFs, build EXFO job files, check a folder against a list",
     "parts": {
       "otdr": {"name": "OTDR Trace Tools", "glob": "otdr-trace-tools/OTDR_Trace_Tools_v*.html", "css": "header.tt-head,#tabs{display:none!important}"},
       "job":  {"name": "EXFO Exchange Job Builder", "glob": "exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html",
@@ -13,6 +13,7 @@
     "groups": [
       {"name": "OTDR traces", "tabs": [
         {"id": "sort", "label": "Sort by ID", "part": "otdr", "pick": {"sel": "#tabs button[data-t=sort]"}, "desc": "Put each PDF, .sor or .trc file into a folder named for its serial number and cable ID."},
+        {"id": "join", "label": "Join PDFs by cable", "part": "otdr", "pick": {"sel": "#tabs button[data-t=join]"}, "desc": "Join all the PDFs of one cable into one PDF in connector order, and skip the cables that are already done."},
         {"id": "read", "label": "Read fields to Excel / CSV", "part": "otdr", "pick": {"sel": "#tabs button[data-t=read]"}, "desc": "Read fields from trace files or PDF reports and save them as Excel or CSV."},
         {"id": "rename", "label": "Rename", "part": "otdr", "pick": {"sel": "#tabs button[data-t=rename]"}, "desc": "Rename trace files and PDFs to your naming convention, or to a name built from fields inside each file."}
       ]},
