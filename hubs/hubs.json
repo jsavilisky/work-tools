@@ -2,7 +2,7 @@
   "exfo": {
     "title": "EXFO Tools",
     "file": "EXFO_Tools",
-    "version": "1.6",
+    "version": "1.7",
     "sub": "Read, rename and join OTDR traces and PDFs, build EXFO job files, check a folder against a list",
     "parts": {
       "otdr": {"name": "OTDR Trace Tools", "glob": "otdr-trace-tools/OTDR_Trace_Tools_v*.html", "css": "header.tt-head,#tabs{display:none!important}"},
@@ -14,7 +14,6 @@
       {"name": "OTDR traces", "tabs": [
         {"id": "sort", "label": "Sort by ID", "part": "otdr", "pick": {"sel": "#tabs button[data-t=sort]"}, "desc": "Put each PDF, .sor or .trc file into a folder named for its serial number and cable ID."},
         {"id": "join", "label": "Join PDFs by cable", "part": "otdr", "pick": {"sel": "#tabs button[data-t=join]"}, "desc": "Join all the PDFs of one cable into one PDF in connector order, and skip the cables that are already done."},
-        {"id": "times", "label": "Test times", "part": "otdr", "pick": {"sel": "#tabs button[data-t=times]"}, "desc": "Read the PDFs and show how long each cable took, the averages by connector count and fiber count, and the time from one cable to the next."},
         {"id": "read", "label": "Read fields to Excel / CSV", "part": "otdr", "pick": {"sel": "#tabs button[data-t=read]"}, "desc": "Read fields from trace files or PDF reports and save them as Excel or CSV."},
         {"id": "rename", "label": "Rename", "part": "otdr", "pick": {"sel": "#tabs button[data-t=rename]"}, "desc": "Rename trace files and PDFs to your naming convention, or to a name built from fields inside each file."}
       ]},
@@ -60,7 +59,7 @@
   "file": {
     "title": "File Tools",
     "file": "File_Tools",
-    "version": "1.6",
+    "version": "1.7",
     "sub": "Work with Excel workbooks, lists, PDFs and labels",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
@@ -69,16 +68,14 @@
       "cln": {"name": "Excel Cleanup", "glob": "office-tools/programs/Excel_Cleanup_v*.html", "css": "header.tt-head{display:none!important}"},
       "wms": {"name": "Workbook Merge and Split", "glob": "office-tools/programs/Workbook_Merge_and_Split_v*.html", "css": "header.tt-head{display:none!important}"},
       "pdf": {"name": "PDF Merge and Split", "glob": "office-tools/programs/PDF_Merge_and_Split_v*.html", "css": "header.tt-head{display:none!important}"},
-      "lbl": {"name": "Label Maker", "glob": "office-tools/programs/Label_Maker_v*.html", "css": "header.tt-head{display:none!important}"},
-      "tta": {"name": "Test Time Averages", "glob": "office-tools/programs/Test_Time_Averages_v*.html", "css": "header.tt-head{display:none!important}"}
+      "lbl": {"name": "Label Maker", "glob": "office-tools/programs/Label_Maker_v*.html", "css": "header.tt-head{display:none!important}"}
     },
     "groups": [
       {"name": "Excel and lists", "tabs": [
         {"id": "xlmatch", "label": "Excel Match", "part": "ft", "pick": {"sel": "#tabs button[data-t=xlmatch]"}, "desc": "Match values between two workbooks, or inside one sheet, and fill in or move data. Always saves a copy."},
         {"id": "lists", "label": "Compare Two Lists", "part": "lc", "pick": {"sel": "#mtabs .tabs button", "text": "Compare two lists"}, "desc": "Compare two lists and see what is in both, only in A, and only in B."},
         {"id": "cleanup", "label": "Excel Cleanup", "part": "cln", "pick": null, "desc": "Trim spaces, fix case, remove duplicates, find and replace, split and combine columns."},
-        {"id": "wbook", "label": "Workbook Merge and Split", "part": "wms", "pick": null, "desc": "Combine many workbooks into one, or split one workbook into many."},
-        {"id": "timeavg", "label": "Test Time Averages", "part": "tta", "pick": null, "desc": "Find how long a cable takes to test (first test to last test) and how long it is from one cable to the next, from an Excel or CSV list of test results."}
+        {"id": "wbook", "label": "Workbook Merge and Split", "part": "wms", "pick": null, "desc": "Combine many workbooks into one, or split one workbook into many."}
       ]},
       {"name": "PDF", "tabs": [
         {"id": "pdf", "label": "PDF Merge and Split", "part": "pdf", "pick": null, "desc": "Combine PDFs into packets, or cut one PDF apart."}

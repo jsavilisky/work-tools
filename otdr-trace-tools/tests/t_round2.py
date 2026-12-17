@@ -35,7 +35,7 @@ with sync_playwright() as p:
     check(pg.evaluate("document.documentElement.dataset.theme") == 'dark', 'Look button: Dark after two clicks')
     th.click(); check(pg.evaluate("document.documentElement.dataset.theme") is None, 'Look button: Auto after three clicks')
     # ---- every tab has its name boxes and a Columns button
-    for i in range(5):
+    for i in range(4):
         tab(i)
         check(panel().locator('.nmrow .tt-name').count() == 2 and panel().locator('button.tt-cols').count() == 1, 'tab %d has a log-name box, a table-name box and a Columns button' % (i + 1))
     tab(0)
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     d = dl('.pc'); c1 = list(csv.reader(io.StringIO(open(saved(d), 'rb').read().decode('utf-8-sig'))))
     check(c1[0] == [csv0[0][-1]] + csv0[0][:-1], 'CSV plan has the new column order', c1[0])
     # other tabs are not affected, and everything is remembered after a reload
-    tab(4); inp2 = panel().locator('.nmrow .tt-name input')
+    tab(3); inp2 = panel().locator('.nmrow .tt-name input')
     check(inp2.nth(0).input_value().startswith('OTDRTraceTools_Rename_'), 'the Rename tab keeps its own standard log name', inp2.nth(0).input_value())
     pg.reload(); pg.wait_for_timeout(500); tab(0)
     check(panel().locator('.nmrow .tt-name input').nth(1).input_value() == 'Plan {date}', 'the typed name is remembered after reopening')

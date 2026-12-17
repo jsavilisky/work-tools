@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-17 - Round 10: EXFO Tools 1.7 and File Tools 1.7
+
+* **EXFO Tools 1.7:** the **Test times** tab is taken out of the OTDR traces group. It is now its own program, Test Times by Fiber Count. OTDR Trace Tools 2.9 is inside.
+* **File Tools 1.7:** the **Test Time Averages** tab is taken out of the Excel and lists group. The program itself is still in the Office tools download.
+* Folder Tools 1.4 does not change. EXFO Tools 1.6 and File Tools 1.6 are in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-17 - Round 9: EXFO Tools 1.6
 
 * **Test times knows the test unit.** The serial number under Location in each PDF picks the unit. With more than one unit there is a *Test unit* drop-down and a *By unit* tab, and the time from one cable to the next is worked out for each unit on its own. It is OTDR Trace Tools 2.8 inside.

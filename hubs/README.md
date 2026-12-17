@@ -8,9 +8,9 @@ Three web pages, each with one row of tabs, replace the pile of separate program
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
-| **EXFO Tools** | [`programs/EXFO_Tools_v1.6.html`](programs/EXFO_Tools_v1.6.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.6 |
+| **EXFO Tools** | [`programs/EXFO_Tools_v1.7.html`](programs/EXFO_Tools_v1.7.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.7 |
 | **Folder Tools** | [`programs/Folder_Tools_v1.4.html`](programs/Folder_Tools_v1.4.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.4 |
-| **File Tools** | [`programs/File_Tools_v1.6.html`](programs/File_Tools_v1.6.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.6 |
+| **File Tools** | [`programs/File_Tools_v1.7.html`](programs/File_Tools_v1.7.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.7 |
 
 The permanent addresses have no version number, so a bookmark keeps working when a page is updated. Add `#` and a tab name to open on that tab, for example `open/file-tools/#cleanup`. `tools/make_index.py` keeps each address an exact copy of the newest page.
 
@@ -18,13 +18,13 @@ The permanent addresses have no version number, so a bookmark keeps working when
 
 | Page | Group | Tabs | They come from |
 |---|---|---|---|
-| **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Test times · Read fields to Excel / CSV · Rename | OTDR Trace Tools 2.8 |
+| **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Read fields to Excel / CSV · Rename | OTDR Trace Tools 2.9 |
 | | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.4 |
 | | Checks | Check a Folder Against a List | List Compare 2.5 (its folder check) |
 | **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.7 |
 | | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.7 |
 | | Create | Date Folder Creator | Date Folder Creator 2.5 |
-| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split · Test Time Averages | File Toolkit 2.7 (Excel Match), List Compare 2.5 (its two-list compare), Excel Cleanup 1.8, Workbook Merge and Split 1.6, Test Time Averages 1.3 |
+| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split | File Toolkit 2.7 (Excel Match), List Compare 2.5 (its two-list compare), Excel Cleanup 1.8, Workbook Merge and Split 1.6 |
 | | PDF | PDF Merge and Split | PDF Merge and Split 1.5 |
 | | Labels | Label Maker | Label Maker 1.5 |
 
@@ -68,7 +68,7 @@ python3 hubs/tests/t_hubs.py           the tests
 - Refresh starts only its own tab over, and reloads a one-screen program inside its frame;
 - the folder picker can be opened from inside the page, and a file downloads from inside the page;
 - the `#tab` in the address opens that tab; About lists every tab and the right versions;
-- a small job runs on each page (Excel Cleanup split at the first dash, Compare Two Lists, Test Time Averages on a small CSV, the Job Builder's cables, Date Folder Creator's preview);
+- a small job runs on each page (Excel Cleanup split at the first dash, Compare Two Lists, the Job Builder's cables, Date Folder Creator's preview);
 - dark mode follows the computer's setting;
 - the one **Look** button next to About switches the page and every tab to Light and Dark and back to Auto, a tab opened later starts in the same look, and the choice is remembered; the programs' own Look buttons are hidden;
 - the file-name boxes (Excel Cleanup, the Job Builder, File Toolkit) are there inside the pages.

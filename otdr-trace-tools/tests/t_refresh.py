@@ -19,17 +19,17 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(PAGE)
     tabs = pg.locator('#tabs button')
-    check(tabs.count() == 5, 'five tabs')
+    check(tabs.count() == 4, 'four tabs')
     names = [t.strip() for t in tabs.all_inner_texts()]
-    check(pg.locator('main .tt-refresh').count() == 5, 'each of the 5 tabs has its own Refresh button', pg.locator('main .tt-refresh').count())
+    check(pg.locator('main .tt-refresh').count() == 4, 'each of the 4 tabs has its own Refresh button', pg.locator('main .tt-refresh').count())
     def sec(i): return pg.locator('main > div').nth(i).locator('section')
     def mark(i, text):  # write a line into that tab's own log (what a finished job leaves behind)
         pg.evaluate('([i,t]) => document.querySelectorAll("main > div")[i].querySelector("section")._p.log(t)', [i, text])
     def logtext(i): return sec(i).locator('.log').inner_text()
     def click_tab(i): tabs.nth(i).click(); pg.wait_for_timeout(100)
-    for i in range(5):
+    for i in range(4):
         click_tab(i); mark(i, 'left over from tab %d' % i)
-    check(all('left over' in logtext(i) for i in range(5)), 'each tab holds its own leftovers')
+    check(all('left over' in logtext(i) for i in range(4)), 'each tab holds its own leftovers')
     click_tab(1)
     pg.locator('main > div').nth(1).locator('.tt-refresh').click(); pg.wait_for_timeout(200)
     check(logtext(1) == '', 'Refresh on tab 2 empties tab 2 ("%s")' % names[1], logtext(1))

@@ -1,4 +1,4 @@
-"""OTDR Trace Tools 2.6 and later: the Join PDFs by cable tab. Run:  python3 otdr-trace-tools/tests/t_join.py
+"""OTDR Trace Tools 2.6: the Join PDFs by cable tab. Run:  python3 otdr-trace-tools/tests/t_join.py
 The PDFs are made up (reportlab): one page each, with a Cable ID, a Fiber ID, a test date and time and a unique mark line, so the order of the pages can be checked."""
 import base64, glob, hashlib, io, os, re, sys, tempfile
 import openpyxl
@@ -98,7 +98,7 @@ with sync_playwright() as p:
 
     # ---- the tab
     labels = [x.inner_text() for x in pg.locator('#tabs button').all()]
-    check('there is a "Join PDFs by cable" tab after Sort by ID', labels[:2] == ['Sort by ID', 'Join PDFs by cable'] and len(labels) == 5, labels)
+    check('there is a "Join PDFs by cable" tab after Sort by ID', labels[:2] == ['Sort by ID', 'Join PDFs by cable'] and len(labels) == 4, labels)
     fresh(srcs=())
     check('the tab opens with no folder added', panel().locator('.srcNone').count() == 1)
     panel().locator('.pv').click(); pg.wait_for_timeout(300)

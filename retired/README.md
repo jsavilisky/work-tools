@@ -102,15 +102,16 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [OTDR Trace Tools v2.7](otdr-trace-tools/OTDR_Trace_Tools_v2.7.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.8](../otdr-trace-tools/README.md): **Test times** splits by test unit (the serial number under Location) |
-| [OTDR Trace Tools v2.6](otdr-trace-tools/OTDR_Trace_Tools_v2.6.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.8](../otdr-trace-tools/README.md): the new **Test times** tab, now with test units |
-| [OTDR Trace Tools v2.5](otdr-trace-tools/OTDR_Trace_Tools_v2.5.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): the new **Join PDFs by cable** tab |
-| [OTDR Trace Tools v2.4](otdr-trace-tools/OTDR_Trace_Tools_v2.4.html?raw=true) | 2026-12-16 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): leave out columns you do not need, and the Sort by ID report has two tabs |
-| [OTDR Trace Tools v2.3](otdr-trace-tools/OTDR_Trace_Tools_v2.3.html?raw=true) | 2026-12-15 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): drag to sort the columns, and you choose what happens to files with no usable ID (the old Unsorted folder), with an Excel log |
-| [OTDR Trace Tools v2.2](otdr-trace-tools/OTDR_Trace_Tools_v2.2.html?raw=true) | 2026-12-14 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): light and dark, names for the logs and tables, a Columns order, drag a folder in |
-| [OTDR Trace Tools v2.1](otdr-trace-tools/OTDR_Trace_Tools_v2.1.html?raw=true) | 2026-12-10 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): a **Refresh** button on each tab, and the Tabby Technologies look |
-| [OTDR Trace Tools v2.0](otdr-trace-tools/OTDR_Trace_Tools_v2.0.html?raw=true) | 2026-12-09 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): better progress bar for every job, a **Save as** choice for each preview, **Refresh** and the new look |
-| [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md) |
+| [OTDR Trace Tools v2.8](otdr-trace-tools/OTDR_Trace_Tools_v2.8.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): the **Test times** tab was taken out; it is now its own program, [Test Times by Fiber Count](../test-times/README.md) |
+| [OTDR Trace Tools v2.7](otdr-trace-tools/OTDR_Trace_Tools_v2.7.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): the **Test times** tab is now its own program, [Test Times by Fiber Count](../test-times/README.md) |
+| [OTDR Trace Tools v2.6](otdr-trace-tools/OTDR_Trace_Tools_v2.6.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): the **Test times** tab (v2.7 and v2.8 only) is now its own program, [Test Times by Fiber Count](../test-times/README.md) |
+| [OTDR Trace Tools v2.5](otdr-trace-tools/OTDR_Trace_Tools_v2.5.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): the new **Join PDFs by cable** tab |
+| [OTDR Trace Tools v2.4](otdr-trace-tools/OTDR_Trace_Tools_v2.4.html?raw=true) | 2026-12-16 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): leave out columns you do not need, and the Sort by ID report has two tabs |
+| [OTDR Trace Tools v2.3](otdr-trace-tools/OTDR_Trace_Tools_v2.3.html?raw=true) | 2026-12-15 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): drag to sort the columns, and you choose what happens to files with no usable ID (the old Unsorted folder), with an Excel log |
+| [OTDR Trace Tools v2.2](otdr-trace-tools/OTDR_Trace_Tools_v2.2.html?raw=true) | 2026-12-14 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): light and dark, names for the logs and tables, a Columns order, drag a folder in |
+| [OTDR Trace Tools v2.1](otdr-trace-tools/OTDR_Trace_Tools_v2.1.html?raw=true) | 2026-12-10 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): a **Refresh** button on each tab, and the Tabby Technologies look |
+| [OTDR Trace Tools v2.0](otdr-trace-tools/OTDR_Trace_Tools_v2.0.html?raw=true) | 2026-12-09 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md): better progress bar for every job, a **Save as** choice for each preview, **Refresh** and the new look |
+| [OTDR Trace Tools v1.2](otdr-trace-tools/OTDR_Trace_Tools_v1.2.html?raw=true) | 2026-12-01 | [OTDR Trace Tools v2.9](../otdr-trace-tools/README.md) |
 
 ## From EXFO tools
 
@@ -132,22 +133,24 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [EXFO Tools v1.5](hubs/EXFO_Tools_v1.5.html?raw=true) | 2026-12-17 | [EXFO Tools v1.6](../hubs/README.md): **Test times** splits by test unit |
-| [EXFO Tools v1.4](hubs/EXFO_Tools_v1.4.html?raw=true) | 2026-12-17 | [EXFO Tools v1.6](../hubs/README.md): the new **Test times** tab, now with test units |
-| [EXFO Tools v1.3](hubs/EXFO_Tools_v1.3.html?raw=true) | 2026-12-17 | [EXFO Tools v1.5](../hubs/README.md): the new **Join PDFs by cable** tab |
-| [EXFO Tools v1.2](hubs/EXFO_Tools_v1.2.html?raw=true) | 2026-12-16 | [EXFO Tools v1.5](../hubs/README.md): leave out columns you do not need, and the Sort by ID report has two tabs |
+| [EXFO Tools v1.6](hubs/EXFO_Tools_v1.6.html?raw=true) | 2026-12-17 | [EXFO Tools v1.7](../hubs/README.md): the **Test times** tab was taken out; it is now its own program, [Test Times by Fiber Count](../test-times/README.md) |
+| [EXFO Tools v1.5](hubs/EXFO_Tools_v1.5.html?raw=true) | 2026-12-17 | [EXFO Tools v1.7](../hubs/README.md): the **Test times** tab is now its own program, [Test Times by Fiber Count](../test-times/README.md) |
+| [EXFO Tools v1.4](hubs/EXFO_Tools_v1.4.html?raw=true) | 2026-12-17 | [EXFO Tools v1.7](../hubs/README.md): the **Test times** tab (v1.5 and v1.6 only) is now its own program, [Test Times by Fiber Count](../test-times/README.md) |
+| [EXFO Tools v1.3](hubs/EXFO_Tools_v1.3.html?raw=true) | 2026-12-17 | [EXFO Tools v1.7](../hubs/README.md): the new **Join PDFs by cable** tab |
+| [EXFO Tools v1.2](hubs/EXFO_Tools_v1.2.html?raw=true) | 2026-12-16 | [EXFO Tools v1.7](../hubs/README.md): leave out columns you do not need, and the Sort by ID report has two tabs |
 | [Folder Tools v1.3](hubs/Folder_Tools_v1.3.html?raw=true) | 2026-12-16 | [Folder Tools v1.4](../hubs/README.md): leave out columns you do not need, and Duplicate Finder's result lists are tabs |
-| [File Tools v1.5](hubs/File_Tools_v1.5.html?raw=true) | 2026-12-17 | [File Tools v1.6](../hubs/README.md): choose which columns go into the cleaned file, the merged file and the split files |
-| [File Tools v1.4](hubs/File_Tools_v1.4.html?raw=true) | 2026-12-16 | [File Tools v1.6](../hubs/README.md): leave out columns you do not need, and Excel Cleanup and Test Time Averages show tabs |
+| [File Tools v1.6](hubs/File_Tools_v1.6.html?raw=true) | 2026-12-17 | [File Tools v1.7](../hubs/README.md): the **Test Time Averages** tab was taken out (the program itself is still in the Office tools download) |
+| [File Tools v1.5](hubs/File_Tools_v1.5.html?raw=true) | 2026-12-17 | [File Tools v1.7](../hubs/README.md): choose which columns go into the cleaned file, the merged file and the split files |
+| [File Tools v1.4](hubs/File_Tools_v1.4.html?raw=true) | 2026-12-16 | [File Tools v1.7](../hubs/README.md): leave out columns you do not need, and Excel Cleanup shows tabs |
 | [Folder Tools v1.2](hubs/Folder_Tools_v1.2.html?raw=true) | 2026-12-16 | [Folder Tools v1.4](../hubs/README.md): find and replace by pattern in Bulk Renamer |
-| [File Tools v1.3](hubs/File_Tools_v1.3.html?raw=true) | 2026-12-16 | [File Tools v1.6](../hubs/README.md): find and replace by pattern in Excel Cleanup |
-| [EXFO Tools v1.1](hubs/EXFO_Tools_v1.1.html?raw=true) | 2026-12-15 | [EXFO Tools v1.5](../hubs/README.md): drag to sort the columns, and skipped files in Sort by ID |
+| [File Tools v1.3](hubs/File_Tools_v1.3.html?raw=true) | 2026-12-16 | [File Tools v1.7](../hubs/README.md): find and replace by pattern in Excel Cleanup |
+| [EXFO Tools v1.1](hubs/EXFO_Tools_v1.1.html?raw=true) | 2026-12-15 | [EXFO Tools v1.7](../hubs/README.md): drag to sort the columns, and skipped files in Sort by ID |
 | [Folder Tools v1.1](hubs/Folder_Tools_v1.1.html?raw=true) | 2026-12-15 | [Folder Tools v1.4](../hubs/README.md): drag to sort the columns, and you choose what happens to skipped files |
-| [File Tools v1.2](hubs/File_Tools_v1.2.html?raw=true) | 2026-12-15 | [File Tools v1.6](../hubs/README.md): drag to sort the columns, and a skipped-files log in Excel Match |
-| [EXFO Tools v1.0](hubs/EXFO_Tools_v1.0.html?raw=true) | 2026-12-14 | [EXFO Tools v1.5](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
+| [File Tools v1.2](hubs/File_Tools_v1.2.html?raw=true) | 2026-12-15 | [File Tools v1.7](../hubs/README.md): drag to sort the columns, and a skipped-files log in Excel Match |
+| [EXFO Tools v1.0](hubs/EXFO_Tools_v1.0.html?raw=true) | 2026-12-14 | [EXFO Tools v1.7](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
 | [Folder Tools v1.0](hubs/Folder_Tools_v1.0.html?raw=true) | 2026-12-14 | [Folder Tools v1.4](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
-| [File Tools v1.1](hubs/File_Tools_v1.1.html?raw=true) | 2026-12-14 | [File Tools v1.6](../hubs/README.md): a **Look** button (light and dark), the newer programs inside, and the new Test Time Averages |
-| [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.6](../hubs/README.md): a new **Test Time Averages** tab, and Label Maker 1.2 (plain paper) |
+| [File Tools v1.1](hubs/File_Tools_v1.1.html?raw=true) | 2026-12-14 | [File Tools v1.7](../hubs/README.md): a **Look** button (light and dark), and the newer programs inside |
+| [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.7](../hubs/README.md): a **Look** button (light and dark), and Label Maker 1.2 (plain paper) |
 
 ## Known problems in the old versions
 
