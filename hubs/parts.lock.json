@@ -21,8 +21,8 @@
  "file": {
   "parts": {
    "cln": {
-    "file": "Excel_Cleanup_v1.7.html",
-    "sha": "dafcc43bba5208f9"
+    "file": "Excel_Cleanup_v1.8.html",
+    "sha": "29bbe773e1a67556"
    },
    "ft": {
     "file": "FileToolkit_v2.7.html",
@@ -45,13 +45,13 @@
     "sha": "5192788f0f32d387"
    },
    "wms": {
-    "file": "Workbook_Merge_and_Split_v1.5.html",
-    "sha": "aa08ec2a55e7625f"
+    "file": "Workbook_Merge_and_Split_v1.6.html",
+    "sha": "57429c2f6e09e25a"
    }
   },
   "shell": "c8927ef6616dfa37",
   "tabs": "7378bf1a86e35395",
-  "version": "1.5"
+  "version": "1.6"
  },
  "folder": {
   "parts": {

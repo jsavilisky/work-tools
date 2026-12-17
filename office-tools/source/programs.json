@@ -11,7 +11,7 @@
   {
     "id": "cleanup",
     "title": "Excel Cleanup",
-    "ver": "1.7",
+    "ver": "1.8",
     "tagline": "Trim, fix case, de-dupe, split and combine columns",
     "libs": [
       "jszip"
@@ -21,7 +21,7 @@
   {
     "id": "mergesplit",
     "title": "Workbook Merge and Split",
-    "ver": "1.5",
+    "ver": "1.6",
     "tagline": "Combine many workbooks into one, or split one into many",
     "libs": [
       "jszip"

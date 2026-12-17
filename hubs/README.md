@@ -10,7 +10,7 @@ Three web pages, each with one row of tabs, replace the pile of separate program
 |---|---|---|---|
 | **EXFO Tools** | [`programs/EXFO_Tools_v1.3.html`](programs/EXFO_Tools_v1.3.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.3 |
 | **Folder Tools** | [`programs/Folder_Tools_v1.4.html`](programs/Folder_Tools_v1.4.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.4 |
-| **File Tools** | [`programs/File_Tools_v1.5.html`](programs/File_Tools_v1.5.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.5 |
+| **File Tools** | [`programs/File_Tools_v1.6.html`](programs/File_Tools_v1.6.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.6 |
 
 The permanent addresses have no version number, so a bookmark keeps working when a page is updated. Add `#` and a tab name to open on that tab, for example `open/file-tools/#cleanup`. `tools/make_index.py` keeps each address an exact copy of the newest page.
 
@@ -24,7 +24,7 @@ The permanent addresses have no version number, so a bookmark keeps working when
 | **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.7 |
 | | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.7 |
 | | Create | Date Folder Creator | Date Folder Creator 2.5 |
-| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split · Test Time Averages | File Toolkit 2.7 (Excel Match), List Compare 2.5 (its two-list compare), Excel Cleanup 1.7, Workbook Merge and Split 1.5, Test Time Averages 1.3 |
+| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split · Test Time Averages | File Toolkit 2.7 (Excel Match), List Compare 2.5 (its two-list compare), Excel Cleanup 1.8, Workbook Merge and Split 1.6, Test Time Averages 1.3 |
 | | PDF | PDF Merge and Split | PDF Merge and Split 1.5 |
 | | Labels | Label Maker | Label Maker 1.5 |
 

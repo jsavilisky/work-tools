@@ -167,8 +167,15 @@
 <div class="card" id="resCard" hidden>
   <h2>Result</h2>
   <div class="stats" id="stats"></div>
+  <div id="pickNote"></div>
   <div id="resTabs">
     <div id="chgBox"><div class="muted">The first 40 cells that changed. The log has every one.</div><div id="chgTable"></div></div>
-    <div id="prevBox"><div class="muted">The first rows of the cleaned sheet. The saved file has all of it.</div><div id="preview"></div></div>
+    <div id="prevBox">
+      <div class="row" id="pickSheetRow" hidden><label class="col">Choose the columns of this sheet<select id="pickSheet"></select></label></div>
+      <div id="pick"></div>
+      <div class="row"><button class="primary" id="dlBtn2" type="button">Download the cleaned file</button></div>
+      <div class="muted">The first rows of the cleaned sheet, without the columns you left out. The saved copy of this table has all of its rows.</div>
+      <div id="preview"></div>
+    </div>
   </div>
 </div>

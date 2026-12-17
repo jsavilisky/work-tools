@@ -7,8 +7,8 @@ Six small desktop-style utilities for everyday office and field-office paperwork
 | Program | Version | What it does |
 |---|---|---|
 | [List Compare](#1-list-compare) | **v2.5** | Two tabs: compare two lists, or check a list of IDs against the file names that are really in a folder (Expected vs Actual) |
-| [Excel Cleanup](#2-excel-cleanup) | **v1.7** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
-| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.5** | Combines many workbooks into one sheet, or cuts one sheet into many files |
+| [Excel Cleanup](#2-excel-cleanup) | **v1.8** | Removes hidden junk, trims, fixes case, de-duplicates, splits and combines columns |
+| [Workbook Merge and Split](#3-workbook-merge-and-split) | **v1.6** | Combines many workbooks into one sheet, or cuts one sheet into many files |
 | [PDF Merge and Split](#4-pdf-merge-and-split) | **v1.5** | Joins PDFs into packets with bookmarks, or cuts one PDF apart by page |
 | [Label Maker](#5-label-maker) | **v1.5** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
 | [Test Time Averages](#6-test-time-averages) | **v1.3** | Reads an Excel or CSV list of test results and gives the average time it takes to do a cable and the average time from one cable to the next |
@@ -71,11 +71,11 @@ Developed and tested with Chrome. Edge uses the same engine and is expected to b
 * **The Tabby Technologies look,** the same in every program in this repository.
 * **A permanent web address** for each program on the project's web page (for example `open/list-compare/`), with no version number in it.
 * **Drag to sort the columns.** In the **Columns…** box (List Compare, Workbook Merge and Split, Test Time Averages) drag a column to where you want it: mouse anywhere on the row, touch with the dots at the left. The arrows stay.
-* **Result tabs.** Where a program shows two or more separate results, they are tabs: Excel Cleanup (*What changed* and *Preview*) and Test Time Averages (*Time to do each cable*, *Time from one cable to the next* and, when the file has more than one test unit, *All test units*). The first tab opens first, and the tabs are reachable with the arrow keys. Programs with one list or one table (List Compare, Workbook Merge and Split, PDF Merge and Split, Label Maker) have nothing to split, so they have no result tabs.
+* **Result tabs.** Where a program shows two or more separate results, they are tabs: Excel Cleanup (*What changed* and *Preview and columns*) and Test Time Averages (*Time to do each cable*, *Time from one cable to the next* and, when the file has more than one test unit, *All test units*). The first tab opens first, and the tabs are reachable with the arrow keys. Workbook Merge and Split has two result tabs for each job (*Preview and columns* and the report or group list). Programs with one list or one table (List Compare, PDF Merge and Split, Label Maker) have nothing to split, so they have no result tabs.
 * **Version badge** next to the title, and the version is part of the file name and the browser tab title.
 * **Name every download.** A name box beside each Save / Download button holds a standard name you can change; it is remembered. `{date}` (2026-12-14), `{time}` (1350) and `{stamp}` (20261214_135001) are filled in when you save. **Use the standard name** puts it back. Refresh does not clear a remembered name; it is a setting.
 * **Look: light and dark.** A **Look** button in the header cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and remembers your choice. Printed labels and PDFs stay white.
-* **Choose the column order, and leave out the ones you do not need.** A **Columns…** button beside Save / Download moves columns up or down, and every column has a tick box: an unticked column is left out of the Excel, CSV and text files, and out of the table on the screen. The button says how many are left out. It is remembered; **Standard columns** puts it back. (The saved tables of List Compare, Workbook Merge and Split and Test Time Averages. Cleaned, merged and split data, PDFs and labels are not reordered.)
+* **Choose the column order, and leave out the ones you do not need.** A **Columns…** button beside Save / Download moves columns up or down, and every column has a tick box: an unticked column is left out of the Excel, CSV and text files, and out of the table on the screen. The button says how many are left out. It is remembered; **Standard columns** puts it back. (The saved tables of List Compare, Workbook Merge and Split and Test Time Averages. The **data** that Excel Cleanup and Workbook Merge and Split produce has its own column list, described under each of those programs; PDFs and labels have no columns to choose.)
 * **Browse or drop.** Anywhere the program asks for a file or a folder you can click the button or drag the file or folder onto the box.
 * **Automatic change log.** When you download results, a plain-text log (`<output name>_log.txt`) is downloaded next to them listing what was read, which options were used and what was changed. Untick *"Also download a change log"* if you do not want it, or use *Download log of last run* at any time. Logs are UTF-8 text with Windows line endings, so they open cleanly in Notepad. Programs that produce a `.zip` also include the log inside the zip.
 * **Progress you can read, and a Stop button** (List Compare 2.1, Excel Cleanup 1.1, Workbook Merge and Split 1.1, PDF Merge and Split 1.1). A long job shows what it is on, `x of y`, the percent, and about how long is left, and keeps the screen awake while it runs. **Stop** ends the job; nothing is saved or changed.
@@ -171,7 +171,9 @@ IDs listed twice are flagged ("times in list"). The Excel report has these sheet
 
 **Use it for:** tidying a sheet *before* a lookup, a match or an import. Nothing is changed until you click Download, and the original is never modified.
 
-**Steps:** load the workbook and tick the sheets to clean → choose all columns or only some (`A, C, E-G`) and whether row 1 is a header → tick the fixes → *Clean it* → review the "what changed" list and the preview → *Download the cleaned file*.
+**Steps:** load the workbook and tick the sheets to clean → choose all columns or only some (`A, C, E-G`) and whether row 1 is a header → tick the fixes → *Clean it* → review the "what changed" list → on the **Preview and columns** tab, untick any column you do not want in the file → *Download the cleaned file*.
+
+**Leave columns out of the cleaned file (v1.8).** The **Preview and columns** tab lists every column of the cleaned sheet (its letter and its heading) with a tick box. An unticked column is left out of the downloaded `.xlsx` or `.csv`, and the table above the Download button shows the first rows of what you will get. With two or more cleaned sheets, a drop-down picks which sheet you are looking at; each sheet has its own ticks. *Tick all* puts every column back, and at least one column always stays. The choice is **remembered by column heading** (a column headed *Source file* stays out next time, whichever letter it is in), the note above the tabs and the change log name every column that was left out, and a column with no heading of its own (shown as *Column C*) is not remembered because there is no name to remember it by. The *Duplicates removed* sheet and sheets that were not changed are copied as they are. The cleaning itself (what is trimmed, replaced, split or combined) is not affected by what you leave out.
 
 **The fixes**
 
@@ -204,7 +206,8 @@ Two jobs on two tabs at the top of the left side.
 3. Leave **line up by header name** on: a file with the columns in a different order or with an extra column still lands under the right headings. New headings from later files are added on the right. Choose **by position** only when files have no headers or different headers but the same layout (the report warns when headers do not match).
 4. *Combine them* → read the per-file report → download.
 
-* *Source file* and *Source sheet* columns are added so every row can be traced back.
+* *Source file* and *Source sheet* columns are added so every row can be traced back. Untick them under **Preview and columns** (v1.6) if you do not want them in the download; the choice is remembered.
+* **Leave columns out before you download (v1.6).** After *Combine them* the **Preview and columns** tab lists every column of the merged data (letter and heading) with a tick box, and shows the first rows of the file you will get. An unticked column is not in the downloaded `.xlsx` or `.csv`. *Tick all* brings everything back, at least one column always stays, and the choice is remembered by column heading. The note above the tabs and the change log name every column that was left out. The *Merge report* is on the other tab and still lists every file. (Version 1.5 only let you leave columns out of the report and group tables, not out of the merged file; its note that *Source file* and *Source sheet* could be left out of the merge was wrong.)
 * Files that cannot be read are skipped and listed with the reason; the rest still merge.
 * Blank rows are skipped and counted in the report.
 
@@ -216,6 +219,7 @@ Two jobs on two tabs at the top of the left side.
 4. *Split it* → download.
 
 * Every group gets its own copy of the header row.
+* **Leave columns out of every split file (v1.6).** After *Split it*, **Preview and columns** shows the same tick list for the sheet you are splitting, with a preview of the first rows. An unticked column is left out of **every** file (or sheet, or Index-sheet part) that you download, and the split is still made by the column you chose even if you leave that column out of the files. The files are built when you click Download, so you can change the ticks and download again without splitting again. The change log (and `_split_log.txt` in the zip) names what was left out.
 * Blank cells in the split column go to a group called `(blank)`.
 * File names are cleaned of characters Windows does not allow; sheet names are cut to 31 characters (an Excel rule).
 * Outputs are values-only copies, as in Excel Cleanup.
@@ -371,8 +375,8 @@ office-tools/
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
 │   ├── List_Compare_v2.5.html
-│   ├── Excel_Cleanup_v1.7.html
-│   ├── Workbook_Merge_and_Split_v1.5.html
+│   ├── Excel_Cleanup_v1.8.html
+│   ├── Workbook_Merge_and_Split_v1.6.html
 │   ├── PDF_Merge_and_Split_v1.5.html
 │   ├── Label_Maker_v1.5.html
 │   └── Test_Time_Averages_v1.3.html
@@ -444,6 +448,7 @@ Needs: Python 3, `playwright` (with a Chrome/Chromium; set `CHROME_PATH` to poin
 * `t_refresh.py` also asserts (the Refresh buttons: List Compare's two tabs are independent, a running job asks first and stops, and the four one-screen programs start over).
 * `t_progress_save.py` also asserts (progress text, Stop, and saving tables as Excel, CSV and text with every row).
 * `t_round2.py` checks the Look button (Auto, Light, Dark, remembered, and the computer's own dark setting), the name boxes (standard name, a typed name with `{date}`, the file type, remembered, back to standard), the Columns box (Excel and CSV come out in the new order, remembered, back to standard) and dropping a folder.
+* `t_round6.py` checks the column picker in Workbook Merge and Split (merge and split) and Excel Cleanup with made-up data: the tick list, the preview, the note and tab label, Excel and CSV downloads without the unticked column, the second Download button, the last column cannot be unticked, the run log, remembered by heading after a reload, Tick all, and a sheet with no headings.
 * `t_label_plain.py` and `t_timeavg.py` also assert (plain-paper sheets read back from the PDF; the date and time reader, the arithmetic worked by hand, the unit picker, the gap limit and the Excel download of Test Time Averages). They write their made-up data to `tests/data/`.
 * `t_labels_verify.py` is the other exception: it renders the label PDFs and **fails if a Code 128 barcode or QR code does not scan back to the expected text**.
 * Generated data goes to `tests/data/` (git-ignored).

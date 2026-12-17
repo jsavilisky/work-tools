@@ -95,6 +95,7 @@ with sync_playwright() as p:
     pg3 = ctx.new_page(); pg3.on('pageerror', lambda e: errs.append(str(e))); pg3.goto(url('Workbook_Merge_and_Split_v1.1.html'))
     pg3.locator('#mDropFiles input[type=file]').set_input_files(['data/m1.xlsx', 'data/m2.xlsx', 'data/m3.xlsx', 'data/m4.csv', 'data/bad.xlsx']); pg3.wait_for_timeout(300)
     pg3.click('#mRun'); pg3.wait_for_timeout(900)
+    pg3.click('#mRes .tt-tab:has-text("Merge report")')   # v1.6: the report is on its own tab next to Preview and columns
     fn, raw = save(pg3, '#mTable', 'xlsx'); w = openpyxl.load_workbook(io.BytesIO(raw)).active
     check('Merge: report saved as Excel; one row per file/sheet plus header', [c.value for c in w[1]] == ['File', 'Sheet', 'Rows added', 'Notes'] and w.max_row - 1 == pg3.locator('#mTable tbody tr').count(), (w.max_row, pg3.locator('#mTable tbody tr').count()))
     fn, raw = save(pg3, '#mTable', 'txt'); L, body = text_rows(raw); check('Merge: report saved as text with the bad file listed', any('bad.xlsx' in l for l in body) and L[0].startswith('Workbook Merge and Split v' + V('Workbook_Merge_and_Split') + ' - Merge report'), L[:3])

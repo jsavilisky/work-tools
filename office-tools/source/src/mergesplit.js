@@ -6,6 +6,7 @@ const NBS = TT.name.attach($('#sOut'), { key: 'split', def: 'Split', ext: '.zip'
 $('#sOutMode').addEventListener('change', () => NBS.setExt($('#sOutMode').value === 'zip' ? '.zip' : '.xlsx'));
 const mProg = new Progress($('#mProg')), sProg = new Progress($('#sProg'));
 const OKEXT = ['xlsx', 'xlsm', 'csv', 'tsv'];
+/*PICKCOLS*/
 
 /* ============================ MERGE ============================ */
 let MFILES = [], MRES = null;
@@ -37,6 +38,11 @@ $('#mSortAZ').addEventListener('click', () => { MFILES.sort((a, b) => naturalCom
 $('#mSortZA').addEventListener('click', () => { MFILES.sort((a, b) => naturalCompare(b.label, a.label)); mRender(); });
 $('#mClear').addEventListener('click', () => { MFILES = []; mRender(); });
 
+const PKM = pickCols({ key: 'merge', host: $('#mPick'), onChange: () => mPickSync() });
+const MT = TT.tabs.make([{ label: 'Preview and columns', node: $('#mColsBox') }, { label: 'Merge report', node: $('#mRepBox') }], { label: 'Result' }); $('#mTabs').replaceWith(MT.el);
+const mItems = () => MRES ? [{ where: '', names: PKM.left('merge', MRES.rows[0], MRES.named) }] : [];
+function mPickSync() { const it = mItems(), n = it.length ? it[0].names.length : 0; pickNote($('#mPickNote'), it); MT.name(0, 'Preview and columns' + (n ? ' (' + n + ' left out)' : '')); }
+$('#mDl2').addEventListener('click', () => $('#mDl').click());
 $('#mRun').addEventListener('click', safe(async () => {
   if (!MFILES.length) throw new Error('Add at least one workbook first.');
   const o = { sheetMode: $('#mSheetMode').value, sheetName: $('#mSheetName').value.trim(), hdr: $('#mHdr').checked, byName: $('#mAlign').value === 'name', src: $('#mSrc').checked, skipBlank: $('#mSkipBlank').checked, fmt: $('#mFmt').value };
@@ -89,7 +95,9 @@ $('#mRun').addEventListener('click', safe(async () => {
   if (o.fmt === 'xlsx' && rows.length > 1048576) throw new Error('The combined result has ' + (rows.length - 1).toLocaleString() + ' rows - too many for one Excel sheet. Choose CSV for "Save as".');
   log.head('Totals'); log.add('Files: ' + MFILES.length + ' (' + failed + ' failed)'); log.add('Rows in the combined file: ' + dataRows.length.toLocaleString()); log.add('Columns: ' + head.length);
   logCtl.set(log, 'Merge');
-  MRES = { rows, o }; $('#mDl').disabled = false;
+  const named = head.map((x, j) => (o.src && j < 2) || (o.hdr && !/^Column [A-Z]{1,3}$/.test(String(x))));
+  MRES = { rows, o, log, named }; $('#mDl').disabled = false;
+  PKM.show('merge', head, named, rows.slice(1, 9)); MT.select(0); mPickSync();
   $('#mStats').innerHTML = [[MFILES.length - failed, 'files merged', 'good'], [failed, 'files failed', failed ? 'bad' : 'good'], [dataRows.length, 'rows combined'], [head.length, 'columns']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
   const warns = report.filter(r => /differs|new column|COULD NOT|No sheet|Empty/.test(r[3]));
   $('#mWarn').innerHTML = warns.length ? '<div class="warnbox">' + warns.length + ' file(s) have something worth a look - see the Notes column.</div>' : '';
@@ -98,8 +106,10 @@ $('#mRun').addEventListener('click', safe(async () => {
 }));
 $('#mDl').addEventListener('click', safe(async () => {
   if (!MRES) return;
-  if (MRES.o.fmt === 'csv') saveWithLog(csvBlob(MRES.rows), NBM.get('.csv'), logCtl);
-  else saveWithLog(await writeXlsx([{ name: 'Merged', rows: MRES.rows, header: true, freeze: true, filter: true }]), NBM.get('.xlsx'), logCtl);
+  const rows = PKM.cut('merge', MRES.rows[0], MRES.named, MRES.rows);
+  logCtl.set(pickLog(MRES.log, mItems(), 'combined file'), 'Merge');
+  if (MRES.o.fmt === 'csv') saveWithLog(csvBlob(rows), NBM.get('.csv'), logCtl);
+  else saveWithLog(await writeXlsx([{ name: 'Merged', rows, header: true, freeze: true, filter: true }]), NBM.get('.xlsx'), logCtl);
 }));
 
 /* ============================ SPLIT ============================ */
@@ -108,6 +118,10 @@ const sTs = new TableSource($('#sSrc'), { cols: [{ key: 'key', label: 'Column to
 $('#sN').addEventListener('focus', () => { $('#sByN').checked = true; });
 $('#sOutMode').addEventListener('change', () => { const z = $('#sOutMode').value === 'zip'; $('#sOut').value = z ? 'Split.zip' : 'Split.xlsx'; });
 
+const PKS = pickCols({ key: 'split', host: $('#sPick'), onChange: () => sPickSync() });
+const ST = TT.tabs.make([{ label: 'Preview and columns', node: $('#sColsBox') }, { label: 'Groups', node: $('#sRepBox') }], { label: 'Result' }); $('#sTabs').replaceWith(ST.el);
+const sItems = () => SRES ? [{ where: '', names: PKS.left('split', SRES.H, SRES.named) }] : [];
+function sPickSync() { const it = sItems(), n = it.length ? it[0].names.length : 0; pickNote($('#sPickNote'), it); ST.name(0, 'Preview and columns' + (n ? ' (' + n + ' left out)' : '')); }
 $('#sRun').addEventListener('click', safe(async () => {
   if (!sTs.loaded) throw new Error('Load a workbook first.');
   const sh = sTs.sheet; const hasH = sTs.hasHeader; const header = hasH ? sh.rows[0] : null; const start = sTs.dataStart;
@@ -130,33 +144,40 @@ $('#sRun').addEventListener('click', safe(async () => {
   log.head('Options'); log.add(byN ? 'Cut into pieces of ' + N + ' rows' : 'One group per value in column ' + colLetter(keyCol) + ' (ignore case: ' + ci + ')');
   log.add('Output: ' + (outMode === 'zip' ? 'separate ' + fmt + ' files in a zip' : 'one workbook, one sheet per group'));
   log.head('Groups (' + list.length + ')'); list.forEach(g => log.add(g.name + ' - ' + g.rows.length + ' rows'));
-  const mk = g => { const rows = hasH ? [header, ...g.rows] : g.rows; return rows; };
-  prog(0, 'Building ...'); await tick();
-  const outName = NBS.get(outMode === 'zip' ? '.zip' : '.xlsx');
+  if (outMode === 'sheets' && list.length > 250) throw new Error(list.length + ' groups is too many sheets for one workbook. Choose "separate files" instead.');
+  const H = Array.from({ length: sh.width }, (_, j) => hasH && !isBlank(header[j]) ? cellText(header[j]) : 'Column ' + colLetter(j));
+  const named = hasH ? Array.from({ length: sh.width }, (_, j) => !isBlank(header[j])) : false;
+  SRES = { list, byN, hasH, header, outMode, fmt, prefix, sheetName: sh.name, srcName: sTs.tbl.name, log, H, named }; $('#sDl').disabled = false;
+  PKS.show('split', H, named, list[0].rows.slice(0, 8)); ST.select(0); sPickSync();
+  logCtl.set(log, 'Split');
+  $('#sStats').innerHTML = [[list.length, 'groups made', 'good'], [sh.rows.length - start, 'data rows'], [Math.max(...list.map(g => g.rows.length)), 'rows in the biggest group']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
+  $('#sWarn').innerHTML = list.some(g => g.name === '(blank)') ? '<div class="warnbox">Some rows had nothing in the split column - they are in the group called (blank).</div>' : '';
+  renderTable($('#sTable'), [byN ? 'Part' : 'Value', 'Rows'], list.map(g => [g.name, g.rows.length]), { max: 2000, name: 'Split groups' });
+  $('#sRes').hidden = false; $('#sRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}));
+/* the split files are written when you download, so the columns you left out are left out of every file */
+$('#sDl').addEventListener('click', safe(async () => {
+  if (!SRES) return; const R = SRES, items = sItems(), log = pickLog(R.log, items, 'split files');
+  const mk = g => PKS.cut('split', R.H, R.named, R.hasH ? [R.header, ...g.rows] : g.rows);
+  sProg.set(0, 'Building ...'); await tick();
+  const outName = NBS.get(R.outMode === 'zip' ? '.zip' : '.xlsx');
   let blob, fname;
-  if (outMode === 'sheets') {
-    if (list.length > 250) throw new Error(list.length + ' groups is too many sheets for one workbook. Choose "separate files" instead.');
-    const index = [['Sheet', byN ? 'Part' : 'Value', 'Rows']]; const used = new Set(['index']); const sheets = [];
-    for (const g of list) { const nm = safeSheetName(g.name, used); index.push([nm, g.name, g.rows.length]); sheets.push({ name: nm, rows: mk(g), header: hasH, freeze: hasH, filter: hasH }); }
-    blob = await writeXlsx([{ name: 'Index', rows: index, header: true }, ...sheets.map(s => ({ ...s, name: s.name }))]); fname = stripExt(outName) + '.xlsx';
+  if (R.outMode === 'sheets') {
+    const index = [['Sheet', R.byN ? 'Part' : 'Value', 'Rows']]; const used = new Set(['index']); const sheets = [];
+    for (const g of R.list) { const nm = safeSheetName(g.name, used); index.push([nm, g.name, g.rows.length]); sheets.push({ name: nm, rows: mk(g), header: R.hasH, freeze: R.hasH, filter: R.hasH }); }
+    blob = await writeXlsx([{ name: 'Index', rows: index, header: true }, ...sheets.map(x => ({ ...x, name: x.name }))]); fname = stripExt(outName) + '.xlsx';
   } else {
-    const zip = new JSZip(); const usedN = new Set(); const base = stripExt(sTs.tbl.name);
-    for (let i = 0; i < list.length; i++) {
-      const g = list[i]; sProg.set(i / list.length, 'Writing file ' + (i + 1) + ' of ' + list.length + ' ...'); if (i % 10 === 0) await tick();
-      const nm = uniqueName(safeFileName((prefix ? prefix + ' ' : '') + (prefix ? '' : '') + (g.name || 'group')) + '.' + fmt, usedN);
+    const zip = new JSZip(); const usedN = new Set();
+    for (let i = 0; i < R.list.length; i++) {
+      const g = R.list[i]; sProg.set(i / R.list.length, 'Writing file ' + (i + 1) + ' of ' + R.list.length + ' ...'); if (i % 10 === 0) await tick();
+      const nm = uniqueName(safeFileName((R.prefix ? R.prefix + ' ' : '') + (g.name || 'group')) + '.' + R.fmt, usedN);
       const rows = mk(g);
-      const b = fmt === 'csv' ? csvBlob(rows) : await writeXlsx([{ name: safeSheetName(sh.name, new Set()), rows, header: hasH, freeze: hasH, filter: hasH }]);
+      const b = R.fmt === 'csv' ? csvBlob(rows) : await writeXlsx([{ name: safeSheetName(R.sheetName, new Set()), rows, header: R.hasH, freeze: R.hasH, filter: R.hasH }]);
       zip.file(nm, b); log.add('  wrote ' + nm + ' (' + g.rows.length + ' rows)');
     }
     zip.file('_split_log.txt', log.blob());
     blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }); fname = stripExt(outName) + '.zip';
   }
-  sProg.done(); logCtl.set(log, 'Split');
-  SRES = { blob, fname }; $('#sDl').disabled = false;
-  $('#sStats').innerHTML = [[list.length, 'groups made', 'good'], [sh.rows.length - start, 'data rows'], [Math.max(...list.map(g => g.rows.length)), 'rows in the biggest group']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
-  $('#sWarn').innerHTML = list.some(g => g.name === '(blank)') ? '<div class="warnbox">Some rows had nothing in the split column - they are in the group called (blank).</div>' : '';
-  renderTable($('#sTable'), [byN ? 'Part' : 'Value', 'Rows'], list.map(g => [g.name, g.rows.length]), { max: 2000, name: 'Split groups' });
-  $('#sRes').hidden = false; $('#sRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  function prog(f, t) { sProg.set(f, t); }
+  sProg.done(); logCtl.set(log, 'Split'); saveWithLog(blob, safeFileName(fname), logCtl);
 }));
-$('#sDl').addEventListener('click', safe(async () => { if (!SRES) return; saveWithLog(SRES.blob, safeFileName(SRES.fname), logCtl); }));
+$('#sDl2').addEventListener('click', () => $('#sDl').click());
