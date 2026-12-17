@@ -18,7 +18,7 @@ The permanent addresses have no version number, so a bookmark keeps working when
 
 | Page | Group | Tabs | They come from |
 |---|---|---|---|
-| **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Read fields to Excel / CSV · Rename | OTDR Trace Tools 2.6 |
+| **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Test times · Read fields to Excel / CSV · Rename | OTDR Trace Tools 2.7 |
 | | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.4 |
 | | Checks | Check a Folder Against a List | List Compare 2.5 (its folder check) |
 | **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.7 |

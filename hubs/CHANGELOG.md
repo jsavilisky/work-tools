@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-17 - Round 8: EXFO Tools 1.5
+
+* **New tab: Test times**, in the OTDR traces group. It reads the PDFs and shows how long each cable took, the averages by connector count and fiber count, and the time from one cable to the next. It is OTDR Trace Tools 2.7 inside.
+* Folder Tools 1.4 and File Tools 1.6 do not change. EXFO Tools 1.4 is in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-17 - EXFO Tools 1.4
 
 * **New tab: Join PDFs by cable**, in the OTDR traces group. It joins every PDF of one cable into one PDF in connector order, and skips the cables that are already done. It is OTDR Trace Tools 2.6 inside.
