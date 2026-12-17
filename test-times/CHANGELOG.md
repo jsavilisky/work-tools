@@ -1,5 +1,13 @@
 # Changelog: Test Times by Fiber Count
 
+## 1.2 (2026-12-17)
+
+- **New setting: Only count Cable IDs like R133-C0022.** Off until you tick it. Only cables whose Cable ID has the letter R, digits, an optional dash, the letter C and digits are timed (capital or small letters, any number of digits). Every other cable is left out of the averages, the by fiber count table and the gaps between cables, and its PDFs are listed on *PDFs not used* with the reason.
+- A note under the table says how many cables and PDFs were left out, and a chip at the top of the Results says the box is on. Ticking it updates the Results at once, without reading the PDFs again. It is remembered.
+- The Excel summary, the text file, the PDF report and the log say whether it was on. A new "i" button explains it.
+- If every cable is left out, the Results say so in plain words.
+- Test: `tests/t_fiber.py` (132 checks, with a fourth made-up pile). **Retired:** v1.1 is in [`retired/`](../retired/README.md).
+
 ## 1.1 (2026-12-17)
 
 - **New setting: Work out the fiber count from the connectors.** Off until you tick it. A cable whose file names show no fiber count gets (the number of different connectors tested × **Fibers per connector**), so 8 connectors is 16F and 12 connectors is 24F. **Fibers per connector** is a whole number that starts at 2 (duplex) and is remembered.

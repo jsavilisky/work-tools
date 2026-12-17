@@ -117,7 +117,8 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [Test Times by Fiber Count v1.0](test-times/Test_Times_by_Fiber_Count_v1.0.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.1](../test-times/README.md): a setting that works out the fiber count from the connectors when the file name has none |
+| [Test Times by Fiber Count v1.1](test-times/Test_Times_by_Fiber_Count_v1.1.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.2](../test-times/README.md): a box to count only Cable IDs like R###-C#### |
+| [Test Times by Fiber Count v1.0](test-times/Test_Times_by_Fiber_Count_v1.0.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.2](../test-times/README.md): a setting that works out the fiber count from the connectors when the file name has none, and a box to count only Cable IDs like R###-C#### |
 
 ## From EXFO tools
 
