@@ -1,5 +1,15 @@
 # Changelog: Test Times by Fiber Count
 
+## 1.1 (2026-12-17)
+
+- **New setting: Work out the fiber count from the connectors.** Off until you tick it. A cable whose file names show no fiber count gets (the number of different connectors tested × **Fibers per connector**), so 8 connectors is 16F and 12 connectors is 24F. **Fibers per connector** is a whole number that starts at 2 (duplex) and is remembered.
+- **The file name wins:** a cable whose name shows a fiber count keeps it. The cable goes in the same row as the cables whose names say that count, and a note under the table says how many were worked out from the connectors (and that a cable only partly tested lands in a row that is too small).
+- The connector count uses all of the cable's tests, so the row does not change with the test unit picked.
+- With the setting on, cables with no fiber count and no connector number are in a row called **(no fiber count found)**.
+- The Excel summary, the text file, the PDF report and the log say whether the setting was on, and the log marks each cable that used it.
+- Two new "i" buttons (the setting and the number), and the By fiber count and Fiber count "i" texts mention the rule.
+- Test: `tests/t_fiber.py` (110 checks, with a third made-up pile). **Retired:** v1.0 is in [`retired/`](../retired/README.md).
+
 ## 1.0 (2026-12-17)
 
 - **New program.** Reads the test PDFs and shows the **overall averages** (time to do one cable, minutes per connector, time from one cable to the next) and a **table by fiber count**. It replaces the Test times tab of OTDR Trace Tools 2.7 and 2.8.
