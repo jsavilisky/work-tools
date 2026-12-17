@@ -102,7 +102,8 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [OTDR Trace Tools v2.6](otdr-trace-tools/OTDR_Trace_Tools_v2.6.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): the new **Test times** tab |
+| [OTDR Trace Tools v2.7](otdr-trace-tools/OTDR_Trace_Tools_v2.7.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.8](../otdr-trace-tools/README.md): **Test times** splits by test unit (the serial number under Location) |
+| [OTDR Trace Tools v2.6](otdr-trace-tools/OTDR_Trace_Tools_v2.6.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.8](../otdr-trace-tools/README.md): the new **Test times** tab, now with test units |
 | [OTDR Trace Tools v2.5](otdr-trace-tools/OTDR_Trace_Tools_v2.5.html?raw=true) | 2026-12-17 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): the new **Join PDFs by cable** tab |
 | [OTDR Trace Tools v2.4](otdr-trace-tools/OTDR_Trace_Tools_v2.4.html?raw=true) | 2026-12-16 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): leave out columns you do not need, and the Sort by ID report has two tabs |
 | [OTDR Trace Tools v2.3](otdr-trace-tools/OTDR_Trace_Tools_v2.3.html?raw=true) | 2026-12-15 | [OTDR Trace Tools v2.7](../otdr-trace-tools/README.md): drag to sort the columns, and you choose what happens to files with no usable ID (the old Unsorted folder), with an Excel log |
@@ -131,7 +132,8 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [EXFO Tools v1.4](hubs/EXFO_Tools_v1.4.html?raw=true) | 2026-12-17 | [EXFO Tools v1.5](../hubs/README.md): the new **Test times** tab |
+| [EXFO Tools v1.5](hubs/EXFO_Tools_v1.5.html?raw=true) | 2026-12-17 | [EXFO Tools v1.6](../hubs/README.md): **Test times** splits by test unit |
+| [EXFO Tools v1.4](hubs/EXFO_Tools_v1.4.html?raw=true) | 2026-12-17 | [EXFO Tools v1.6](../hubs/README.md): the new **Test times** tab, now with test units |
 | [EXFO Tools v1.3](hubs/EXFO_Tools_v1.3.html?raw=true) | 2026-12-17 | [EXFO Tools v1.5](../hubs/README.md): the new **Join PDFs by cable** tab |
 | [EXFO Tools v1.2](hubs/EXFO_Tools_v1.2.html?raw=true) | 2026-12-16 | [EXFO Tools v1.5](../hubs/README.md): leave out columns you do not need, and the Sort by ID report has two tabs |
 | [Folder Tools v1.3](hubs/Folder_Tools_v1.3.html?raw=true) | 2026-12-16 | [Folder Tools v1.4](../hubs/README.md): leave out columns you do not need, and Duplicate Finder's result lists are tabs |

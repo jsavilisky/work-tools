@@ -99,7 +99,7 @@ with sync_playwright() as p:
     # ---- the tab
     labels = [x.inner_text() for x in pg.locator('#tabs button').all()]
     check('there is a "Test times" tab after Join PDFs by cable', labels == ['Sort by ID', 'Join PDFs by cable', 'Test times', 'Read fields to Excel / CSV', 'Rename'], labels)
-    check('the page says version 2.7', 'v2.7' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
+    check('the page says version 2.8', 'v2.8' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
     fresh()
     check('the tab opens with no folder added', panel().locator('.srcNone').count() == 1)
     check('the help says how to see how long cables take', 'How to see how long cables take' in pg.locator('#help').inner_text())
@@ -125,7 +125,7 @@ with sync_playwright() as p:
     check('two folders are listed', panel().locator('.srcRow').count() == 2)
     show()
     T = tables()
-    check('five tabs, with a count on the last one', [x.inner_text().split(' (')[0] for x in panel().locator('.tt-tab').all()] == ['Each cable', 'By connector count', 'By fiber count', 'From one cable to the next', 'PDFs not used'], [x.inner_text() for x in panel().locator('.tt-tab').all()])
+    check('five tabs, with a count on the last one', [x.inner_text().split(' (')[0] for x in panel().locator('.tt-tab:visible').all()] == ['Each cable', 'By connector count', 'By fiber count', 'From one cable to the next', 'PDFs not used'], [x.inner_text() for x in panel().locator('.tt-tab:visible').all()])
     each = dicts(T[0])
     names = [r['Cable'] for r in each]
     check('seven cables, in the order they were started', names == [CA, CB, CC, CD, CE, CG, '39260002300'], names)
@@ -144,6 +144,10 @@ with sync_playwright() as p:
     check('cable G over a night: 2 connectors (1 and 12), 1020 minutes, no fiber count', rg and rg['Connectors'] == '2' and near(rg['Minutes to do the cable'], 1020) and rg['Fiber count'] == '' and rg['Connectors found'] == '1, 12', rg)
     rf = row(T[0], '39260002300')
     check('a PDF with no Cable ID inside is a cable by the serial number in its name', rf and rf['Tests (retests included)'] == '1', rf)
+
+    rep_txt = panel().locator('.rep').inner_text()
+    check('no PDF has a serial number, so the units are not told apart and the screen says so', 'No PDF has a Serial number under Location' in rep_txt and panel().locator('.unitWrap').is_hidden() and not panel().locator('.tt-tab', has_text='By unit').is_visible(), rep_txt[:600])
+    check('the Test unit column is there, empty', 'Test unit' in T[0][0] and all(r['Test unit'] == '' for r in each), each[0])
 
     # by connector count
     bs = dicts(T[1])
@@ -164,7 +168,7 @@ with sync_playwright() as p:
     check('no fiber count: C, G and the old one (3 cables, only G timed)', fno and fno['Cables'] == '3' and fno['Cables counted'] == '1', fno)
 
     # between cables
-    gp = dicts(T[3])
+    gp = dicts(T[4])
     check('six gaps for seven cables', len(gp) == 6, len(gp))
     check('A to B is 40 minutes, B to C 90, C to D 60', [near(g['Minutes between'], v) for g, v in zip(gp[:3], (40, 90, 60))] == [True] * 3, gp[:3])
     check('D to E is 17 h 5 min (1025)', near(gp[3]['Minutes between'], 1025) and gp[3]['Time between'] == '17 h 5 min', gp[3])
@@ -172,9 +176,9 @@ with sync_playwright() as p:
     check('the top line has the average time to do a cable (241 min over the five timed cables)', '241 min' in stats and '4 h 1 min' in stats, stats)
 
     # not used
-    nu = dicts(T[4])
+    nu = dicts(T[5])
     why = {r['File name']: r['Why it was not used'] for r in nu}
-    check('4 PDFs not used, with the tab count', len(nu) == 4 and 'PDFs not used (4)' in panel().locator('.tt-tab').nth(4).inner_text(), (len(nu), panel().locator('.tt-tab').nth(4).inner_text()))
+    check('4 PDFs not used, with the tab count', len(nu) == 4 and 'PDFs not used (4)' in panel().locator('.tt-tab', has_text='PDFs not used').inner_text(), (len(nu), panel().locator('.tt-tab', has_text='PDFs not used').inner_text()))
     check('the PDF with no ID says why', any('manual.pdf' == k and 'no Cable ID' in v for k, v in why.items()), why)
     check('the damaged PDF says it can’t be read', any(k == 'bad.pdf' and 'can’t be read' in v for k, v in why.items()), why)
     check('the PDF with a date that is not real says so', any(k == 'x_connector1.pdf' and 'not a real date' in v for k, v in why.items()), why)
@@ -190,7 +194,7 @@ with sync_playwright() as p:
     check('with a limit of 600, G is over the limit and not counted', rg2 and rg2['Minutes to do the cable'] == '' and 'Longer than the limit' in rg2['Note'], rg2)
     r2b = next((r for r in dicts(T2[1]) if r['Connectors'] == '2'), None)
     check('2 connectors: only E counts now (20), G is over the limit', r2b and r2b['Cables counted'] == '1' and near(r2b['Average minutes to do a cable'], 20) and r2b['Over the limit (not counted)'] == '1', r2b)
-    gp2 = dicts(T2[3])
+    gp2 = dicts(T2[4])
     check('the three long gaps are not counted, the first three are', [g['Minutes between'] for g in gp2[3:]] == ['', '', ''] and all('Longer than the limit' in g['Note'] for g in gp2[3:]) and [near(g['Minutes between'], v) for g, v in zip(gp2[:3], (40, 90, 60))] == [True] * 3, gp2)
     stats2 = panel().locator('.rep .tstat').inner_text()
     check('the averages at the top follow: 46.3 min to do a cable, 63.3 min between', '46.3 min' in stats2 and '63.3 min' in stats2, stats2)
@@ -206,7 +210,7 @@ with sync_playwright() as p:
     # ---- the serial-number-from-the-name setting changes the result at once
     panel().locator('.nfb').select_option('none'); pg.wait_for_timeout(500)
     T3 = tables()
-    check('with "treat as no ID" the old PDF is no longer a cable (6 cables, 5 PDFs not used)', row(T3[0], '39260002300') is None and len(dicts(T3[0])) == 6 and len(dicts(T3[4])) == 5, (len(dicts(T3[0])), len(dicts(T3[4]))))
+    check('with "treat as no ID" the old PDF is no longer a cable (6 cables, 5 PDFs not used)', row(T3[0], '39260002300') is None and len(dicts(T3[0])) == 6 and len(dicts(T3[5])) == 5, (len(dicts(T3[0])), len(dicts(T3[5]))))
     panel().locator('.nfb').select_option('name'); pg.wait_for_timeout(500)
     check('and back again', row(tables()[0], '39260002300') is not None)
 
@@ -240,7 +244,7 @@ with sync_playwright() as p:
     panel().locator('.tt-tab', has_text='Each cable').click(); pg.wait_for_timeout(200)
     panel().locator('.tt-cols').click(); pg.wait_for_timeout(300)
     box = pg.locator('.tt-colbox')
-    check('the Columns box lists this table’s columns', box.locator('.tt-colrow').count() == len(TM := ['Cable', 'Fiber count', 'Connectors', 'Tests (retests included)', 'Retests', 'Started', 'Finished', 'Minutes to do the cable', 'Time to do the cable', 'Minutes per connector', 'Connectors found', 'Note']), box.locator('.tt-colrow').count())
+    check('the Columns box lists this table’s columns', box.locator('.tt-colrow').count() == len(TM := ['Cable', 'Test unit', 'Fiber count', 'Connectors', 'Tests (retests included)', 'Retests', 'Started', 'Finished', 'Minutes to do the cable', 'Time to do the cable', 'Minutes per connector', 'Connectors found', 'Note']), box.locator('.tt-colrow').count())
     for want in ('Retests', 'Time to do the cable'):
         i = pg.eval_on_selector_all('.tt-colbox .tt-colrow .nm', 'a=>a.map(x=>x.textContent)').index(want)
         box.locator('.tt-colrow').nth(i).locator('input.on').uncheck()
@@ -250,10 +254,10 @@ with sync_playwright() as p:
     check('the button says two are left out', '2 left out' in panel().locator('.tt-cols').inner_text(), panel().locator('.tt-cols').inner_text())
     n0 = len(downloads); panel().locator('.pc').click(); pg.wait_for_function("()=>/Saved/.test(document.querySelector('main > div:not([hidden]) .log').innerText)", timeout=60000); pg.wait_for_timeout(400)
     hdrc = list(csv.reader(io.StringIO(open(saved(downloads[n0]), encoding='utf-8-sig').read())))[0]
-    check('the CSV leaves them out too', 'Retests' not in hdrc and 'Time to do the cable' not in hdrc and len(hdrc) == 10, hdrc)
+    check('the CSV leaves them out too', 'Retests' not in hdrc and 'Time to do the cable' not in hdrc and len(hdrc) == 11, hdrc)
     n0 = len(downloads); panel().locator('.px').click(); pg.wait_for_function("()=>/Saved/.test(document.querySelector('main > div:not([hidden]) .log').innerText)", timeout=60000); pg.wait_for_timeout(500)
     wb2 = openpyxl.load_workbook(saved(downloads[n0])); h2 = [c.value for c in wb2['Each cable'][1]]
-    check('and so does the Each cable sheet of the Excel file (the other sheets keep their columns)', 'Retests' not in h2 and len(h2) == 10 and len([c.value for c in wb2['By connector count'][1]]) == 10, (h2, [c.value for c in wb2['By connector count'][1]]))
+    check('and so does the Each cable sheet of the Excel file (the other sheets keep their columns)', 'Retests' not in h2 and len(h2) == 11 and len([c.value for c in wb2['By connector count'][1]]) == 10, (h2, [c.value for c in wb2['By connector count'][1]]))
 
     # ---- a fresh start (Refresh) clears the tab
     panel().locator('.tt-refresh').click() if panel().locator('.tt-refresh').count() else pg.locator('main > div:visible .tt-refresh').click()

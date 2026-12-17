@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-17 - Round 9: EXFO Tools 1.6
+
+* **Test times knows the test unit.** The serial number under Location in each PDF picks the unit. With more than one unit there is a *Test unit* drop-down and a *By unit* tab, and the time from one cable to the next is worked out for each unit on its own. It is OTDR Trace Tools 2.8 inside.
+* Folder Tools 1.4 and File Tools 1.6 do not change. EXFO Tools 1.5 is in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-17 - Round 8: EXFO Tools 1.5
 
 * **New tab: Test times**, in the OTDR traces group. It reads the PDFs and shows how long each cable took, the averages by connector count and fiber count, and the time from one cable to the next. It is OTDR Trace Tools 2.7 inside.

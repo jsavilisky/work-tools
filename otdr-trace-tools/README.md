@@ -1,24 +1,33 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.7](../downloads/single/OTDR_Trace_Tools_v2.7.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.8](../downloads/single/OTDR_Trace_Tools_v2.8.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.7
+## OTDR Trace Tools v2.8
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.7.html`](OTDR_Trace_Tools_v2.7.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.8.html`](OTDR_Trace_Tools_v2.8.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
 | **Sort by ID** | Reads the Cable ID inside each file and puts it in a folder for that serial number and cable ID. Copy or move, exact-copy handling, typo warnings, downloadable plan. | PDF, `.sor`, `.trc` |
 | **Join PDFs by cable** | Joins every PDF of one cable into one PDF, in connector order, with a bookmark for each connector. Looks through all the folders you add and only makes the cables that are not done. | PDF |
-| **Test times** | Reads the Cable ID, Fiber ID, test date and test time inside each PDF and shows how long each cable took (first test to last test), the minutes per connector, the averages for cables with the same connector count (and the same fiber count, read from the file name), and the time from one cable to the next. Excel, CSV and text downloads. | PDF |
+| **Test times** | Reads the Cable ID, Fiber ID, test date and test time inside each PDF and shows how long each cable took (first test to last test), the minutes per connector, the averages for cables with the same connector count (and the same fiber count, read from the file name), and the time from one cable to the next. Splits by test unit (the serial number under Location) when the PDFs come from more than one. Excel, CSV and text downloads. | PDF |
 | **Read fields to Excel / CSV** | Choose columns, preview, save column presets, export. | Trace files (`.sor`, `.trc`) or PDF reports |
 | **Rename** | Your naming convention, or a name you build from fields inside each file. Preview, downloadable plan, saved recipes. | Convention: PDF, `.sor`, `.trc`. Own name: trace files or PDF reports |
 
 Step-by-step instructions are in the panel on the right of each tab.
 
-### What's new in v2.7
+### What's new in v2.8
+
+- **Test units in Test times.** The test unit is the **Serial number under Location** in each PDF. When the PDFs come from more than one unit, a **Test unit** drop-down appears under Settings: pick one unit, or **All test units together**. Every table follows the pick, and a new **By unit** tab puts the units side by side (tests, cables, average time to do a cable, average minutes per connector, average minutes between cables, first and last test).
+- **Time from one cable to the next** is worked out for each unit on its own and then averaged (with all units together), so two testers working at the same time no longer overlap. The between-cables table has a **Test unit** column.
+- **A cable tested on more than one unit** is timed from its first test to its last across the units, with one row that lists both serial numbers. With one unit picked, only that unit's tests are used and the note says the cable was also tested on another unit.
+- **A PDF with no serial number** is left out and listed on *PDFs not used* with the reason. If none of the PDFs has a serial number, the units cannot be told apart and everything is counted together (the screen says so). The serial number is looked for on page 1, and on later pages only when it is not there.
+- The Excel file gets a **By unit** sheet and a **Test unit** column on *Each cable* and *PDFs not used*; the Summary says which unit was shown. The limit (minutes) works for each unit's gaps too.
+- New test `tests/t_units.py` (made-up PDFs from two units, a cable on both, a serial number on page 2, no serial number). `t_times.py` now expects six tabs. **Retired:** v2.7 is in [`retired/`](../retired/README.md).
+
+### What was new in v2.7
 
 - **A new tab, Test times.** Add every folder that holds your test PDFs (subfolders are searched, the PDFs are only read) and tap *Read the PDFs and show the times*. For each cable it shows the **first test, the last test and the time to do the cable** (first to last, retests included), the **number of connectors** (different connectors tested; a retest does not add to it), the **tests and retests**, the **minutes per connector** and the **connectors found** as ranges (for example `1-10, 12`). The cable is chosen the same way as in Sort by ID (serial number and cable ID inside the PDF).
 - **Averages by size.** One tab groups the cables by **connector count** (all the 12-connector cables together, and so on) and one by **fiber count**, read from the file name (the 16 in `_16F_`). Each group shows the average time to do a cable, the average minutes per connector, the shortest and longest, and how many cables could not be timed. The fiber count tab shows only when some file names have it.
@@ -111,6 +120,7 @@ Serial number, cable ID, fibres, length, connector (or `connector-bundle-number`
 
 Run in headless Chromium, with the browser's private file system in place of the real folder picker:
 
+- **Test units (v2.8):** [`tests/t_units.py`](tests/t_units.py) makes up PDFs from two test units (serial numbers written three ways, one on page 2, one cable tested on both units, two PDFs with no serial number) and checks the drop-down, the per-unit gaps (30, 160, 70, 150 minutes and their averages), the By unit table, the limit, the Excel and CSV downloads and that picking a unit does not read the PDFs again.
 - **Test times (v2.7):** [`tests/t_times.py`](tests/t_times.py) makes up PDFs for seven cables (an AM/PM clock and a 24 hour clock, a retest, a copied PDF, one test only, a night between two tests, a PDF with the serial number only in its name, one with no ID, a damaged file and a date that is not real) and checks every number by hand: the time to do each cable, connectors, minutes per connector, the averages by connector count and by fiber count, the gaps between cables, the limit, the Excel, CSV and text downloads and the Columns box.
 - **Join (v2.6):** [`tests/t_join.py`](tests/t_join.py) makes up PDFs for cables whose connectors are shuffled over two folders (twelve connectors, a retest, bundles, one single-PDF cable, an exact copy, a PDF with no ID, a damaged file) and checks the order of the pages and bookmarks, that a second run changes nothing, that late PDFs rebuild only their cable in order, that a cable whose old joined file holds PDFs from a folder that is no longer added is left alone, that a PDF made by hand is never replaced, the plan file, the skipped-files choice, and a results folder inside a source folder.
 - **Round 3 (v2.4):** [`tests/t_round3.py`](tests/t_round3.py) checks Sort by ID with the skipped files left, put in a folder (copy and move), a custom folder name, the log's rows and that the Skipped folder is not read again.
