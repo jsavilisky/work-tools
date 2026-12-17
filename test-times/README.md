@@ -1,12 +1,12 @@
 # Test Times by Fiber Count
 
-**Just want to download?** [Tap here for Test Times by Fiber Count v1.1](../downloads/single/Test_Times_by_Fiber_Count_v1.1.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for Test Times by Fiber Count v1.2](../downloads/single/Test_Times_by_Fiber_Count_v1.2.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## Test Times by Fiber Count v1.1
+## Test Times by Fiber Count v1.2
 
 Reads your test PDFs and tells you **how long a cable takes**, by fiber count. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded, and the PDFs are only read: nothing in your folders is changed, moved or deleted.
 
-Program: [`Test_Times_by_Fiber_Count_v1.1.html`](Test_Times_by_Fiber_Count_v1.1.html) · Open it in the browser at the permanent address [`open/test-times/`](https://jsavilisky.github.io/work-tools/open/test-times/) (no version number in it, so a bookmark keeps working)
+Program: [`Test_Times_by_Fiber_Count_v1.2.html`](Test_Times_by_Fiber_Count_v1.2.html) · Open it in the browser at the permanent address [`open/test-times/`](https://jsavilisky.github.io/work-tools/open/test-times/) (no version number in it, so a bookmark keeps working)
 
 It has two tabs, and an **i** button next to every setting and every result that explains it in plain words.
 
@@ -19,6 +19,7 @@ It has two tabs, and an **i** button next to every setting and every result that
 | **Leave out anything longer than (minutes)** | Leaves out a cable that took longer, and a gap between two cables that is longer, so lunch and the night do not count. Empty = count everything. |
 | **A PDF with no usable Cable ID** | Look for the serial number in the file name, or leave the PDF out. |
 | **Old PDFs with only a serial number** | Count them as their own cable, or add them to that serial number's cable when it has just one. |
+| **Only count Cable IDs like R133-C0022** | Off until you tick it. Only cables whose Cable ID has the letter R, some digits, an optional dash, the letter C and some digits (`R133-C0022`, `R133C0022`, `r12-c3`; capital or small letters, any number of digits) are timed. Every other cable is left out of the averages, the table and the gaps between cables, and its PDFs are listed on *PDFs not used*. |
 | **Work out the fiber count from the connectors** | Off until you tick it. For a cable whose file names show no fiber count, the fiber count is the number of different connectors tested × **Fibers per connector** (a whole number, **2** to start with = duplex), so 8 connectors is 16F and 12 connectors is 24F. The **file name always wins**. The cable goes in the same row as the cables whose names say that count. A note under the table says how many cables were worked out this way. |
 | **Saved files** | The name for the saved results and for the log, and a tick box for the log (on by default). |
 
@@ -41,6 +42,13 @@ Changing the test unit, the limit or the two Cable ID settings updates the Resul
 - **A cable with only one test** has nothing to measure: it is counted in the Cables column but not in the averages. **The same test found twice** (a copied folder: same cable, connector, date, time and size) is counted once.
 - **Test units:** the unit's serial number is looked for on page 1, and on later pages only when it is not there. With all units together, the time from one cable to the next is worked out **for each unit on its own** and then averaged, so two testers working at once do not overlap. A cable tested on more than one unit is timed from its first test to its last across the units; with one unit picked, only that unit's tests are used. A PDF with no serial number is left out and listed. If **no** PDF has a serial number, the units cannot be told apart and everything is counted together (the program says so).
 
+### Only Cable IDs like R###-C#### (v1.2)
+
+- **Why:** the newer cables were tested after the practice, so the older ones with other Cable IDs should not pull the times up.
+- **The pattern** is checked on the Cable ID the program already reads (the one inside the PDF, or from the file name when *A PDF with no usable Cable ID* is looking there). The serial number in front does not matter. A PDF with only a serial number (no cable) does not match, so it is left out, unless *Add them to that serial number's cable* joins it to a cable that does.
+- **Left out cables** are not in the averages, the by fiber count table, the test unit list or the gaps between cables. A note says how many cables and PDFs were left out, a chip on the Results tab says the box is on, and the PDFs are listed on *PDFs not used*.
+- Ticking or un-ticking it updates the Results at once. The setting is remembered, and the Excel summary, the text file, the PDF report and the log say whether it was on.
+
 ### The fiber count from the connectors (v1.1)
 
 - **Why:** many real cable names have no `_16F_` in them. Most cables use duplex connectors (2 fibers each), so the number of connectors says the fiber count: 8 connectors is 16F, 12 is 24F.
@@ -51,7 +59,7 @@ Changing the test unit, the limit or the two Cable ID settings updates the Resul
 
 ### Testing
 
-[`tests/t_fiber.py`](tests/t_fiber.py) (110 checks) runs in headless Chromium with made-up PDFs (two test units, a cable on both, a serial number on page 2, no serial number, a one-test cable, a cable with no fiber count in its name) and checks every number worked out by hand: the three averages, the by fiber count table, the unit picker, the limit, the settings, every **i** button, the Columns box, the Excel, CSV, text and PDF downloads and the log, Refresh, a pile with no serial numbers, the dark look and a phone-width screen. For v1.1 a third made-up pile checks the connector setting: 2, 4 and 1 fibers per connector, a whole-number message for 0, 2.5 and an empty box, that the file name wins over the connectors, a cable tested on both units staying in one row whichever unit is picked, a cable with no connector number, that the setting is remembered, and that the saved files and the log say what was used.
+[`tests/t_fiber.py`](tests/t_fiber.py) (132 checks) runs in headless Chromium with made-up PDFs (two test units, a cable on both, a serial number on page 2, no serial number, a one-test cable, a cable with no fiber count in its name) and checks every number worked out by hand: the three averages, the by fiber count table, the unit picker, the limit, the settings, every **i** button, the Columns box, the Excel, CSV, text and PDF downloads and the log, Refresh, a pile with no serial numbers, the dark look and a phone-width screen. For v1.1 a third made-up pile checks the connector setting: 2, 4 and 1 fibers per connector, a whole-number message for 0, 2.5 and an empty box, that the file name wins over the connectors, a cable tested on both units staying in one row whichever unit is picked, a cable with no connector number, that the setting is remembered, and that the saved files and the log say what was used. For v1.2 a fourth made-up pile has five cables (`R200-C0001`, `R201C0002` with no dash, `r12-c3`, `OLD-0004`, and a serial number alone) and checks the numbers with the box off (32 minutes) and on (20 minutes, 3 cables), the 4 PDFs listed as not used, the note and the chip, the Excel, text, PDF and log, the setting remembered after a reload, and a pile where every cable is left out.
 
 ### Building
 

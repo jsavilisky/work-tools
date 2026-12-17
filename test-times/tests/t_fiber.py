@@ -1,4 +1,4 @@
-"""Test Times by Fiber Count 1.1. Run:  python3 test-times/tests/t_fiber.py
+"""Test Times by Fiber Count 1.2. Run:  python3 test-times/tests/t_fiber.py
 The PDFs are made up (reportlab). Each has a Locations section with "Serial number ..." (1111111 = unit 1, 2222222 = unit 2).
 Every number checked below is worked out by hand from the times written here."""
 import base64, glob, io, os, re, sys, tempfile, csv
@@ -50,7 +50,7 @@ def pdf(cable, fiber, date, time, serial, mark='x', style='plain', page2=False):
     else: loc(y - 10)
     c.showPage(); c.save(); return b.getvalue()
 
-SRC, SRC2, SRC3 = 'srcT', 'srcN', 'srcM'
+SRC, SRC2, SRC3, SRC4, SRC5 = 'srcT', 'srcN', 'srcM', 'srcR', 'srcQ'
 files = []
 def add(folder, path, data): files.append((folder, path, data))
 def nm(cable, conn, f): return f'{cable}_{f}F_22M_connector{conn}_FB_MP_BE.pdf' if f else f'{cable}_22M_connector{conn}_FB_MP_BE.pdf'
@@ -85,6 +85,19 @@ for n, t in enumerate(('10:00', '10:20'), 1):
 for n, t in enumerate(('11:00', '11:10', '11:20', '11:30', '11:40', '11:50'), 1):
     add(SRC3, f'k/{nm(CK, n, 16)}', pdf(CK, f'connector{n}', D, f'{t}:00 AM', U1, f'K{n}', 'plain'))
 
+# a fourth pile, for "only Cable IDs like R###-C####" (1.2): five cables, two tests each, no serial numbers in the PDFs (one test unit is not the point here)
+#  1: R200-C0001 (20 min)   2: R201C0002, no dash (30 min)   3: r12-c3, small letters and few digits (10 min)   4: OLD-0004 (60 min)   5: a serial number and nothing else (40 min)
+V1, V2, V3, V4, V5 = '39260009101-R200-C0001', '39260009102-R201C0002', '39260009103-r12-c3', '39260009104-OLD-0004', '39260009105'
+for cab, (t1, t2) in ((V1, ('09:00', '09:20')), (V2, ('10:00', '10:30')), (V3, ('11:00', '11:10')), (V4, ('12:00', '01:00')), (V5, ('02:00', '02:40'))):
+    am = 'AM' if cab in (V1, V2, V3) else 'PM'
+    if cab == V4: am = ('PM', 'PM'); 
+    for n, t in enumerate((t1, t2), 1):
+        ap = am if isinstance(am, str) else am[n - 1]
+        add(SRC4, f'v/{nm(cab, n, 16)}', pdf(cab, f'connector{n}', D, f'{t}:00 {ap}', None, f'V{cab[-4:]}{n}'))
+# a fifth pile: only a cable that is not in the R###-C#### style
+for n, t in enumerate(('09:00', '09:30'), 1):
+    add(SRC5, f'w/{nm(V4, n, 16)}', pdf(V4, f'connector{n}', D, f'{t}:00 AM', None, f'W{n}'))
+
 PUT = """async([dir,path,b64])=>{const r=await navigator.storage.getDirectory();const d=await r.getDirectoryHandle(dir,{create:true});const ps=path.split('/');let c=d;for(const s of ps.slice(0,-1))c=await c.getDirectoryHandle(s,{create:true});
   const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);const w=await(await c.getFileHandle(ps[ps.length-1],{create:true})).createWritable();await w.write(u);await w.close()}"""
 CLEAR = """async(names)=>{const r=await navigator.storage.getDirectory();for(const n of names){try{await r.removeEntry(n,{recursive:true})}catch(e){}await r.getDirectoryHandle(n,{create:true})}}"""
@@ -97,7 +110,7 @@ with sync_playwright() as p:
     pg.add_init_script("window.__next=[];window.showDirectoryPicker=async()=>{const n=window.__next.shift();let d=await navigator.storage.getDirectory();return d.getDirectoryHandle(n,{create:true})}")
     def put(dirn, path, data): pg.evaluate(PUT, [dirn, path, base64.b64encode(data).decode()])
     def fresh():
-        pg.evaluate(CLEAR, [SRC, SRC2, SRC3])
+        pg.evaluate(CLEAR, [SRC, SRC2, SRC3, SRC4, SRC5])
         for f, path, data in files: put(f, path, data)
         pg.evaluate("()=>{try{localStorage.clear()}catch(e){}}")
         pg.reload(); pg.wait_for_timeout(500)
@@ -126,10 +139,10 @@ with sync_playwright() as p:
 
     # ---- the page: two tabs, an i next to every setting
     fresh()
-    check('the page says version 1.1', 'v1.1' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
+    check('the page says version 1.2', 'v1.2' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
     check('there are exactly two tabs, Settings and Results', [t.inner_text().replace('\n', ' ').strip() for t in pg.locator('#tabs button').all()] == ['1 Settings', '2 Results'], [t.inner_text() for t in pg.locator('#tabs button').all()])
     check('it opens on Settings', pg.locator('#pSet').is_visible() and pg.locator('#pRes').is_hidden())
-    labs = {'PDF folders': 'folders', 'Test unit': 'unit', 'Leave out anything longer than (minutes)': 'limit', 'A PDF with no usable Cable ID': 'nfb', 'Old PDFs with only a serial number': 'join', 'Work out the fiber count from the connectors': 'fromconn', 'Fibers per connector': 'fpc'}
+    labs = {'PDF folders': 'folders', 'Test unit': 'unit', 'Leave out anything longer than (minutes)': 'limit', 'A PDF with no usable Cable ID': 'nfb', 'Old PDFs with only a serial number': 'join', 'Work out the fiber count from the connectors': 'fromconn', 'Fibers per connector': 'fpc', 'Only count Cable IDs like R133-C0022': 'only'}
     miss = [l for l in labs if pg.locator('#pSet .fld', has=pg.locator('label', has_text=l)).locator('.ti').count() != 1 and not (l == 'PDF folders')]
     check('every setting has an i button next to it', not miss and pg.locator('#pSet .card', has_text='PDF folders').first.locator('.ti').count() >= 1, miss)
     check('the saved-file name and the log tick box have one too', pg.locator('#pSet .nmhost .ti').count() == 1 and pg.locator('#pSet .card', has_text='Saved files').locator('.ti').count() == 2, pg.locator('#pSet .ti').count())
@@ -401,6 +414,70 @@ with sync_playwright() as p:
     n0 = len(downloads); pg.locator('#pRes .sp2').click(); pg.wait_for_timeout(1500)
     pr = pypdf.PdfReader(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.pdf')][0])); ptxt = '\n'.join(x.extract_text() for x in pr.pages)
     check('the PDF report has the no fiber count found row in full and is one page', len(pr.pages) == 1 and '(no fiber count found)' in ptxt and '8F' in ptxt, ptxt[:600])
+
+    # ---- 1.2: only Cable IDs like R###-C####
+    fresh(); pick(SRC4); go()
+    pg.locator('#tabs button[data-t=set]').click(); pg.wait_for_timeout(100)
+    check('the new box is there, off, with an i button', pg.locator('#pSet input.only').count() == 1 and not pg.locator('#pSet input.only').is_checked() and pg.locator('#pSet .fld', has=pg.locator('input.only')).locator('.ti').count() == 1)
+    shot('13_settings_only')
+    pg.locator('#pSet .fld', has=pg.locator('input.only')).locator('.ti').click(); pg.wait_for_timeout(120)
+    check('its i button gives the pattern and says the other cables are listed under PDFs not used', 'R133-C0022' in pop.inner_text() and 'PDFs not used' in pop.inner_text() and 'optional dash' in pop.inner_text(), pop.inner_text())
+    pg.keyboard.press('Escape')
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    # off: 5 cables, 16F; times 20 30 10 60 40 -> 32 ; per connector 10 15 5 30 20 -> 16 ; gaps 40 30 50 60 -> 45
+    check('off: all 5 cables are timed (average 32 minutes, 45 minutes between cables)', nums()[0] == '32min' and nums()[2] == '45min' and '5 cables' in pg.locator('#pRes .sumline').inner_text() and rowof('16F')[1:3] == ['5', '5'], (nums(), table()))
+    check('off: nothing is listed as not used and there is no extra chip', pg.locator('#pRes details.nu').count() == 0 and 'Only R###-C#### Cable IDs' not in pg.locator('#pRes .chip').all_inner_texts(), pg.locator('#pRes .chip').all_inner_texts())
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.only').check(); pg.wait_for_timeout(500)
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    # on: cables 1, 2, 3 (20 30 10 -> 20 ; per connector 10 15 5 -> 10 ; gaps 40 30 -> 35)
+    check('on: only the 3 cables that look like R###-C#### are timed (average 20, 10 per connector, 35 between cables) at once, without reading again', nums() == ['20min', '10min', '35min'] and rowof('16F')[1:3] == ['3', '3'], (nums(), table()))
+    check('on: the dash is optional (R201C0002), small letters and few digits (r12-c3) count: they are not in the not-used list', 'R201C0002' not in pg.locator('#pRes details.nu').inner_text() and 'r12-c3' not in pg.locator('#pRes details.nu').inner_text(), pg.locator('#pRes details.nu').inner_text())
+    nu = pg.locator('#pRes details.nu')
+    check('on: the 4 PDFs of the two other cables are listed as not used, with the reason', nu.count() == 1 and '4 PDFs not used' in nu.inner_text(), nu.inner_text() if nu.count() else '')
+    nu.locator('summary').click(); pg.wait_for_timeout(150)
+    check('the reason says the Cable ID is not in the R###-C#### style and names the PDFs', 'is not in the R###-C#### style' in nu.inner_text() and 'OLD-0004' in nu.inner_text() and '39260009105' in nu.inner_text(), nu.inner_text())
+    check('a chip says only R###-C#### Cable IDs are used', 'Only R###-C#### Cable IDs' in pg.locator('#pRes .chip').all_inner_texts(), pg.locator('#pRes .chip').all_inner_texts())
+    txt = pg.locator('#pRes').inner_text()
+    check('a note says 2 cables (4 PDFs) were left out', '2 cables (4 PDFs) left out because the Cable ID is not like R###-C####' in txt, txt[-900:])
+    shot('14_results_only')
+    # saved files
+    n0 = len(downloads); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(900)
+    xd = [d for d in downloads[n0:] if d.suggested_filename.endswith('.xlsx')][0]
+    wbo = openpyxl.load_workbook(saved(xd)); ov = {r[0]: r[1] for r in wbo['Overall average'].iter_rows(values_only=True) if r[0]}
+    check('the Excel summary says on, with 2 cables and 4 PDFs left out', ov.get('Only Cable IDs like R###-C####') == 'on (2 cables left out, 4 PDFs)' and ov.get('PDFs not used') == 4 and ov.get('PDFs found') == 10, ov)
+    pn = list(wbo['PDFs not used'].iter_rows(values_only=True))
+    check('the PDFs not used sheet has the 4 PDFs with the reason', len(pn) == 5 and all('R###-C####' in r[7] for r in pn[1:]), pn)
+    lg = open(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.log.txt')][0]), encoding='utf-8-sig').read()
+    check('the log says the box was on and lists the left-out PDFs', 'Only Cable IDs like R###-C####: on (2 cables left out, 4 PDFs)' in lg and 'NOT USED' in lg and 'not in the R###-C#### style' in lg, lg[:900])
+    n0 = len(downloads); pg.locator('#pRes .st').click(); pg.wait_for_timeout(900)
+    tt = open(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.txt') and not d.suggested_filename.endswith('.log.txt')][0]), encoding='utf-8-sig').read()
+    check('the text file says it too', 'Only Cable IDs like R###-C####: on (2 cables left out, 4 PDFs)' in tt, tt[:500])
+    n0 = len(downloads); pg.locator('#pRes .sp2').click(); pg.wait_for_timeout(1500)
+    ptxt = '\n'.join(x.extract_text() for x in pypdf.PdfReader(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.pdf')][0])).pages)
+    check('the PDF report says it too', 'Only R###-C#### Cable IDs' in ptxt, ptxt[:400])
+    # remembered, and changing it back
+    pg.reload(); pg.wait_for_timeout(500)
+    check('the box is remembered after a reload', pg.locator('#pSet input.only').is_checked())
+    pick(SRC4); go()
+    check('a new read uses it straight away', nums()[0] == '20min', nums())
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.only').uncheck(); pg.wait_for_timeout(500)
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    check('un-ticking brings all 5 cables back, with nothing left out', nums()[0] == '32min' and pg.locator('#pRes details.nu').count() == 0, nums())
+    n0 = len(downloads); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(900)
+    xd = [d for d in downloads[n0:] if d.suggested_filename.endswith('.xlsx')][0]
+    ov = {r[0]: r[1] for r in openpyxl.load_workbook(saved(xd))['Overall average'].iter_rows(values_only=True) if r[0]}
+    check('and the Excel summary says off', ov.get('Only Cable IDs like R###-C####') == 'off', ov)
+    # it works together with the unit picker and the limit (the main pile: every ID there is R###-C####, so nothing is left out)
+    fresh(); pick(SRC); go()
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.only').check(); pg.wait_for_timeout(500)
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    check('the main pile has only R###-C#### IDs, so ticking the box changes nothing (30.8 / 10.2 / 91.7) and nothing is left out', nums() == ['30.8min', '10.2min', '91.7min'] and 'left out because the Cable ID' not in pg.locator('#pRes').inner_text(), nums())
+    # every cable left out
+    fresh(); pick(SRC5); pg.locator('#pSet input.only').check(); go()
+    check('a pile with no R###-C#### cable says so plainly (and shows no "undefined")', 'No cable has a Cable ID like R###-C####' in pg.locator('#pRes').inner_text() and 'undefined' not in pg.locator('#pRes').inner_text() and 'undefined' not in ' '.join(pg.locator('#pRes .chip').all_inner_texts()), pg.locator('#pRes').inner_text()[:600])
+    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.only').uncheck(); pg.wait_for_timeout(500)
+    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    check('and unticking the box counts that cable (30 minutes)', nums()[0] == '30min', nums())
 
     # ---- Refresh clears the folders and the results
     fresh(); pick(SRC); go()
