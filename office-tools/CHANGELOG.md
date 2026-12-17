@@ -2,6 +2,14 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-17 - Round 6: leave columns out of the merged file, the split files and the cleaned file (Excel Cleanup 1.8, Workbook Merge and Split 1.6)
+
+* **Correction.** Round 5's Columns box only covered the *Merge report* and *Split groups* tables, **not** the merged workbook, the split files or Excel Cleanup's cleaned file, and its note that *Source file* and *Source sheet* could now be left out was wrong. Round 6 fixes that.
+* **A column list with tick boxes** under a new **Preview and columns** tab in **Workbook Merge and Split** (merge and split) and **Excel Cleanup**. Each column shows its letter and heading; an unticked column is left out of the downloaded `.xlsx`, `.csv` or zip (every split file, every sheet, and the Index sheet). A preview of the first rows shows what you will get, **Tick all** puts everything back, at least one column always stays, and a second **Download** button sits under the list. The *Merge report*, *Split groups* and *What changed* lists are on their own tabs, as before.
+* **Remembered by column heading.** A column headed *Source file* stays out next time whichever letter it is in. To keep this visible, the note above the tabs says how many columns are left out and names them, the change log has a *Columns left out* section, and the tab label says *(N left out)*. A column with no heading of its own (*Column C*, or a sheet with no header row) is not remembered.
+* **Split builds its files when you click Download** (not at *Split it*), so you can change the ticks and download again. Excel Cleanup has a sheet choice for the picker when two or more sheets were cleaned; *Duplicates removed* and sheets that were not changed are copied as they are.
+* New versions: Excel Cleanup 1.8, Workbook Merge and Split 1.6 (File Tools 1.6 carries both). The other programs do not change. New test `tests/t_round6.py` (made-up data). Older tests updated for the renamed tab (`t_round5.py`, `t_pattern.py`, `t_progress_save.py`). **Retired:** Excel Cleanup 1.7 and Workbook Merge and Split 1.5 are in [`retired/`](../retired/README.md).
+
 ## 2026-12-16 - Round 5: leave out columns, result tabs (List Compare 2.5, Excel Cleanup 1.7, Workbook Merge and Split 1.5, PDF Merge and Split 1.5, Label Maker 1.5, Test Time Averages 1.3)
 
 * **Leave out the columns you do not need.** Every column in the **Columns…** box has a tick box. An unticked column is left out of the saved Excel, CSV or text file **and** out of the table on the screen (the screen keeps the original order). The button says how many are left out, the choice is remembered, and at least one column always stays. *Standard order* is now **Standard columns** (ticks everything, first order). A table of Workbook Merge and Split's merge option can now drop *Source file* and *Source sheet* when you do not need them.

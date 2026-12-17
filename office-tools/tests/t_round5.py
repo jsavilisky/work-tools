@@ -26,11 +26,11 @@ with sync_playwright() as p:
     pg.on('dialog', lambda d: d.accept())
 
     # ---------------- Excel Cleanup: the result has two tabs
-    pg.goto(url('Excel_Cleanup_v1.7.html')); pg.wait_for_timeout(300)
+    pg.goto(url('Excel_Cleanup_v1.8.html')); pg.wait_for_timeout(300)
     pg.locator('#loadSlot input[type=file]').set_input_files(SRC); pg.wait_for_timeout(500)
     pg.click('#run'); pg.wait_for_timeout(700)
     check('the result card shows after a run', pg.locator('#resCard').is_visible())
-    t = tabs(pg, '#resCard'); check('the result has two tabs: What changed and Preview', len(t) == 2 and t[0].startswith('What changed') and t[1] == 'Preview', t)
+    t = tabs(pg, '#resCard'); check('the result has two tabs: What changed and Preview and columns', len(t) == 2 and t[0].startswith('What changed') and t[1] == 'Preview and columns', t)
     check('the tab label counts the changed cells', 'cell' in t[0], t)
     check('What changed is open first, Preview is hidden', pg.locator('#chgBox').is_visible() and pg.locator('#prevBox').is_hidden())
     check('the totals stay above the tabs (not inside them)', pg.evaluate("!document.querySelector('#resCard .tt-tabs').contains(document.querySelector('#stats'))") and pg.locator('#stats').is_visible())

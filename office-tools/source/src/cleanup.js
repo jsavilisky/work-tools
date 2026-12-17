@@ -1,6 +1,7 @@
 /*PATTERN*/
 const logCtl = logBox($('#logSlot')); const prog = new Progress($('#prog'));
 let TBL = null, RESULT = null;
+/*PICKCOLS*/
 const NB = TT.name.attach($('#outName'), { key: 'cleaned', def: '{file}_cleaned', ext: '.xlsx', file: () => TBL && TBL.name });
 $('#outFmt').addEventListener('change', () => NB.setExt($('#outFmt').value === 'csv' ? '.csv' : '.xlsx'));
 const loadDrop = makeDrop({ text: 'Drop an Excel or CSV file here', accept: '.xlsx,.xlsm,.csv,.tsv', onFiles: safe(async fs => {
@@ -199,7 +200,7 @@ $('#run').addEventListener('click', safe(async () => {
     prog.set(k / TBL.sheets.length, 'Cleaning sheet "' + sh.name + '" ...'); await tick();
     if (!picked.includes(k)) { outSheets.push({ name: sh.name, rows: sh.rows, header: false, _unchanged: true }); continue; }
     const res = processSheet(sh, o, ctx);
-    outSheets.push({ name: sh.name, rows: res.rows, header: o.hdr, freeze: o.hdr, filter: o.hdr, dupRows: res.dupRows, hdrRow: o.hdr ? sh.rows[0] : null, srcWidth: sh.width });
+    outSheets.push({ _cleaned: true, name: sh.name, rows: res.rows, header: o.hdr, freeze: o.hdr, filter: o.hdr, dupRows: res.dupRows, hdrRow: o.hdr ? sh.rows[0] : null, srcWidth: sh.width });
   }
   const finalSheets = [];
   for (const s of outSheets) {
@@ -214,13 +215,13 @@ $('#run').addEventListener('click', safe(async () => {
   log.add('Cells changed: ' + stats.cells); for (const [t, n] of Object.entries(stats.tags)) log.add('   ' + t + ': ' + n);
   log.add('Blank rows removed: ' + stats.blankRows); log.add('Duplicate rows removed: ' + stats.dups); log.add('Blank columns removed: ' + stats.blankCols);
   prog.done(); logCtl.set(log, 'Cleanup');
-  RESULT = { sheets: finalSheets, o, stats, firstIdx: picked[0] };
+  RESULT = { sheets: finalSheets, o, stats, firstIdx: picked[0], log, view: 0 };
   $('#dlBtn').disabled = false;
   show(ctx);
 }));
 
 /* the result has two tabs: what changed, and a preview of the cleaned sheet (the totals stay above them) */
-const RT = TT.tabs.make([{ label: 'What changed', node: $('#chgBox') }, { label: 'Preview', node: $('#prevBox') }], { label: 'Result' });
+const RT = TT.tabs.make([{ label: 'What changed', node: $('#chgBox') }, { label: 'Preview and columns', node: $('#prevBox') }], { label: 'Result' });
 $('#resTabs').replaceWith(RT.el);
 function show(ctx) {
   const R = RESULT, st = R.stats; $('#resCard').hidden = false; RT.select(0);
@@ -229,17 +230,34 @@ function show(ctx) {
   $('#stats').innerHTML = s(st.cells, 'cells changed', st.cells ? 'good' : '') + Object.entries(st.tags).map(([t, n]) => s(n, t)).join('') +
     (R.o.blankRows ? s(st.blankRows, 'blank rows removed') : '') + (R.o.dedup ? s(st.dups, 'duplicate rows removed') : '') + (R.o.blankCols ? s(st.blankCols, 'blank columns removed') : '');
   renderTable($('#chgTable'), ['Sheet', 'Cell', 'Before', 'After', 'What was done'], ctx.changes, { name: 'Changes' });
-  const first = R.sheets.find(x => !x._unchanged) || R.sheets[0]; const rows = first.rows.slice(0, 15).map(r => r.slice(0, 14));
-  const w = rows.reduce((m, r) => Math.max(m, r.length), 0);
-  // the saved copy of this preview is the whole cleaned sheet, not only the 15 rows shown
-  const W = first.rows.reduce((m, r) => Math.max(m, r.length), 0), padRow = r => { const c = r.slice(); while (c.length < W) c.push(null); return c; };
-  const sv = (R.o.hdr && first.rows.length) ? { headers: padRow(first.rows[0]).map((x, j) => isBlank(x) ? 'Column ' + colLetter(j) : x), rows: first.rows.slice(1).map(padRow) } : { headers: Array.from({ length: W }, (_, j) => colLetter(j)), rows: first.rows.map(padRow) };
-  renderTable($('#preview'), Array.from({ length: w }, (_, j) => colLetter(j)), rows.map(r => { const c = r.slice(); while (c.length < w) c.push(null); return c; }), { save: { ...sv, name: 'Cleaned - ' + first.name } });
+  const cl = R.sheets.map((x, i) => ({ x, i })).filter(c => c.x._cleaned);
+  $('#pickSheet').innerHTML = cl.map(c => '<option value="' + c.i + '">' + esc(c.x.name) + '</option>').join(''); $('#pickSheetRow').hidden = cl.length < 2;
+  R.view = cl.length ? cl[0].i : 0; drawPick();
   $('#resCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+/* which columns of the cleaned sheets go in the download (the choice is remembered by column name) */
+const PKC = pickCols({ key: 'clean', host: $('#pick'), preview: false, onChange: () => { pickSync(); drawPreview(); } });
+const pc = s => s._pc || (s._pc = (() => { const W = s.rows.reduce((m, r) => Math.max(m, r.length), 0), hd = RESULT.o.hdr && s.rows.length ? s.rows[0] : null;
+  return { H: Array.from({ length: W }, (_, j) => hd && !isBlank(hd[j]) ? cellText(hd[j]) : 'Column ' + colLetter(j)), named: hd ? Array.from({ length: W }, (_, j) => !isBlank(hd[j])) : false }; })());
+const vid = s => 'sheet:' + s.name;
+function cleanItems() { const cl = RESULT.sheets.filter(s => s._cleaned); return cl.map(s => ({ where: cl.length > 1 ? s.name : '', names: PKC.left(vid(s), pc(s).H, pc(s).named) })); }
+function pickSync() { const it = cleanItems(), n = it.reduce((a, x) => a + x.names.length, 0); pickNote($('#pickNote'), it); RT.name(1, 'Preview and columns' + (n ? ' (' + n + ' left out)' : '')); }
+function drawPick() { const s = RESULT.sheets[RESULT.view]; if (!s || !s._cleaned) { pickSync(); return; } PKC.show(vid(s), pc(s).H, pc(s).named, null); pickSync(); drawPreview(); }
+function drawPreview() {
+  const R = RESULT, s = R.sheets[R.view]; if (!s || !s._cleaned) return;
+  const k = PKC.keep(vid(s), pc(s).H, pc(s).named), cut = r => k.map(j => r[j] === undefined ? null : r[j]);
+  const w = Math.min(14, k.length), rows = s.rows.slice(0, 15).map(r => cut(r).slice(0, w));
+  // the saved copy of this preview is the whole cleaned sheet (without the columns left out), not only the 15 rows shown
+  const sv = (R.o.hdr && s.rows.length) ? { headers: cut(s.rows[0]).map((x, j) => isBlank(x) ? 'Column ' + colLetter(j) : x), rows: s.rows.slice(1).map(cut) } : { headers: k.map((_, j) => colLetter(j)), rows: s.rows.map(cut) };
+  renderTable($('#preview'), Array.from({ length: w }, (_, j) => colLetter(j)), rows, { save: { ...sv, name: 'Cleaned - ' + s.name } });
+}
+$('#pickSheet').addEventListener('change', () => { RESULT.view = +$('#pickSheet').value; drawPick(); });
+$('#dlBtn2').addEventListener('click', () => $('#dlBtn').click());
 $('#dlBtn').addEventListener('click', safe(async () => {
   if (!RESULT) return;
-  const fmt = $('#outFmt').value; const name = NB.get(fmt === 'csv' ? '.csv' : '.xlsx');
-  if (fmt === 'csv') { const s = RESULT.sheets.find(x => !x._unchanged) || RESULT.sheets[0]; saveWithLog(csvBlob(s.rows), name, logCtl); }
-  else saveWithLog(await writeXlsx(RESULT.sheets), name, logCtl);
+  const R = RESULT, fmt = $('#outFmt').value; const name = NB.get(fmt === 'csv' ? '.csv' : '.xlsx');
+  const sheets = R.sheets.map(s => s._cleaned ? { ...s, rows: PKC.cut(vid(s), pc(s).H, pc(s).named, s.rows) } : s);
+  logCtl.set(pickLog(R.log, cleanItems(), 'cleaned file'), 'Cleanup');
+  if (fmt === 'csv') { const s = sheets.find(x => !x._unchanged) || sheets[0]; saveWithLog(csvBlob(s.rows), name, logCtl); }
+  else saveWithLog(await writeXlsx(sheets), name, logCtl);
 }));

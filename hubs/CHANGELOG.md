@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-17 - Round 6: File Tools 1.6
+
+* **Leave columns out of the files you download.** **Excel Cleanup** (the cleaned file) and **Workbook Merge and Split** (the merged file and every split file) have a **Preview and columns** tab with a tick box for each column and a preview of the first rows. The choice is remembered by column heading, and the note above the tabs and the change log name what was left out.
+* New versions inside File Tools: Excel Cleanup 1.8, Workbook Merge and Split 1.6. The other programs, EXFO Tools 1.3 and Folder Tools 1.4 do not change.
+* File Tools 1.5 is in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-16 - Round 5: EXFO Tools 1.3, Folder Tools 1.4, File Tools 1.5
 
 * **Leave out the columns you do not need** in every tab's **Columns…** box: each column has a tick box, and an unticked column is left out of the saved Excel, CSV or text file (and off the screen where the screen shows the same table). The button says how many are left out. *Standard order* is now **Standard columns**.

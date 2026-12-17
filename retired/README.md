@@ -49,32 +49,34 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [Excel Cleanup v1.6](office-tools/Excel_Cleanup_v1.6.html?raw=true) | 2026-12-16 | [Excel Cleanup v1.7](../office-tools/README.md): leave out columns you do not need, and the results are tabs (*What changed* and *Preview*) |
+| [Excel Cleanup v1.7](office-tools/Excel_Cleanup_v1.7.html?raw=true) | 2026-12-17 | [Excel Cleanup v1.8](../office-tools/README.md): a column list with tick boxes under *Preview and columns*, so you can leave columns out of the cleaned file before you download it |
+| [Workbook Merge and Split v1.5](office-tools/Workbook_Merge_and_Split_v1.5.html?raw=true) | 2026-12-17 | [Workbook Merge and Split v1.6](../office-tools/README.md): a column list with tick boxes under *Preview and columns*, so you can leave columns out of the merged file and of every split file before you download them |
+| [Excel Cleanup v1.6](office-tools/Excel_Cleanup_v1.6.html?raw=true) | 2026-12-16 | [Excel Cleanup v1.8](../office-tools/README.md): leave out columns you do not need, and the results are tabs (*What changed* and *Preview*) |
 | [List Compare v2.4](office-tools/List_Compare_v2.4.html?raw=true) | 2026-12-16 | [List Compare v2.5](../office-tools/README.md): leave out columns you do not need |
-| [Workbook Merge and Split v1.4](office-tools/Workbook_Merge_and_Split_v1.4.html?raw=true) | 2026-12-16 | [Workbook Merge and Split v1.5](../office-tools/README.md): leave out columns you do not need |
+| [Workbook Merge and Split v1.4](office-tools/Workbook_Merge_and_Split_v1.4.html?raw=true) | 2026-12-16 | [Workbook Merge and Split v1.6](../office-tools/README.md): leave out columns you do not need |
 | [PDF Merge and Split v1.4](office-tools/PDF_Merge_and_Split_v1.4.html?raw=true) | 2026-12-16 | [PDF Merge and Split v1.5](../office-tools/README.md): shared code update, nothing you will notice |
 | [Label Maker v1.4](office-tools/Label_Maker_v1.4.html?raw=true) | 2026-12-16 | [Label Maker v1.5](../office-tools/README.md): shared code update, nothing you will notice |
 | [Test Time Averages v1.2](office-tools/Test_Time_Averages_v1.2.html?raw=true) | 2026-12-16 | [Test Time Averages v1.3](../office-tools/README.md): leave out columns you do not need, and the results are tabs |
-| [Excel Cleanup v1.5](office-tools/Excel_Cleanup_v1.5.html?raw=true) | 2026-12-16 | [Excel Cleanup v1.7](../office-tools/README.md): **Find and replace by pattern** (`R###C####` becomes `R###-C####`), with an Advanced box and a legend of commands |
+| [Excel Cleanup v1.5](office-tools/Excel_Cleanup_v1.5.html?raw=true) | 2026-12-16 | [Excel Cleanup v1.8](../office-tools/README.md): **Find and replace by pattern** (`R###C####` becomes `R###-C####`), with an Advanced box and a legend of commands |
 | [Test Time Averages v1.1](office-tools/Test_Time_Averages_v1.1.html?raw=true) | 2026-12-15 | [Test Time Averages v1.3](../office-tools/README.md): drag to sort the columns |
 | [Label Maker v1.3](office-tools/Label_Maker_v1.3.html?raw=true) | 2026-12-15 | [Label Maker v1.5](../office-tools/README.md): shared code update, nothing you will notice |
 | [PDF Merge and Split v1.3](office-tools/PDF_Merge_and_Split_v1.3.html?raw=true) | 2026-12-15 | [PDF Merge and Split v1.5](../office-tools/README.md): shared code update, nothing you will notice |
-| [Workbook Merge and Split v1.3](office-tools/Workbook_Merge_and_Split_v1.3.html?raw=true) | 2026-12-15 | [Workbook Merge and Split v1.5](../office-tools/README.md): drag to sort the columns |
-| [Excel Cleanup v1.4](office-tools/Excel_Cleanup_v1.4.html?raw=true) | 2026-12-15 | [Excel Cleanup v1.7](../office-tools/README.md): shared code update, nothing you will notice |
+| [Workbook Merge and Split v1.3](office-tools/Workbook_Merge_and_Split_v1.3.html?raw=true) | 2026-12-15 | [Workbook Merge and Split v1.6](../office-tools/README.md): drag to sort the columns |
+| [Excel Cleanup v1.4](office-tools/Excel_Cleanup_v1.4.html?raw=true) | 2026-12-15 | [Excel Cleanup v1.8](../office-tools/README.md): shared code update, nothing you will notice |
 | [List Compare v2.3](office-tools/List_Compare_v2.3.html?raw=true) | 2026-12-15 | [List Compare v2.5](../office-tools/README.md): drag to sort the columns |
 | [Test Time Averages v1.0](office-tools/Test_Time_Averages_v1.0.html?raw=true) | 2026-12-14 | [Test Time Averages v1.3](../office-tools/README.md): now gives how long it takes to do a cable, and how long from one cable to the next |
 | [Label Maker v1.2](office-tools/Label_Maker_v1.2.html?raw=true) | 2026-12-14 | [Label Maker v1.5](../office-tools/README.md): light and dark, a name for the downloaded PDF |
 | [PDF Merge and Split v1.2](office-tools/PDF_Merge_and_Split_v1.2.html?raw=true) | 2026-12-14 | [PDF Merge and Split v1.5](../office-tools/README.md): light and dark, names for the downloads, drag a folder in |
-| [Workbook Merge and Split v1.2](office-tools/Workbook_Merge_and_Split_v1.2.html?raw=true) | 2026-12-14 | [Workbook Merge and Split v1.5](../office-tools/README.md): light and dark, names for the downloads, a Columns order for saved tables, drag a folder in |
-| [Excel Cleanup v1.3](office-tools/Excel_Cleanup_v1.3.html?raw=true) | 2026-12-14 | [Excel Cleanup v1.7](../office-tools/README.md): light and dark, and a name for the cleaned file |
+| [Workbook Merge and Split v1.2](office-tools/Workbook_Merge_and_Split_v1.2.html?raw=true) | 2026-12-14 | [Workbook Merge and Split v1.6](../office-tools/README.md): light and dark, names for the downloads, a Columns order for saved tables, drag a folder in |
+| [Excel Cleanup v1.3](office-tools/Excel_Cleanup_v1.3.html?raw=true) | 2026-12-14 | [Excel Cleanup v1.8](../office-tools/README.md): light and dark, and a name for the cleaned file |
 | [List Compare v2.2](office-tools/List_Compare_v2.2.html?raw=true) | 2026-12-14 | [List Compare v2.5](../office-tools/README.md): light and dark, names for the downloads, a Columns order for saved tables, drag a folder in |
 | [List Compare v2.1](office-tools/List_Compare_v2.1.html?raw=true) | 2026-12-10 | [List Compare v2.5](../office-tools/README.md): a **Refresh** button (one for each tab), and the Tabby Technologies look |
 | [List Compare v2.0](office-tools/List_Compare_v2.0.html?raw=true) | 2026-12-09 | [List Compare v2.5](../office-tools/README.md): progress bar and **Save as** for every table, **Refresh** and the new look |
-| [Excel Cleanup v1.2](office-tools/Excel_Cleanup_v1.2.html?raw=true) | 2026-12-14 | [Excel Cleanup v1.7](../office-tools/README.md): the steps are written above the Find and replace box, and Split has a **Split at** drop-down (every, first, last, 2nd, 3rd) |
-| [Excel Cleanup v1.1](office-tools/Excel_Cleanup_v1.1.html?raw=true) | 2026-12-10 | Excel Cleanup v1.7: a **Refresh** button, and the Tabby Technologies look |
-| [Excel Cleanup v1.0](office-tools/Excel_Cleanup_v1.0.html?raw=true) | 2026-12-09 | Excel Cleanup v1.7: progress bar and **Save as** for the preview, **Refresh** and the new look |
-| [Workbook Merge and Split v1.1](office-tools/Workbook_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | Workbook Merge and Split v1.5: a **Refresh** button, and the Tabby Technologies look |
-| [Workbook Merge and Split v1.0](office-tools/Workbook_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | Workbook Merge and Split v1.5: progress bar and **Save as** for the preview, **Refresh** and the new look |
+| [Excel Cleanup v1.2](office-tools/Excel_Cleanup_v1.2.html?raw=true) | 2026-12-14 | [Excel Cleanup v1.8](../office-tools/README.md): the steps are written above the Find and replace box, and Split has a **Split at** drop-down (every, first, last, 2nd, 3rd) |
+| [Excel Cleanup v1.1](office-tools/Excel_Cleanup_v1.1.html?raw=true) | 2026-12-10 | Excel Cleanup v1.8: a **Refresh** button, and the Tabby Technologies look |
+| [Excel Cleanup v1.0](office-tools/Excel_Cleanup_v1.0.html?raw=true) | 2026-12-09 | Excel Cleanup v1.8: progress bar and **Save as** for the preview, **Refresh** and the new look |
+| [Workbook Merge and Split v1.1](office-tools/Workbook_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | Workbook Merge and Split v1.6: a **Refresh** button, and the Tabby Technologies look |
+| [Workbook Merge and Split v1.0](office-tools/Workbook_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | Workbook Merge and Split v1.6: progress bar and **Save as** for the preview, **Refresh** and the new look |
 | [PDF Merge and Split v1.1](office-tools/PDF_Merge_and_Split_v1.1.html?raw=true) | 2026-12-10 | PDF Merge and Split v1.5: a **Refresh** button, and the Tabby Technologies look |
 | [PDF Merge and Split v1.0](office-tools/PDF_Merge_and_Split_v1.0.html?raw=true) | 2026-12-09 | PDF Merge and Split v1.5: progress bar and **Save as** for the preview, **Refresh** and the new look |
 | [Label Maker v1.1](office-tools/Label_Maker_v1.1.html?raw=true) | 2026-12-14 | [Label Maker v1.5](../office-tools/README.md): a **Plain paper** sheet, where you choose how many labels go across and down a Letter page |
@@ -129,16 +131,17 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 |---|---|---|
 | [EXFO Tools v1.2](hubs/EXFO_Tools_v1.2.html?raw=true) | 2026-12-16 | [EXFO Tools v1.3](../hubs/README.md): leave out columns you do not need, and the Sort by ID report has two tabs |
 | [Folder Tools v1.3](hubs/Folder_Tools_v1.3.html?raw=true) | 2026-12-16 | [Folder Tools v1.4](../hubs/README.md): leave out columns you do not need, and Duplicate Finder's result lists are tabs |
-| [File Tools v1.4](hubs/File_Tools_v1.4.html?raw=true) | 2026-12-16 | [File Tools v1.5](../hubs/README.md): leave out columns you do not need, and Excel Cleanup and Test Time Averages show tabs |
+| [File Tools v1.5](hubs/File_Tools_v1.5.html?raw=true) | 2026-12-17 | [File Tools v1.6](../hubs/README.md): choose which columns go into the cleaned file, the merged file and the split files |
+| [File Tools v1.4](hubs/File_Tools_v1.4.html?raw=true) | 2026-12-16 | [File Tools v1.6](../hubs/README.md): leave out columns you do not need, and Excel Cleanup and Test Time Averages show tabs |
 | [Folder Tools v1.2](hubs/Folder_Tools_v1.2.html?raw=true) | 2026-12-16 | [Folder Tools v1.4](../hubs/README.md): find and replace by pattern in Bulk Renamer |
-| [File Tools v1.3](hubs/File_Tools_v1.3.html?raw=true) | 2026-12-16 | [File Tools v1.5](../hubs/README.md): find and replace by pattern in Excel Cleanup |
+| [File Tools v1.3](hubs/File_Tools_v1.3.html?raw=true) | 2026-12-16 | [File Tools v1.6](../hubs/README.md): find and replace by pattern in Excel Cleanup |
 | [EXFO Tools v1.1](hubs/EXFO_Tools_v1.1.html?raw=true) | 2026-12-15 | [EXFO Tools v1.3](../hubs/README.md): drag to sort the columns, and skipped files in Sort by ID |
 | [Folder Tools v1.1](hubs/Folder_Tools_v1.1.html?raw=true) | 2026-12-15 | [Folder Tools v1.4](../hubs/README.md): drag to sort the columns, and you choose what happens to skipped files |
-| [File Tools v1.2](hubs/File_Tools_v1.2.html?raw=true) | 2026-12-15 | [File Tools v1.5](../hubs/README.md): drag to sort the columns, and a skipped-files log in Excel Match |
+| [File Tools v1.2](hubs/File_Tools_v1.2.html?raw=true) | 2026-12-15 | [File Tools v1.6](../hubs/README.md): drag to sort the columns, and a skipped-files log in Excel Match |
 | [EXFO Tools v1.0](hubs/EXFO_Tools_v1.0.html?raw=true) | 2026-12-14 | [EXFO Tools v1.3](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
 | [Folder Tools v1.0](hubs/Folder_Tools_v1.0.html?raw=true) | 2026-12-14 | [Folder Tools v1.4](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
-| [File Tools v1.1](hubs/File_Tools_v1.1.html?raw=true) | 2026-12-14 | [File Tools v1.5](../hubs/README.md): a **Look** button (light and dark), the newer programs inside, and the new Test Time Averages |
-| [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.5](../hubs/README.md): a new **Test Time Averages** tab, and Label Maker 1.2 (plain paper) |
+| [File Tools v1.1](hubs/File_Tools_v1.1.html?raw=true) | 2026-12-14 | [File Tools v1.6](../hubs/README.md): a **Look** button (light and dark), the newer programs inside, and the new Test Time Averages |
+| [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.6](../hubs/README.md): a new **Test Time Averages** tab, and Label Maker 1.2 (plain paper) |
 
 ## Known problems in the old versions
 

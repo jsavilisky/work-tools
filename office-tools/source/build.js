@@ -30,7 +30,7 @@ function build(cfg) {
   const common = fixLit(rd(S('common.js')));
   const main = rd(S(cfg.id + '.main.html'));
   const howto = rd(S(cfg.id + '.howto.html'));
-  const js = fixLit(rd(S(cfg.id + '.js')).replace('/*PATTERN*/', () => rd(path.join(__dirname, '..', '..', 'brand', 'js', 'pattern.js'))));
+  const js = fixLit(rd(S(cfg.id + '.js')).replace('/*PATTERN*/', () => rd(path.join(__dirname, '..', '..', 'brand', 'js', 'pattern.js'))).replace('/*PICKCOLS*/', () => rd(S('pickcols.js'))));
   const libs = (cfg.libs || []).map(k => '/* ---- library: ' + k + ' ---- */\n' + safeJs(LIBS[k]())).join('\n');
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

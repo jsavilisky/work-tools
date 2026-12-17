@@ -58,7 +58,7 @@
   "file": {
     "title": "File Tools",
     "file": "File_Tools",
-    "version": "1.5",
+    "version": "1.6",
     "sub": "Work with Excel workbooks, lists, PDFs and labels",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
