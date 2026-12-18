@@ -1,8 +1,14 @@
-# Changelog: Trace to PDF and Trace to PDF (EXFO Look)
+# Changelog: Trace to PDF
+
+## 1.1 (2026-12-18)
+
+- **One program, the EXFO layout.** The PDF is laid out like the report the EXFO instrument makes (without the EXFO logo). The clean Tabby layout is gone, and with it the second program, *Trace to PDF (EXFO Look)*. Settings, results, names and everything else work as before; what you had set in the EXFO Look program is kept.
+- **Now a tab in EXFO Tools** (EXFO Tools 1.9), as well as its own program. The fixed address `open/trace-to-pdf-exfo-look/` forwards to `open/trace-to-pdf/`.
+- Test `tests/t_trace.py` runs the one program (53 checks). **Retired:** Trace to PDF 1.0 and Trace to PDF (EXFO Look) 1.0 are in [`retired/`](../retired/README.md).
 
 ## 1.0 (2026-12-18)
 
-First version of both programs.
+First version, as two programs (a clean layout and an EXFO layout).
 
 - **Two stand-alone programs.** *Trace to PDF* (a clean Tabby layout) and *Trace to PDF (EXFO Look)* (the layout of the instrument's own report, without the EXFO logo). Same settings and results in both.
 - Reads **.sor and .trc** files (folders and the folders inside them) and saves **a PDF next to each trace file**. The trace files are only read. A PDF that is already there is never replaced: it is left alone and listed, or the new one is saved as name (2), (3)…

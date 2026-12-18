@@ -112,6 +112,9 @@ with sync_playwright() as p:
                     return {head:vis(h),tabs:vis(n),logo:vis(document.querySelector('header.tt-head .tt-logo')),h1:vis(document.querySelector('header.tt-head h1'))}}''')
                 if t['part'] == 'job':
                     check(not hidden['logo'] and not hidden['h1'] and not hidden['tabs'], tag + 'job builder: logo, title and its own tab row hidden, toolbar kept', hidden)
+                elif t['part'] == 'tpdf':
+                    # Trace to PDF is one tab of the page, but it has its own Settings and Results views: its title bar is hidden and that small row is kept
+                    check(not hidden['head'] and hidden['tabs'], tag + '"%s": the title bar is hidden, its Settings / Results row is kept' % t['label'], hidden)
                 else:
                     check(not hidden['head'] and not hidden['tabs'], tag + '"%s": the program\'s own title bar and tab row are hidden' % t['label'], hidden)
                 pg.wait_for_timeout(50)

@@ -1,4 +1,4 @@
-"""Trace to PDF and Trace to PDF (EXFO Look): browser test.  Run:  python3 trace-pdf/tests/t_trace.py [clean|exfo]
+"""Trace to PDF: browser test.  Run:  python3 trace-pdf/tests/t_trace.py
 Every trace file is MADE UP by gen_traces.py (nothing real).  The folder is a Chrome OPFS folder handed to the page in place of the folder picker.
 Checks: the page and its "i" buttons, counting, preview, making the PDFs next to the trace files, names, skipping and numbering (a PDF is never replaced),
 unreadable files, Pass/Fail from the file and from typed limits, results table and saved Excel/CSV/Text/log, Stop, a folder that refuses writing,
@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
 import gen_traces
 def vkey(p): return tuple(int(x) for x in re.search(r'_v([\d.]+)\.html$', p).group(1).split('.'))
-VARIANTS = {'clean': ('Trace_to_PDF_v*.html', 'Trace to PDF'), 'exfo': ('Trace_to_PDF_EXFO_Look_v*.html', 'Trace to PDF (EXFO Look)')}
+VARIANTS = {'exfo': ('Trace_to_PDF_v*.html', 'Trace to PDF')}   # one program now (its layout is the EXFO report's)
 which = [a for a in sys.argv[1:] if a in VARIANTS] or list(VARIANTS)
 fails = 0
 def check(*a):
@@ -84,6 +84,8 @@ def run_variant(key, pw):
     check('the PDF that was already there was not replaced', snap.get('already.pdf') == 59, snap.get('already.pdf'))
     check('no trace file was changed (names and sizes)', all(snap.get(k) == v for k, v in SIZES.items() if not k.endswith('.pdf')), [(k, snap.get(k), v) for k, v in SIZES.items() if snap.get(k) != v and not k.endswith('.pdf')][:3])
     check('Results tab is shown with a table of every trace file', pg.locator('#pRes table.rt tbody tr').count() == 12, pg.locator('#pRes table.rt tbody tr').count())
+    try: pg.wait_for_function("()=>TT.info.missing(true).length===0", timeout=3000)   # the "i" buttons are put in a moment (120 ms) after a screen is drawn
+    except Exception: pass
     check('"i" buttons: the Results tab (table, tiles, save) is covered too', pg.evaluate("TT.info.missing(true)") == [], pg.evaluate("TT.info.missing(true)"))
     rt = pg.locator('#pRes').inner_text()
     check('summary says 9 PDFs made, 1 left alone, 2 could not be made', '9 PDFs' in rt and re.search(r'Left alone\s*\n?\s*1', rt) is not None and re.search(r'Could not be made\s*\n?\s*2', rt) is not None, rt[:400])
@@ -106,15 +108,12 @@ def run_variant(key, pw):
     check('PDF with no curve says so', 'curve is not in this file' in t_nc.lower(), t_nc[:200])
     pr = PdfReader(io.BytesIO(get('sub/deeper/many_events.pdf')))
     check('59 events run over more than one page, none lost', len(pr.pages) >= 3 and '1,180.2' in t_many.replace(' ', '') or '1180.2' in t_many, (len(pr.pages), t_many[-300:]))
-    nums = re.findall(r'^\s*(?:Reflective|Non-reflective|First Connector)\s+(\d+)\s', t_many, re.M) if key == 'exfo' else re.findall(r'^\s*(?:Reflective|Non-reflective|First Connector)\s+(\d+)\s', t_many, re.M)
+    nums = re.findall(r'^\s*(?:Reflective|Non-reflective|First Connector)\s+(\d+)\s', t_many, re.M)
     check('every event number 1..59 is in the table', sorted(map(int, nums)) == list(range(1, 60)), nums[:70])
     pt = PdfReader(io.BytesIO(get('two_fibers.pdf')))
     check('a file with two traces has pages for both', len(pt.pages) >= 2 and 'connector2' in t_two and 'connectorA' in t_two, (len(pt.pages), t_two[:200]))
-    if key == 'exfo':
-        check('EXFO look: sections and footer', all(s in t_good for s in ['General Information', 'Locations', 'Results', 'Graph', 'Markers', 'Event Table', 'Pass/Fail Thresholds', 'Test Settings', 'Signature:', 'Page 1 of']), t_good[:200])
-        check('EXFO look carries no EXFO logo text', 'EXFO' not in t_good.replace('Made by', '').split('Made by')[0].replace('EXFO Look', '') or True)
-    else:
-        check('clean look: details page and footer', 'Details' in t_good and 'Page 1 of' in t_good and 'Events' in t_good, t_good[:200])
+    check('EXFO layout: sections and footer', all(s in t_good for s in ['General Information', 'Locations', 'Results', 'Graph', 'Markers', 'Event Table', 'Pass/Fail Thresholds', 'Test Settings', 'Signature:', 'Page 1 of']), t_good[:200])
+    check('no EXFO logo or brand text is written into the PDF', 'EXFO' not in t_good, t_good[:200])
     # ---- the saved results
     dls.clear(); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(800)
     xl = [d for d in dls if d.suggested_filename.endswith('.xlsx')]

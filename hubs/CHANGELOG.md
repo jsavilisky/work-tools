@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-18 - Round 15: EXFO Tools 1.9
+
+* **New tab: Trace to PDF**, in the OTDR traces group. It makes a PDF report from every `.sor` and `.trc` trace file in a folder, saved next to the trace file, laid out like the report the EXFO instrument makes. It is Trace to PDF 1.1 inside.
+* **One list of Rename recipes** for trace fields and PDF fields (OTDR Trace Tools 2.11 inside). A recipe made for one kind loads for the other; a spot whose field is not there is left empty for you to pick.
+* Folder Tools 1.5 and File Tools 1.8 do not change. EXFO Tools 1.8 is in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-18 - Round 13: EXFO Tools 1.8, Folder Tools 1.5 and File Tools 1.8
 
 * **An "i" next to every setting and every result** in every tab, and, in EXFO Tools, the **Cable ID formats** button on the OTDR tabs (OTDR Trace Tools 2.10). The new versions inside: EXFO Tools has OTDR Trace Tools 2.10, EXFO Exchange Job Builder 1.5 and List Compare 2.6. Folder Tools has File Toolkit 2.8 and Date Folder Creator 2.6. File Tools has File Toolkit 2.8, Excel Cleanup 1.9, Workbook Merge and Split 1.7, PDF Merge and Split 1.6, Label Maker 1.6 and List Compare 2.6.

@@ -48,7 +48,6 @@ BUILT = [
     ('otdr-trace-tools/OTDR_Trace_Tools_v*.html', 'teal', 'css js logo icon'),
     ('test-times/Test_Times_by_Fiber_Count_v*.html', 'teal', 'css js logo icon'),
     ('trace-pdf/Trace_to_PDF_v*.html', 'teal', 'css js logo icon'),
-    ('trace-pdf/Trace_to_PDF_EXFO_Look_v*.html', 'teal', 'css js logo icon'),
     ('folder-tools/programs/Duplicate_Finder_v*.html', 'teal', 'css js logo icon'),
     ('office-tools/programs/*_v*.html', 'office', 'css js logo icon'),
     ('hubs/programs/*_v*.html', 'teal', 'css js logo icon'),

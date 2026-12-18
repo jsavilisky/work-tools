@@ -2,10 +2,11 @@
   "exfo": {
     "title": "EXFO Tools",
     "file": "EXFO_Tools",
-    "version": "1.8",
-    "sub": "Read, rename and join OTDR traces and PDFs, build EXFO job files, check a folder against a list",
+    "version": "1.9",
+    "sub": "Read, rename and join OTDR traces and PDFs, make PDFs from trace files, build EXFO job files, check a folder against a list",
     "parts": {
       "otdr": {"name": "OTDR Trace Tools", "glob": "otdr-trace-tools/OTDR_Trace_Tools_v*.html", "css": "header.tt-head,#tabs{display:none!important}"},
+      "tpdf": {"name": "Trace to PDF", "glob": "trace-pdf/Trace_to_PDF_v*.html", "css": "header.tt-head{display:none!important}"},
       "job":  {"name": "EXFO Exchange Job Builder", "glob": "exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html",
                "css": "#bars header.tt-head .tt-logo,#bars header.tt-head h1,#bars header.tt-head .tt-theme,#bars nav{display:none!important}#bars header.tt-head{background:var(--t-card);color:var(--t-ink);min-height:0;padding:8px 16px;gap:8px;border-bottom:1px solid var(--t-line)}"},
       "lc":   {"name": "List Compare", "glob": "office-tools/programs/List_Compare_v*.html", "css": "header.tt-head,#mtabs .tabs{display:none!important}"}
@@ -15,7 +16,8 @@
         {"id": "sort", "label": "Sort by ID", "part": "otdr", "pick": {"sel": "#tabs button[data-t=sort]"}, "desc": "Put each PDF, .sor or .trc file into a folder named for its serial number and cable ID."},
         {"id": "join", "label": "Join PDFs by cable", "part": "otdr", "pick": {"sel": "#tabs button[data-t=join]"}, "desc": "Join all the PDFs of one cable into one PDF in connector order, and skip the cables that are already done."},
         {"id": "read", "label": "Read fields to Excel / CSV", "part": "otdr", "pick": {"sel": "#tabs button[data-t=read]"}, "desc": "Read fields from trace files or PDF reports and save them as Excel or CSV."},
-        {"id": "rename", "label": "Rename", "part": "otdr", "pick": {"sel": "#tabs button[data-t=rename]"}, "desc": "Rename trace files and PDFs to your naming convention, or to a name built from fields inside each file."}
+        {"id": "rename", "label": "Rename", "part": "otdr", "pick": {"sel": "#tabs button[data-t=rename]"}, "desc": "Rename trace files and PDFs to your naming convention, or to a name built from fields inside each file."},
+        {"id": "tpdf", "label": "Trace to PDF", "part": "tpdf", "pick": null, "desc": "Make a PDF report from every .sor and .trc trace file in a folder, saved next to the trace file and laid out like the report the EXFO instrument makes."}
       ]},
       {"name": "Job builder", "tabs": [
         {"id": "jobs", "label": "Jobs", "part": "job", "pick": {"sel": "#nav button", "text": "Jobs"}, "desc": "Type or paste your jobs and cables, then save the file EXFO Exchange imports."},
