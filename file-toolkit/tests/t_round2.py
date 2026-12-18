@@ -6,7 +6,7 @@ import base64, csv, hashlib, io, os, re, sys, tempfile, openpyxl
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.8.html')
+PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.9.html')
 VER = re.search(r'_v([0-9.]+)\.html$', PROG).group(1)
 HTML = open(PROG, encoding='utf-8').read()
 fails = []
@@ -93,7 +93,7 @@ with sync_playwright() as p:
     pg.wait_for_function("()=>document.querySelector('section:not([hidden]) .path').textContent==='R2'")
     check('dropping a folder on the folder box chooses it (same as the button)', pg.inner_text(f'{SEC} .path') == 'R2', pg.inner_text(f'{SEC} .path'))
     pg.select_option(f'{SEC} .rk', 'size'); act('size')
-    nm_log, nm_prev = pg.locator(f'{SEC} .nmrow .tt-name input').nth(0), pg.locator(f'{SEC} .pvbar .tt-name input')
+    nm_log, nm_prev = pg.locator(f'{SEC} .nmrow .tt-name input[type=text]').nth(0), pg.locator(f'{SEC} .pvbar .tt-name input[type=text]')
     std_log, std_prev = nm_log.input_value(), nm_prev.input_value()
     check('standard names keep the program, the tab and {datetime}', std_log.startswith('FileToolkit_') and '{datetime}' in std_log and '{datetime}' in std_prev, (std_log, std_prev))
     d = save_prev('x'); fn = d.suggested_filename
@@ -122,7 +122,7 @@ with sync_playwright() as p:
     check('a different list is not affected by the order set for sizes', rows2[0] == ['Folder name'], rows2[0])
     # the order and the name are remembered after a reload
     pg.reload(); pg.wait_for_timeout(500); tab('report'); choose(R); pg.select_option(f'{SEC} .rk', 'size'); act('size')
-    check('the typed name is remembered after reopening', pg.locator(f'{SEC} .pvbar .tt-name input').input_value() == 'Folder sizes {date}')
+    check('the typed name is remembered after reopening', pg.locator(f'{SEC} .pvbar .tt-name input[type=text]').input_value() == 'Folder sizes {date}')
     d = save_prev('x'); rows3, _ = xrows(d)
     check('the column order is remembered after reopening', rows3[0] == rows1[0], rows3[0])
     pg.click(f'{SEC} .pvbar .tt-cols'); pg.get_by_role('button', name=re.compile('Standard columns')).click(); pg.get_by_role('button', name='Done').click(); pg.wait_for_timeout(100)
@@ -131,18 +131,18 @@ with sync_playwright() as p:
     check('Standard order and Use the standard name put both back', rows4[0] == H0 and re.fullmatch(r'FileToolkit_.*\.xlsx', d.suggested_filename) is not None and '{' not in d.suggested_filename, (rows4[0], d.suggested_filename))
 
     # ---- the run log gets the typed name
-    pg.locator(f'{SEC} .nmrow .tt-name input').nth(0).fill('My report log'); n0 = len(downloads); act('size')
+    pg.locator(f'{SEC} .nmrow .tt-name input[type=text]').nth(0).fill('My report log'); n0 = len(downloads); act('size')
     pg.wait_for_timeout(300)
     names = [x.suggested_filename for x in downloads[n0:]]
     check('the log file uses the name typed for it', 'My report log.log.txt' in names, names)
 
     # ---- Folder Check: a different tab, its names are separate from Report
     tab('check')
-    check('another tab has its own name boxes with their own standard names', pg.locator(f'{SEC} .nmrow .tt-name input').nth(0).input_value().startswith('FileToolkit_') and pg.locator(f'{SEC} .nmrow .tt-name input').nth(0).input_value() != 'My report log')
+    check('another tab has its own name boxes with their own standard names', pg.locator(f'{SEC} .nmrow .tt-name input[type=text]').nth(0).input_value().startswith('FileToolkit_') and pg.locator(f'{SEC} .nmrow .tt-name input[type=text]').nth(0).input_value() != 'My report log')
 
     # ---- Excel Match: name box for the matched copy
     tab('xlmatch')
-    check('Excel Match has a name box for the matched copy', pg.locator(f'{SEC} .tt-name input').count() >= 1 and any(v == '{file}_matched' for v in [pg.locator(f'{SEC} .tt-name input').nth(i).input_value() for i in range(pg.locator(f'{SEC} .tt-name input').count())]))
+    check('Excel Match has a name box for the matched copy', pg.locator(f'{SEC} .tt-name input[type=text]').count() >= 1 and any(v == '{file}_matched' for v in [pg.locator(f'{SEC} .tt-name input[type=text]').nth(i).input_value() for i in range(pg.locator(f'{SEC} .tt-name input[type=text]').count())]))
     check('no page errors during the whole run', not errs, errs[:3])
     br.close()
 print('\nALL PASS' if not fails else '\nFAILED: ' + ', '.join(fails)); sys.exit(1 if fails else 0)

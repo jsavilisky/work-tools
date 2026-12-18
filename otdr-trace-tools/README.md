@@ -1,12 +1,12 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.11](../downloads/single/OTDR_Trace_Tools_v2.11.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.12](../downloads/single/OTDR_Trace_Tools_v2.12.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.11
+## OTDR Trace Tools v2.12
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.11.html`](OTDR_Trace_Tools_v2.11.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.12.html`](OTDR_Trace_Tools_v2.12.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
@@ -117,7 +117,7 @@ Serial number, cable ID, fibres, length, connector (or `connector-bundle-number`
 
 - Preview changes nothing. Moving and renaming ask first.
 - Nothing is overwritten. In Move mode an original is removed only after the copy is read back and matches.
-- Every run that copies, moves, renames or exports downloads a log.
+- Every run that copies, moves, renames or exports downloads a log. Untick **Save a log file** above the log's file name to turn it off (the choice is remembered, for every tool in the program). The Excel list of skipped files has its own tick, **Save a skipped-files log**.
 - There is no undo button. The rename log lists every old and new name.
 
 ### Limits

@@ -2,6 +2,13 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-18 - Round 16: the log tick is remembered (List Compare 2.7, Excel Cleanup 1.10, Workbook Merge and Split 1.8, PDF Merge and Split 1.7, Label Maker 1.7, Test Time Averages 1.5)
+
+* **The "Also download a change log" tick is remembered.** It still starts ticked. Untick it once and it stays unticked on this computer until you tick it again. The *Download log of last run* button still works either way.
+* **PDF Merge and Split:** when a merge makes several parts and they come down as one zip, the `_merge_log.txt` inside the zip now follows the tick too.
+* **"Save a skipped-files log" tick** for the Excel list of skipped files (the programs that skip files), also remembered.
+* Retired: the previous versions are in [`retired/office-tools/`](../retired/README.md).
+
 ## 2026-12-18 - Round 7: an "i" next to every setting and result (List Compare 2.6, Excel Cleanup 1.9, Workbook Merge and Split 1.7, PDF Merge and Split 1.6, Label Maker 1.6, Test Time Averages 1.4)
 
 * **An "i" next to every setting and every result.** Press it and a small box explains it in plain words; Esc, a tap outside or a second tap closes it. The step-by-step panel on the right stays. It covers every tick box, drop-down and name box, every total above the results, and every column heading of the results tables. The shared parts (the sheet picker, *Save this table as*, *Columns*, the change log tick box, the name box) have the same words in every program. A column or a sheet that comes from your own file gets a short "i" that says so.

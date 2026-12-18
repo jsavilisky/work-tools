@@ -1,5 +1,9 @@
 # Changelog: Trace to PDF
 
+## 1.2 (2026-12-18)
+
+- Shared code update. The **Also save a log file when the PDFs are made** tick was already there (and remembered); nothing else changes. **Retired:** v1.1 is in [`retired/`](../retired/README.md).
+
 ## 1.1 (2026-12-18)
 
 - **One program, the EXFO layout.** The PDF is laid out like the report the EXFO instrument makes (without the EXFO logo). The clean Tabby layout is gone, and with it the second program, *Trace to PDF (EXFO Look)*. Settings, results, names and everything else work as before; what you had set in the EXFO Look program is kept.

@@ -39,7 +39,7 @@ with sync_playwright() as p:
         tab(i)
         check(panel().locator('.nmrow .tt-name').count() == 2 and panel().locator('button.tt-cols').count() == 1, 'tab %d has a log-name box, a table-name box and a Columns button' % (i + 1))
     tab(0)
-    inp = panel().locator('.nmrow .tt-name input')
+    inp = panel().locator('.nmrow .tt-name input[type=text]')
     check(inp.nth(0).input_value().startswith('OTDRTraceTools_SortbyID_') and inp.nth(1).input_value() == 'OTDR_{kind}_{datetime}', 'standard names on the Sort tab', [inp.nth(0).input_value(), inp.nth(1).input_value()])
     # ---- drop a folder on the Source card
     pg.evaluate("""async()=>{const r=await navigator.storage.getDirectory();const d=await r.getDirectoryHandle('otdr1');
@@ -74,10 +74,10 @@ with sync_playwright() as p:
     d = dl('.pc'); c1 = list(csv.reader(io.StringIO(open(saved(d), 'rb').read().decode('utf-8-sig'))))
     check(c1[0] == [csv0[0][-1]] + csv0[0][:-1], 'CSV plan has the new column order', c1[0])
     # other tabs are not affected, and everything is remembered after a reload
-    tab(3); inp2 = panel().locator('.nmrow .tt-name input')
+    tab(3); inp2 = panel().locator('.nmrow .tt-name input[type=text]')
     check(inp2.nth(0).input_value().startswith('OTDRTraceTools_Rename_'), 'the Rename tab keeps its own standard log name', inp2.nth(0).input_value())
     pg.reload(); pg.wait_for_timeout(500); tab(0)
-    check(panel().locator('.nmrow .tt-name input').nth(1).input_value() == 'Plan {date}', 'the typed name is remembered after reopening')
+    check(panel().locator('.nmrow .tt-name input[type=text]').nth(1).input_value() == 'Plan {date}', 'the typed name is remembered after reopening')
     panel().locator('button.tt-cols').click(); pg.wait_for_selector('.tt-colbox')
     first = pg.locator('.tt-colbox .tt-colrow').first.locator('.nm').inner_text()
     check(first == H0[-1], 'the column order is remembered after reopening', first)

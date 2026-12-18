@@ -97,8 +97,8 @@ Tested by [`tests/t_refresh.py`](tests/t_refresh.py): all 11 tabs have the butto
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.8.html`](dist/FileToolkit_v2.8.html) (also in the thumb-drive `Programs/` folder) | 2.8 | Nine tool tabs, plus About and Settings |
-| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.5.html` | 1.5 | A menu for the programs on your thumb drive; add, remove, group |
+| **File Toolkit** | [`dist/FileToolkit_v2.9.html`](dist/FileToolkit_v2.9.html) (also in the thumb-drive `Programs/` folder) | 2.8 | Nine tool tabs, plus About and Settings |
+| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.6.html` | 1.5 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
 
@@ -144,17 +144,17 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.8.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.9.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.8.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.5.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.9.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.6.html` from inside it.
 
 ```
 E:\FileToolkit\
-├── Launcher_v1.5.html
+├── Launcher_v1.6.html
 ├── Programs\
-│   ├── FileToolkit_v2.8.html
+│   ├── FileToolkit_v2.9.html
 │   └── OTDR_Trace_Tools_v2.4.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
@@ -205,6 +205,8 @@ FileToolkit_<Tab>_<yyyy-mm-dd>_<hhmmss>.log.txt
 
 The log contains the program and version, the tab, the action, the date, the folder(s), the settings shown on screen, a line for each file touched or problem found, and the messages that were on screen. **Verify only**, **Compare both folders**, **Create report** and **Check names** also save one, as a record of the result. Previews and the other searches don't. Keep the logs: they are your undo list.
 
+**To turn the log off,** untick **Save a log file** above the log's file name. It starts ticked, the choice is remembered on this computer, and it applies to every tab. The Excel list of skipped files has its own tick, **Save a skipped-files log**.
+
 The browser saves downloads to its normal Downloads folder. Chrome may ask once whether to allow multiple downloads (for example an export plus its log). Click Allow.
 
 The Launcher behaves differently: it appends every action to `Data\launcher-log.txt` on the drive.
@@ -223,7 +225,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.8.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.9.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -247,10 +249,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.8.html
+│   ├── FileToolkit_v2.9.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
-│       ├── Launcher_v1.5.html
-│       ├── Programs/FileToolkit_v2.8.html
+│       ├── Launcher_v1.6.html
+│       ├── Programs/FileToolkit_v2.9.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (the tabs)

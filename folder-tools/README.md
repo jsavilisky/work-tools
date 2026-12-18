@@ -9,13 +9,13 @@
 
 Finds files that are the same **byte for byte** (same size, then a SHA-256 of the whole file, then each extra copy compared with the copy that stays), lists them in sets, saves the list as Excel, CSV or text, and can move the extras into a `Duplicates` folder. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted.
 
-Program: [`programs/Duplicate_Finder_v2.6.html`](programs/Duplicate_Finder_v2.6.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
+Program: [`programs/Duplicate_Finder_v2.7.html`](programs/Duplicate_Finder_v2.7.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
 
 ## Date Folder Creator v2.6
 
 Makes a tree of date folders for a date range, so you don't have to type hundreds of folder names. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it makes the folders. No install, no internet, nothing uploaded.
 
-Program: [`programs/Date_Folder_Creator_v2.6.html`](programs/Date_Folder_Creator_v2.6.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
+Program: [`programs/Date_Folder_Creator_v2.7.html`](programs/Date_Folder_Creator_v2.7.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
 
 ### What's new in v2.6 (both programs)
 
@@ -134,6 +134,8 @@ Limits: 15,000 days (about 41 years) and 30,000 folders at once. Years 1900 to 2
 ### Log file
 
 Every run that creates folders downloads `DateFolderCreator_<date>_<time>.log.txt`. It starts with the version, the folder, the levels, the date range, the week settings and the name patterns, then lists every folder as `CREATED`, `EXISTS` or `FAILED`, and ends with a summary. A preview makes no log.
+
+Untick **Save a log file** above the log's file name to turn the log off. It starts ticked and the choice is remembered. The Excel list of skipped folders has its own tick, **Save a skipped-files log**.
 
 ### Remembered choices
 

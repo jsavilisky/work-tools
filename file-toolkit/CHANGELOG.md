@@ -2,6 +2,14 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.9 (2026-12-18)
+
+- **File Toolkit 2.9:**
+  - **A "Save a log file" tick** above the log's file name on every tab. It starts ticked; unticked, no log file is saved. One choice for the whole program, remembered on this computer. It has an **i**.
+  - **A "Save a skipped-files log" tick** for the Excel list of skipped files, in the same way.
+- **Launcher 1.6:** shared code update, nothing you will notice.
+- **Retired:** File Toolkit 2.8 and Launcher 1.5 are in [`retired/`](../retired/README.md).
+
 ## Release 2.8 (2026-12-18)
 
 - **File Toolkit 2.8:**

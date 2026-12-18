@@ -67,7 +67,7 @@ const PROGCARD='<div class="card"><div class="row"><progress value="0" max="1"><
 const tnClean=el=>el.tn.replace(/[^A-Za-z0-9]+/g,'');
 function nameBox(el,key,o){const nb=TT.name.box({key:key+'.'+tnClean(el),label:'File name',...o});(el.nbs=el.nbs||{})[key]=nb;q(el,'.nmrow').append(nb.el);return nb}
 function wirePrev(el){q(el,'.stop').onclick=()=>el.stop=1;q(el,'.pvb').onclick=async()=>{const p=el.pv,b=q(el,'.pvb');if(!p)return;b.disabled=true;try{await savePrev(el,p,q(el,'.pvf').value)}catch(e){log(el,e.message,'bad')}finally{b.disabled=false}};
-  el.nbs={};nameBox(el,'log',{label:'Name for the log file',def:'FileToolkit_'+tnClean(el)+'_{datetime}',ext:'.log.txt'});
+  el.nbs={};nameBox(el,'log',{label:'Name for the log file',def:'FileToolkit_'+tnClean(el)+'_{datetime}',ext:'.log.txt',tick:'Save a log file'});
   const np=TT.name.box({key:'prev.'+tnClean(el),label:'Name for the saved preview',def:'FileToolkit_'+tnClean(el)+'_{list}_{datetime}',ext:'.xlsx',tokens:()=>({list:el.pv?el.pv.title:'Preview'})});el.nbs.prev=np;
   q(el,'.pvbar').append(np.el);q(el,'.pvf').onchange=()=>np.setExt('.'+{x:'xlsx',c:'csv',t:'txt'}[q(el,'.pvf').value]);
   q(el,'.pvb').after(TT.cols.button({key:()=>prevKey(el,el.pv),headers:()=>el.pv?el.pv.H:[]}))}

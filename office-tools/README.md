@@ -13,7 +13,7 @@ Six small desktop-style utilities for everyday office and field-office paperwork
 | [Label Maker](#5-label-maker) | **v1.6** | Prints Avery-style, single-label or plain-paper PDFs with Code 128 barcodes or QR codes from an Excel list |
 | [Test Time Averages](#6-test-time-averages) | **v1.4** | Reads an Excel or CSV list of test results and gives the average time it takes to do a cable and the average time from one cable to the next |
 
-The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.6.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
+The ready-to-use programs are in [`programs/`](programs/). The file name carries the version (`List_Compare_v2.7.html`) so you can always tell which copy is newest; the same version is shown in the page header and written at the top of every log file.
 
 ---
 
@@ -84,6 +84,8 @@ Developed and tested with Chrome. Edge uses the same engine and is expected to b
 * **Excel and CSV input.** Anywhere a program asks for a list or table it accepts `.xlsx` and `.csv` (comma, semicolon, tab or pipe separated; the delimiter is detected; a byte-order mark is handled). Old `.xls` files are not supported - the program says so and asks you to *Save As* `.xlsx` first.
 
 ### Log file layout
+
+The **Also download a change log** tick starts ticked and is remembered: untick it once and the program stops saving logs until you tick it again. The *Download log of last run* button works either way.
 
 ```
 ================================================================
@@ -374,12 +376,12 @@ office-tools/
 ├── THIRD_PARTY_NOTICES.md        open-source libraries used
 ├── .gitignore
 ├── programs/                     READY TO USE - the finished single-file programs
-│   ├── List_Compare_v2.6.html
-│   ├── Excel_Cleanup_v1.9.html
-│   ├── Workbook_Merge_and_Split_v1.7.html
-│   ├── PDF_Merge_and_Split_v1.6.html
-│   ├── Label_Maker_v1.6.html
-│   └── Test_Time_Averages_v1.4.html
+│   ├── List_Compare_v2.7.html
+│   ├── Excel_Cleanup_v1.10.html
+│   ├── Workbook_Merge_and_Split_v1.8.html
+│   ├── PDF_Merge_and_Split_v1.7.html
+│   ├── Label_Maker_v1.7.html
+│   └── Test_Time_Averages_v1.5.html
 ├── source/                       what the programs are built from
 │   ├── build.js                  Node script that assembles programs/
 │   ├── programs.json             names, versions, taglines, libraries

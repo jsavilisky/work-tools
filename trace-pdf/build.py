@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds Trace to PDF from src/.  Run:  python3 trace-pdf/build.py   (needs only Python 3)
-   Trace_to_PDF_v1.1.html   reads .sor and .trc files and saves a PDF next to each one, in the layout of the EXFO instrument's own PDF report (without the EXFO logo).
+   Trace_to_PDF_v1.2.html   reads .sor and .trc files and saves a PDF next to each one, in the layout of the EXFO instrument's own PDF report (without the EXFO logo).
 The page is src/app.src.html (the shared Tabby look is rewritten into it by tools/brand.py); the program is src/app.js; the trace reader is
 src/reader.js on top of the OTDR reader that OTDR Trace Tools carries; the PDF layout is src/pdfmake.js.  Libraries: pdf.js is the one in
 ../file-toolkit/src/vendor/, pdf-lib the one in ../office-tools/source/lib/."""
@@ -10,7 +10,7 @@ VENDOR = os.path.join(ROOT, '..', 'file-toolkit', 'src', 'vendor')
 PDFLIB = os.path.join(ROOT, '..', 'office-tools', 'source', 'lib')
 # file name, title shown in the program, version.  Change the version here when the program changes.
 PROGRAMS = [
-    ('Trace_to_PDF', 'Trace to PDF', '1.1'),
+    ('Trace_to_PDF', 'Trace to PDF', '1.2'),
 ]
 
 def rd(*p):

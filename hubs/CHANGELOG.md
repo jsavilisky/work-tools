@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-18 - Round 16: EXFO Tools 1.10, Folder Tools 1.6, File Tools 1.9
+
+* The programs inside have the **Save a log file** tick (and the **Save a skipped-files log** tick): untick it and no log file is saved. Each program remembers its own choice.
+* Previous hub versions are in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-18 - Round 15: EXFO Tools 1.9
 
 * **New tab: Trace to PDF**, in the OTDR traces group. It makes a PDF report from every `.sor` and `.trc` trace file in a folder, saved next to the trace file, laid out like the report the EXFO instrument makes. It is Trace to PDF 1.1 inside.
