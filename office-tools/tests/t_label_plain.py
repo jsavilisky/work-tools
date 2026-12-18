@@ -26,8 +26,8 @@ def make(pg, out):
 with sync_playwright() as p:
     b = launch(p); ctx = b.new_context(accept_downloads=True); pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    pg.goto(url('Label_Maker_v1.5.html')); pg.wait_for_timeout(700)
-    check('Label Maker is version 1.5', 'v1.5' in pg.inner_text('body') or '1.5' in pg.title(), pg.title())
+    pg.goto(url('Label_Maker_v1.6.html')); pg.wait_for_timeout(700)
+    check('Label Maker is version 1.6', 'v1.6' in pg.inner_text('body') or '1.6' in pg.title(), pg.title())
     opts = pg.locator('#preset option').all_inner_texts()
     check('"Plain paper" is in the sheet list', any(o.startswith('Plain paper') for o in opts), opts)
     check('the older sheets are all still there', sum(1 for o in opts if o.startswith('Avery')) == 6 and sum(1 for o in opts if o.startswith('Single label')) == 3 and any(o.startswith('Custom') for o in opts), opts)

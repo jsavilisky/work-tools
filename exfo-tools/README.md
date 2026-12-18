@@ -4,13 +4,18 @@
 
 Reading and renaming OTDR reports and traces is a separate program: see [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
-## EXFO Exchange Job Builder v1.4
+## EXFO Exchange Job Builder v1.5
 
 Builds the job file that EXFO Exchange imports. You type or paste your jobs, cables and test types, and it writes an **Excel** file and a **CSV** file. It is **a single `.html` file**: open it in Chrome or Edge. No install, no internet, nothing uploaded.
 
-Program: [`programs/EXFO_Exchange_Job_Builder_v1.4.html`](programs/EXFO_Exchange_Job_Builder_v1.4.html) · In the browser at the permanent address [`open/exfo-job-builder/`](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/)
+Program: [`programs/EXFO_Exchange_Job_Builder_v1.5.html`](programs/EXFO_Exchange_Job_Builder_v1.5.html) · In the browser at the permanent address [`open/exfo-job-builder/`](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/)
 
 The program has its own **How to** tab with pictures and worked examples. This page is the short version.
+
+### What's new in v1.5
+
+- **An "i" next to every setting and every result.** Press it and a small box explains it in plain words; Esc, a tap outside or a second tap closes it. The step-by-step panel on the right stays. Every box on the Lists, Columns, Jobs and Cables tabs has one, and so does every column of the test points grid. The **How to** tab is unchanged.
+- **Retired:** v1.4 is in [`retired/exfo-tools/`](../retired/README.md).
 
 ### Quick start
 

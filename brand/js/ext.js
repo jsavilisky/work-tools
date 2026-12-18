@@ -231,4 +231,54 @@ TT.drop={
  /* drop files onto `zone` and feed them to a normal <input type=file> as if they were chosen there */
  input(zone,inp,hint){TT.drop.on(zone,{hint:hint||false,files:fs=>{const dt=new DataTransfer();const ok=[...fs].filter(f=>!inp.accept||inp.accept.split(',').some(a=>{a=a.trim().toLowerCase();return a[0]==='.'?f.name.toLowerCase().endsWith(a):f.type===a}));(inp.multiple?ok:ok.slice(0,1)).forEach(f=>dt.items.add(f));if(!dt.files.length)return msg(zone,'That file type is not accepted here ('+inp.accept+').');inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}))}})}
 };
+
+/* ================= the "i" explanation buttons (Round 13) =================
+   TT.info.rules({'Label text':'what it does', 'Other label':['Heading of the box','paragraph','paragraph'], 'Not needed':false})
+   finds every label, heading, summary and table heading whose text matches (case, colon, ... and a (count) do not matter), now and whenever the page changes,
+   and puts a round "i" button next to it. A tap, click or Enter opens one small box; Esc, a tap outside, scrolling or resizing closes it.
+   TT.info.missing() lists the labels and table headings that still have no rule (used by the tests). */
+const IN={map:new Map(),pre:[],fb:[],pop:null,cur:null,timer:null,SEL:'label,legend,h2,h3,h4,summary,th,.lab'};
+const ink=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').replace(/\(\s*[\d,.]+[^)]*\)/g,' ').replace(/[\u2026:]|\.{3}/g,' ').replace(/\s+/g,' ').trim();
+const own=e=>{const c=e.cloneNode(true);c.querySelectorAll('select,input,textarea,option,button,script,style,.tt-i,.ti,.tt-hint,.tt-nm,.muted,small').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const popClose=()=>{if(IN.pop){IN.pop.remove();IN.pop=null}if(IN.cur){IN.cur.setAttribute('aria-expanded','false');IN.cur=null}};
+const popOpen=(b,title,paras)=>{
+  if(IN.cur===b){popClose();return}
+  popClose();const p=el('div','tt-pop');p.setAttribute('role','dialog');p.setAttribute('aria-label',title);
+  p.innerHTML='<b class="tt-pt">'+esc(title)+'</b>'+paras.map(x=>'<p>'+x+'</p>').join('');
+  document.body.appendChild(p);IN.pop=p;IN.cur=b;b.setAttribute('aria-expanded','true');
+  const r=b.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight,w=Math.min(360,W-20);p.style.width=w+'px';
+  let x=Math.max(10,Math.min(r.left+r.width/2-w/2,W-w-10)),y=r.bottom+8;const ph=p.offsetHeight;
+  if(y+ph>H-8&&r.top-8-ph>8)y=r.top-8-ph;else if(y+ph>H-8)y=Math.max(8,H-8-ph);
+  p.style.left=x+'px';p.style.top=y+'px'};
+document.addEventListener('click',e=>{if(IN.pop&&!e.target.closest('.tt-pop,.tt-i'))popClose()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&IN.pop){const b=IN.cur;popClose();if(b)b.focus()}});
+window.addEventListener('resize',popClose);window.addEventListener('scroll',e=>{if(IN.pop&&!(e.target&&e.target.closest&&e.target.closest('.tt-pop')))popClose()},true);
+const mk=(title,v)=>{const paras=(Array.isArray(v)?v:[v]).map(String);let t=title;
+  /* an array is [heading, paragraph, paragraph…]: the first entry is the heading of the box (a leading = is allowed and ignored) */
+  if(Array.isArray(v)&&v.length>1){t=paras.shift().replace(/^=/,'')}
+  const b=el('button','tt-i');b.type='button';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','What is '+t+'?');b.title='What is this?';
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();popOpen(b,t,paras)});
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation()}});return b};
+const place=(e,b)=>{
+  if(e.tagName==='LABEL'){const c=e.querySelector('select,input:not([type=checkbox]):not([type=radio]),textarea,.fmhost'),lead=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+    if(c&&lead&&c.parentNode===e){e.insertBefore(b,c);return}}
+  e.appendChild(b)};
+function apply(){IN.timer=null;
+  for(const e of document.querySelectorAll(IN.SEL)){if(e.dataset.tti||e.hasAttribute('data-noi')||e.closest('aside,.tt-panelhead,[data-noi]'))continue;
+    const t=own(e),k=ink(t);if(!k)continue;let v=IN.map.get(k);if(v===undefined)for(const[pf,pv]of IN.pre)if(k.startsWith(pf)){v=pv;break}if(v===undefined)for(const[sl,fn]of IN.fb)if(e.matches(sl)){v=fn(t);break}if(v===undefined)continue;e.dataset.tti='1';if(v===false)continue;
+    place(e,mk(t.replace(/[:\u2026]+$|\.{3}$/,'').trim(),v))}}
+const sched=()=>{if(IN.timer==null)IN.timer=setTimeout(apply,120)};
+let obs=null;
+TT.info={
+  rules(o){for(const k of Object.keys(o)){if(/\*$/.test(k))IN.pre.push([ink(k.slice(0,-1)),o[k]]);else IN.map.set(ink(k),o[k])}sched();
+    if(!obs&&document.body){obs=new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>!(n.classList&&(n.classList.contains('tt-i')||n.classList.contains('tt-pop'))))))sched()});obs.observe(document.body,{childList:true,subtree:true})}},
+  /* for elements whose text comes from the person's own data (PDF field names, column names): fallback(selector, text => [title, paragraph…]) */
+  fallback(sel,fn){IN.fb.push([sel,fn]);sched()},
+  /* one-off: put an "i" at the end of any element */
+  add(e,title,text){if(!e||e.querySelector(':scope>.tt-i'))return;e.appendChild(mk(title,text))},
+  apply,
+  /* the labels and table headings that have no rule yet (a rule of false means "no i needed") */
+  missing(all){const out=[];for(const e of document.querySelectorAll(all?IN.SEL:'label,th')){if(e.hasAttribute('data-noi')||e.closest('aside,.tt-panelhead,[data-noi]')||e.querySelector('.tt-i')||e.dataset.tti)continue;const t=own(e);if(!ink(t))continue;out.push(t)}return[...new Set(out)]},
+  close:popClose};
+if(document.readyState!=='loading')sched();else document.addEventListener('DOMContentLoaded',sched);
 })();

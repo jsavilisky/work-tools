@@ -49,7 +49,7 @@ with sync_playwright() as p:
     run_lc(pg)
     bar = pg.locator('#resTable .savebar').first
     check('the saved-table bar has Download, Columns and a name box', bar.locator('button', has_text='Download').count() == 1 and bar.locator('button', has_text='Columns').count() == 1 and bar.locator('.tt-name input').count() == 1)
-    first_btn = bar.locator('button').first.inner_text()
+    first_btn = bar.locator('button:not(.tt-i)').first.inner_text()
     check('Download is still the first button in the bar', first_btn.strip() == 'Download', first_btn)
     nm = bar.locator('.tt-name input'); std = nm.input_value()
     check('the standard name has the program, the table and a {stamp}', 'List_Compare' in std and '{stamp}' in std, std)

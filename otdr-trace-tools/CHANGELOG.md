@@ -1,5 +1,12 @@
 # Changelog: OTDR Trace Tools
 
+## 2.10 (2026-12-18)
+
+- **Cable ID formats.** New setting **Which Cable IDs to use** (a **Cable ID formats** button) on Sort by ID, Join PDFs by cable, Read fields and Rename. Off to start with. When on, only a Cable ID that matches a ticked standard format (Serial + R###-C####, Serial number only, MSG # to MSG #), a ticked shared format or a line you typed is used; the others are left out and listed with the reason. An ID with no serial number (`MSG 2 to MSG 1`) is named by its own text. Own formats: `#` digit, `@` letter, `?` any one character, `*` any text. Shared list: the `formats/` folder on GitHub, plus **Import formats file…** and **Export my formats**.
+- A Cable ID that is there but matches no format is not rescued from the file name.
+- **An "i" next to every setting and every result.** Press it and a small box explains that setting or result in plain words. Esc, a tap outside the box or a second tap closes it. The step-by-step panel on the right is unchanged.
+- New test `tests/t_formats.py`. **Retired:** v2.9 is in [`retired/`](../retired/README.md).
+
 ## 2.9 (2026-12-17)
 
 - **The Test times tab is taken out.** It is now its own program, Test Times by Fiber Count. OTDR Trace Tools is back to four tabs. Nothing else changed.

@@ -11,7 +11,7 @@ def rd(d): return open(d.path(), 'rb').read()
 def save(pg, root, fmt):
     """pick a format in the save bar above a table and click Download; returns (file name, bytes)"""
     pg.select_option(root + ' .savebar select', fmt)
-    with pg.expect_download() as d: pg.click(root + ' .savebar button')
+    with pg.expect_download() as d: pg.click(root + ' .savebar button:not(.tt-i)')
     return d.value.suggested_filename, rd(d.value)
 def text_rows(raw):
     L = raw.decode('utf-8-sig').split('\r\n'); return L, [l for l in L[6:] if l.strip()]

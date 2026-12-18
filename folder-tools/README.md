@@ -2,22 +2,27 @@
 
 **Just want to download?** Go to the [front page](../README.md).
 
-- [Date Folder Creator](#date-folder-creator-v25): make year, month, week and day folders for a date range
-- [Duplicate Finder](#duplicate-finder-v25): find files that are identical byte for byte, and set the extras aside
+- [Date Folder Creator](#date-folder-creator-v26): make year, month, week and day folders for a date range
+- [Duplicate Finder](#duplicate-finder-v26): find files that are identical byte for byte, and set the extras aside
 
-## Duplicate Finder v2.5
+## Duplicate Finder v2.6
 
 Finds files that are the same **byte for byte** (same size, then a SHA-256 of the whole file, then each extra copy compared with the copy that stays), lists them in sets, saves the list as Excel, CSV or text, and can move the extras into a `Duplicates` folder. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted.
 
-Program: [`programs/Duplicate_Finder_v2.5.html`](programs/Duplicate_Finder_v2.5.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
+Program: [`programs/Duplicate_Finder_v2.6.html`](programs/Duplicate_Finder_v2.6.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
 
-## Date Folder Creator v2.5
+## Date Folder Creator v2.6
 
 Makes a tree of date folders for a date range, so you don't have to type hundreds of folder names. It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it makes the folders. No install, no internet, nothing uploaded.
 
-Program: [`programs/Date_Folder_Creator_v2.5.html`](programs/Date_Folder_Creator_v2.5.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
+Program: [`programs/Date_Folder_Creator_v2.6.html`](programs/Date_Folder_Creator_v2.6.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
 
-### What's new in v2.5 (both programs)
+### What's new in v2.6 (both programs)
+
+- **An "i" next to every setting and every result.** Press it and a small box explains it in plain words; Esc, a tap outside or a second tap closes it. The step-by-step panel on the right stays. Date Folder Creator: the levels, the first and last day, the week start, the folder name style of each level, what joins the parts, and the saved preview. Duplicate Finder: which copy stays, the folder for the extras, the file types, empty files, the skipped-files choice, the saved list and the result tables.
+- **Retired:** the 2.5 versions are in [`retired/folder-tools/`](../retired/README.md).
+
+### What was new in v2.5 (both programs)
 
 - **Leave out the columns you do not need.** Every column in the **Columns…** box has a tick box. An unticked column is left out of the saved list or preview (Excel, CSV or text). The button says how many are left out, the choice is remembered, and at least one column always stays. **Standard columns** (it was *Standard order*) ticks everything and puts the columns back in the first order.
 - **Duplicate Finder: result tabs.** The result lists are tabs: **Identical sets (n)**, **Look alike, NOT duplicates (n)** and **Could not be read (n)**. The summary stays above them, a tab that is empty is not shown, and the tab you chose stays chosen when you press *Show the next 100 sets*. Date Folder Creator shows one preview table, so it has no tabs.

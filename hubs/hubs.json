@@ -2,7 +2,7 @@
   "exfo": {
     "title": "EXFO Tools",
     "file": "EXFO_Tools",
-    "version": "1.7",
+    "version": "1.8",
     "sub": "Read, rename and join OTDR traces and PDFs, build EXFO job files, check a folder against a list",
     "parts": {
       "otdr": {"name": "OTDR Trace Tools", "glob": "otdr-trace-tools/OTDR_Trace_Tools_v*.html", "css": "header.tt-head,#tabs{display:none!important}"},
@@ -31,7 +31,7 @@
   "folder": {
     "title": "Folder Tools",
     "file": "Folder_Tools",
-    "version": "1.4",
+    "version": "1.5",
     "sub": "Sort, copy, check, rename and create folders and files",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
@@ -59,7 +59,7 @@
   "file": {
     "title": "File Tools",
     "file": "File_Tools",
-    "version": "1.7",
+    "version": "1.8",
     "sub": "Work with Excel workbooks, lists, PDFs and labels",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",

@@ -203,7 +203,7 @@ function render() {
   SHOWN = { P, R, cap, unitName, selVal, byUnit, file: ts.tbl.name, sheet: ts.sheet.name };
   $('#resCard').hidden = false;
   $('#unitNote').innerHTML = unitName ? '<div class="okbox">Showing: <b>' + esc(unitName) + '</b>' + (multi && selVal === '*' ? '. The tests of different units are mixed here, so cable-to-cable times may overlap. Pick one unit above for its own numbers.' : '') + '</div>' : '';
-  const s = (big, label, sub) => '<div class="stat"><b>' + esc(big) + '</b><span>' + esc(label) + (sub ? '<br>' + esc(sub) : '') + '</span></div>';
+  const s = (big, label, sub) => '<div class="stat"><b>' + esc(big) + '</b><span class="lab">' + esc(label) + (sub ? '<br>' + esc(sub) : '') + '</span></div>';
   $('#stats').innerHTML = s(R.tests.toLocaleString(), 'tests used') + s(R.cables.length.toLocaleString(), 'cables') +
     s(fmtMin(R.avgCable), 'to do one cable (average)', R.avgCable == null ? '' : '= ' + fmtDur(R.avgCable)) + s(fmtMin(R.avgBetween), 'between one cable and the next', R.avgBetween == null ? '' : '= ' + fmtDur(R.avgBetween));
   const notes = [];

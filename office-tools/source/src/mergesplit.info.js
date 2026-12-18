@@ -1,0 +1,43 @@
+/* The "i" explanations for Workbook Merge and Split (Round 13). Plain words; one entry for each setting and each result.
+   Edit here, then run:  node office-tools/source/build.js */
+TT.info.rules({
+/* ---- Merge ---- */
+'1 · Add the workbooks to combine': ['Workbooks to combine', 'Drop the Excel or CSV files here, or click to choose them, or add a whole folder. Put them in the order you want with Sort A-Z, Sort Z-A or the arrows on each row. Your files are only read, never changed.'],
+'2 · How to combine them': ['How to combine them', 'These settings say which sheet to take from each file and how the columns are lined up.'],
+'Which sheets to take from each file': ['Which sheets to take', '<b>The first sheet</b>, <b>every sheet</b>, or <b>the sheet with a name you type</b>. A file without that sheet is listed in the merge report and skipped.'],
+'Sheet name': ['Sheet name', 'The exact name of the sheet to take from each file, for example <code>Data</code>. Used when you chose “the sheet with this name”.'],
+'Row 1 of each sheet is a header (keep it once, at the top)': ['Row 1 is a header', 'Tick it when row 1 of each sheet holds column titles. The titles are kept once at the top of the combined sheet, and the rows under them from every file follow. Untick it when row 1 is real data.'],
+'Line the columns up by': ['Line the columns up by', '<b>Header name</b> (recommended): a column lands under the heading with the same name, even if a file has the columns in a different order or an extra column. New headings from later files are added on the right.', '<b>Position</b>: column A goes with column A, column B with column B and so on. Use it when the files have no headers, or different headers but the same layout.'],
+'Add "Source file" and "Source sheet" columns at the front': ['Source columns', 'Adds two columns at the front that say which file and which sheet each row came from. Handy for tracing a row back. Untick them under Preview and columns if you do not need them.'],
+'Skip blank rows': ['Skip blank rows', 'Rows where every cell is empty are left out of the combined sheet.'],
+'Name for the combined file': ['Name for the combined file', 'The name of the file you download. <code>{date}</code>, <code>{time}</code> and <code>{stamp}</code> are filled in when it is saved. The ending is added for you.'],
+'Save as': ['Save as', '<b>Excel</b> (.xlsx) or <b>CSV</b>. One Excel sheet holds about 1,048,000 rows, so use CSV for more.'],
+'files merged': ['Files merged', 'How many of the files you added were read and joined into the combined file.'],
+'files failed': ['Files failed', 'Files that could not be read (damaged, password protected or an old .xls). They are listed in the merge report and the rest still merge.'],
+'rows combined': ['Rows combined', 'How many data rows are in the combined file (not counting the header).'],
+'columns': ['Columns', 'How many columns the combined file has, counting the Source columns when they are on.'],
+/* ---- Split ---- */
+'1 · Load the workbook to split': ['Workbook to split', 'Open the Excel or CSV file to cut apart, pick the sheet, and pick the column to split by (for example Technician or Job). Your file is only read, never changed.'],
+'Column to split by': ['Column to split by', 'The column whose values decide the groups: every different value (a technician, a job) becomes its own file or sheet. Pick it from the list or type its letter.'],
+'2 · How to split it': ['How to split it', 'Choose how the rows are divided, and whether you want separate files or one workbook.'],
+'One group for each different value in the column chosen above': ['One group for each value', 'Every different value in the column you picked gets its own group. Rows with a blank cell in that column go to a group called (blank).'],
+'Cut into pieces of*': ['Pieces of a set size', 'Cuts the rows into pieces that each hold this many rows (for example 1,000) in the order they are in. The column you picked is not used.'],
+'Treat UPPER and lower case as the same value': ['Capitals do not matter', 'Capital and small letters count as the same value, so <code>smith</code> and <code>SMITH</code> go into one group.'],
+'Sort the groups A-Z (otherwise: order they first appear)': ['Sort the groups', 'Puts the groups in A to Z order. Untick it to keep them in the order each value first appears in your sheet.'],
+'Put the groups in': ['Put the groups in', '<b>Separate files</b>: one file per group, delivered together in one .zip. <b>One workbook</b>: a single Excel file with a sheet for each group (a sheet name is cut to 31 characters, an Excel rule).'],
+'File type (for separate files)': ['File type', 'Whether each separate file is an Excel (.xlsx) or a CSV file.'],
+'Start each file name with': ['Start each file name with', 'Optional text put at the start of every file name, for example <code>Jobs_</code>. File names are cleaned of characters Windows does not allow.'],
+'Name for the download': ['Name for the download', 'The name of the .zip or Excel file you download. <code>{date}</code>, <code>{time}</code> and <code>{stamp}</code> are filled in when it is saved.'],
+'groups made': ['Groups made', 'How many files or sheets the split makes.'],
+'data rows': ['Data rows', 'How many rows of data were read from your sheet (not counting the header).'],
+'rows in the biggest group': ['Rows in the biggest group', 'How many rows the largest group holds.'],
+/* ---- tables ---- */
+'File': ['File', 'The file the row is about.'],
+'Rows added': ['Rows added', 'How many rows this file added to the combined file.'],
+'Notes': ['Notes', 'Anything worth knowing about this file, such as headers that did not match or why it was skipped.'],
+'Part': ['Part', 'The number of this piece when the rows are cut into pieces of a set size.'],
+'Value': ['Value', 'The value in the split column that this group is made of.'],
+'Rows': ['Rows', 'How many rows are in this group.'],
+'Source file': ['Source file', 'The file this row came from. It is added at the front when you leave the Source columns on.'],
+'Source sheet': ['Source sheet', 'The sheet this row came from. It is added at the front when you leave the Source columns on.'],
+});

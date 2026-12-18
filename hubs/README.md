@@ -8,9 +8,9 @@ Three web pages, each with one row of tabs, replace the pile of separate program
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
-| **EXFO Tools** | [`programs/EXFO_Tools_v1.7.html`](programs/EXFO_Tools_v1.7.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.7 |
-| **Folder Tools** | [`programs/Folder_Tools_v1.4.html`](programs/Folder_Tools_v1.4.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.4 |
-| **File Tools** | [`programs/File_Tools_v1.7.html`](programs/File_Tools_v1.7.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.7 |
+| **EXFO Tools** | [`programs/EXFO_Tools_v1.8.html`](programs/EXFO_Tools_v1.8.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.8 |
+| **Folder Tools** | [`programs/Folder_Tools_v1.5.html`](programs/Folder_Tools_v1.5.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.5 |
+| **File Tools** | [`programs/File_Tools_v1.8.html`](programs/File_Tools_v1.8.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.8 |
 
 The permanent addresses have no version number, so a bookmark keeps working when a page is updated. Add `#` and a tab name to open on that tab, for example `open/file-tools/#cleanup`. `tools/make_index.py` keeps each address an exact copy of the newest page.
 
@@ -38,7 +38,7 @@ The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-2
 
 - **Each tab keeps its work.** Fill in something on Organizer, look at Gather Files, come back: it is still there, and so is the scroll position.
 - **Refresh still works on one tab only.** The Refresh button at the top right of each tab is the program's own: it starts that tab over and leaves the others alone.
-- **The address remembers the tab.** `…/Folder_Tools_v1.4.html#dupes` opens on Duplicate Finder. Bookmark a tab and the bookmark opens on it.
+- **The address remembers the tab.** `…/Folder_Tools_v1.5.html#dupes` opens on Duplicate Finder. Bookmark a tab and the bookmark opens on it.
 - **Programs load when you first open their tab,** so the page opens quickly even though File Tools and EXFO Tools are 2 to 3 MB.
 - **Folder pickers, downloads and the clipboard work as before.** The programs run in frames of the same page, not on another site.
 - Each program keeps its own saved settings (its remembered choices are shared with the standalone version of the same program when both are opened from the same place). The File Toolkit inside these pages always shows all of its tabs, whatever you hid in the standalone File Toolkit's Settings.

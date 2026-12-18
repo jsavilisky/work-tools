@@ -2,66 +2,66 @@
  "exfo": {
   "parts": {
    "job": {
-    "file": "EXFO_Exchange_Job_Builder_v1.4.html",
-    "sha": "8e5cccef5515692b"
+    "file": "EXFO_Exchange_Job_Builder_v1.5.html",
+    "sha": "9c92cbb4e0539dd6"
    },
    "lc": {
-    "file": "List_Compare_v2.5.html",
-    "sha": "3e54f1b85243d2ce"
+    "file": "List_Compare_v2.6.html",
+    "sha": "44b297dc54184c2f"
    },
    "otdr": {
-    "file": "OTDR_Trace_Tools_v2.9.html",
-    "sha": "e18689efc70ea7ce"
+    "file": "OTDR_Trace_Tools_v2.10.html",
+    "sha": "a88f95ab63eafced"
    }
   },
-  "shell": "c8927ef6616dfa37",
+  "shell": "7fc9776f890500c3",
   "tabs": "bfd8caa1e7e99e7b",
-  "version": "1.7"
+  "version": "1.8"
  },
  "file": {
   "parts": {
    "cln": {
-    "file": "Excel_Cleanup_v1.8.html",
-    "sha": "29bbe773e1a67556"
+    "file": "Excel_Cleanup_v1.9.html",
+    "sha": "a6deb361263ae282"
    },
    "ft": {
-    "file": "FileToolkit_v2.7.html",
-    "sha": "de59f9b2cd0cc325"
+    "file": "FileToolkit_v2.8.html",
+    "sha": "00114418539a21a4"
    },
    "lbl": {
-    "file": "Label_Maker_v1.5.html",
-    "sha": "6bc6fed3f879e18c"
+    "file": "Label_Maker_v1.6.html",
+    "sha": "fa7395c0b92cfabf"
    },
    "lc": {
-    "file": "List_Compare_v2.5.html",
-    "sha": "3e54f1b85243d2ce"
+    "file": "List_Compare_v2.6.html",
+    "sha": "44b297dc54184c2f"
    },
    "pdf": {
-    "file": "PDF_Merge_and_Split_v1.5.html",
-    "sha": "72c32aac9964e17c"
+    "file": "PDF_Merge_and_Split_v1.6.html",
+    "sha": "d63a7e6d3c995b65"
    },
    "wms": {
-    "file": "Workbook_Merge_and_Split_v1.6.html",
-    "sha": "57429c2f6e09e25a"
+    "file": "Workbook_Merge_and_Split_v1.7.html",
+    "sha": "e0b5efd8e590f449"
    }
   },
-  "shell": "c8927ef6616dfa37",
+  "shell": "7fc9776f890500c3",
   "tabs": "e1e11aca304be470",
-  "version": "1.7"
+  "version": "1.8"
  },
  "folder": {
   "parts": {
    "dfc": {
-    "file": "Date_Folder_Creator_v2.5.html",
-    "sha": "4169ed6d1438f7e4"
+    "file": "Date_Folder_Creator_v2.6.html",
+    "sha": "f202106295406a26"
    },
    "ft": {
-    "file": "FileToolkit_v2.7.html",
-    "sha": "de59f9b2cd0cc325"
+    "file": "FileToolkit_v2.8.html",
+    "sha": "00114418539a21a4"
    }
   },
-  "shell": "c8927ef6616dfa37",
+  "shell": "7fc9776f890500c3",
   "tabs": "92ba96da6b2c2639",
-  "version": "1.4"
+  "version": "1.5"
  }
 }
