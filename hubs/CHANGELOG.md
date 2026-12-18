@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-18 - Round 17: EXFO Tools 1.11
+
+* The **Rename** tab of EXFO Tools can fold its sections away (**▾** on each title, **Collapse all sections** / **Expand all sections** at the top). This is OTDR Trace Tools 2.13 inside. Folder Tools 1.6 and File Tools 1.9 are unchanged.
+* Previous hub version is in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-18 - Round 16: EXFO Tools 1.10, Folder Tools 1.6, File Tools 1.9
 
 * The programs inside have the **Save a log file** tick (and the **Save a skipped-files log** tick): untick it and no log file is saved. Each program remembers its own choice.

@@ -1,5 +1,13 @@
 # Changelog: OTDR Trace Tools
 
+## 2.13 (2026-12-18)
+
+- **Fold away the sections of the Rename tab.** Every section (*What kind of rename?*, *1. Choose the folder*, *Which files*, *2. Naming convention* or *2. Build the new name*, *Saved recipes*) has a **▾** on its title. Press the title to fold the section down to one line; a short summary of what is set in it shows beside the title (the folder and file types, *The whole folder*, the example name, the recipe that is loaded). Press it again to open it. Tab and Enter or Space work too.
+- **Collapse all sections / Expand all sections** at the top of the tab fold or open every section on screen. With everything folded, **Preview first 20**, **Rename now**, the progress bar and the log are on the first screen, so you do not scroll up and down.
+- A section you fold stays folded while the page is open (changing tab or the rename type does not open it again). It is not saved: the page, and **Refresh**, always start with everything open. The other three tabs are not changed yet.
+- The Rename help says there is one recipe list for both kinds (it still said they were listed separately).
+- New test `tests/t_collapse.py`. **Retired:** v2.12 is in [`retired/`](../retired/README.md).
+
 ## 2.12 (2026-12-18)
 
 - **A "Save a log file" tick** above the log's file name. It starts ticked, so nothing changes until you untick it; unticked, the program saves no log file (the messages on the screen still show what happened). Your choice is remembered on this computer, and it applies to every tool in the program. It has an **i** like every other setting.
