@@ -1,23 +1,32 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.10](../downloads/single/OTDR_Trace_Tools_v2.10.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.11](../downloads/single/OTDR_Trace_Tools_v2.11.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.10
+## OTDR Trace Tools v2.11
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.10.html`](OTDR_Trace_Tools_v2.10.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.11.html`](OTDR_Trace_Tools_v2.11.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
 | **Sort by ID** | Reads the Cable ID inside each file and puts it in a folder for that serial number and cable ID. Copy or move, exact-copy handling, typo warnings, downloadable plan. | PDF, `.sor`, `.trc` |
 | **Join PDFs by cable** | Joins every PDF of one cable into one PDF, in connector order, with a bookmark for each connector. Looks through all the folders you add and only makes the cables that are not done. | PDF |
 | **Read fields to Excel / CSV** | Choose columns, preview, save column presets, export. | Trace files (`.sor`, `.trc`) or PDF reports |
-| **Rename** | Your naming convention, or a name you build from fields inside each file. Preview, downloadable plan, saved recipes. | Convention: PDF, `.sor`, `.trc`. Own name: trace files or PDF reports |
+| **Rename** | Your naming convention, or a name you build from fields inside each file. Preview, downloadable plan, saved recipes (one list for trace fields and PDF fields). | Convention: PDF, `.sor`, `.trc`. Own name: trace files or PDF reports |
 
 Step-by-step instructions are in the panel on the right of each tab.
 
-### What's new in v2.10
+### What's new in v2.11
+
+- **One list of Rename recipes for trace fields and PDF fields.** *Build my own name from trace fields* and *Build my own name from PDF report fields* now share their **Saved recipes**. A recipe made for one kind loads for the other.
+  - Every spot and separator is kept. A spot whose field the other kind also has is filled in (**Cable ID**, **Fiber ID**, and so on; **Subfolder name** and **Subfolder (cable ID)** count as the same field). A spot whose field is not there is **left empty and asks you to pick one**; the box says what the recipe had.
+  - Nothing is previewed, downloaded as a plan, saved as a recipe or renamed while a spot is empty. The message says which spot.
+  - For PDF fields the program only knows the fields after **Find fields**. If a trace recipe is loaded first, its spots wait; **Find fields** then fills in every spot whose field the PDFs have.
+  - Your recipes from both older lists are brought in the first time (the older lists are left as they are). If a trace recipe and a PDF recipe had the same name, they are now called *name (trace)* and *name (PDF)*. Saving a recipe under a name the other kind already uses does the same.
+- New test `tests/t_recipes.py` (made-up traces and PDFs). **Retired:** v2.10 is in [`retired/`](../retired/README.md).
+
+### What was new in v2.10
 
 - **Cable ID formats.** A new setting, **Which Cable IDs to use**, with a **Cable ID formats** button, on Sort by ID, Join PDFs by cable, Read fields and Rename. It is **off** to start with, and then the program reads Cable IDs the way it always has. Turn it on and **only** a Cable ID that matches a format you ticked or typed is used. Any other Cable ID is left out and listed with the reason.
   - Three standard formats are built in: **Serial + R###-C####**, **Serial number only** and **MSG # to MSG #** (an ID with no serial number in front, like `MSG 2 to MSG 1`: the ID text names the cable, so the folder or joined PDF carries that text).
@@ -94,7 +103,7 @@ How the PDF jobs differ from the old programs:
 | With *keep both*, running Rename again could rename the numbered files again | Files that already carry their number are left alone |
 | No rename plan to download | Download the plan as Excel, CSV or text |
 
-Presets and recipes saved in the old File Toolkit are stored under the same names, so they show up here when the browser shares storage between the two files. This was checked in a test browser, not on a Windows PC. A preset or recipe only picks fields that the loaded reports have.
+Column presets saved in the old File Toolkit are stored under the same name, so they show up here when the browser shares storage between the two files. Recipes saved there (and the trace recipes saved here) are brought into the one shared recipe list the first time v2.11 opens. This was checked in a test browser, not on a Windows PC. A preset only picks fields that the loaded reports have.
 
 ### Naming convention
 
@@ -121,6 +130,7 @@ Serial number, cable ID, fibres, length, connector (or `connector-bundle-number`
 
 Run in headless Chromium, with the browser's private file system in place of the real folder picker:
 
+- **Recipes (v2.11):** [`tests/t_recipes.py`](tests/t_recipes.py) checks the one shared recipe list: the two older lists merged once and left alone, the (trace) and (PDF) names, a recipe loaded for the other kind (spots filled, spots left empty to pick, the message), nothing previewed or renamed while a spot is empty, Find fields filling the empty spots, and saving and deleting.
 - **Join (v2.6):** [`tests/t_join.py`](tests/t_join.py) makes up PDFs for cables whose connectors are shuffled over two folders (twelve connectors, a retest, bundles, one single-PDF cable, an exact copy, a PDF with no ID, a damaged file) and checks the order of the pages and bookmarks, that a second run changes nothing, that late PDFs rebuild only their cable in order, that a cable whose old joined file holds PDFs from a folder that is no longer added is left alone, that a PDF made by hand is never replaced, the plan file, the skipped-files choice, and a results folder inside a source folder.
 - **Round 3 (v2.4):** [`tests/t_round3.py`](tests/t_round3.py) checks Sort by ID with the skipped files left, put in a folder (copy and move), a custom folder name, the log's rows and that the Skipped folder is not read again.
 - **Round 2 (v2.3):** [`tests/t_round2.py`](tests/t_round2.py) checks the Look button, the name boxes, the Columns order (Excel and CSV) and dropping a folder.

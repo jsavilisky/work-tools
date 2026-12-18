@@ -1,5 +1,5 @@
 /* ===== Writing the PDF (Round 14). PDFMAKE.make(PDFLib, traces, options) -> Uint8Array.
-   traces = [{T, pf}]  (T from TRACE.read, pf from TRACE.judge).   options = {style:'exfo'|'clean', include:{general,locations,results,graph,markers,events,limits,params}, version, program}
+   traces = [{T, pf}]  (T from TRACE.read, pf from TRACE.judge).   options = {include:{general,locations,results,graph,markers,events,limits,params}, version, program}
    Fonts are the standard Helvetica ones (nothing is embedded), so only Western characters can be written; anything else becomes "?". ===== */
 const PDFMAKE=(()=>{
 const PW=612,PH=792;
@@ -140,57 +140,9 @@ function exfoPages(H,doc,T,pf,o,out){
     H.text(p,'Made by '+o.program+' v'+o.version+' from the trace file '+f.g.fileName,X0,PH-8,{size:5.8,color:'#8a8a8a',maxW:W})});
   out.push(...pages)}
 
-/* =================== the clean look: Tabby Technologies =================== */
-const INK='#1E2B33',TEAL='#0E7C8C',MOCHA='#8C6E55',CREAM='#F8F0E0',MUT='#5E6A70',LINE='#DDD7CE',AQUA='#7FD6E3';
-function cleanPages(H,doc,T,pf,o,out){
-  const f=facts(T,pf,o),inc=o.include,X0=36,W=PW-72,pages=[];
-  let pg=H.page();pages.push(pg);
-  /* the header band */
-  H.rect(pg,0,0,PW,78,{fill:INK});H.rect(pg,0,78,PW,3,{fill:TEAL});
-  H.text(pg,'OTDR trace report'+(f.wl?'  -  '+f.wl:''),X0,24,{size:9,color:AQUA,bold:true});
-  H.text(pg,f.g.cableId||'(no Cable ID)',X0,50,{size:22,bold:true,color:'#ffffff',maxW:W-130});
-  H.text(pg,[f.g.fiberId,f.g.jobId&&('Job '+f.g.jobId)].filter(Boolean).join('   '),X0,68,{size:9.5,color:'#9FB3BC',maxW:W-130});
-  if(pf&&pf.state){const c=pf.state==='Pass'?'#1F7A4D':'#B3261E';H.rect(pg,PW-X0-96,22,96,34,{fill:c});H.text(pg,pf.state.toUpperCase(),PW-X0-48,45,{size:18,bold:true,align:'c',color:'#ffffff'})}
-  else H.text(pg,'not judged',PW-X0,45,{size:10,align:'r',color:'#9FB3BC'});
-  let y=96;
-  const small=(t,x,yy,o2={})=>H.text(pg,t,x,yy,{size:7.4,color:MUT,...o2});
-  if(pf&&pf.state==='Fail'&&pf.reasons.length){H.rect(pg,X0,y,W,Math.min(4,pf.reasons.length)*11+10,{fill:'#FBE9E7',line:'#E5B7B1'});let yy=y+13;for(const r of pf.reasons.slice(0,4)){H.text(pg,r.charAt(0).toUpperCase()+r.slice(1),X0+8,yy,{size:8,color:'#8C1D18',maxW:W-16});yy+=11}y+=Math.min(4,pf.reasons.length)*11+18}
-  if(inc.results){const tiles=[['Span length',f.span],['Span loss',f.loss],['Span ORL',f.orl],['Average loss',f.avg],['Injection level',f.inj]],tw=(W-4*8)/5;
-    tiles.forEach((t,i)=>{const x=X0+i*(tw+8);H.rect(pg,x,y,tw,40,{fill:CREAM,line:LINE});small(t[0],x+8,y+14);H.text(pg,t[1],x+8,y+32,{size:12.5,bold:true,color:INK,maxW:tw-12})});y+=52}
-  if(inc.graph){const gh=inc.events?190:250;H.rect(pg,X0,y,W,gh,{fill:'#ffffff',line:LINE});
-    graph(H,pg,T,{x:X0,y,w:W,h:gh},{padL:34,padR:14,padT:8,padB:20,markers:true,events:true,numbered:T.events.length<=24,grid:'#E6E0D6',frame:LINE,flw:0.6,axis:MUT,curve:TEAL,clw:0.7,yTicks:6,xTicks:7,ev:'#B3261E',mk1:MOCHA,mk2:'#B8B1A6',lsz:6.8,bg:'#ffffff'});y+=gh+12}
-  if(inc.events){H.text(pg,'Events',X0,y+8,{size:11,bold:true,color:INK});y+=14;
-    const cols=[{w:92,head:'Type',align:'l'},{w:34,head:'No.',align:'c'},{w:92,head:'Position (m)',align:'r'},{w:92,head:'Loss (dB)',align:'r'},{w:104,head:'Reflectance (dB)',align:'r'},{w:W-414,head:'Cumulative (dB)',align:'r'}];
-    const rows=f.evRows;let i=0;
-    for(;;){const room=Math.floor((PH-y-50)/14.5),n=Math.min(rows.length-i,Math.max(room-1,i?10:1));
-      y=table(H,pg,X0,y,cols,rows.slice(i,i+n),{head:true,rh:14.5,hh:15,size:7.8,headFill:INK,headInk:'#ffffff',zebra:CREAM,line:LINE,lw:0.4,vlines:false});i+=n;
-      if(i>=rows.length)break;pg=H.page();pages.push(pg);H.text(pg,'Events (continued)  -  '+(f.g.cableId||'')+'  '+(f.g.fiberId||''),X0,40,{size:10,bold:true,color:INK});y=52}
-    if(!rows.length)H.text(pg,'The event table is not in this file.',X0,y+10,{size:8,color:MUT})}
-  /* the details page */
-  const det=inc.general||inc.locations||inc.markers||inc.limits||inc.params;
-  if(det){pg=H.page();pages.push(pg);H.rect(pg,0,0,PW,40,{fill:INK});H.rect(pg,0,40,PW,2.5,{fill:TEAL});H.text(pg,'Details  -  '+(f.g.cableId||'')+'  '+(f.g.fiberId||''),X0,26,{size:12,bold:true,color:'#ffffff',maxW:W});y=64;
-    const sec=(t)=>{H.text(pg,t,X0,y,{size:10.5,bold:true,color:TEAL});H.line(pg,X0,y+4,X0+W,y+4,{lw:0.6,color:LINE});y+=16};
-    const kvs=(pairs,x,wid,y0)=>{let yy=y0==null?y:y0;for(const[k,v]of pairs){H.text(pg,k,x,yy,{size:8,color:MUT});H.text(pg,v||'',x+110,yy,{size:8,color:INK,maxW:wid-116});yy+=12.5}return yy};
-    if(inc.general){sec('General information');const e1=kvs([['File name',f.g.fileName],['Test date',f.date],['Test time',f.time],['Job ID',f.g.jobId],['Comments',f.g.comments]],X0,W/2+30);const e2=kvs([['Customer',f.g.customer],['Company',f.g.company],['Cable ID',f.g.cableId],['Fiber ID',f.g.fiberId]],X0+W/2+30,W/2-30);y=Math.max(e1,e2)+6}
-    if(inc.locations){sec('Locations and instrument');const e1=kvs([['Location A',f.L.a],['Location B',f.L.b],['Operator A',f.L.operatorA],['Operator B',f.L.operatorB]],X0,W/2+30);const e2=kvs([['Model',f.L.model],['Serial number',f.L.serial],['Calibration date',f.cal]],X0+W/2+30,W/2-30);y=Math.max(e1,e2)+6}
-    if(inc.results){sec('Results');const e1=kvs([['Average splice loss',f.avgSp],['Maximum splice loss',f.maxSp]],X0,W/2+30);y=e1+8}
-    if(inc.markers){sec('Markers');if(T.markers){const rows=T.markers.map(m=>[m.k,N(m.pos,1),m.val==null?'---':N(m.val,3)]),y0=y-4;
-        const yt=table(H,pg,X0,y-4,[{w:60,head:'Marker',align:'c'},{w:90,head:'Position (m)',align:'r'},{w:80,head:'Value (dB)',align:'r'}],rows,{head:true,rh:14,hh:15,size:7.8,headFill:INK,headInk:'#ffffff',zebra:CREAM,line:LINE,lw:0.4,vlines:false});
-        const m=T.marks||{},lv=(v,d,u)=>v==null?'---':N(v,d)+' '+u;const ys=kvs([['A-B LSA attenuation',lv(m.lsaAtt,3,'dB/km')],['A-B LSA loss',lv(m.lsaLoss,3,'dB')],['A-B average loss',lv(m.avgLoss,3,'dB/km')]],X0+W/2+10,W/2-10,y0+11);y=Math.max(yt,ys)+16}
-      else{H.text(pg,'The markers are not in this file.',X0,y,{size:8,color:MUT});y+=18}}
-    if(inc.limits){sec('Pass/Fail limits');if(f.lim.length){y=table(H,pg,X0,y-4,[{w:230,head:'Limit',align:'l'},{w:90,head:'Fails beyond',align:'r'}],f.lim,{head:true,rh:14,hh:15,size:7.8,headFill:INK,headInk:'#ffffff',zebra:CREAM,line:LINE,lw:0.4,vlines:false})+12}
-      else{H.text(pg,'No limits are stored in this file.',X0,y,{size:8,color:MUT});y+=18}
-      if(pf&&pf.checked.length){H.text(pg,'Judged by: '+pf.checked.join(', ')+'.'+(pf.state==='Pass'?' Every one was met.':''),X0,y,{size:8,color:MUT,maxW:W});y+=16}}
-    if(inc.params){sec('Test parameters and settings');const P=f.P,S=f.S;
-      const e1=kvs([['Wavelength',f.wl],['Range',P.range==null?'---':N(P.range,1)+' m'],['Pulse',P.pulse==null?'---':P.pulse+' ns'],['Duration',P.duration==null?'---':P.duration+' s']],X0,W/2+30);
-      const e2=kvs([['IOR',S.ior==null?'---':S.ior.toFixed(6)],['Backscatter',S.backscatter==null?'---':N(S.backscatter,2)+' dB'],['Helix factor',S.helix==null?'---':N(S.helix,2)+' %'],['Splice loss threshold',S.spliceThr==null?'---':N(S.spliceThr,3)+' dB'],['Reflectance threshold',S.reflThr==null?'---':N(S.reflThr,1)+' dB'],['End-of-fiber threshold',S.eofThr==null?'---':N(S.eofThr,3)+' dB']],X0+W/2+30,W/2-30);y=Math.max(e1,e2)+4}}
-  pages.forEach((p,i)=>{H.line(p,X0,PH-34,X0+W,PH-34,{lw:0.5,color:LINE});H.text(p,f.g.fileName+'   '+f.date+' '+f.time,X0,PH-22,{size:7,color:MUT,maxW:W-120});H.text(p,`Page ${i+1} of ${pages.length}`,X0+W,PH-22,{size:7,color:MUT,align:'r'});
-    H.text(p,'Made by '+o.program+' v'+o.version,X0,PH-11,{size:6,color:'#9a9a9a'})});
-  out.push(...pages)}
-
 async function make(L,items,o){
   const doc=await L.PDFDocument.create(),F=await doc.embedFont(L.StandardFonts.Helvetica),B=await doc.embedFont(L.StandardFonts.HelveticaBold),H=mk(L,doc,F,B);
-  const out=[];for(const{T,pf}of items)(o.style==='exfo'?exfoPages:cleanPages)(H,doc,T,pf,o,out);
+  const out=[];for(const{T,pf}of items)exfoPages(H,doc,T,pf,o,out);
   try{const t=items[0].T.general;doc.setTitle(cl('OTDR report '+(t.cableId||'')+' '+(t.fiberId||'')).trim());doc.setCreator(o.program+' v'+o.version);doc.setProducer(o.program+' v'+o.version);doc.setSubject(cl(t.fileName))}catch(e){}
   return await doc.save()}
 return{make}})();

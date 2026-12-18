@@ -1,5 +1,5 @@
 /* ===== The program: choose folders, make a PDF next to every .sor and .trc file ===== */
-const VER='%%VER%%',STYLE='%%STYLE%%',TITLE='%%TITLE%%';
+const VER='%%VER%%',TITLE='%%TITLE%%';
 const $=s=>document.querySelector(s),q=(e,s)=>e.querySelector(s),qa=(e,s)=>[...e.querySelectorAll(s)];
 const COLL=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'}),coll=(a,b)=>COLL.compare(a,b);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -24,7 +24,7 @@ async function scan(root,exts){const out=[];let other=0;
   await w(root,'');out.sort((a,b)=>coll(a.p+a.n,b.p+b.n));return{files:out,other}}
 
 /* ---- remembered settings ---- */
-const KEY='tpdf.'+STYLE+'.set';
+const KEY='tpdf.exfo.set';   /* the same name the EXFO Look 1.0 used, so what you had set there is kept */
 const DEF={sor:true,trc:true,inc:{general:true,locations:true,results:true,graph:true,markers:true,events:true,limits:true,params:true},
  mode:'file',use:{SpliceLoss:true,ConnectorLoss:true,SpanOrl:true,Reflectance:false,SpanLoss:false},own:{SpliceLoss:'0.15',ConnectorLoss:'0.5',SpanOrl:'15',Reflectance:'',SpanLoss:''},
  name:'same',exist:'skip',log:true};
@@ -121,7 +121,7 @@ async function readTrace(x){const f=await x.h.getFile(),buf=await f.arrayBuffer(
 function judgeAll(traces){const lim=limits();return traces.map(T=>({T,pf:TRACE.judge(T,lim)}))}
 const overall=items=>items.some(i=>i.pf.state==='Fail')?'Fail':items.some(i=>i.pf.state==='Pass')?'Pass':'';
 const whyOf=items=>{const out=[];for(const i of items)for(const r of i.pf.reasons)if(out.length<4)out.push(r);const n=items.reduce((a,i)=>a+i.pf.reasons.length,0);return out.join('; ')+(n>out.length?'; and '+(n-out.length)+' more':'')};
-async function makePdf(items){const L=await pdflib();return await PDFMAKE.make(L,items,{style:STYLE,include:include(),version:VER,program:TITLE})}
+async function makePdf(items){const L=await pdflib();return await PDFMAKE.make(L,items,{include:include(),version:VER,program:TITLE})}
 const rowOf=(x,o)=>({file:x.n,folder:(srcs.length>1?x.root+'/':'')+x.p.replace(/\/$/,''),pdf:o.pdf||'',res:o.res||'',why:o.why||'',cable:o.cable||'',fiber:o.fiber||'',date:o.date||'',time:o.time||'',span:o.span==null?'':o.span,loss:o.loss==null?'':o.loss,orl:o.orl==null?'':o.orl,events:o.events==null?'':o.events,status:o.status,note:o.note||''});
 function infoOf(items){const T=items[0].T,g=T.general,R=T.results;return{cable:g.cableId,fiber:g.fiberId,date:TRACE.dateUS(g.date),time:TRACE.timeUS(g.time),span:R.spanLength==null?'':Math.round(R.spanLength*10)/10,loss:R.spanLoss==null?'':Math.round(R.spanLoss*1000)/1000,orl:R.spanOrl==null?'':Math.round(R.spanOrl*100)/100,events:T.events.length}}
 

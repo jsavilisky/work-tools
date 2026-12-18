@@ -1,28 +1,14 @@
-# Trace to PDF
+# Trace to PDF v1.1
 
-**Just want to download?**
-- [Trace to PDF v1.0](../downloads/single/Trace_to_PDF_v1.0.zip?raw=true): my own clean layout (Tabby look).
-- [Trace to PDF (EXFO Look) v1.0](../downloads/single/Trace_to_PDF_EXFO_Look_v1.0.zip?raw=true): the layout of the report the EXFO instrument makes (without the EXFO logo).
+**Just want to download?** [Tap here for Trace to PDF v1.1](../downloads/single/Trace_to_PDF_v1.1.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. No install, no internet needed, and nothing is uploaded.
 
-Unzip, and open the `.html` file in Chrome or Edge. No install, no internet needed, and nothing is uploaded.
+It is also a tab in **EXFO Tools** (the **Trace to PDF** tab, in the OTDR traces group). Permanent address: [`open/trace-to-pdf/`](https://jsavilisky.github.io/work-tools/open/trace-to-pdf/) (the old address `open/trace-to-pdf-exfo-look/` forwards to it).
 
-## What they do
+## What it does
 
-Both programs read **`.sor` and `.trc` trace files** and save **a PDF next to each one** (same folder, same name, `.pdf`). The folders inside the folder you choose are searched too. The trace files are only read, never changed, and **a PDF that is already there is never replaced**.
+It reads **`.sor` and `.trc` trace files** and saves **a PDF next to each one** (same folder, same name, `.pdf`). The folders inside the folder you choose are searched too. The trace files are only read, never changed, and **a PDF that is already there is never replaced**: it is left alone, or the new one gets (2), (3)... after its name.
 
-They are two stand-alone programs, side by side, so you can decide which one to add to EXFO Tools. Everything except the look of the PDF is the same.
-
-Permanent addresses: [`open/trace-to-pdf/`](https://jsavilisky.github.io/work-tools/open/trace-to-pdf/) and [`open/trace-to-pdf-exfo-look/`](https://jsavilisky.github.io/work-tools/open/trace-to-pdf-exfo-look/).
-
-## The two looks
-
-| | Trace to PDF | Trace to PDF (EXFO Look) |
-|---|---|---|
-| Page 1 | Header band with the Cable ID, Fiber ID, Job ID and a big **PASS** or **FAIL**; the reasons it failed; tiles for span length, span loss, ORL, average loss and injection level; the graph with numbered events; the event table | Like the instrument's report: *General Information*, *Locations*, *Results*, *Graph*, *Markers*, *Event Table*, with the Pass or Fail mark at the top and a signature line, date and page number at the bottom |
-| Page 2 | Details: general information, instrument, markers, the limits used, test parameters and settings | *Macrobend* (empty table), *Pass/Fail Thresholds*, *Test Parameters*, *Test Settings* |
-| Long event tables | Continue on more pages | Continue on more pages |
-
-A trace file that holds more than one trace gets pages for each trace.
+The PDF is laid out like the report the EXFO instrument makes (without the EXFO logo): *General Information*, *Locations*, *Results* with the Pass or Fail mark, the *Graph*, *Markers*, the *Event Table*, and on page 2 *Macrobend* (an empty table), *Pass/Fail Thresholds*, *Test Parameters* and *Test Settings*. A long event table continues on more pages. A trace file that holds more than one trace gets pages for each trace.
 
 ## Settings
 
@@ -44,12 +30,12 @@ The trace files are read with the same reader as [OTDR Trace Tools](../otdr-trac
 
 ## How it is built
 
-`python3 trace-pdf/build.py` builds both programs from `src/`:
+`python3 trace-pdf/build.py` builds the program from `src/`:
 
 - `app.src.html`: the page (the shared Tabby look is put in by `tools/brand.py`)
 - `app.js`: the program
 - `reader.js`: the trace reader (on top of the OTDR reader that OTDR Trace Tools carries)
-- `pdfmake.js`: the two PDF layouts (pdf-lib, standard Helvetica fonts)
+- `pdfmake.js`: the PDF layout (pdf-lib, standard Helvetica fonts)
 - `info.js`: the **i** texts
 
 pdf.js (for the preview) and pdf-lib (to write the PDFs) are the copies already in `file-toolkit/src/vendor/` and `office-tools/source/lib/`.
@@ -57,8 +43,8 @@ pdf.js (for the preview) and pdf-lib (to write the PDFs) are the copies already 
 ## Tests
 
 - `tests/gen_traces.py`: makes **made-up** `.sor` and `.trc` files from scratch (nothing real, no customer data).
-- `tests/t_trace.py [clean|exfo]`: opens each program in Chrome, picks a made-up folder, and checks the counts, the preview, the PDFs next to the files, the names, skipping and numbering, unreadable files, Pass or Fail from the file and from typed limits, Stop, a folder that refuses writing, the saved Excel, CSV, Text and log, light and dark, phone width, and that no trace file changed.
+- `tests/t_trace.py`: opens the program in Chrome, picks a made-up folder, and checks the counts, the preview, the PDFs next to the files, the names, skipping and numbering, unreadable files, Pass or Fail from the file and from typed limits, Stop, a folder that refuses writing, the saved Excel, CSV, Text and log, light and dark, phone width, and that no trace file changed.
 
 ## What has not been checked
 
-The layout and the numbers were compared by eye with a real EXFO report and real `.sor` and `.trc` files that were supplied while the programs were built. Those files are not kept in this repository (they carry customer names), so the tests use made-up traces. Not yet compared against the instrument's own output: *Maximum reflectance* (taken from the event table), the *Echo* event type, a saturated reflectance (shown with a `>` by the instrument), and how the instrument itself decides Pass or Fail for reflectance and span loss. Those two limits are therefore **off by default**.
+The layout and the numbers were compared by eye with a real EXFO report and real `.sor` and `.trc` files that were supplied while the program was built. Those files are not kept in this repository (they carry customer names), so the tests use made-up traces. Not yet compared against the instrument's own output: *Maximum reflectance* (taken from the event table), the *Echo* event type, a saturated reflectance (shown with a `>` by the instrument), and how the instrument itself decides Pass or Fail for reflectance and span loss. Those two limits are therefore **off by default**.

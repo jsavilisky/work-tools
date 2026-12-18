@@ -1158,7 +1158,7 @@ TT.info.rules({
 'Dates look like': ['Dates look like', 'How a date is written inside the new name, for example 2026-11-09, 11-9-2026 or 20261109.'],
 'If a chosen field is empty': ['If a chosen field is empty', 'A file may have nothing in one of the fields you chose for the name. <b>Skip that file</b> leaves it as it is. <b>Leave that spot out</b> builds the name from the other fields.'],
 'IDs': ['IDs: dash or space at the end', 'Some IDs are stored with a dash or a space at the end. <b>Drop a dash or space at the end</b> tidies it so the name does not end with one. <b>Keep exactly as stored</b> leaves it as it is.'],
-'Recipes': ['Recipes', 'A recipe is a saved name pattern: the fields and separators you chose. Pick one and press <b>Load recipe</b>, or press <b>Save this as a recipe</b> to keep the one you built.'],
+'Recipes': ['Recipes', 'A recipe is a saved name pattern: the fields and separators you chose. There is one list for both kinds of rename (trace fields and PDF fields). Pick one and press <b>Load recipe</b>, or press <b>Save this as a recipe</b> to keep the one you built. A recipe made for the other kind keeps all its spots: a spot whose field is not there is left empty so you can pick another. If a trace recipe and a PDF recipe have the same name, <b>(trace)</b> or <b>(PDF)</b> is added after it.'],
 'Your naming convention': ['Your naming convention', 'The rename that makes every file name follow the same rule: serial number and cable ID, fibres, length, connector and company codes.'],
 'Build my own name from trace fields': ['Build my own name from trace fields', 'Make the new name from the fields stored in each .sor or .trc trace, in the order you choose.'],
 'Build my own name from PDF report fields': ['Build my own name from PDF report fields', 'Make the new name from the fields printed in each PDF report, in the order you choose.'],
@@ -1172,7 +1172,7 @@ TT.info.fallback('.pflds label', t => [t, 'A field found in your PDF reports. Ti
 TT.info.fallback('.rep th', t => [t, 'A column of this table, named for the field it shows.']);
 
 IDS.setHook((raw,strict,own)=>TTFMT.read(raw,strict,own));TTFMT.setBase(IDS.parseOwn,IDS.shapeOf);
-const VER='2.10';
+const VER='2.11';
 const $=s=>document.querySelector(s),q=(e,s)=>e.querySelector(s),qa=(e,s)=>[...e.querySelectorAll(s)];
 const COLL=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'}),coll=(a,b)=>COLL.compare(a,b);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1803,7 +1803,7 @@ ${scopeHTML('rename','<div class="row allOnly"><input class="filt" placeholder="
 <label>If a chosen field is empty<select class="em"><option value="skip">Skip that file<option value="omit">Leave that spot out</select></label>
 <label>If the new name is already used<select class="du"><option value="num">Keep both (add (2), (3)…)<option value="skip">Skip the file</select></label>
 <label>IDs<select class="dash"><option value="drop">Drop a dash or space at the end<option value="keep">Keep exactly as stored</select></label></div></div>
-<div class="card cu"><b>Saved recipes</b><div class="grid"><label>Recipes<select class="rc"></select></label></div><div class="row"><button class="rload">Load recipe</button><button class="rsave">Save this as a recipe…</button><button class="rdel">Delete recipe</button></div></div>
+<div class="card cu"><b>Saved recipes</b><p class="mut small">One list for both kinds of rename. A recipe made for trace fields also loads for PDF fields (and the other way round): a spot whose field is not there is left empty for you to pick.</p><div class="grid"><label>Recipes<select class="rc"></select></label></div><div class="row"><button class="rload">Load recipe</button><button class="rsave">Save this as a recipe…</button><button class="rdel">Delete recipe</button></div></div>
 <div class="card"><div class="row"><button data-act class="pv">Preview first 20</button><button data-act class="px">Download plan (Excel)</button><button data-act class="pc">Download plan (CSV)</button><button data-act class="pt">Download plan (Text)</button><button data-act class="pri go">Rename now</button></div><p class="mut small">The plan lists every file with its old and new name, and why any file would be skipped. Nothing is renamed until you tap Rename now.</p><div class="rep"></div></div>`);
 P.setup('Rename','RenamePlan',()=>conv()?H_CONV:H_OWN);
 P.pick('.pkSrc','src','Folder');
@@ -1817,7 +1817,7 @@ const showMode=()=>{const m=MODE(),c=m==='conv';if(!c)useOwn(m);qa(root,'.cv,.cv
   P.last=null;lsSet('otdr.rmode',m);if(!c){rcDraw();drawS()}scope.refresh()};
 q(root,'.rmode').value=lsGet('otdr.rmode','conv');if(!q(root,'.rmode').value)q(root,'.rmode').value='conv';q(root,'.rmode').onchange=showMode;
 ['.tPdf','.tSor','.tTrc'].forEach(c=>q(root,c).onchange=scope.refresh);
-const opts=v=>[...new Set([...(own==='pdf'?PF:F),v].filter(Boolean))].map(k=>`<option ${k===v?'selected':''}>${esc(k)}</option>`).join('');
+const opts=(v,want)=>(v?'':`<option value="" selected>${want?'Pick a field (the recipe had “'+esc(want)+'”)':'Pick a field'}</option>`)+[...new Set([...(own==='pdf'?PF:F),v].filter(Boolean))].map(k=>`<option ${k===v?'selected':''}>${esc(k)}</option>`).join('');
 const fmtDate=(v,df)=>{let m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v);if(m)return df==='iso'?v:df==='us'?`${+m[2]}-${+m[3]}-${m[1]}`:m[1]+m[2]+m[3];
   m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);if(!m)return v;const mm=m[1].padStart(2,'0'),dd=m[2].padStart(2,'0');return df==='iso'?`${m[3]}-${mm}-${dd}`:df==='us'?`${m[1]}-${m[2]}-${m[3]}`:m[3]+mm+dd};
 const nameOf=(t,x)=>{const df=q(root,'.df').value,em=q(root,'.em').value,drop=q(root,'.dash').value==='drop',parts=[];
@@ -1825,24 +1825,45 @@ const nameOf=(t,x)=>{const df=q(root,'.df').value,em=q(root,'.em').value,drop=q(
     if(/date/i.test(s.f))v=fmtDate(v,df);if(drop&&/^(Cable ID|Fiber ID|Job ID)$/.test(s.f))v=v.replace(/[-_\s.]+$/,'');
     v=v.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').replace(/\s+/g,' ').trim();if(!v){if(em==='skip')return null;continue}parts.push([v,s.sep])}
   const r=parts.map((p,i)=>p[0]+(i<parts.length-1?p[1]:'')).join('').replace(/[ .]+$/,'');return r||null};
-const ex=()=>{const w=own==='pdf'?'PDF':'file',nb=sample&&S.length?nameOf(sample.t,sample.x):null;q(root,'.ex').textContent=sample&&S.length?`Example from the first ${w}: `+(nb?nb+extOf(sample.x.n):`(a chosen field is empty in that ${w})`):''};
-const drawS=()=>{q(root,'.slots').innerHTML=S.map((s,i)=>`<div class="row"><b style="min-width:62px">Spot ${i+1}</b><select class="sf" data-i="${i}" style="flex:1;min-width:200px;margin:0">${opts(s.f)}</select>${i<S.length-1?`<label class="ck">then this separator <input class="ss" data-i="${i}" value="${esc(s.sep)}" style="width:6em;margin:0"></label>`:''}</div>`).join('');
-  qa(root,'.sf').forEach(c=>c.onchange=()=>{S[c.dataset.i].f=c.value;ex()});qa(root,'.ss').forEach(c=>c.oninput=()=>{S[c.dataset.i].sep=c.value;ex()});ex()};
+const blanks=()=>S.map((s,i)=>s.f?0:i+1).filter(Boolean);
+const ex=()=>{const w=own==='pdf'?'PDF':'file',nb=sample&&S.length&&!blanks().length?nameOf(sample.t,sample.x):null;q(root,'.ex').textContent=blanks().length?'Pick a field for '+(blanks().length>1?'each empty spot':'the empty spot')+' to see an example.':sample&&S.length?`Example from the first ${w}: `+(nb?nb+extOf(sample.x.n):`(a chosen field is empty in that ${w})`):''};
+const drawS=()=>{q(root,'.slots').innerHTML=S.map((s,i)=>`<div class="row"><b style="min-width:62px">Spot ${i+1}</b><select class="sf" data-i="${i}" style="flex:1;min-width:200px;margin:0">${opts(s.f,s.want)}</select>${i<S.length-1?`<label class="ck">then this separator <input class="ss" data-i="${i}" value="${esc(s.sep)}" style="width:6em;margin:0"></label>`:''}</div>`).join('');
+  qa(root,'.sf').forEach(c=>c.onchange=()=>{const t=S[c.dataset.i];t.f=c.value;if(t.f)delete t.want;ex()});qa(root,'.ss').forEach(c=>c.oninput=()=>{S[c.dataset.i].sep=c.value;ex()});ex()};
 q(root,'.add').onclick=()=>{S.push({f:own==='pdf'?PF[2]||'':'Job ID',sep:'_'});drawS()};q(root,'.del').onclick=()=>{if(S.length>1){S.pop();drawS()}};
 ['.df','.em','.dash'].forEach(s=>q(root,s).onchange=ex);
-/* trace recipes and PDF recipes are kept apart; PDF ones use the same storage name as the File Toolkit's old PDF Rename */
-const rkey=()=>own==='pdf'?'ftk.recipes':'otdr.recipes';
-const rcDraw=()=>q(root,'.rc').innerHTML=Object.keys(lsGet(rkey(),{})).map(n=>`<option>${esc(n)}</option>`).join('')||'<option value="">(no recipes saved)</option>';
-q(root,'.rsave').onclick=()=>{const n=prompt('Name for this recipe:');if(!n)return;const R=lsGet(rkey(),{});R[n]={s:S,df:q(root,'.df').value,em:q(root,'.em').value,du:q(root,'.du').value,dash:q(root,'.dash').value};lsSet(rkey(),R);rcDraw();q(root,'.rc').value=n};
-q(root,'.rload').onclick=()=>{const r=lsGet(rkey(),{})[q(root,'.rc').value];if(!r)return;S=r.s.map(x=>({...x}));q(root,'.df').value=r.df;q(root,'.em').value=r.em;q(root,'.du').value=r.du;q(root,'.dash').value=r.dash||(own==='pdf'?'keep':'drop');drawS()};
-q(root,'.rdel').onclick=()=>{const R=lsGet(rkey(),{});delete R[q(root,'.rc').value];lsSet(rkey(),R);rcDraw()};
+/* ONE list of recipes for both kinds of rename (trace fields and PDF fields). Each recipe remembers the kind it was made for (k).
+   The first time, the two older lists are brought in: trace recipes were kept as "otdr.recipes", PDF ones as "ftk.recipes" (the File Toolkit's old PDF Rename).
+   Those two are left as they are. A name that was in both lists gets (trace) or (PDF) after it. */
+const RKEY='otdr.recipes.all',KIND=()=>own==='pdf'?'pdf':'trace',KW=k=>k==='pdf'?'PDF':'trace';
+function recipes(){let R=lsGet(RKEY,null);if(R)return R;R={};
+  const T=lsGet('otdr.recipes',{}),D=lsGet('ftk.recipes',{}),ok=r=>r&&Array.isArray(r.s),free=n=>{let m=n,i=2;while(R[m])m=`${n} ${i++}`;return m};
+  for(const n of Object.keys(T))if(ok(T[n]))R[free(n in D?`${n} (trace)`:n)]={...T[n],k:'trace'};
+  for(const n of Object.keys(D))if(ok(D[n]))R[free(n in T?`${n} (PDF)`:n)]={...D[n],k:'pdf'};
+  lsSet(RKEY,R);return R}
+const rcDraw=pick=>{const names=Object.keys(recipes()).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
+  q(root,'.rc').innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('')||'<option value="">(no recipes saved)</option>';if(pick)q(root,'.rc').value=pick};
+q(root,'.rsave').onclick=()=>{
+  if(!S.length||blanks().length)return P.log(S.length?'Pick a field for every spot before you save the recipe.':'Add some spots first.','bad');
+  const n0=prompt('Name for this recipe:');if(!n0||!n0.trim())return;let n=n0.trim();const R=recipes(),k=KIND();
+  if(R[n]&&R[n].k!==k){const o=`${n} (${KW(R[n].k)})`;if(!R[o]){R[o]=R[n];delete R[n]}n=`${n} (${KW(k)})`}   /* the same name for the other kind: both keep it, with (trace) or (PDF) after it */
+  R[n]={k,s:S.map(x=>({f:x.f,sep:x.sep})),df:q(root,'.df').value,em:q(root,'.em').value,du:q(root,'.du').value,dash:q(root,'.dash').value};lsSet(RKEY,R);rcDraw(n);P.log(`Recipe “${n}” saved.`,'ok')};
+/* a field that has another name in the other kind of file */
+const ALIAS={'Subfolder name':'Subfolder (cable ID)','Subfolder (cable ID)':'Subfolder name'};
+q(root,'.rload').onclick=()=>{const r=recipes()[q(root,'.rc').value];if(!r)return;const k=KIND(),same=(r.k||k)===k;
+  const have=f=>!!f&&(own==='pdf'?PF.includes(f)||PDF_FIXED.includes(f):F.includes(f));
+  /* made for the other kind: keep every spot, fill the ones whose field is here too, leave the rest empty to pick */
+  S=r.s.map(x=>{if(same)return{f:x.f,sep:x.sep};const f=have(x.f)?x.f:have(ALIAS[x.f])?ALIAS[x.f]:'';return f?{f,sep:x.sep}:{f:'',sep:x.sep,want:x.f}});
+  q(root,'.df').value=r.df;q(root,'.em').value=r.em;q(root,'.du').value=r.du;q(root,'.dash').value=r.dash||(k==='pdf'?'keep':'drop');drawS();
+  const b=blanks();if(b.length)P.log(`Left empty for you to pick: ${b.map(i=>`spot ${i} (the recipe had “${S[i-1].want}”)`).join(', ')}. ${own==='pdf'&&!PF.length?'Click “Find fields” first: it fills in the ones these PDFs have. ':''}That recipe was made for ${KW(r.k)} fields.`)};
+q(root,'.rdel').onclick=()=>{const R=recipes();delete R[q(root,'.rc').value];lsSet(RKEY,R);rcDraw()};
 rcDraw();drawS();showMode();
 P.act('.rfind',async()=>{if(!P.src)return P.log('Choose a folder first.','bad');P.clr();
   const all=(await scan(P.src,[],types())).files;if(!all.length)return P.log('No PDFs found in this folder.','bad');
   const some=await files(),f=await sampleFields(some.length?some:all,P,1);if(!f)return P.log(NOFIELDS,'bad');
   PF=[...PDF_FIXED,...Object.keys(f).filter(k=>!PDF_FIXED.includes(k))];sample={t:f,x:{n:f['PDF file name'],p:''}};
-  if(!S.length||!S[0].f){const d=['Cable ID','Fiber ID','Job ID'].filter(k=>PF.includes(k));S=(d.length?d:PF.slice(2,4)).map(k=>({f:k,sep:'_'}))}drawS();
-  P.log(`${PF.length} fields found. Pick a field for each spot.`,'ok')});
+  let filled=0;S.forEach(t=>{if(!t.f&&t.want&&PF.includes(t.want)){t.f=t.want;delete t.want;filled++}});
+  if(!S.length||(!S[0].f&&!S[0].want)){const d=['Cable ID','Fiber ID','Job ID'].filter(k=>PF.includes(k));S=(d.length?d:PF.slice(2,4)).map(k=>({f:k,sep:'_'}))}drawS();
+  P.log(`${PF.length} fields found. ${filled?`${filled} empty spot${filled>1?'s were':' was'} filled in from the recipe. `:''}Pick a field for each spot.`,'ok')});
 async function files(){const sc=await scan(P.src,[],types());if(scope.picking())return scope.files(sc.files);const f=q(root,'.filt').value.trim().toLowerCase();return f?sc.files.filter(x=>x.n.toLowerCase().includes(f)):sc.files}
 const sig=()=>JSON.stringify([MODE(),[...types()].sort(),scope.state(),q(root,'.filt').value,conv()?null:S,...['.df','.em','.du','.dash','.cfb','.cjoin','.cbor','.cdu'].map(s=>q(root,s).value)]);
 const N=n=>n.toLocaleString('en-US'),fix=s=>s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-');
@@ -1923,7 +1944,11 @@ const H_OWN=['What happens','Folder','Old name','New name','Notes'];
 const rowOf=r=>{const x=r.x,st=r.status||'';
   if(!conv())return[st,x.p.replace(/\/$/,''),x.n,r.nn,r.note];
   const t=r.t,id=x.id;return[st,x.p.replace(/\/$/,''),x.n,r.status==='Skipped'&&!r.nn?'':r.nn,x.e==='pdf'?'PDF':'.'+x.e,x.cable||'',x.fiber||'',id?x.idFrom:'',id&&!id.noSerial?id.serial:'',id&&x.g?x.g.cable:'',r.cn?r.cn.b||'':'',r.cn?r.cn.n:'',t?t.nf:'',t?t.nm:'',t?t.codes.join('_'):'',r.tFrom||'',r.note]};
-const need=()=>!P.src?(P.log('Choose a folder first.','bad'),0):!types().size?(P.log(conv()?'Tick PDF, .sor or .trc.':'Tick .sor or .trc.','bad'),0):!conv()&&(!S.length||!S[0].f)?(P.log(isPdf()?'Click “Find fields” and pick a field for each spot first.':'Pick a field for each spot first.','bad'),0):1;
+const need=()=>{if(!P.src){P.log('Choose a folder first.','bad');return 0}
+  if(!types().size){P.log(conv()?'Tick PDF, .sor or .trc.':'Tick .sor or .trc.','bad');return 0}
+  if(!conv()&&!S.length){P.log(isPdf()?'Click “Find fields” and pick a field for each spot first.':'Pick a field for each spot first.','bad');return 0}
+  if(!conv()&&blanks().length){P.log((isPdf()&&!PF.length?'Click “Find fields”, then pick':'Pick')+' a field for spot '+blanks().join(', ')+' first.','bad');return 0}
+  return 1};
 
 P.act('.pv',async()=>{if(!need())return;P.clr();const A=await getPlan(20);if(!A)return;ex();
   q(root,'.rep').innerHTML='<table><tr><th>Old name<th>New name</tr>'+A.recs.map(r=>`<tr><td>${esc(r.x.p+r.x.n)}<td>${r.nn&&r.status!=='Skipped'?esc(r.nn):`<span class="mut">(skipped: ${esc(r.note)})</span>`}</tr>`).join('')+`</table><p class="mut">Showing up to 20 files.${conv()&&q(root,'.cbor').value==='yes'?' Parts borrowed from other files of the same cable are only worked out when the whole folder is read: use Download plan.':''} Names that clash with another file are sorted out when you rename.</p>`;

@@ -31,7 +31,7 @@ def newest(pattern):
 
 
 PROGRAMS = [
-    'otdr-trace-tools/OTDR_Trace_Tools_v*.html', 'test-times/Test_Times_by_Fiber_Count_v*.html', 'trace-pdf/Trace_to_PDF_v*.html', 'trace-pdf/Trace_to_PDF_EXFO_Look_v*.html', 'file-toolkit/dist/FileToolkit_v*.html',
+    'otdr-trace-tools/OTDR_Trace_Tools_v*.html', 'test-times/Test_Times_by_Fiber_Count_v*.html', 'trace-pdf/Trace_to_PDF_v*.html', 'file-toolkit/dist/FileToolkit_v*.html',
     'folder-tools/programs/Duplicate_Finder_v*.html', 'folder-tools/programs/Date_Folder_Creator_v*.html', 'exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html',
     'office-tools/programs/List_Compare_v*.html', 'office-tools/programs/Excel_Cleanup_v*.html', 'office-tools/programs/Workbook_Merge_and_Split_v*.html',
     'office-tools/programs/PDF_Merge_and_Split_v*.html', 'office-tools/programs/Label_Maker_v*.html', 'office-tools/programs/Test_Time_Averages_v*.html',

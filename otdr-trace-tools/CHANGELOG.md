@@ -1,5 +1,12 @@
 # Changelog: OTDR Trace Tools
 
+## 2.11 (2026-12-18)
+
+- **One list of Rename recipes for trace fields and PDF fields.** A recipe made for one kind loads for the other. Every spot and separator is kept; a spot whose field the other kind also has is filled in (*Subfolder name* and *Subfolder (cable ID)* count as the same field); a spot whose field is not there is left empty and asks you to pick one (the box says what the recipe had). Nothing is previewed, planned, saved as a recipe or renamed while a spot is empty.
+- With PDF fields, a trace recipe's spots wait until **Find fields**, which then fills in every spot whose field the PDFs have.
+- Your recipes from the two older lists are brought in the first time (the older lists are left as they are). A name that was in both lists becomes *name (trace)* and *name (PDF)*; saving under a name the other kind already uses does the same.
+- New test `tests/t_recipes.py`. **Retired:** v2.10 is in [`retired/`](../retired/README.md).
+
 ## 2.10 (2026-12-18)
 
 - **Cable ID formats.** New setting **Which Cable IDs to use** (a **Cable ID formats** button) on Sort by ID, Join PDFs by cable, Read fields and Rename. Off to start with. When on, only a Cable ID that matches a ticked standard format (Serial + R###-C####, Serial number only, MSG # to MSG #), a ticked shared format or a line you typed is used; the others are left out and listed with the reason. An ID with no serial number (`MSG 2 to MSG 1`) is named by its own text. Own formats: `#` digit, `@` letter, `?` any one character, `*` any text. Shared list: the `formats/` folder on GitHub, plus **Import formats file…** and **Export my formats**.
