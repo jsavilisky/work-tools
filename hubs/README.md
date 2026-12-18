@@ -8,9 +8,9 @@ Three web pages, each with one row of tabs, replace the pile of separate program
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
-| **EXFO Tools** | [`programs/EXFO_Tools_v1.10.html`](programs/EXFO_Tools_v1.10.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.9 |
-| **Folder Tools** | [`programs/Folder_Tools_v1.6.html`](programs/Folder_Tools_v1.6.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.5 |
-| **File Tools** | [`programs/File_Tools_v1.9.html`](programs/File_Tools_v1.9.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.8 |
+| **EXFO Tools** | [`programs/EXFO_Tools_v1.11.html`](programs/EXFO_Tools_v1.11.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.11 |
+| **Folder Tools** | [`programs/Folder_Tools_v1.6.html`](programs/Folder_Tools_v1.6.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.6 |
+| **File Tools** | [`programs/File_Tools_v1.9.html`](programs/File_Tools_v1.9.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.9 |
 
 The permanent addresses have no version number, so a bookmark keeps working when a page is updated. Add `#` and a tab name to open on that tab, for example `open/file-tools/#cleanup`. `tools/make_index.py` keeps each address an exact copy of the newest page.
 
@@ -18,7 +18,7 @@ The permanent addresses have no version number, so a bookmark keeps working when
 
 | Page | Group | Tabs | They come from |
 |---|---|---|---|
-| **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Read fields to Excel / CSV · Rename · Trace to PDF | OTDR Trace Tools 2.12 (the first four), Trace to PDF 1.2 |
+| **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Read fields to Excel / CSV · Rename · Trace to PDF | OTDR Trace Tools 2.13 (the first four), Trace to PDF 1.2 |
 | | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.6 |
 | | Checks | Check a Folder Against a List | List Compare 2.7 (its folder check) |
 | **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.9 |

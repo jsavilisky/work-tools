@@ -1,12 +1,12 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.12](../downloads/single/OTDR_Trace_Tools_v2.12.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.13](../downloads/single/OTDR_Trace_Tools_v2.13.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.12
+## OTDR Trace Tools v2.13
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.12.html`](OTDR_Trace_Tools_v2.12.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.13.html`](OTDR_Trace_Tools_v2.13.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
@@ -17,7 +17,12 @@ Program: [`OTDR_Trace_Tools_v2.12.html`](OTDR_Trace_Tools_v2.12.html) · Open it
 
 Step-by-step instructions are in the panel on the right of each tab.
 
-### What's new in v2.11
+### What's new in v2.13
+
+- **Fold away the sections of the Rename tab.** Press the **▾** on a section's title to fold it down to one line (a short summary of what is set stays beside the title), and press it again to open it. **Collapse all sections** and **Expand all sections** at the top do every section on screen. With everything folded, **Preview first 20**, **Rename now**, the progress bar and the log are on the first screen. The page and **Refresh** always start open. The other tabs are not changed yet.
+- New test `tests/t_collapse.py`. **Retired:** v2.12 is in [`retired/`](../retired/README.md).
+
+### What was new in v2.11
 
 - **One list of Rename recipes for trace fields and PDF fields.** *Build my own name from trace fields* and *Build my own name from PDF report fields* now share their **Saved recipes**. A recipe made for one kind loads for the other.
   - Every spot and separator is kept. A spot whose field the other kind also has is filled in (**Cable ID**, **Fiber ID**, and so on; **Subfolder name** and **Subfolder (cable ID)** count as the same field). A spot whose field is not there is **left empty and asks you to pick one**; the box says what the recipe had.
