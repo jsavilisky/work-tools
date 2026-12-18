@@ -2,6 +2,12 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Date Folder Creator v2.7 and Duplicate Finder v2.7 - 2026-12-18
+
+- **A "Save a log file" tick** above the log's file name. It starts ticked, so nothing changes until you untick it; unticked, the program saves no log file (the messages on the screen still show what happened). Your choice is remembered on this computer, and it applies to every tool in the program. It has an **i** like every other setting.
+- **A "Save a skipped-files log" tick** for the Excel list of skipped files. Also ticked to start. Unticked, the skipped files are still left or moved the way you chose, the screen says how many were skipped and that no log was saved.
+- **Retired:** the 2.6 versions are in [`retired/folder-tools/`](../retired/README.md).
+
 ## Date Folder Creator v2.6 and Duplicate Finder v2.6 - 2026-12-18
 
 - **An "i" next to every setting and every result.** Press it and a small box explains it in plain words; Esc, a tap outside or a second tap closes it. The step-by-step panel on the right stays.

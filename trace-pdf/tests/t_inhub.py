@@ -47,7 +47,7 @@ with sync_playwright() as p:
     check('its Settings / Results row is there', F.locator('#tabs button').count() == 2, F.locator('#tabs').inner_text())
     check('"i" buttons are there inside the tab', F.locator('.tt-i').count() > 20, F.locator('.tt-i').count())
     fr = [f for f in pg.frames if f != pg.main_frame and 'Trace to PDF' in (f.title() or '')]
-    check('the program inside is Trace to PDF v1.1', len(fr) == 1 and re.search(r'Trace to PDF v1\.1', fr[0].title()), [f.title() for f in pg.frames])
+    check('the program inside is Trace to PDF v1.2', len(fr) == 1 and re.search(r'Trace to PDF v1\.2', fr[0].title()), [f.title() for f in pg.frames])
 
     # ---- make the PDFs from inside the page
     pg.evaluate("window.__next=['hubtr']")

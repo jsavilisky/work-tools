@@ -8,7 +8,7 @@ Reading and renaming OTDR reports and traces is a separate program: see [OTDR Tr
 
 Builds the job file that EXFO Exchange imports. You type or paste your jobs, cables and test types, and it writes an **Excel** file and a **CSV** file. It is **a single `.html` file**: open it in Chrome or Edge. No install, no internet, nothing uploaded.
 
-Program: [`programs/EXFO_Exchange_Job_Builder_v1.5.html`](programs/EXFO_Exchange_Job_Builder_v1.5.html) · In the browser at the permanent address [`open/exfo-job-builder/`](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/)
+Program: [`programs/EXFO_Exchange_Job_Builder_v1.6.html`](programs/EXFO_Exchange_Job_Builder_v1.6.html) · In the browser at the permanent address [`open/exfo-job-builder/`](https://jsavilisky.github.io/work-tools/open/exfo-job-builder/)
 
 The program has its own **How to** tab with pictures and worked examples. This page is the short version.
 

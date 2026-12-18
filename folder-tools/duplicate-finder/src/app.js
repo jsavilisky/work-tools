@@ -65,9 +65,17 @@ TT.name={
   upd();
   return{input:inp,get:full,name:full,setExt(e){ext=e||'';upd()},refresh(){if(custom===null)inp.value=defv();upd()},wrap}},
  /* a complete "File name" box: put .el next to the Save button */
- box(o){const wrap=el('div','tt-name'),lab=el('label','',(o.label||'File name')+' '),inp=el('input');inp.type='text';inp.spellcheck=false;inp.setAttribute('aria-label',o.label||'File name');lab.append(inp);wrap.append(lab);
-  const nb=TT.name.attach(inp,o);nb.el=wrap;return nb}
+ /* o.tick:'Save a log file' adds a tick above the name. Unticked = the program saves no such file (ask nb.on()). The choice is remembered, one per program (o.tickKey: 'run' or 'skip'), and every tick of that kind on the page follows it. */
+ box(o){const wrap=el('div','tt-name'),lab=el('label','',(o.label||'File name')+' '),inp=el('input');inp.type='text';inp.spellcheck=false;inp.setAttribute('aria-label',o.label||'File name');lab.append(inp);
+  let tk=null;if(o.tick){tk=el('label','tt-logon');const c=el('input');c.type='checkbox';tk.append(c,' '+o.tick);wrap.append(tk);
+   const k='logon.'+prog()+'.'+(o.tickKey||'run');c.checked=S.get(k,true)!==false;
+   const show=()=>{lab.hidden=!c.checked;wrap.dispatchEvent(new Event('tt-logon'))};show();
+   const all=(TICKS[k]=TICKS[k]||[]);all.push({c,show});
+   c.addEventListener('change',()=>{S.set(k,c.checked);all.forEach(t=>{if(t.c!==c)t.c.checked=c.checked;t.show()})})}
+  wrap.append(lab);
+  const nb=TT.name.attach(inp,o);nb.el=wrap;nb.on=()=>!tk||tk.querySelector('input').checked;return nb}
 };
+const TICKS={};
 
 /* ================= column order, and which columns to keep, for Excel and CSV downloads ================= */
 const hkeys=H=>{const seen={};return H.map(h=>{const b=String(h==null?'':h);seen[b]=(seen[b]||0)+1;return seen[b]>1?b+'#'+seen[b]:b})};
@@ -166,14 +174,15 @@ TT.skip={
   md.innerHTML='<option value="leave">Leave them where they are<option value="put">Put them in a folder</option>';md.value=o.logOnly?'leave':sv.md==='put'||sv.md==='leave'?sv.md:(o.dflt||'leave');
   fn.type='text';fn.spellcheck=false;fn.value=typeof sv.fn==='string'&&sv.fn?sv.fn:(o.folder||'Skipped');fn.setAttribute('aria-label','Name of the folder for skipped files');md.setAttribute('aria-label','What to do with skipped files');
   const l1=el('label','','Files the program skips '),l2=el('label','tt-skfl','Folder name ');l1.append(md);l2.append(fn);if(o.logOnly)l1.hidden=true;
-  const nb=TT.name.box({key:'skiplog.'+(o.key||'main'),label:'Name of the skipped-files log',def:'Skipped_files_{stamp}',ext:'.xlsx'});
+  const nb=TT.name.box({key:'skiplog.'+(o.key||'main'),label:'Name of the skipped-files log',def:'Skipped_files_{stamp}',ext:'.xlsx',tick:'Save a skipped-files log',tickKey:'skip'});
   w.append(l1,l2,nb.el,note);
   const C={el:w,nb,
    mode:()=>md.value,
    folder:()=>{let s=fn.value.replace(SKN,'_').replace(/\s+/g,' ').trim().replace(/^\.+|[. ]+$/g,'');return s||'Skipped'},
    moves:()=>o.moves?!!o.moves():true,
    refresh(){const mv=C.moves(),f=C.folder();md.options[1].textContent=mv?'Move them into a folder':'Copy them into a folder (the originals stay)';l2.hidden=md.value!=='put';
-    note.textContent=md.value==='put'?(mv?`Each skipped file is copied into “${f}”, checked to be identical, and only then removed from where it was. Nothing is deleted. The log is saved in that folder too.`:`Each skipped file is copied into “${f}” and the original stays where it is. The log is saved in that folder too.`):(o.logOnly?(o.logNote||'A list of what was skipped, and why, downloads as an Excel file.'):'Nothing in your folders changes. The log of what was skipped, and why, downloads as an Excel file.')},
+    const on=nb.on(),off=' The skipped-files log is switched off, so none is saved; the message on the screen still says how many were skipped.';
+    note.textContent=md.value==='put'?(mv?`Each skipped file is copied into “${f}”, checked to be identical, and only then removed from where it was. Nothing is deleted.`:`Each skipped file is copied into “${f}” and the original stays where it is.`)+(on?' The log is saved in that folder too.':off):(o.logOnly?(o.logNote||'A list of what was skipped, and why, downloads as an Excel file.'):'Nothing in your folders changes. The log of what was skipped, and why, downloads as an Excel file.')+(on?'':off)},
    list(){const items=[];return{items,add(e){items.push(e)},get n(){return items.length}}},
    /* does everything for the skipped files, then writes the log (f.handled:true = the program already moved them and set .did and .now; only the log is written). Returns null when nothing was skipped, else {n,moved,failed,msg,bad,logName,where}. f.H can replace the five column headings, f.noun ('folder', 'cell') the word used in the message; an item can set .did itself (for example 'Not written').
       Each item: {n:name, p:'sub/folder/' it was in, why, d:folder handle, h:file handle}. Items without d and h are only listed in the log. */
@@ -196,13 +205,14 @@ TT.skip={
     const info=[['Program',prog()],['Tool',f.tool||''],['Date',stamp],['Folder',root],['What to do with skipped files',put?(mv?'Move them into “'+folder+'”':'Copy them into “'+folder+'” (originals stay)'):'Leave them where they are'],['Files skipped',E.length],['Moved or copied into the folder',moved],['Could not be moved',failed],['Only listed (nothing to move)',put?notMovable:0]];
     const blob=TT.xlsx.blob([{name:'Skipped files',H:f.H||['File','Folder it was in','Why it was skipped','What was done','Now in'],R:rows,w:[40,36,64,30,48]},{name:'About this run',H:['Item','Value'],R:info,w:[34,60]}]),logName=nb.get('.xlsx');
     let where='';
-    if(put&&dir){try{const nm=await freeName(dir,logName),w=await(await dir.getFileHandle(nm,{create:true})).createWritable();await w.write(blob);await w.close();where='saved in “'+folder+'” as '+nm}catch(e){sdl(logName,blob);where='downloaded as '+logName+' (it could not be saved in the folder: '+(e.message||e)+')'}}
+    if(!nb.on())where='not saved (you switched it off)';
+    else if(put&&dir){try{const nm=await freeName(dir,logName),w=await(await dir.getFileHandle(nm,{create:true})).createWritable();await w.write(blob);await w.close();where='saved in “'+folder+'” as '+nm}catch(e){sdl(logName,blob);where='downloaded as '+logName+' (it could not be saved in the folder: '+(e.message||e)+')'}}
     else{sdl(logName,blob);where='downloaded as '+logName}
     const bad=failed>0;
     const noun=f.noun||'file';msg=msg||`${E.length} ${noun}${E.length==1?'':'s'} skipped. ${put?`${moved} ${mv?'moved':'copied'} into “${folder}”${failed?`, ${failed} could not be moved (see the log)`:''}.`:f.noun?'':'Left where they are.'} Log ${where}.`.replace('  ',' ');
     return{n:E.length,moved,failed,bad,msg,logName,where,rows}}
   };
-  md.onchange=()=>{S.set(key,{md:md.value,fn:fn.value});C.refresh()};fn.oninput=()=>{S.set(key,{md:md.value,fn:fn.value});C.refresh()};C.refresh();
+  nb.el.addEventListener('tt-logon',()=>C.refresh());md.onchange=()=>{S.set(key,{md:md.value,fn:fn.value});C.refresh()};fn.oninput=()=>{S.set(key,{md:md.value,fn:fn.value});C.refresh()};C.refresh();
   if(o.host)o.host.append(w);return C}
 };
 
@@ -294,6 +304,9 @@ TT.info={
   /* the labels and table headings that have no rule yet (a rule of false means "no i needed") */
   missing(all){const out=[];for(const e of document.querySelectorAll(all?IN.SEL:'label,th')){if(e.hasAttribute('data-noi')||e.closest('aside,.tt-panelhead,[data-noi]')||e.querySelector('.tt-i')||e.dataset.tti)continue;const t=own(e);if(!ink(t))continue;out.push(t)}return[...new Set(out)]},
   close:popClose};
+TT.info.rules({
+ 'Save a log file':['Save a log file','Ticked (the usual): every time this tool changes, copies, renames, saves or exports something, it also saves a text log of what it did: the settings used, every change and any problems.','Unticked: no log file is saved. The messages on the screen still show what happened. A preview never makes a log either way.','Your choice is remembered on this computer, and it applies to every tool in this program.'],
+ 'Save a skipped-files log':['Save a skipped-files log','Ticked (the usual): when files or folders are skipped, an Excel list of what was skipped, why, and where each one ended up is saved.','Unticked: no skipped-files log is saved. Skipped files are still left alone or moved the way you chose above, and the message on the screen still says how many were skipped. Without the list, the only record of where they went is the folder they were put in.','Your choice is remembered on this computer.']});
 if(document.readyState!=='loading')sched();else document.addEventListener('DOMContentLoaded',sched);
 })();
 /*/tt:js*/
@@ -444,7 +457,7 @@ function textList(){const t=S.stats,o=S.opts,L=['DUPLICATE FINDER v'+VER+' – l
   for(const s of S.sets){L.push(`Set ${s.n}  (${fmt(s.size)} each, SHA-256 ${s.hash})`);s.files.forEach((x,j)=>L.push(`   ${j?'extra':'KEEP '}  ${x.p}${x.n}  (${when(x.t)})${x.res?'  – '+x.res:''}`));L.push('')}
   if(S.near.length){L.push('LOOK ALIKE, BUT NOT DUPLICATES (same name apart from “(2)” and the like, same size, different bytes)','');S.near.slice(0,5000).forEach((g,i)=>{const M=new Map();g.forEach(x=>{if(!M.has(x.hash))M.set(x.hash,String.fromCharCode(65+M.size%26))});L.push('Group '+(i+1));g.forEach(x=>L.push(`   Version ${M.get(x.hash)}  ${x.p}${x.n}  (${fmt(x.size)})`));L.push('')})}
   return new Blob(['﻿'+L.join('\r\n')+'\r\n'],{type:'text/plain'})}
-const nbList=TT.name.box({key:'list',label:'Name for the saved list',def:`DuplicateFinder_v${VER}_{datetime}`,ext:'.xlsx'}),nbLog=TT.name.box({key:'log',label:'Name for the log file',def:`DuplicateFinder_v${VER}_{datetime}`,ext:'.log.txt'});
+const nbList=TT.name.box({key:'list',label:'Name for the saved list',def:`DuplicateFinder_v${VER}_{datetime}`,ext:'.xlsx'}),nbLog=TT.name.box({key:'log',label:'Name for the log file',def:`DuplicateFinder_v${VER}_{datetime}`,ext:'.log.txt',tick:'Save a log file'});
 q(root,'.nmrow').append(nbList.el,nbLog.el);q(root,'.sf').addEventListener('change',()=>nbList.setExt('.'+{x:'xlsx',c:'csv',t:'txt'}[q(root,'.sf').value]));
 q(root,'.dx').after(TT.cols.button({key:'list',headers:()=>HD}));
 q(root,'.dx').onclick=async()=>{if(!need())return;const b=q(root,'.dx'),f=q(root,'.sf').value;b.disabled=true;try{const n=nbList.get('.'+{x:'xlsx',c:'csv',t:'txt'}[f]),oc=TT.cols.apply('list',HD,dupRows());P.log('Writing '+n+'…');await yld();
@@ -452,7 +465,7 @@ q(root,'.dx').onclick=async()=>{if(!need())return;const b=q(root,'.dx'),f=q(root
   P.log(`Saved ${n}: ${pl(S.sets.length,'set')}${S.near.length?`, ${pl(S.near.length,'look-alike group')}`:''}. Nothing was changed.`,'ok')}catch(e){P.log(e.message||String(e),'bad')}finally{b.disabled=false}};
 
 /* ---- moving the extra copies (nothing is ever deleted: each one is moved into the Duplicates folder, keeping its folder path) ---- */
-function saveLog(action,settings){dl(nbLog.get('.log.txt'),new Blob(['﻿'+['DUPLICATE FINDER LOG','Program: Duplicate Finder v'+VER,'Action: '+action,'Date: '+new Date().toLocaleString(),'','Settings:',...settings.map(s=>'  '+s),'','Details ('+P.rec.length+' lines):'].join('\r\n')+'\r\n',P.rec.join('\r\n'),'\r\n\r\nMessages on screen:\r\n'+q(root,'.log').innerText],{type:'text/plain'}))}
+function saveLog(action,settings){if(!nbLog.on())return;dl(nbLog.get('.log.txt'),new Blob(['﻿'+['DUPLICATE FINDER LOG','Program: Duplicate Finder v'+VER,'Action: '+action,'Date: '+new Date().toLocaleString(),'','Settings:',...settings.map(s=>'  '+s),'','Details ('+P.rec.length+' lines):'].join('\r\n')+'\r\n',P.rec.join('\r\n'),'\r\n\r\nMessages on screen:\r\n'+q(root,'.log').innerText],{type:'text/plain'}))}
 async function move(){
   if(!S.sets.length)return P.log('Click “Find duplicates” first. There is nothing to move yet.','bad');
   const tf=S.opts.tf,jobs=[],SL=SK.list();for(const s of S.sets){s.ok=null;for(const x of s.files.slice(1))if(!/^(Moved|Copied)/.test(x.res||''))jobs.push({x,s})}
@@ -487,5 +500,5 @@ $('#help').innerHTML=`<h3>How to use it</h3><ol><li>Click <b>Choose folder…</b
 <h4>Which copy stays</h4><p>By default the one with the <b>cleanest name</b>: no “(2)”, “- Copy” or “copy of”, then the shortest name, then the oldest. Change it in the first box if you prefer the oldest, the newest, or the first by folder and name.</p>
 <h4>Look alike, but not duplicates</h4><p>If files have the same name (apart from “(2)” and the like) and the same size but different bytes, they are <b>not</b> duplicates and are never moved. They are listed so you can see them.</p>
 <h4>Check one yourself</h4><p>In a Command Prompt: <code>fc /b "file one" "file two"</code> says “no differences encountered” for identical files, or <code>certutil -hashfile "file" SHA256</code> prints the same fingerprint as the list.</p>
-<h4>Good to know</h4><ul><li>Nothing is ever deleted. Files are moved, and each move is written in a log file that downloads when it finishes.</li><li>A file is skipped if it changed after the comparison, or if the KEEP copy changed or went missing. Under <b>Files the program skips</b> you choose to leave a skipped file where it is, or put it in a folder (called <code>Skipped</code>, inside the folder you chose; you can rename it). An Excel log lists every skipped file and why: it downloads when you leave them, and is saved in the Skipped folder when you move them there. The Skipped folder is not searched again.</li><li><b>Stop</b> is safe at any time. Files already read are remembered.</li><li>Empty folders left behind are not removed.</li><li>Big piles take a while: every file that shares its size with another one has to be read in full, then the extras are read a second time for the byte-for-byte check.</li></ul>`;
+<h4>Good to know</h4><ul><li>Nothing is ever deleted. Files are moved, and each move is written in a log file that downloads when it finishes (untick <b>Save a log file</b> above the file name if you don’t want one).</li><li>A file is skipped if it changed after the comparison, or if the KEEP copy changed or went missing. Under <b>Files the program skips</b> you choose to leave a skipped file where it is, or put it in a folder (called <code>Skipped</code>, inside the folder you chose; you can rename it). An Excel log lists every skipped file and why: it downloads when you leave them, and is saved in the Skipped folder when you move them there. The Skipped folder is not searched again.</li><li><b>Stop</b> is safe at any time. Files already read are remembered.</li><li>Empty folders left behind are not removed.</li><li>Big piles take a while: every file that shares its size with another one has to be read in full, then the extras are read a second time for the byte-for-byte check.</li></ul>`;
 window.DF={CFG,S,Sha256,sha256File,eqBytes,sameFile,groupIdentical,marks,baseName,RANK,opts};

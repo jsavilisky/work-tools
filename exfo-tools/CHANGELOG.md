@@ -2,6 +2,11 @@
 
 Newest first. The version number is in each program's file name.
 
+## EXFO Exchange Job Builder v1.6 - 2026-12-18
+
+- Shared code update (the new log tick helper). This program saves no log file, so there is nothing to untick here; nothing you will notice.
+- **Retired:** v1.5 is in [`retired/exfo-tools/`](../retired/README.md).
+
 ## EXFO Exchange Job Builder v1.5 - 2026-12-18
 
 - **An "i" next to every setting and every result.** Press it and a small box explains it in plain words; Esc, a tap outside or a second tap closes it. The step-by-step panel on the right stays.

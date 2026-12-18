@@ -6,7 +6,7 @@ import base64, csv, hashlib, io, os, re, sys, tempfile, openpyxl
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.8.html')
+PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.9.html')
 VER = re.search(r'_v([0-9.]+)\.html$', PROG).group(1)
 HTML = open(PROG, encoding='utf-8').read()
 fails = []
@@ -75,7 +75,7 @@ with sync_playwright() as p:
     def sk_set(mode=None, folder=None, logname=None):
         if mode: pg.select_option(f'{SEC} .tt-skip select', mode)
         if folder is not None: pg.fill(f'{SEC} .tt-skip input[aria-label="Name of the folder for skipped files"]', folder)
-        if logname is not None: pg.fill(f'{SEC} .tt-skip .tt-name input', logname)
+        if logname is not None: pg.fill(f'{SEC} .tt-skip .tt-name input[type=text]', logname)
     def new_logs(n0): return [d for d in downloads[n0:] if d.suggested_filename.startswith('Skipped_files_') or d.suggested_filename.endswith('.xlsx') and 'kipped' in d.suggested_filename]
     def read_log(path_or_d):
         wb = openpyxl.load_workbook(path_or_d if isinstance(path_or_d, str) else saved(path_or_d))

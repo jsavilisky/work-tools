@@ -8,9 +8,9 @@ Three web pages, each with one row of tabs, replace the pile of separate program
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
-| **EXFO Tools** | [`programs/EXFO_Tools_v1.9.html`](programs/EXFO_Tools_v1.9.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.9 |
-| **Folder Tools** | [`programs/Folder_Tools_v1.5.html`](programs/Folder_Tools_v1.5.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.5 |
-| **File Tools** | [`programs/File_Tools_v1.8.html`](programs/File_Tools_v1.8.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.8 |
+| **EXFO Tools** | [`programs/EXFO_Tools_v1.10.html`](programs/EXFO_Tools_v1.10.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.9 |
+| **Folder Tools** | [`programs/Folder_Tools_v1.6.html`](programs/Folder_Tools_v1.6.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.5 |
+| **File Tools** | [`programs/File_Tools_v1.9.html`](programs/File_Tools_v1.9.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.8 |
 
 The permanent addresses have no version number, so a bookmark keeps working when a page is updated. Add `#` and a tab name to open on that tab, for example `open/file-tools/#cleanup`. `tools/make_index.py` keeps each address an exact copy of the newest page.
 
@@ -18,15 +18,15 @@ The permanent addresses have no version number, so a bookmark keeps working when
 
 | Page | Group | Tabs | They come from |
 |---|---|---|---|
-| **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Read fields to Excel / CSV · Rename · Trace to PDF | OTDR Trace Tools 2.11 (the first four), Trace to PDF 1.1 |
-| | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.5 |
-| | Checks | Check a Folder Against a List | List Compare 2.6 (its folder check) |
-| **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.7 |
-| | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.7 |
-| | Create | Date Folder Creator | Date Folder Creator 2.5 |
-| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split | File Toolkit 2.7 (Excel Match), List Compare 2.5 (its two-list compare), Excel Cleanup 1.8, Workbook Merge and Split 1.6 |
-| | PDF | PDF Merge and Split | PDF Merge and Split 1.5 |
-| | Labels | Label Maker | Label Maker 1.5 |
+| **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Read fields to Excel / CSV · Rename · Trace to PDF | OTDR Trace Tools 2.12 (the first four), Trace to PDF 1.2 |
+| | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.6 |
+| | Checks | Check a Folder Against a List | List Compare 2.7 (its folder check) |
+| **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.9 |
+| | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.9 |
+| | Create | Date Folder Creator | Date Folder Creator 2.7 |
+| **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split | File Toolkit 2.9 (Excel Match), List Compare 2.7 (its two-list compare), Excel Cleanup 1.10, Workbook Merge and Split 1.8 |
+| | PDF | PDF Merge and Split | PDF Merge and Split 1.7 |
+| | Labels | Label Maker | Label Maker 1.7 |
 
 Every page has a **Look** button next to the **About** button. It cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and one click switches every tab together; your choice is remembered. Inside the tabs, every download has a name box, saved tables have a **Columns…** button for the column order, and folders and files can be dragged onto their boxes (see each program's page).
 
@@ -38,7 +38,7 @@ The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-2
 
 - **Each tab keeps its work.** Fill in something on Organizer, look at Gather Files, come back: it is still there, and so is the scroll position.
 - **Refresh still works on one tab only.** The Refresh button at the top right of each tab is the program's own: it starts that tab over and leaves the others alone.
-- **The address remembers the tab.** `…/Folder_Tools_v1.5.html#dupes` opens on Duplicate Finder. Bookmark a tab and the bookmark opens on it.
+- **The address remembers the tab.** `…/Folder_Tools_v1.6.html#dupes` opens on Duplicate Finder. Bookmark a tab and the bookmark opens on it.
 - **Programs load when you first open their tab,** so the page opens quickly even though File Tools and EXFO Tools are 2 to 3 MB.
 - **Folder pickers, downloads and the clipboard work as before.** The programs run in frames of the same page, not on another site.
 - Each program keeps its own saved settings (its remembered choices are shared with the standalone version of the same program when both are opened from the same place). The File Toolkit inside these pages always shows all of its tabs, whatever you hid in the standalone File Toolkit's Settings.

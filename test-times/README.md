@@ -1,12 +1,12 @@
 # Test Times by Fiber Count
 
-**Just want to download?** [Tap here for Test Times by Fiber Count v1.3](../downloads/single/Test_Times_by_Fiber_Count_v1.3.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for Test Times by Fiber Count v1.3](../downloads/single/Test_Times_by_Fiber_Count_v1.4.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
 ## Test Times by Fiber Count v1.3
 
 Reads your test PDFs and tells you **how long a cable takes**, by fiber count. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded, and the PDFs are only read: nothing in your folders is changed, moved or deleted.
 
-Program: [`Test_Times_by_Fiber_Count_v1.3.html`](Test_Times_by_Fiber_Count_v1.3.html) · Open it in the browser at the permanent address [`open/test-times/`](https://jsavilisky.github.io/work-tools/open/test-times/) (no version number in it, so a bookmark keeps working)
+Program: [`Test_Times_by_Fiber_Count_v1.4.html`](Test_Times_by_Fiber_Count_v1.4.html) · Open it in the browser at the permanent address [`open/test-times/`](https://jsavilisky.github.io/work-tools/open/test-times/) (no version number in it, so a bookmark keeps working)
 
 It has two tabs, and an **i** button next to every setting and every result that explains it in plain words.
 

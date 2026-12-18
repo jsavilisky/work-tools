@@ -1,5 +1,9 @@
 # Changelog: Test Times by Fiber Count
 
+## 1.4 (2026-12-18)
+
+- Shared code update. The **Also save a log file with every download** tick was already there (and remembered); nothing else changes. **Retired:** v1.3 is in [`retired/`](../retired/README.md).
+
 ## 1.3 (2026-12-18)
 
 - **Cable ID formats replace the R###-C#### box.** *Which Cable IDs to count* has a **Cable ID formats** button. Off to start with. Tick the standard formats (Serial + R###-C####, Serial number only, MSG # to MSG #), the shared ones from the `formats/` folder, or type your own (`#` digit, `@` letter, `?` any one character, `*` any text). With it on only matching Cable IDs are counted; the rest are left out and listed. An ID with no serial number (`MSG 2 to MSG 1`) is its own cable. **Import formats file…** and **Export my formats** move your list. A saved "only R###-C####" carries over as that standard format.

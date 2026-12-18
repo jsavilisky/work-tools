@@ -1,5 +1,11 @@
 # Changelog: OTDR Trace Tools
 
+## 2.12 (2026-12-18)
+
+- **A "Save a log file" tick** above the log's file name. It starts ticked, so nothing changes until you untick it; unticked, the program saves no log file (the messages on the screen still show what happened). Your choice is remembered on this computer, and it applies to every tool in the program. It has an **i** like every other setting.
+- **A "Save a skipped-files log" tick** for the Excel list of skipped files. Also ticked to start. Unticked, the skipped files are still left or moved the way you chose, the screen says how many were skipped and that no log was saved.
+- New test `tools/t_logtick.py` (shared by every program). **Retired:** v2.11 is in [`retired/`](../retired/README.md).
+
 ## 2.11 (2026-12-18)
 
 - **One list of Rename recipes for trace fields and PDF fields.** A recipe made for one kind loads for the other. Every spot and separator is kept; a spot whose field the other kind also has is filled in (*Subfolder name* and *Subfolder (cable ID)* count as the same field); a spot whose field is not there is left empty and asks you to pick one (the box says what the recipe had). Nothing is previewed, planned, saved as a recipe or renamed while a spot is empty.

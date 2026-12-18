@@ -98,7 +98,7 @@ $('#mRun').addEventListener('click', safe(async () => {
 $('#mDl').addEventListener('click', safe(async () => {
   if (!MRES) return; const f = MRES.files;
   if (f.length === 1) return saveWithLog(new Blob([f[0].bytes], { type: 'application/pdf' }), f[0].name, logCtl);
-  const zip = new JSZip(); f.forEach(x => zip.file(x.name, x.bytes)); zip.file('_merge_log.txt', MRES.log.blob());
+  const zip = new JSZip(); f.forEach(x => zip.file(x.name, x.bytes)); if (logCtl.chk.checked) zip.file('_merge_log.txt', MRES.log.blob());
   saveWithLog(await zip.generateAsync({ type: 'blob', compression: 'STORE' }), stripExt(f[0].name).replace(/_part\d+$/, '') + '_parts.zip', logCtl);
 }));
 

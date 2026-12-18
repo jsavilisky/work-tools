@@ -66,8 +66,8 @@ def colsel(pg): return {k: pg.locator('#tsSlot .colpick').nth(i).locator('select
 with sync_playwright() as p:
     b = launch(p); ctx = b.new_context(accept_downloads=True); pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    pg.goto(url('Test_Time_Averages_v1.4.html')); pg.wait_for_timeout(700)
-    check('program opens with its name and version', 'Test Time Averages' in pg.inner_text('header') and '1.4' in pg.inner_text('header'), pg.inner_text('header'))
+    pg.goto(url('Test_Time_Averages_v1.5.html')); pg.wait_for_timeout(700)
+    check('program opens with its name and version', 'Test Time Averages' in pg.inner_text('header') and '1.5' in pg.inner_text('header'), pg.inner_text('header'))
 
     # ---- the date/time reader, many formats
     def rs(dv, tv='__none__'): return pg.evaluate("([d,t]) => readStamp(d, t === '__none__' ? undefined : t)", [dv, tv])
