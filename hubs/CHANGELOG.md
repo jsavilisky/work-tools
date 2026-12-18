@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-18 - Round 13: EXFO Tools 1.8, Folder Tools 1.5 and File Tools 1.8
+
+* **An "i" next to every setting and every result** in every tab, and, in EXFO Tools, the **Cable ID formats** button on the OTDR tabs (OTDR Trace Tools 2.10). The new versions inside: EXFO Tools has OTDR Trace Tools 2.10, EXFO Exchange Job Builder 1.5 and List Compare 2.6. Folder Tools has File Toolkit 2.8 and Date Folder Creator 2.6. File Tools has File Toolkit 2.8, Excel Cleanup 1.9, Workbook Merge and Split 1.7, PDF Merge and Split 1.6, Label Maker 1.6 and List Compare 2.6.
+* The old versions (EXFO Tools 1.7, Folder Tools 1.4, File Tools 1.7) are in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-17 - Round 10: EXFO Tools 1.7 and File Tools 1.7
 
 * **EXFO Tools 1.7:** the **Test times** tab is taken out of the OTDR traces group. It is now its own program, Test Times by Fiber Count. OTDR Trace Tools 2.9 is inside.

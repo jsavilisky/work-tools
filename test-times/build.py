@@ -13,6 +13,11 @@ for tag, folder, name in (('pl', VENDOR, 'pdf.min.mjs'), ('pw', VENDOR, 'pdf.wor
     with open(os.path.join(folder, name), 'rb') as f:
         libs += f'<script type="text/plain" id="{tag}">' + base64.b64encode(f.read()).decode() + '</script>\n'
 assert page.count('<!--LIBS-->\n') == 1
+IDFMT = os.path.join(ROOT, '..', 'brand', 'js', 'idfmt.js')   # the Cable ID formats, shared with Test Times / OTDR Trace Tools
+with open(IDFMT, encoding='utf-8', newline='') as f:
+    fmt_js = f.read().rstrip() + '\n'
+assert page.count('/*IDFMT*/') == 1 and '</script' not in fmt_js
+page = page.replace('/*IDFMT*/', fmt_js)
 out = os.path.join(ROOT, f'Test_Times_by_Fiber_Count_v{ver}.html')
 for old in glob.glob(os.path.join(ROOT, 'Test_Times_by_Fiber_Count_v*.html')):
     os.remove(old)

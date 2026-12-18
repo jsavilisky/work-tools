@@ -2,6 +2,13 @@
 
 Newest first. Version numbers are in each program's file name, tab title, header badge and log.
 
+## 2026-12-18 - Round 7: an "i" next to every setting and result (List Compare 2.6, Excel Cleanup 1.9, Workbook Merge and Split 1.7, PDF Merge and Split 1.6, Label Maker 1.6, Test Time Averages 1.4)
+
+* **An "i" next to every setting and every result.** Press it and a small box explains it in plain words; Esc, a tap outside or a second tap closes it. The step-by-step panel on the right stays. It covers every tick box, drop-down and name box, every total above the results, and every column heading of the results tables. The shared parts (the sheet picker, *Save this table as*, *Columns*, the change log tick box, the name box) have the same words in every program. A column or a sheet that comes from your own file gets a short "i" that says so.
+* The program tests were run with a checker that lists anything on screen without an "i" (set `TT_MISS=<file>` when running a test); nothing was left. `tools/t_info.py` opens each program on a desktop and on a phone in the dark look.
+* Tests updated: the *Save this table as* bar now starts with an "i", so `t_round2.py` and `t_progress_save.py` skip it when they look for the Download button.
+* **Retired:** the six previous versions are in [`retired/office-tools/`](../retired/README.md). File Tools 1.8 carries the new versions.
+
 ## 2026-12-17 - Round 6: leave columns out of the merged file, the split files and the cleaned file (Excel Cleanup 1.8, Workbook Merge and Split 1.6)
 
 * **Correction.** Round 5's Columns box only covered the *Merge report* and *Split groups* tables, **not** the merged workbook, the split files or Excel Cleanup's cleaned file, and its note that *Source file* and *Source sheet* could now be left out was wrong. Round 6 fixes that.

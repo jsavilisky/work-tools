@@ -12,7 +12,8 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ## Contents
 
-- [What is new in 2.7](#what-is-new-in-27)
+- [What is new in 2.8](#what-is-new-in-28)
+- [What was new in 2.7](#what-was-new-in-27)
 - [What was new in 2.6](#what-was-new-in-26)
 - [What was new in 2.5](#what-was-new-in-25)
 - [What was new in 2.4](#what-was-new-in-24)
@@ -38,7 +39,13 @@ Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../ot
 
 ---
 
-## What is new in 2.7
+## What is new in 2.8
+
+- **An "i" next to every setting and every result.** Press it and a small box explains it in plain words; Esc, a tap outside or a second tap closes it. The step-by-step panel on the right stays. Every setting on every tab has one (Organizer, Gather Files, Copy and Compare, Folder Report, Folder Check, Bulk Renamer, Split into Batches, Duplicate Finder, Excel Match and Settings), and so does every heading in the saved-preview lists.
+- **Launcher 1.5:** nothing you will notice (it carries the same shared code).
+- Tested by the existing tests, with a check that nothing on any tab is left without an "i", and the new `tools/t_info.py` (desktop, phone and dark). **Retired:** 2.7 and Launcher 1.4 are in [`retired/`](../retired/README.md).
+
+## What was new in 2.7
 
 - **Leave out the columns you do not need.** Every column in the **Columns…** box (beside **Download preview** on every tab that saves a preview, and beside the Folder Report and Folder Check saves) has a tick box. Untick a column and it is left out of the saved Excel, CSV or text file. The button says how many are left out (for example *Columns… (1 left out)*), the choice is remembered, and at least one column always stays. **Standard columns** (it was *Standard order*) ticks everything and puts the columns back in the first order. In this program the results are log lines and a saved preview, so the choice changes the saved file only.
 - **Launcher 1.4:** nothing you will notice (it carries the same shared code).
@@ -90,8 +97,8 @@ Tested by [`tests/t_refresh.py`](tests/t_refresh.py): all 11 tabs have the butto
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.7.html`](dist/FileToolkit_v2.7.html) (also in the thumb-drive `Programs/` folder) | 2.7 | Nine tool tabs, plus About and Settings |
-| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.4.html` | 1.4 | A menu for the programs on your thumb drive; add, remove, group |
+| **File Toolkit** | [`dist/FileToolkit_v2.8.html`](dist/FileToolkit_v2.8.html) (also in the thumb-drive `Programs/` folder) | 2.8 | Nine tool tabs, plus About and Settings |
+| **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.5.html` | 1.5 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
 
@@ -137,17 +144,17 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.7.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.8.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.7.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.4.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.8.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.5.html` from inside it.
 
 ```
 E:\FileToolkit\
-├── Launcher_v1.4.html
+├── Launcher_v1.5.html
 ├── Programs\
-│   ├── FileToolkit_v2.7.html
+│   ├── FileToolkit_v2.8.html
 │   └── OTDR_Trace_Tools_v2.4.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
@@ -216,7 +223,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.7.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.8.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -240,10 +247,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.7.html
+│   ├── FileToolkit_v2.8.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
-│       ├── Launcher_v1.4.html
-│       ├── Programs/FileToolkit_v2.7.html
+│       ├── Launcher_v1.5.html
+│       ├── Programs/FileToolkit_v2.8.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (the tabs)

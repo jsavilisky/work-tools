@@ -1,12 +1,12 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.9](../downloads/single/OTDR_Trace_Tools_v2.9.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.10](../downloads/single/OTDR_Trace_Tools_v2.10.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.9
+## OTDR Trace Tools v2.10
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.9.html`](OTDR_Trace_Tools_v2.9.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.10.html`](OTDR_Trace_Tools_v2.10.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
@@ -17,7 +17,17 @@ Program: [`OTDR_Trace_Tools_v2.9.html`](OTDR_Trace_Tools_v2.9.html) · Open it i
 
 Step-by-step instructions are in the panel on the right of each tab.
 
-### What's new in v2.9
+### What's new in v2.10
+
+- **Cable ID formats.** A new setting, **Which Cable IDs to use**, with a **Cable ID formats** button, on Sort by ID, Join PDFs by cable, Read fields and Rename. It is **off** to start with, and then the program reads Cable IDs the way it always has. Turn it on and **only** a Cable ID that matches a format you ticked or typed is used. Any other Cable ID is left out and listed with the reason.
+  - Three standard formats are built in: **Serial + R###-C####**, **Serial number only** and **MSG # to MSG #** (an ID with no serial number in front, like `MSG 2 to MSG 1`: the ID text names the cable, so the folder or joined PDF carries that text).
+  - A box for your own formats, one per line: `#` is a digit, `@` a letter, `?` any one character and `*` any text (and `{serial}`, `{digits}`, `{letters}`). **Try an ID** shows which format an ID matches before you rely on it.
+  - A **shared list** for everyone is the `formats/` folder in the repository ([how to add one](../formats/README.md)); it loads when the program is opened from the web address. **Import formats file…** and **Export my formats** move your own list between computers.
+  - The Excel and CSV outputs leave the serial number column blank for an ID with no serial number; the log says whether formats were on; the choice is remembered and shared with Test Times by Fiber Count.
+- **An "i" next to every setting and every result.** Press it and a small box explains that setting or result in plain words. Esc, a tap outside the box or a second tap closes it. The step-by-step panel on the right is unchanged. This covers every setting on all four tabs, every column of the results, and the PDF fields found in your reports.
+- New test `tests/t_formats.py` (made-up PDFs): the formats in Sort by ID, Join PDFs by cable and Rename, the Read fields tab, the shared list and an "i" check on every tab. **Retired:** v2.9 is in [`retired/`](../retired/README.md).
+
+### What was new in v2.9
 
 - **The Test times tab is out.** It is now its own program, [Test Times by Fiber Count](../test-times/README.md), with a Settings tab and a Results tab. OTDR Trace Tools is back to four tabs: Sort by ID, Join PDFs by cable, Read fields to Excel / CSV and Rename. Nothing else changed.
 - The tests for it moved too: `tests/t_times.py` and `tests/t_units.py` are gone from here (the new program has `test-times/tests/t_fiber.py`), and `t_refresh.py`, `t_round2.py` and `t_join.py` expect four tabs again. **Retired:** v2.8 is in [`retired/`](../retired/README.md).

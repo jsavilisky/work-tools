@@ -73,7 +73,7 @@ with sync_playwright() as p:
     check('Standard columns puts every column back, in the first order', heads() == ['Sheet', 'Cell', 'Before', 'After', 'What was done'] and pg.inner_text('#chgTable .tt-cols') == 'Columns…', heads())
 
     # ---------------- Test Time Averages: the results have tabs
-    pg.goto(url('Test_Time_Averages_v1.3.html')); pg.wait_for_timeout(500)
+    pg.goto(url('Test_Time_Averages_v1.4.html')); pg.wait_for_timeout(500)
     pg.locator('#tsSlot input[type=file]').set_input_files(TT1); pg.wait_for_timeout(1000)
     t = tabs(pg, '#resCard'); check('one test unit: two tabs, time per cable and time between cables', len(t) == 2 and 'each cable' in t[0] and 'next' in t[1], t)
     check('the first tab is open and the totals sit above the tabs', pg.locator('#cableBox').is_visible() and pg.locator('#betweenBox').is_hidden() and pg.evaluate("!document.querySelector('#resCard .tt-tabs').contains(document.querySelector('#stats'))"))

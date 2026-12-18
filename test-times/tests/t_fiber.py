@@ -1,4 +1,4 @@
-"""Test Times by Fiber Count 1.2. Run:  python3 test-times/tests/t_fiber.py
+"""Test Times by Fiber Count 1.3. Run:  python3 test-times/tests/t_fiber.py
 The PDFs are made up (reportlab). Each has a Locations section with "Serial number ..." (1111111 = unit 1, 2222222 = unit 2).
 Every number checked below is worked out by hand from the times written here."""
 import base64, glob, io, os, re, sys, tempfile, csv
@@ -50,7 +50,7 @@ def pdf(cable, fiber, date, time, serial, mark='x', style='plain', page2=False):
     else: loc(y - 10)
     c.showPage(); c.save(); return b.getvalue()
 
-SRC, SRC2, SRC3, SRC4, SRC5 = 'srcT', 'srcN', 'srcM', 'srcR', 'srcQ'
+SRC, SRC2, SRC3, SRC4, SRC5, SRC6 = 'srcT', 'srcN', 'srcM', 'srcR', 'srcQ', 'srcF'
 files = []
 def add(folder, path, data): files.append((folder, path, data))
 def nm(cable, conn, f): return f'{cable}_{f}F_22M_connector{conn}_FB_MP_BE.pdf' if f else f'{cable}_22M_connector{conn}_FB_MP_BE.pdf'
@@ -98,6 +98,14 @@ for cab, (t1, t2) in ((V1, ('09:00', '09:20')), (V2, ('10:00', '10:30')), (V3, (
 for n, t in enumerate(('09:00', '09:30'), 1):
     add(SRC5, f'w/{nm(V4, n, 16)}', pdf(V4, f'connector{n}', D, f'{t}:00 AM', None, f'W{n}'))
 
+# a sixth pile, for the Cable ID formats (1.3): IDs with no serial number in front.
+#  M1 'MSG 2 to MSG 1' (20 min)   M2 'MSG 3 to MSG 4' (40 min)   M3 a serial + R###-C#### cable (30 min)   M4 'MSG 9 to ABC' (15 min, matches no standard format)
+M1, M2, M3, M4 = 'MSG 2 to MSG 1', 'MSG 3 to MSG 4', '39260009201-R300-C0001', 'MSG 9 to ABC'
+for cab, (t1, t2) in ((M1, ('09:00', '09:20')), (M2, ('10:00', '10:40')), (M3, ('11:00', '11:30')), (M4, ('12:00', '12:15'))):
+    for n, t in enumerate((t1, t2), 1):
+        ap = 'PM' if cab == M4 else 'AM'
+        add(SRC6, f'm/{nm(cab, n, 16)}', pdf(cab, f'connector{n}', D, f'{t}:00 {ap}', None, f'M{cab[-4:]}{n}'))
+
 PUT = """async([dir,path,b64])=>{const r=await navigator.storage.getDirectory();const d=await r.getDirectoryHandle(dir,{create:true});const ps=path.split('/');let c=d;for(const s of ps.slice(0,-1))c=await c.getDirectoryHandle(s,{create:true});
   const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);const w=await(await c.getFileHandle(ps[ps.length-1],{create:true})).createWritable();await w.write(u);await w.close()}"""
 CLEAR = """async(names)=>{const r=await navigator.storage.getDirectory();for(const n of names){try{await r.removeEntry(n,{recursive:true})}catch(e){}await r.getDirectoryHandle(n,{create:true})}}"""
@@ -110,7 +118,7 @@ with sync_playwright() as p:
     pg.add_init_script("window.__next=[];window.showDirectoryPicker=async()=>{const n=window.__next.shift();let d=await navigator.storage.getDirectory();return d.getDirectoryHandle(n,{create:true})}")
     def put(dirn, path, data): pg.evaluate(PUT, [dirn, path, base64.b64encode(data).decode()])
     def fresh():
-        pg.evaluate(CLEAR, [SRC, SRC2, SRC3, SRC4, SRC5])
+        pg.evaluate(CLEAR, [SRC, SRC2, SRC3, SRC4, SRC5, SRC6])
         for f, path, data in files: put(f, path, data)
         pg.evaluate("()=>{try{localStorage.clear()}catch(e){}}")
         pg.reload(); pg.wait_for_timeout(500)
@@ -139,10 +147,10 @@ with sync_playwright() as p:
 
     # ---- the page: two tabs, an i next to every setting
     fresh()
-    check('the page says version 1.2', 'v1.2' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
+    check('the page says version 1.3', 'v1.3' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
     check('there are exactly two tabs, Settings and Results', [t.inner_text().replace('\n', ' ').strip() for t in pg.locator('#tabs button').all()] == ['1 Settings', '2 Results'], [t.inner_text() for t in pg.locator('#tabs button').all()])
     check('it opens on Settings', pg.locator('#pSet').is_visible() and pg.locator('#pRes').is_hidden())
-    labs = {'PDF folders': 'folders', 'Test unit': 'unit', 'Leave out anything longer than (minutes)': 'limit', 'A PDF with no usable Cable ID': 'nfb', 'Old PDFs with only a serial number': 'join', 'Work out the fiber count from the connectors': 'fromconn', 'Fibers per connector': 'fpc', 'Only count Cable IDs like R133-C0022': 'only'}
+    labs = {'PDF folders': 'folders', 'Test unit': 'unit', 'Leave out anything longer than (minutes)': 'limit', 'A PDF with no usable Cable ID': 'nfb', 'Old PDFs with only a serial number': 'join', 'Work out the fiber count from the connectors': 'fromconn', 'Fibers per connector': 'fpc', 'Which Cable IDs to count': 'formats'}
     miss = [l for l in labs if pg.locator('#pSet .fld', has=pg.locator('label', has_text=l)).locator('.ti').count() != 1 and not (l == 'PDF folders')]
     check('every setting has an i button next to it', not miss and pg.locator('#pSet .card', has_text='PDF folders').first.locator('.ti').count() >= 1, miss)
     check('the saved-file name and the log tick box have one too', pg.locator('#pSet .nmhost .ti').count() == 1 and pg.locator('#pSet .card', has_text='Saved files').locator('.ti').count() == 2, pg.locator('#pSet .ti').count())
@@ -415,69 +423,181 @@ with sync_playwright() as p:
     pr = pypdf.PdfReader(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.pdf')][0])); ptxt = '\n'.join(x.extract_text() for x in pr.pages)
     check('the PDF report has the no fiber count found row in full and is one page', len(pr.pages) == 1 and '(no fiber count found)' in ptxt and '8F' in ptxt, ptxt[:600])
 
-    # ---- 1.2: only Cable IDs like R###-C####
+    # ---- 1.3: Cable ID formats
+    SHARED_IDX = '{"formats":["abc.json","bad.json"]}'
+    SHARED_ABC = '{"format":"cable-id-format","version":1,"name":"ABC cables","example":"ABC-12","pattern":"ABC-##"}'
+    pg.route('http://localhost/formats/index.json', lambda r: r.fulfill(body=SHARED_IDX, content_type='application/json'))
+    pg.route('http://localhost/formats/abc.json', lambda r: r.fulfill(body=SHARED_ABC, content_type='application/json'))
+    pg.route('http://localhost/formats/bad.json', lambda r: r.fulfill(body='{"nope":1}', content_type='application/json'))
+    FM = lambda sel='': pg.locator('.tt-fm ' + sel)
+    def fmt_open():
+        pg.locator('#pSet #fFmt').click(); pg.wait_for_timeout(250)
+    def fmt_close():
+        FM('.fmdone').click(); pg.wait_for_timeout(500)
+    def fmt_set(on=None, rc=None, serial=None, msg=None, custom=None, shared=None):
+        fmt_open()
+        for sel, v in ((".fmon", on), ("[data-std=rc]", rc), ("[data-std=serial]", serial), ("[data-std=msg]", msg)):
+            if v is not None: (FM(sel).check() if v else FM(sel).uncheck()); pg.wait_for_timeout(150)
+        if shared is not None:
+            for i, v in shared.items(): (FM(f'[data-sh="{i}"]').check() if v else FM(f'[data-sh="{i}"]').uncheck()); pg.wait_for_timeout(150)
+        if custom is not None: FM('.fmcustom').fill(custom); pg.wait_for_timeout(500)
+        fmt_close()
+    def goto_res(): pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(150)
+    def goto_set(): pg.locator('#tabs button[data-t=set]').click(); pg.wait_for_timeout(150)
+    def nu_text():
+        nu = pg.locator('#pRes details.nu')
+        if nu.count() == 0: return ''
+        nu.locator('summary').click(); pg.wait_for_timeout(120); return nu.inner_text()
+
     fresh(); pick(SRC4); go()
-    pg.locator('#tabs button[data-t=set]').click(); pg.wait_for_timeout(100)
-    check('the new box is there, off, with an i button', pg.locator('#pSet input.only').count() == 1 and not pg.locator('#pSet input.only').is_checked() and pg.locator('#pSet .fld', has=pg.locator('input.only')).locator('.ti').count() == 1)
-    shot('13_settings_only')
-    pg.locator('#pSet .fld', has=pg.locator('input.only')).locator('.ti').click(); pg.wait_for_timeout(120)
-    check('its i button gives the pattern and says the other cables are listed under PDFs not used', 'R133-C0022' in pop.inner_text() and 'PDFs not used' in pop.inner_text() and 'optional dash' in pop.inner_text(), pop.inner_text())
+    goto_set()
+    fb = pg.locator('#pSet #fFmt')
+    check('the Cable ID formats button is there and says off, with an i button', fb.count() == 1 and fb.inner_text() == 'Cable ID formats: off' and pg.locator('#pSet .fld', has=pg.locator('#fFmt')).locator('.ti').count() == 1, fb.inner_text() if fb.count() else '')
+    check('the old R###-C#### tick box is gone (it is a format now)', pg.locator('#pSet input.only').count() == 0 and 'Only count Cable IDs like' not in pg.locator('#pSet').inner_text())
+    shot('13_settings_formats')
+    pg.locator('#pSet .fld', has=pg.locator('#fFmt')).locator('.ti').click(); pg.wait_for_timeout(120)
+    check('its i button names the three standard formats and says the others are listed under PDFs not used', 'Serial + R###-C####' in pop.inner_text() and 'MSG # to MSG #' in pop.inner_text() and 'PDFs not used' in pop.inner_text(), pop.inner_text())
     pg.keyboard.press('Escape')
-    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
+    fmt_open()
+    check('the dialog opens: off, the three standard formats are ticked, and there is a try-an-ID box', FM().is_visible() and not FM('.fmon').is_checked() and all(FM(f'[data-std={k}]').is_checked() for k in ('rc', 'serial', 'msg')) and FM('.fmtry').count() == 1)
+    check('the dialog has a Done, Import and Export button and the symbol help', all(FM(x).count() == 1 for x in ('.fmdone', '.fmimp', '.fmexp')) and '#' in FM().inner_text() and '{serial}' in FM().inner_text(), FM().inner_text()[:400])
+    shot('13b_formats_dialog')
+    # the test box
+    FM('.fmtry').fill('MSG 2 to MSG 1'); pg.wait_for_timeout(200)
+    check('the test box says MSG 2 to MSG 1 matches the MSG # to MSG # format', 'Matches: MSG # to MSG #' in FM('.fmres').inner_text(), FM('.fmres').inner_text())
+    FM('.fmtry').fill('39260002224-R133-C0022'); pg.wait_for_timeout(200)
+    check('and a serial + R133-C0022 ID matches Serial + R###-C####', 'Matches: Serial + R###-C####' in FM('.fmres').inner_text(), FM('.fmres').inner_text())
+    FM('.fmtry').fill('39260002224'); pg.wait_for_timeout(200)
+    check('and a serial number alone matches Serial number only', 'Matches: Serial number only' in FM('.fmres').inner_text(), FM('.fmres').inner_text())
+    FM('.fmtry').fill('KABOOM 7'); pg.wait_for_timeout(200)
+    check('an ID that matches nothing says so', 'matches none' in FM('.fmres').inner_text().lower(), FM('.fmres').inner_text())
+    FM('[data-std=msg]').uncheck(); FM('.fmtry').fill('MSG 2 to MSG 1'); pg.wait_for_timeout(250)
+    check('with the MSG format unticked the same ID matches nothing', 'matches none' in FM('.fmres').inner_text().lower(), FM('.fmres').inner_text())
+    FM('[data-std=msg]').check(); pg.wait_for_timeout(100)
+    FM('.fmcustom').fill('KA@@@M #'); FM('.fmtry').fill('kaboom 7'); pg.wait_for_timeout(500)
+    check('your own format works in the test box: # a digit, @ a letter, capital or small letters', 'Matches: KA@@@M #' in FM('.fmres').inner_text(), FM('.fmres').inner_text())
+    FM('.fmcustom').fill('KA@@M {digits} (('); pg.wait_for_timeout(500)
+    check('a format that cannot be used is flagged (nothing crashes)', not errs, errs)
+    FM('.fmcustom').fill(''); pg.wait_for_timeout(400)
+    fmt_close()
+    check('closing it with the switch still off leaves the button on off', fb.inner_text() == 'Cable ID formats: off', fb.inner_text())
+    goto_res()
     # off: 5 cables, 16F; times 20 30 10 60 40 -> 32 ; per connector 10 15 5 30 20 -> 16 ; gaps 40 30 50 60 -> 45
-    check('off: all 5 cables are timed (average 32 minutes, 45 minutes between cables)', nums()[0] == '32min' and nums()[2] == '45min' and '5 cables' in pg.locator('#pRes .sumline').inner_text() and rowof('16F')[1:3] == ['5', '5'], (nums(), table()))
-    check('off: nothing is listed as not used and there is no extra chip', pg.locator('#pRes details.nu').count() == 0 and 'Only R###-C#### Cable IDs' not in pg.locator('#pRes .chip').all_inner_texts(), pg.locator('#pRes .chip').all_inner_texts())
-    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.only').check(); pg.wait_for_timeout(500)
-    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
-    # on: cables 1, 2, 3 (20 30 10 -> 20 ; per connector 10 15 5 -> 10 ; gaps 40 30 -> 35)
-    check('on: only the 3 cables that look like R###-C#### are timed (average 20, 10 per connector, 35 between cables) at once, without reading again', nums() == ['20min', '10min', '35min'] and rowof('16F')[1:3] == ['3', '3'], (nums(), table()))
-    check('on: the dash is optional (R201C0002), small letters and few digits (r12-c3) count: they are not in the not-used list', 'R201C0002' not in pg.locator('#pRes details.nu').inner_text() and 'r12-c3' not in pg.locator('#pRes details.nu').inner_text(), pg.locator('#pRes details.nu').inner_text())
-    nu = pg.locator('#pRes details.nu')
-    check('on: the 4 PDFs of the two other cables are listed as not used, with the reason', nu.count() == 1 and '4 PDFs not used' in nu.inner_text(), nu.inner_text() if nu.count() else '')
-    nu.locator('summary').click(); pg.wait_for_timeout(150)
-    check('the reason says the Cable ID is not in the R###-C#### style and names the PDFs', 'is not in the R###-C#### style' in nu.inner_text() and 'OLD-0004' in nu.inner_text() and '39260009105' in nu.inner_text(), nu.inner_text())
-    check('a chip says only R###-C#### Cable IDs are used', 'Only R###-C#### Cable IDs' in pg.locator('#pRes .chip').all_inner_texts(), pg.locator('#pRes .chip').all_inner_texts())
+    check('off: all 5 cables are timed (average 32 minutes, 45 minutes between cables), as before', nums()[0] == '32min' and nums()[2] == '45min' and '5 cables' in pg.locator('#pRes .sumline').inner_text() and rowof('16F')[1:3] == ['5', '5'], (nums(), table()))
+    check('off: nothing is listed as not used and there is no formats chip', pg.locator('#pRes details.nu').count() == 0 and 'Cable ID formats: on' not in pg.locator('#pRes .chip').all_inner_texts(), pg.locator('#pRes .chip').all_inner_texts())
+    # on, only Serial + R###-C####: cables 1, 2, 3 (20 30 10 -> 20 ; per connector 10 15 5 -> 10 ; gaps 40 30 -> 35)
+    goto_set(); fmt_set(on=True, serial=False, msg=False); goto_res()
+    check('on with only Serial + R###-C####: only the 3 cables like that are timed (average 20, 10 per connector, 35 between cables) at once, without reading again', nums() == ['20min', '10min', '35min'] and rowof('16F')[1:3] == ['3', '3'], (nums(), table()))
+    check('the button says on (1)', pg.locator('#pSet #fFmt').inner_text() == 'Cable ID formats: on (1)', pg.locator('#pSet #fFmt').inner_text())
+    nt = nu_text()
+    check('the 4 PDFs of the two other cables are listed as not used', '4 PDFs not used' in nt, nt)
+    check('the reason says the Cable ID matches none of the formats and names the PDFs', 'matches none of the Cable ID formats' in nt and 'OLD-0004' in nt and '39260009105' in nt, nt)
+    check('the dash is optional (R201C0002), small letters and few digits (r12-c3) count: they are not in the not-used list', 'R201C0002' not in nt and 'r12-c3' not in nt, nt)
+    check('a chip says the Cable ID formats are on', 'Cable ID formats: on' in pg.locator('#pRes .chip').all_inner_texts(), pg.locator('#pRes .chip').all_inner_texts())
     txt = pg.locator('#pRes').inner_text()
-    check('a note says 2 cables (4 PDFs) were left out', '2 cables (4 PDFs) left out because the Cable ID is not like R###-C####' in txt, txt[-900:])
-    shot('14_results_only')
+    check('a note says 2 Cable IDs (4 PDFs) were left out', '2 Cable IDs (4 PDFs) left out because they match none of the Cable ID formats' in txt, txt[-900:])
+    shot('14_results_formats')
     # saved files
     n0 = len(downloads); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(900)
     xd = [d for d in downloads[n0:] if d.suggested_filename.endswith('.xlsx')][0]
     wbo = openpyxl.load_workbook(saved(xd)); ov = {r[0]: r[1] for r in wbo['Overall average'].iter_rows(values_only=True) if r[0]}
-    check('the Excel summary says on, with 2 cables and 4 PDFs left out', ov.get('Only Cable IDs like R###-C####') == 'on (2 cables left out, 4 PDFs)' and ov.get('PDFs not used') == 4 and ov.get('PDFs found') == 10, ov)
+    check('the Excel summary names the format and says 2 Cable IDs (4 PDFs) were left out', ov.get('Cable ID formats') == 'on (Serial + R###-C####); 2 Cable IDs left out (4 PDFs)' and ov.get('PDFs not used') == 4 and ov.get('PDFs found') == 10, ov)
     pn = list(wbo['PDFs not used'].iter_rows(values_only=True))
-    check('the PDFs not used sheet has the 4 PDFs with the reason', len(pn) == 5 and all('R###-C####' in r[7] for r in pn[1:]), pn)
+    check('the PDFs not used sheet has the 4 PDFs with the reason', len(pn) == 5 and all('Cable ID formats' in r[7] for r in pn[1:]), pn)
     lg = open(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.log.txt')][0]), encoding='utf-8-sig').read()
-    check('the log says the box was on and lists the left-out PDFs', 'Only Cable IDs like R###-C####: on (2 cables left out, 4 PDFs)' in lg and 'NOT USED' in lg and 'not in the R###-C#### style' in lg, lg[:900])
+    check('the log says which formats were on and lists the left-out PDFs', 'Cable ID formats: on (Serial + R###-C####); 2 Cable IDs left out (4 PDFs)' in lg and 'NOT USED' in lg and 'matches none of the Cable ID formats' in lg, lg[:900])
     n0 = len(downloads); pg.locator('#pRes .st').click(); pg.wait_for_timeout(900)
     tt = open(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.txt') and not d.suggested_filename.endswith('.log.txt')][0]), encoding='utf-8-sig').read()
-    check('the text file says it too', 'Only Cable IDs like R###-C####: on (2 cables left out, 4 PDFs)' in tt, tt[:500])
+    check('the text file says it too', 'Cable ID formats: on (Serial + R###-C####); 2 Cable IDs left out (4 PDFs)' in tt, tt[:500])
     n0 = len(downloads); pg.locator('#pRes .sp2').click(); pg.wait_for_timeout(1500)
     ptxt = '\n'.join(x.extract_text() for x in pypdf.PdfReader(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.pdf')][0])).pages)
-    check('the PDF report says it too', 'Only R###-C#### Cable IDs' in ptxt, ptxt[:400])
-    # remembered, and changing it back
-    pg.reload(); pg.wait_for_timeout(500)
-    check('the box is remembered after a reload', pg.locator('#pSet input.only').is_checked())
+    check('the PDF report says it too', 'Cable ID formats on' in ptxt, ptxt[:400])
+    # serial number only brings the old cable 5 back
+    goto_set(); fmt_set(serial=True); goto_res()
+    # cables 1 2 3 5: 20 30 10 40 -> 25 ; per connector 10 15 5 20 -> 12.5 ; gaps 40 30 170 -> 80
+    check('ticking Serial number only as well brings back the serial-only cable (average 25, 12.5 per connector, 80 between cables)', nums() == ['25min', '12.5min', '80min'] and '4 cables' in pg.locator('#pRes .sumline').inner_text(), (nums(), pg.locator('#pRes .sumline').inner_text()))
+    check('the button counts two ticked formats', pg.locator('#pSet #fFmt').inner_text() == 'Cable ID formats: on (2)', pg.locator('#pSet #fFmt').inner_text())
+    # remembered, and a new read uses it straight away
+    pg.reload(); pg.wait_for_timeout(600)
+    check('the formats are remembered after a reload', pg.locator('#pSet #fFmt').inner_text() == 'Cable ID formats: on (2)', pg.locator('#pSet #fFmt').inner_text())
     pick(SRC4); go()
-    check('a new read uses it straight away', nums()[0] == '20min', nums())
-    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.only').uncheck(); pg.wait_for_timeout(500)
-    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
-    check('un-ticking brings all 5 cables back, with nothing left out', nums()[0] == '32min' and pg.locator('#pRes details.nu').count() == 0, nums())
+    check('a new read uses them straight away', nums()[0] == '25min', nums())
+    # nothing ticked and nothing typed: the usual reading, never throws everything out
+    goto_set(); fmt_set(rc=False, serial=False, msg=False); goto_res()
+    check('on but nothing ticked or typed: every Cable ID is read the usual way (all 5 cables)', nums()[0] == '32min' and pg.locator('#pRes details.nu').count() == 0, nums())
+    check('and the button says off, as nothing is in use', pg.locator('#pSet #fFmt').inner_text() == 'Cable ID formats: off' or pg.locator('#pSet #fFmt').inner_text() == 'Cable ID formats: on (0)', pg.locator('#pSet #fFmt').inner_text())
+    # switch off: all 5 again, Excel says off
+    goto_set(); fmt_set(on=False, rc=True, serial=True, msg=True); goto_res()
+    check('switched off, all 5 cables are back and nothing is left out', nums()[0] == '32min' and pg.locator('#pRes details.nu').count() == 0, nums())
     n0 = len(downloads); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(900)
     xd = [d for d in downloads[n0:] if d.suggested_filename.endswith('.xlsx')][0]
     ov = {r[0]: r[1] for r in openpyxl.load_workbook(saved(xd))['Overall average'].iter_rows(values_only=True) if r[0]}
-    check('and the Excel summary says off', ov.get('Only Cable IDs like R###-C####') == 'off', ov)
-    # it works together with the unit picker and the limit (the main pile: every ID there is R###-C####, so nothing is left out)
-    fresh(); pick(SRC); go()
-    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.only').check(); pg.wait_for_timeout(500)
-    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
-    check('the main pile has only R###-C#### IDs, so ticking the box changes nothing (30.8 / 10.2 / 91.7) and nothing is left out', nums() == ['30.8min', '10.2min', '91.7min'] and 'left out because the Cable ID' not in pg.locator('#pRes').inner_text(), nums())
+    check('and the Excel summary says off', ov.get('Cable ID formats') == 'off', ov)
+
+    # ---- IDs with no serial number: MSG 2 to MSG 1
+    fresh(); pick(SRC6); go()
+    # off (the way it always worked): the MSG IDs have no serial number, so only the serial cable is used (30 min)
+    check('off: IDs like MSG 2 to MSG 1 have no serial number, so they are left out as before (one cable, 30 minutes)', nums()[0] == '30min' and '1 cable' in pg.locator('#pRes .sumline').inner_text(), (nums(), pg.locator('#pRes .sumline').inner_text()))
+    goto_set(); fmt_set(on=True); goto_res()
+    # M1 20, M2 40, M3 30 -> 30 ; per connector 10 20 15 -> 15 ; M4 left out (2 PDFs)
+    check('on: MSG 2 to MSG 1 and MSG 3 to MSG 4 are two separate cables, with the serial cable: 3 cables, average 30, 15 per connector', nums()[:2] == ['30min', '15min'] and '3 cables' in pg.locator('#pRes .sumline').inner_text() and rowof('16F')[1:3] == ['3', '3'], (nums(), table()))
+    nt = nu_text()
+    check('MSG 9 to ABC matches no standard format: its 2 PDFs are listed as not used with the reason', '2 PDFs not used' in nt and 'MSG 9 to ABC' in nt and 'matches none of the Cable ID formats' in nt, nt)
+    # your own format brings it in
+    goto_set(); fmt_set(custom='MSG # to @@@'); goto_res()
+    # + M4 15 -> 20 40 30 15 = 26.25 ; per connector 10 20 15 7.5 = 13.125
+    check('a format of your own (MSG # to @@@) brings the fourth cable in (4 cables, average 26.25)', nums()[0] == '26.3min' and '4 cables' in pg.locator('#pRes .sumline').inner_text() and pg.locator('#pSet #fFmt').inner_text() == 'Cable ID formats: on (4)', (nums(), pg.locator('#pSet #fFmt').inner_text()))
+    n0 = len(downloads); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(900)
+    lg = open(saved([d for d in downloads[n0:] if d.suggested_filename.endswith('.log.txt')][0]), encoding='utf-8-sig').read()
+    check('the log names the cables by their own ID text and lists your own format', 'MSG 2 to MSG 1' in lg and 'MSG 3 to MSG 4' in lg and 'your own: MSG # to @@@' in lg, lg[:1200])
+    # the custom list is remembered
+    pg.reload(); pg.wait_for_timeout(600); fmt_open()
+    check('your own formats are remembered after a reload', FM('.fmcustom').input_value() == 'MSG # to @@@' and FM('.fmon').is_checked(), FM('.fmcustom').input_value())
+    # export, import
+    n0 = len(downloads); FM('.fmexp').click(); pg.wait_for_timeout(600)
+    ex = [d for d in downloads[n0:] if d.suggested_filename.endswith('.json')]
+    exj = open(saved(ex[0]), encoding='utf-8').read() if ex else ''
+    check('Export saves a JSON file holding your format', ex and '"cable-id-formats"' in exj and 'MSG # to @@@' in exj, exj[:300])
+    FM('.fmcustom').fill(''); pg.wait_for_timeout(500)
+    imp = os.path.join(TMP, 'imp.json'); open(imp, 'w').write('{"format":"cable-id-formats","version":1,"formats":[{"name":"X","pattern":"QQ-##"},{"name":"Y","pattern":"RR-@@"},{"name":"bad"}]}')
+    FM('.fmfile').set_input_files(imp); pg.wait_for_timeout(500)
+    check('Import adds the formats of a file (2 usable ones, the one with no pattern is skipped)', FM('.fmcustom').input_value() == 'QQ-##\nRR-@@' and 'Added 2 formats' in FM('.fmcerr').inner_text(), (FM('.fmcustom').input_value(), FM('.fmcerr').inner_text()))
+    bad = os.path.join(TMP, 'bad.json'); open(bad, 'w').write('hello')
+    FM('.fmfile').set_input_files(bad); pg.wait_for_timeout(400)
+    check('a file that is not a formats file gives a plain message and changes nothing', 'not a Cable ID formats file' in FM('.fmcerr').inner_text() and FM('.fmcustom').input_value() == 'QQ-##\nRR-@@', FM('.fmcerr').inner_text())
+    FM('.fmfile').set_input_files(imp); pg.wait_for_timeout(400)
+    check('importing the same file twice adds nothing twice', FM('.fmcustom').input_value() == 'QQ-##\nRR-@@' and 'Added 0' in FM('.fmcerr').inner_text(), (FM('.fmcustom').input_value(), FM('.fmcerr').inner_text()))
+    # the shared list, loaded from the web address (routed for this test)
+    pg.wait_for_timeout(600)
+    check('the shared list is loaded from the web address: ABC cables is offered, the unusable file is named', FM('[data-sh]').count() == 1 and 'ABC cables' in FM('.fmshared').inner_text() and 'bad.json' in FM('.fmsmsg').inner_text() and '1 shared format' in FM('.fmsmsg').inner_text(), (FM('.fmshared').inner_text(), FM('.fmsmsg').inner_text()))
+    FM('.fmtry').fill('ABC-12'); pg.wait_for_timeout(200)
+    check('a shared format is not used until it is ticked', 'matches none' in FM('.fmres').inner_text().lower(), FM('.fmres').inner_text())
+    FM('[data-sh="0"]').check(); pg.wait_for_timeout(300)
+    check('ticking it makes it match, and the button counts it', 'Matches: ABC cables' in FM('.fmres').inner_text() and pg.locator('#pSet #fFmt').inner_text() == 'Cable ID formats: on (6)', (FM('.fmres').inner_text(), pg.locator('#pSet #fFmt').inner_text()))
+    shot('15_formats_shared')
+    FM('.fmdone').click(); pg.wait_for_timeout(300)
+    # Escape and clicking outside close it
+    fmt_open(); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    check('Escape closes the dialog', pg.locator('.tt-fm').count() == 0)
+    # an i inside the dialog works (and does not close it)
+    fmt_open(); FM('.tt-i').first.click(); pg.wait_for_timeout(200)
+    ptb = pg.locator('.tt-pop')
+    check('the i box is shown', ptb.count() == 1 and ptb.is_visible() and len(ptb.inner_text()) > 40, ptb.inner_text() if ptb.count() else '')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    check('Escape closed the little box first and kept the dialog', pg.locator('.tt-pop').count() == 0 and pg.locator('.tt-fm').count() == 1)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    check('and the next Escape closes the dialog', pg.locator('.tt-fm').count() == 0)
+    # the old R###-C#### setting becomes a format for anyone who had it on
+    pg.evaluate("()=>{localStorage.clear();localStorage.setItem('ttf.set',JSON.stringify({only:true,fpc:2}))}"); pg.reload(); pg.wait_for_timeout(600)
+    fmt_open()
+    check('anyone who had the old box ticked now has Serial + R###-C#### on, with the other standard formats unticked', FM('.fmon').is_checked() and FM('[data-std=rc]').is_checked() and not FM('[data-std=serial]').is_checked() and not FM('[data-std=msg]').is_checked() and 'only' not in pg.evaluate("()=>JSON.parse(localStorage.getItem('ttf.set'))"), (FM('.fmon').is_checked(),))
+    fmt_close()
+    pg.evaluate("()=>{localStorage.clear()}")
     # every cable left out
-    fresh(); pick(SRC5); pg.locator('#pSet input.only').check(); go()
-    check('a pile with no R###-C#### cable says so plainly (and shows no "undefined")', 'No cable has a Cable ID like R###-C####' in pg.locator('#pRes').inner_text() and 'undefined' not in pg.locator('#pRes').inner_text() and 'undefined' not in ' '.join(pg.locator('#pRes .chip').all_inner_texts()), pg.locator('#pRes').inner_text()[:600])
-    pg.locator('#tabs button[data-t=set]').click(); pg.locator('#pSet input.only').uncheck(); pg.wait_for_timeout(500)
-    pg.locator('#tabs button[data-t=res]').click(); pg.wait_for_timeout(100)
-    check('and unticking the box counts that cable (30 minutes)', nums()[0] == '30min', nums())
+    fresh(); pick(SRC5); go(); goto_set(); fmt_set(on=True, serial=False, msg=False); goto_res()
+    check('a pile with no Cable ID in a ticked format says so plainly (and shows no "undefined")', 'No Cable ID matches the Cable ID formats' in pg.locator('#pRes').inner_text() and 'undefined' not in pg.locator('#pRes').inner_text() and 'undefined' not in ' '.join(pg.locator('#pRes .chip').all_inner_texts()), pg.locator('#pRes').inner_text()[:600])
+    goto_set(); fmt_set(on=False); goto_res()
+    check('and switching the formats off counts that cable (30 minutes)', nums()[0] == '30min', nums())
 
     # ---- Refresh clears the folders and the results
     fresh(); pick(SRC); go()

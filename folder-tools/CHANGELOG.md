@@ -2,6 +2,11 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Date Folder Creator v2.6 and Duplicate Finder v2.6 - 2026-12-18
+
+- **An "i" next to every setting and every result.** Press it and a small box explains it in plain words; Esc, a tap outside or a second tap closes it. The step-by-step panel on the right stays.
+- **Retired:** the 2.5 versions are in [`retired/folder-tools/`](../retired/README.md).
+
 ## Date Folder Creator v2.5 and Duplicate Finder v2.5 - 2026-12-16
 
 - **Leave out the columns you do not need.** Every column in the Columns… box has a tick box; an unticked column is left out of the saved list or preview. The button says how many are left out. *Standard order* is now **Standard columns**.

@@ -59,7 +59,7 @@ function tabData(id) {
 const TABS = [['onlyA', 'Only in A'], ['onlyB', 'Only in B'], ['both', 'In both'], ['dupA', 'Duplicates in A'], ['dupB', 'Duplicates in B']];
 function showResults() {
   const R = RES; $('#resCard').hidden = false;
-  const st = (n, label, cls) => '<div class="stat ' + (cls || '') + '"><b>' + n.toLocaleString() + '</b><span>' + label + '</span></div>';
+  const st = (n, label, cls) => '<div class="stat ' + (cls || '') + '"><b>' + n.toLocaleString() + '</b><span class="lab">' + label + '</span></div>';
   $('#stats').innerHTML = st(R.A.length, 'items in A (' + R.ga.map.size + ' unique)') + st(R.B.length, 'items in B (' + R.gb.map.size + ' unique)') +
     st(R.onlyA.length, 'only in A', R.onlyA.length ? 'warn' : 'good') + st(R.onlyB.length, 'only in B', R.onlyB.length ? 'warn' : 'good') + st(R.both.length, 'in both', 'good');
   const bar = $('#rtabs'); bar.innerHTML = '';
@@ -212,7 +212,7 @@ function tabData(id) {
 }
 function showResults() {
   const R = RES; $('#aResCard').hidden = false;
-  const st = (n, label, cls) => '<div class="stat ' + (cls || '') + '"><b>' + n.toLocaleString() + '</b><span>' + label + '</span></div>';
+  const st = (n, label, cls) => '<div class="stat ' + (cls || '') + '"><b>' + n.toLocaleString() + '</b><span class="lab">' + label + '</span></div>';
   $('#aStats').innerHTML = st(R.out.length, 'IDs checked') + st(R.counts.OK, 'OK', 'good') + st(R.counts.MISSING, 'missing', R.counts.MISSING ? 'bad' : 'good') +
     (R.opts.req.length ? st(R.counts.TYPE, 'missing a required type', R.counts.TYPE ? 'warn' : 'good') : '') + (R.opts.flagMulti ? st(R.counts.MULTIPLE, 'multiple files', R.counts.MULTIPLE ? 'warn' : 'good') : '') +
     st(R.unmatched.length, 'files matched no ID', R.unmatched.length ? 'warn' : 'good');

@@ -1,5 +1,13 @@
 # Changelog: Test Times by Fiber Count
 
+## 1.3 (2026-12-18)
+
+- **Cable ID formats replace the R###-C#### box.** *Which Cable IDs to count* has a **Cable ID formats** button. Off to start with. Tick the standard formats (Serial + R###-C####, Serial number only, MSG # to MSG #), the shared ones from the `formats/` folder, or type your own (`#` digit, `@` letter, `?` any one character, `*` any text). With it on only matching Cable IDs are counted; the rest are left out and listed. An ID with no serial number (`MSG 2 to MSG 1`) is its own cable. **Import formats file…** and **Export my formats** move your list. A saved "only R###-C####" carries over as that standard format.
+- A Cable ID that is there but matches no format is not rescued from the file name.
+- The Excel summary, the text file, the PDF report and the log say whether formats were on. The setting is shared with OTDR Trace Tools.
+- **An "i" next to every setting and every result.** Press it and a small box explains that setting or result in plain words.
+- Test: `tests/t_fiber.py` (165 checks, with a pile of `MSG 2 to MSG 1` cables, the dialog, the shared list and the carry-over of the old box). **Retired:** v1.2 is in [`retired/`](../retired/README.md).
+
 ## 1.2 (2026-12-17)
 
 - **New setting: Only count Cable IDs like R133-C0022.** Off until you tick it. Only cables whose Cable ID has the letter R, digits, an optional dash, the letter C and digits are timed (capital or small letters, any number of digits). Every other cable is left out of the averages, the by fiber count table and the gaps between cables, and its PDFs are listed on *PDFs not used* with the reason.

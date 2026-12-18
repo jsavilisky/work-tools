@@ -98,7 +98,7 @@ $('#mRun').addEventListener('click', safe(async () => {
   const named = head.map((x, j) => (o.src && j < 2) || (o.hdr && !/^Column [A-Z]{1,3}$/.test(String(x))));
   MRES = { rows, o, log, named }; $('#mDl').disabled = false;
   PKM.show('merge', head, named, rows.slice(1, 9)); MT.select(0); mPickSync();
-  $('#mStats').innerHTML = [[MFILES.length - failed, 'files merged', 'good'], [failed, 'files failed', failed ? 'bad' : 'good'], [dataRows.length, 'rows combined'], [head.length, 'columns']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
+  $('#mStats').innerHTML = [[MFILES.length - failed, 'files merged', 'good'], [failed, 'files failed', failed ? 'bad' : 'good'], [dataRows.length, 'rows combined'], [head.length, 'columns']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span class="lab">' + l + '</span></div>').join('');
   const warns = report.filter(r => /differs|new column|COULD NOT|No sheet|Empty/.test(r[3]));
   $('#mWarn').innerHTML = warns.length ? '<div class="warnbox">' + warns.length + ' file(s) have something worth a look - see the Notes column.</div>' : '';
   renderTable($('#mTable'), ['File', 'Sheet', 'Rows added', 'Notes'], report, { max: 2000, name: 'Merge report' });
@@ -150,7 +150,7 @@ $('#sRun').addEventListener('click', safe(async () => {
   SRES = { list, byN, hasH, header, outMode, fmt, prefix, sheetName: sh.name, srcName: sTs.tbl.name, log, H, named }; $('#sDl').disabled = false;
   PKS.show('split', H, named, list[0].rows.slice(0, 8)); ST.select(0); sPickSync();
   logCtl.set(log, 'Split');
-  $('#sStats').innerHTML = [[list.length, 'groups made', 'good'], [sh.rows.length - start, 'data rows'], [Math.max(...list.map(g => g.rows.length)), 'rows in the biggest group']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
+  $('#sStats').innerHTML = [[list.length, 'groups made', 'good'], [sh.rows.length - start, 'data rows'], [Math.max(...list.map(g => g.rows.length)), 'rows in the biggest group']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span class="lab">' + l + '</span></div>').join('');
   $('#sWarn').innerHTML = list.some(g => g.name === '(blank)') ? '<div class="warnbox">Some rows had nothing in the split column - they are in the group called (blank).</div>' : '';
   renderTable($('#sTable'), [byN ? 'Part' : 'Value', 'Rows'], list.map(g => [g.name, g.rows.length]), { max: 2000, name: 'Split groups' });
   $('#sRes').hidden = false; $('#sRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });

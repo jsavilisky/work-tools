@@ -2,6 +2,14 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.8 (2026-12-18)
+
+- **File Toolkit 2.8:**
+  - **An "i" next to every setting and every result.** Press it and a small box explains it in plain words; Esc, a tap outside or a second tap closes it. The step-by-step panel on the right stays.
+  - The About tab and the how-to panel are not changed.
+- **Launcher 1.5:** shared code update, nothing you will notice.
+- **Retired:** File Toolkit 2.7 and Launcher 1.4 are in [`retired/`](../retired/README.md).
+
 ## Release 2.7 (2026-12-16)
 
 - **File Toolkit 2.7:**

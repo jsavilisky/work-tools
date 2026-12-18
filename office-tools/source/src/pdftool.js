@@ -90,7 +90,7 @@ $('#mRun').addEventListener('click', safe(async () => {
   log.head('Totals'); log.add('PDFs added: ' + okFiles); log.add('PDFs skipped: ' + failed.length); log.add('Pages: ' + totalPages);
   logCtl.set(log, 'PDF_Merge');
   MRES = { files, log };
-  $('#mStats').innerHTML = [[okFiles, 'PDFs combined', 'good'], [failed.length, 'skipped', failed.length ? 'bad' : 'good'], [totalPages, 'pages'], [files.length, files.length === 1 ? 'output file' : 'output files (zip)']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
+  $('#mStats').innerHTML = [[okFiles, 'PDFs combined', 'good'], [failed.length, 'skipped', failed.length ? 'bad' : 'good'], [totalPages, 'pages'], [files.length, files.length === 1 ? 'output file' : 'output files (zip)']].map(([n, l, c]) => '<div class="stat ' + (c || '') + '"><b>' + n.toLocaleString() + '</b><span class="lab">' + l + '</span></div>').join('');
   $('#mWarn').innerHTML = failed.length ? '<div class="warnbox">' + failed.length + ' PDF(s) could not be used and were left out.</div>' : '';
   renderTable($('#mTable'), ['Output file', 'PDFs', 'Pages', 'Size'], files.map((f, i) => [f.name, parts[i].files, parts[i].pages, fmtBytes(f.bytes.length)]).concat(failed.map(f => [f[0], '', '', f[2]])), { max: 2000, name: 'Merge outputs' });
   $('#mRes').hidden = false; $('#mRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -148,7 +148,7 @@ $('#sRun').addEventListener('click', safe(async () => {
     const bytes = await doc.save(); outs.push({ name: fname, bytes, pages: idx.length }); log.add('WROTE   ' + fname + ' - ' + plural(idx.length, 'page') + ' (from page' + (oneFile ? 's ' + g.map(r => r[0] === r[1] ? r[0] : r[0] + '-' + r[1]).join(', ') : ' ' + (g[0][0] === g[0][1] ? g[0][0] : g[0][0] + '-' + g[0][1])) + ')');
   }
   sProg.done(); logCtl.set(log, 'PDF_Split'); SRES = { outs, log, name0 };
-  $('#sStats').innerHTML = [[outs.length, outs.length === 1 ? 'PDF made' : 'PDFs made', 'good'], [n, 'pages in the original'], [outs.reduce((s, o) => s + o.pages, 0), 'pages written']].map(([c, l, k]) => '<div class="stat ' + (k || '') + '"><b>' + c.toLocaleString() + '</b><span>' + l + '</span></div>').join('');
+  $('#sStats').innerHTML = [[outs.length, outs.length === 1 ? 'PDF made' : 'PDFs made', 'good'], [n, 'pages in the original'], [outs.reduce((s, o) => s + o.pages, 0), 'pages written']].map(([c, l, k]) => '<div class="stat ' + (k || '') + '"><b>' + c.toLocaleString() + '</b><span class="lab">' + l + '</span></div>').join('');
   renderTable($('#sTable'), ['File', 'Pages', 'Size'], outs.map(o => [o.name, o.pages, fmtBytes(o.bytes.length)]), { max: 2000, name: 'Split outputs' });
   $('#sRes').hidden = false; $('#sRes').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }));

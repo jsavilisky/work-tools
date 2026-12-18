@@ -4,8 +4,8 @@ Needs only Python 3. The libraries are vendored in src/vendor/."""
 import base64, os, shutil
 ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = ROOT + '/src'; DIST = ROOT + '/dist'
 # ---- version numbers: bump the number of whatever you changed, then rebuild ----
-RELEASE = '2.7'   # the number on the whole bundle; bump it whenever any program changes
-VERSIONS = {'FileToolkit': '2.7', 'Launcher': '1.4'}
+RELEASE = '2.8'   # the number on the whole bundle; bump it whenever any program changes
+VERSIONS = {'FileToolkit': '2.8', 'Launcher': '1.5'}
 def rd(p): return open(p, encoding='utf-8').read()
 def lib(i, f): return f'<script type="text/plain" id="{i}">' + base64.b64encode(open(f'{SRC}/vendor/{f}', 'rb').read()).decode() + '</script>\n'
 def put(path, text):
@@ -14,7 +14,7 @@ shutil.rmtree(DIST, ignore_errors=True)
 out = []
 # File Toolkit: one program, one tab per tool. It needs only the zip library (for Excel files).
 # shared.js (progress bar, Save-as for the previews) and dupes.js (the Duplicate Finder tab) are put into the page where the /*SHARED*/ and /*DUPES*/ marks are.
-v = VERSIONS['FileToolkit']; h = rd(SRC + '/toolkit.src.html').replace('/*SHARED*/', rd(SRC + '/shared.js')).replace('/*DUPES*/', rd(SRC + '/dupes.js')).replace('/*PATTERN*/', rd(ROOT + '/../brand/js/pattern.js')).replace('__VER__', v).replace('__PROG__', 'File Toolkit')
+v = VERSIONS['FileToolkit']; h = rd(SRC + '/toolkit.src.html').replace('/*SHARED*/', rd(SRC + '/shared.js')).replace('/*DUPES*/', rd(SRC + '/dupes.js')).replace('/*PATTERN*/', rd(ROOT + '/../brand/js/pattern.js')).replace('/*INFO*/', rd(SRC + '/info.js')).replace('__VER__', v).replace('__PROG__', 'File Toolkit')
 h = h.replace('<title>File Toolkit</title>', f'<title>File Toolkit v{v}</title>').replace('<h1>File Toolkit</h1>', f'<h1>File Toolkit <span class="ver">v{v}</span></h1>')
 i = h.index('<!--/tt:icon-->'); j = h.index('<script>', i); h = h[:j] + lib('jz', 'jszip.min.js') + h[j:]; put(f'{DIST}/FileToolkit_v{v}.html', h); out.append(f'FileToolkit_v{v}.html')
 # the ready-to-copy thumb-drive folder: the Launcher, with File Toolkit in Programs
