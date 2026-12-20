@@ -2,6 +2,16 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.10 (2026-12-20)
+
+- **File Toolkit 2.10:**
+  - **Duplicate Finder: compare two folders and copy what is not in both.** A **Task** box at the top of the tab. Choose folder 1, folder 2 and a folder for the copies (three separate folders); **Compare the folders** only reads and shows what is only in folder 1, only in folder 2 and in both (the same bytes in the other folder, whatever the name); **Copy the files that are not in both** copies every file that is in only one folder into the third folder, keeping its folder path. Folders 1 and 2 are only read, each copy is checked byte for byte, a name already used by a different file gets `(2)`, and a file that changed after the comparison is skipped (leave it, or put it in `Skipped`). **Download preview** saves the whole list as Excel, CSV or text. The first task, finding duplicates inside one folder, works as before.
+  - On a phone, a wide result table scrolls inside its box instead of making the page wider than the screen.
+  - The engine is the same file as the Duplicate Finder program 2.8 uses (`src/compare.js`), so both give the same answer.
+  - New test `tests/t_two.py` (made-up files only).
+- **Launcher 1.6:** unchanged.
+- **Retired:** File Toolkit 2.9 is in [`retired/file-toolkit/`](../retired/README.md).
+
 ## Release 2.9 (2026-12-18)
 
 - **File Toolkit 2.9:**

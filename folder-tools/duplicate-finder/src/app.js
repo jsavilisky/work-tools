@@ -312,15 +312,25 @@ if(document.readyState!=='loading')sched();else document.addEventListener('DOMCo
 /*/tt:js*/
 const S={dir:null,files:[],sets:[],near:[],lost:[],stats:null,opts:null,cache:new Map(),shown:100};
 const root=$('#main');
-root.innerHTML=`<div class="card"><b>1. Choose the folder to check</b><span class="mut small">Everything inside it, including all sub-folders, is looked at.</span>
+root.innerHTML=`<div class="card"><b>What do you want to do?</b><div class="row"><label>Task <select class="dmode"><option value="one">Find duplicates inside one folder</option><option value="two">Compare two folders and copy what is not in both</option></select></label></div></div>
+<div class="card one"><b>1. Choose the folder to check</b><span class="mut small">Everything inside it, including all sub-folders, is looked at.</span>
 <div class="row"><button class="pick">Choose folder…</button><span class="dirName path">nothing chosen yet</span></div>
 <div class="grid">
 <label>Which copy stays where it is<select class="kp"><option value="clean">Cleanest name (no “(2)” or “Copy”), then shortest</option><option value="path">First by folder and name (A to Z)</option><option value="old">The oldest</option><option value="new">The newest</option></select></label>
 <label>Move the extra copies into this folder (made inside the one you chose)<input class="tf" value="Duplicates"></label>
 <label>Only look at these file types (leave empty to look at every file)<input class="ex" placeholder="for example: trc, sor, pdf"></label>
 <label class="ck" style="align-self:end"><input type="checkbox" class="ne" checked> Ignore empty (0 byte) files</label></div></div>
-<div class="card"><b>2. Find the duplicates</b><span class="mut small">This only reads. Nothing is changed, moved or deleted.</span>
+<div class="card one"><b>2. Find the duplicates</b><span class="mut small">This only reads. Nothing is changed, moved or deleted.</span>
 <div class="row"><button class="pri go" data-act>Find duplicates</button><button class="mv" data-act>Move the extra copies</button><label class="sv">Save the list as <select class="sf"><option value="x">Excel (.xlsx)</option><option value="c">CSV (.csv)</option><option value="t">Text (.txt)</option></select></label><button class="dx">Download list</button></div></div>
+<div class="card tw" hidden><b>1. Choose the two folders and where the copies go</b><span class="mut small">Everything inside each folder, including all sub-folders, is looked at. Folders 1 and 2 are only read. The copies go into a third folder that is outside both.</span>
+<div class="row z1"><button class="pk1">Choose folder 1…</button><span class="d1Name path">nothing chosen yet</span></div>
+<div class="row z2"><button class="pk2">Choose folder 2…</button><span class="d2Name path">nothing chosen yet</span></div>
+<div class="row z3"><button class="pk3">Choose the folder for the copies…</button><span class="d3Name path">nothing chosen yet</span></div>
+<div class="grid">
+<label>Only look at these file types (leave empty to look at every file)<input class="ex2" placeholder="for example: trc, sor, pdf"></label>
+<label class="ck" style="align-self:end"><input type="checkbox" class="ne2" checked> Ignore empty (0 byte) files</label></div></div>
+<div class="card tw" hidden><b>2. Compare the folders</b><span class="mut small">This only reads. Nothing is copied until you click “Copy the files that are not in both”.</span>
+<div class="row"><button class="pri go2" data-act>Compare the folders</button><button class="cp2" data-act>Copy the files that are not in both</button><label class="sv">Save the list as <select class="sf2"><option value="x">Excel (.xlsx)</option><option value="c">CSV (.csv)</option><option value="t">Text (.txt)</option></select></label><button class="dx2">Download list</button></div></div>
 <div class="card"><div class="row"><progress value="0" max="1"></progress><button class="stop">Stop</button><span class="stat mut"></span></div><div class="nmrow"></div><div class="log" role="log"></div></div>
 <div class="res"></div>`;
 const P={rec:[],stop:0,busy:0,t0:0,pt:0};
@@ -347,7 +357,7 @@ const saved=lsGet('dupfinder.settings',{});
 if(saved.kp)q(root,'.kp').value=saved.kp;if(saved.tf)q(root,'.tf').value=saved.tf;if(saved.ex!=null)q(root,'.ex').value=saved.ex;if(saved.ne!=null)q(root,'.ne').checked=saved.ne;
 const opts=()=>{const ex=q(root,'.ex').value.split(/[\s,;]+/).map(s=>s.replace(/^[.*]+/,'').toLowerCase()).filter(Boolean);
   return{kp:q(root,'.kp').value,tf:clean(q(root,'.tf').value.trim())||'Duplicates',ex:ex.length?new Set(ex):null,exText:ex.join(', '),ne:q(root,'.ne').checked}};
-qa(root,'.kp,.tf,.ex,.ne').forEach(c=>c.onchange=()=>{const o=opts();lsSet('dupfinder.settings',{kp:o.kp,tf:q(root,'.tf').value,ex:q(root,'.ex').value,ne:o.ne});if(S.sets.length||S.near.length){S.sets=[];S.near=[];S.stats=null;q(root,'.res').innerHTML='';P.log('A setting changed, so the list was cleared. Click “Find duplicates” again.')}});
+qa(root,'.kp,.tf,.ex,.ne').forEach(c=>c.onchange=()=>{const o=opts();lsSet('dupfinder.settings',{...lsGet('dupfinder.settings',{}),kp:o.kp,tf:q(root,'.tf').value,ex:q(root,'.ex').value,ne:o.ne});if(S.sets.length||S.near.length){S.sets=[];S.near=[];S.stats=null;q(root,'.res').innerHTML='';P.log('A setting changed, so the list was cleared. Click “Find duplicates” again.')}});
 q(root,'.pick').onclick=async()=>{try{const d=await showDirectoryPicker({mode:'readwrite'});S.dir=d;S.sets=[];S.near=[];S.stats=null;S.cache.clear();q(root,'.res').innerHTML='';q(root,'.dirName').textContent=d.name;P.log('Folder: '+d.name)}catch(e){if(e.name!=='AbortError')P.log(e.message,'bad')}};
 TT.drop.pick(q(root,'.pick').closest('.card'),q(root,'.pick'),'folder');
 
@@ -494,11 +504,102 @@ async function move(){
   render()}
 P.act('.go',find);P.act('.mv',move);
 
+/* ===== Compare two folders and copy what is not in both (Round 19). The engine is CMPF (compare.js, shared with File Toolkit); this part is the screen. ===== */
+const DE={pool,sha256File,groupIdentical,sameFile,fileOf,exists,copyChecked,extOf};
+const S2={d:[null,null,null],res:null,opts:null,shown:200,tab:0,cache:new Map(),mode:'one'};
+let SL2=null;   /* the skipped-files list while a copy is running */
+const ui2={get stop(){return P.stop},log:(m,c)=>P.log(m,c),phase:()=>P.phase(),prog:(v,m,t)=>P.prog(v,m,t),yld,rec:l=>P.rec.push(l),skipped:e=>{SL2&&SL2.add(e)}};
+const SK2=TT.skip.box({key:'two',host:q(root,'.ex2').closest('.card'),moves:()=>false});
+const saveSet=o=>lsSet('dupfinder.settings',{...lsGet('dupfinder.settings',{}),...o});
+{const v=lsGet('dupfinder.settings',{});if(v.ex2!=null)q(root,'.ex2').value=v.ex2;if(v.ne2!=null)q(root,'.ne2').checked=v.ne2;S2.mode=v.mode==='two'?'two':'one';q(root,'.dmode').value=S2.mode}
+const opts2=()=>{const ex=q(root,'.ex2').value.split(/[\s,;]+/).map(s=>s.replace(/^[.*]+/,'').toLowerCase()).filter(Boolean);return{ex:ex.length?new Set(ex):null,exText:ex.join(', '),ne:q(root,'.ne2').checked}};
+const FOLDER=['Folder 1','Folder 2','The folder for the copies'];
+/* the three folders must be separate: not the same, and none inside another (the copies must never be searched, and nothing may be compared with itself) */
+const nested=async(a,b)=>{try{return !!(await a.resolve(b)||await b.resolve(a))}catch{return false}};
+async function badPlaces(){const[a,b,c]=S2.d;
+  if(a&&b&&await nested(a,b))return 'Folder 1 and folder 2 are the same folder, or one is inside the other. Choose two separate folders.';
+  for(const[x,w]of[[a,'folder 1'],[b,'folder 2']])if(x&&c&&await nested(x,c))return `The folder for the copies is the same as ${w}, or one is inside the other. Choose a folder that is outside both.`;
+  return ''}
+const clearRes2=()=>{S2.res=null;S2.opts=null;S2.shown=200;S2.tab=0;q(root,'.res').innerHTML=''};
+[1,2,3].forEach(n=>{const b=q(root,'.pk'+n);
+  b.onclick=async()=>{try{const d=await showDirectoryPicker({mode:n===3?'readwrite':'read'}),prev=S2.d[n-1];S2.d[n-1]=d;const bad=await badPlaces();
+      if(bad){S2.d[n-1]=prev;return P.log(bad,'bad')}
+      q(root,'.d'+n+'Name').textContent=d.name;P.log(FOLDER[n-1]+': '+d.name);S2.cache.clear();if(S2.mode==='two')clearRes2()}catch(e){if(e.name!=='AbortError')P.log(e.message,'bad')}};
+  TT.drop.pick(b.closest('.row'),b,'folder')});
+qa(root,'.ex2,.ne2').forEach(c=>c.onchange=()=>{const o=opts2();saveSet({ex2:q(root,'.ex2').value,ne2:o.ne});if(S2.res){clearRes2();P.log('A setting changed, so the list was cleared. Click “Compare the folders” again.')}});
+const extFor=()=>'.'+{x:'xlsx',c:'csv',t:'txt'}[q(root,S2.mode==='two'?'.sf2':'.sf').value];
+function showMode(){const m=S2.mode;qa(root,'.one').forEach(c=>c.hidden=m==='two');qa(root,'.tw').forEach(c=>c.hidden=m!=='two');nbList.setExt(extFor());m==='two'?render2():render()}
+q(root,'.dmode').onchange=()=>{const v=q(root,'.dmode').value;if(P.busy){q(root,'.dmode').value=S2.mode;return P.log('Wait until the job has finished (or click Stop) before you change the task.','bad')}S2.mode=v;saveSet({mode:v});showMode()};
+const stopped2=()=>P.log('Stopped. Nothing was changed. Click “Compare the folders” to start again: files that were already read are remembered and are not read a second time.','bad');
+const when2=t=>when(t);
+async function compare2(){const[a,b]=S2.d;
+  if(!a||!b)return P.log('Choose folder 1 and folder 2 first.','bad');
+  const bad=await badPlaces();if(bad)return P.log(bad,'bad');
+  const o=opts2();clearRes2();S2.opts=o;q(root,'.log').textContent='';
+  P.log(`Duplicate Finder v${VER}: comparing “${a.name}” (folder 1) with “${b.name}” (folder 2).`);
+  const r=await CMPF.compare(DE,[a,b],{...o,cache:S2.cache},ui2);if(!r)return stopped2();
+  S2.res=r;const st=r.stats;
+  P.log(`${pl(st.only1,'file')} only in folder 1 (${fmt(st.only1Bytes)}), ${pl(st.only2,'file')} only in folder 2 (${fmt(st.only2Bytes)}), ${pl(st.bothFiles,'file')} in both.`,st.only1+st.only2?'':'ok');
+  if(st.sets)P.log(`${pl(st.sets,'set')} of identical files are in both folders. Each file in a set was compared with the first one, byte for byte.`);
+  if(!st.only1&&!st.only2)P.log('Nothing to copy: every file is in both folders.','ok');
+  if(st.collide)P.log(`${pl(st.collide,'file')} had the same fingerprint as a file in the other folder but different bytes. They were kept apart, so they count as only in their own folder.`,'bad');
+  if(st.problems)P.log(`${pl(st.problems,'file')} could not be read or changed while the program was working. They are left out (see the list below).`,'bad');
+  render2()}
+function render2(){const r=q(root,'.res'),R=S2.res;if(!R){r.innerHTML='';return}
+  const st=R.stats,N=st.names,all=[...R.only[0],...R.only[1]],done=all.filter(x=>/^Copied/.test(x.res||'')).length;
+  r.innerHTML=`<div class="card"><b>Result</b><p style="margin:4px 0"><b>${pl(st.only1,'file')} only in folder 1, ${pl(st.only2,'file')} only in folder 2, ${pl(st.bothFiles,'file')} in both.</b></p>
+<p class="mut small" style="margin:2px 0">Folder 1 is “${esc(N[0])}” (${pl(st.looked[0],'file')}) and folder 2 is “${esc(N[1])}” (${pl(st.looked[1],'file')})${st.empty?`; ${pl(st.empty,'empty file')} ignored`:''}. ${pl(st.cand,'file')} had a size that also occurs in the other folder and were read in full (${fmt(st.readBytes)}). Every file found in both was compared byte for byte. The files that are only in one folder are the ones that get copied.</p>${done?`<p style="margin:6px 0"><b>${pl(done,'file')} copied.</b> The lists below show what was found before the copy. Click “Compare the folders” again to check.</p>`:''}</div>`;
+  const secs=[],more=(total,n)=>total>n?`<div class="row"><button class="more2">Show the next 200</button><span class="mut small">${n.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} shown. The downloaded list has all of them.</span></div>`:'';
+  [0,1].forEach(i=>{const a=R.only[i];if(!a.length)return;
+    let h=`<span class="mut small">Only in folder ${i+1}, “${esc(N[i])}”: no file with the same bytes is in the other folder.</span><div class="rep" style="max-height:520px"><table class="cmpt"><tr><th>Folder<th>File name<th class="r">Size<th>Modified<th>What happened`;
+    for(const x of a.slice(0,S2.shown))h+=`<tr><td title="${esc(x.p)}">${esc(CMPF.dirOf(x))}<td title="${esc(x.n)}">${esc(x.n)}<td class="r">${fmt(x.size)}<td>${when2(x.t)}<td style="white-space:normal">${esc(x.res||'')}`;
+    secs.push({label:`Only in folder ${i+1} (${a.length.toLocaleString('en-US')})`,html:h+'</table></div>'+more(a.length,Math.min(S2.shown,a.length))})});
+  if(R.both.length){let h=`<span class="mut small">A file with exactly the same bytes is in the other folder (the name can be different). These files are not copied.</span><div class="rep" style="max-height:520px"><table class="cmpt"><tr><th>Set<th>Where<th>Folder<th>File name<th class="r">Size<th>Modified`;
+    for(const s of R.both.slice(0,S2.shown))s.files.forEach((x,j)=>{h+=`<tr><td>${j?'':s.n}<td>Folder ${x.side}<td title="${esc(x.p)}">${esc(CMPF.dirOf(x))}<td title="${esc(x.n)}">${esc(x.n)}<td class="r">${fmt(x.size)}<td>${when2(x.t)}`});
+    secs.push({label:`In both (${st.bothFiles.toLocaleString('en-US')})`,html:h+'</table></div>'+more(R.both.length,Math.min(S2.shown,R.both.length))})}
+  if(R.lost.length)secs.push({label:`Could not be read (${R.lost.length.toLocaleString('en-US')})`,html:`<div class="rep" style="max-height:200px"><table class="pb"><tr><th>File<th>Why`+R.lost.slice(0,100).map(x=>`<tr><td>folder ${x.side}: ${esc(CMPF.path(x))}<td>${esc(x.err)}`).join('')+'</table></div>'});
+  if(secs.length){const card=document.createElement('div');card.className='card';r.append(card);
+    const nodes=secs.map(x=>{const d=document.createElement('div');d.innerHTML=x.html;return d});
+    const T=TT.tabs.make(secs.map((x,i)=>({label:x.label,node:nodes[i]})),{label:'Result lists',start:Math.min(S2.tab||0,secs.length-1),onSelect:i=>{S2.tab=i}});card.append(T.el)}
+  qa(r,'.more2').forEach(m=>m.onclick=()=>{S2.shown+=200;render2()})}
+/* the lists to download */
+const need2=()=>{if(!S2.res){P.log('Click “Compare the folders” first.','bad');return false}return true};
+const sumOpts=()=>({program:'Duplicate Finder v'+VER,dest:S2.d[2]?S2.d[2].name:'',ex:S2.opts.ex,exText:S2.opts.exText,ne:S2.opts.ne});
+q(root,'.dx2').after(TT.cols.button({key:'two',headers:()=>CMPF.H}));
+q(root,'.sf2').addEventListener('change',()=>nbList.setExt(extFor()));
+q(root,'.dx2').onclick=async()=>{if(!need2())return;const b=q(root,'.dx2'),f=q(root,'.sf2').value;b.disabled=true;
+  try{const n=nbList.get(extFor()),R=S2.res,rw=CMPF.rows(R,when2),ap=a=>TT.cols.apply('two',CMPF.H,a);P.log('Writing '+n+'…');await yld();
+    let blob;
+    if(f==='x'){const sh=[['Only in folder 1',rw.only1],['Only in folder 2',rw.only2],['In both',rw.both],['Could not be read',rw.lost]].filter(x=>x[1].length).map(([name,a])=>{const oc=ap(a);return{name,H:oc.H,R:oc.R}});
+      blob=await xlsxBook([...sh,{name:'Summary',H:['Item','Value'],R:CMPF.sumRows(R,sumOpts())}])}
+    else if(f==='c'){const oc=ap([...rw.only1,...rw.only2,...rw.both,...rw.lost]);blob=csvBlob(oc.H,oc.R)}
+    else blob=new Blob(['﻿'+CMPF.text(R,sumOpts(),when2).join('\r\n')+'\r\n'],{type:'text/plain'});
+    dl(n,blob);P.log(`Saved ${n}: ${pl(R.stats.only1,'file')} only in folder 1, ${pl(R.stats.only2,'file')} only in folder 2, ${pl(R.stats.bothFiles,'file')} in both. Nothing was changed.`,'ok')}catch(e){P.log(e.message||String(e),'bad')}finally{b.disabled=false}};
+/* copying: folders 1 and 2 are only read; every file that is only in one of them is copied, with its folder path, into the third folder */
+async function copy2(){const R=S2.res;if(!need2())return;const[a,b,c]=S2.d;
+  if(!c)return P.log('Choose the folder for the copies first.','bad');
+  const bad=await badPlaces();if(bad)return P.log(bad,'bad');
+  const list=[...R.only[0],...R.only[1]].filter(x=>!/^(Copied|Not copied: an identical)/.test(x.res||''));
+  if(!list.length)return P.log(R.stats.only1+R.stats.only2?'Nothing left to copy. Click “Compare the folders” again to check.':'Nothing to copy: every file is in both folders.','ok');
+  const bytes=list.reduce((t,x)=>t+x.size,0);
+  if(!confirm(`Copy ${pl(list.length,'file')} (${fmt(bytes)}) into the folder “${c.name}”?\n\n• These are the files that are only in folder 1 (“${a.name}”) or only in folder 2 (“${b.name}”). Files that are in both folders are not copied.\n• Each file keeps its folder path inside “${c.name}”. If a name is already used there by a file with different contents, (2), (3)… is added.\n• The originals stay where they are and nothing is deleted. Each copy is checked byte for byte.`+(SK2.mode()==='put'?`\n• A skipped file is copied into “${SK2.folder()}” inside “${c.name}”, with a log of why.`:'')))return P.log('Cancelled. Nothing was copied.');
+  const SL=SK2.list();SL2=SL;let r;
+  try{r=await CMPF.copy(DE,list,c,{destName:c.name},ui2)}finally{SL2=null}
+  if(P.stop){P.log('Stopped. What was already copied stays copied. Click “Compare the folders” again to see what is left.','bad');P.rec.push('STOPPED by the user')}
+  if(SL.n){P.phase();const k=await SK2.finish(SL,{root:c,moves:false,tool:'Copy the files that are not in both',tick:(i,n)=>{P.prog(i,n,`skipped file ${i.toLocaleString('en-US')} of ${n.toLocaleString('en-US')}`);return yld()}});if(k){P.log(k.msg,k.bad?'bad':'ok');SL.items.forEach(x=>P.rec.push('SKIPPED FILE  '+x.p+x.n+'  ('+x.why+')  →  '+x.did+(x.now?'  '+x.now:'')));P.rec.push('SKIPPED FILES LOG: '+k.where)}}
+  P.log(`${pl(r.copied,'file')} copied into “${c.name}” (${fmt(r.bytes)})${r.there?`; ${r.there} not copied because an identical file was already there`:''}${r.renamed?`; ${r.renamed} got a number added because the name was already used`:''}.${r.changed?` ${r.changed} skipped because they changed.`:''}${r.fail?` ${r.fail} had problems (see the log).`:''}`,r.fail?'bad':'ok');
+  P.log('Click “Compare the folders” again to check what is left.');
+  const o=S2.opts;saveLog('Copy the files that are not in both',[`Folder 1: ${a.name}`,`Folder 2: ${b.name}`,`Copies go into: ${c.name}`,`File types: ${o.ex?o.exText:'all'}`,`Empty files: ${o.ne?'ignored':'included'}`,`Files only in folder 1: ${R.stats.only1}`,`Files only in folder 2: ${R.stats.only2}`,`Files in both: ${R.stats.bothFiles}`,`Files to copy: ${list.length}`]);
+  render2()}
+P.act('.go2',compare2);P.act('.cp2',copy2);
+showMode();
+
 /* ---- the help panel ---- */
 $('#help').innerHTML=`<h3>How to use it</h3><ol><li>Click <b>Choose folder…</b> and pick the folder to check. Everything inside it, including sub-folders, is looked at.</li><li>Click <b>Find duplicates</b>. This only reads. Nothing is changed.</li><li>Look at the list. Click <b>Download list</b> to keep it: choose Excel, CSV or text first.</li><li>If it looks right, click <b>Move the extra copies</b>. Each extra goes into the <code>Duplicates</code> folder (made inside the folder you chose), keeping its folder path. The KEEP copy in each set stays where it is.</li></ol>
+<h4>Compare two folders and copy what is not in both</h4><p>Set <b>Task</b> to <b>Compare two folders…</b>. Folder 1 has 1, 2, 3 and folder 2 has 2, 3, 4: files 2 and 3 are in both, so <b>1 and 4 are copied</b> into a third folder.</p><ol><li>Choose <b>folder 1</b>, <b>folder 2</b> and the <b>folder for the copies</b>. The three must be separate: none of them can be inside another.</li><li>Click <b>Compare the folders</b>. This only reads. The tabs show what is only in folder 1, only in folder 2, and in both. <b>Download list</b> keeps the result.</li><li>If it looks right, click <b>Copy the files that are not in both</b>. Each file keeps its folder path inside the folder for the copies.</li></ol><ul><li><b>In both</b> means a file with <b>exactly the same bytes</b> is in the other folder. The name does not matter, so <code>3.bin</code> and <code>renamed3.bin</code> with the same contents are in both. Two files with the same name but different contents are different files: both are copied, and the second gets <code>(2)</code> added.</li><li>Folders 1 and 2 are only read. Nothing in them is moved, changed or deleted, and each copy is checked byte for byte after it is made.</li><li>A file that is already in the folder for the copies with the same contents is not copied again, so you can run it again later. A different file that has the same name there is never overwritten: the new file gets a number.</li><li>A file that changed after the comparison is not copied. Under <b>Files the program skips</b> you choose to leave it, or copy it into a <code>Skipped</code> folder inside the folder for the copies. A list says which and why.</li></ul>
 <h4>What “identical” means here</h4><p>Two files are called duplicates only when <b>every byte is the same</b>. The program gets there in three steps: (1) same size; (2) same SHA-256 fingerprint, worked out from the <b>whole</b> file at any size; (3) each extra copy is then <b>compared with the KEEP copy byte for byte</b>. Name and date play no part, so “…connector4 (2).trc” and “…connector4.trc” are called duplicates only if their contents are exactly the same.</p>
 <h4>Which copy stays</h4><p>By default the one with the <b>cleanest name</b>: no “(2)”, “- Copy” or “copy of”, then the shortest name, then the oldest. Change it in the first box if you prefer the oldest, the newest, or the first by folder and name.</p>
 <h4>Look alike, but not duplicates</h4><p>If files have the same name (apart from “(2)” and the like) and the same size but different bytes, they are <b>not</b> duplicates and are never moved. They are listed so you can see them.</p>
 <h4>Check one yourself</h4><p>In a Command Prompt: <code>fc /b "file one" "file two"</code> says “no differences encountered” for identical files, or <code>certutil -hashfile "file" SHA256</code> prints the same fingerprint as the list.</p>
 <h4>Good to know</h4><ul><li>Nothing is ever deleted. Files are moved, and each move is written in a log file that downloads when it finishes (untick <b>Save a log file</b> above the file name if you don’t want one).</li><li>A file is skipped if it changed after the comparison, or if the KEEP copy changed or went missing. Under <b>Files the program skips</b> you choose to leave a skipped file where it is, or put it in a folder (called <code>Skipped</code>, inside the folder you chose; you can rename it). An Excel log lists every skipped file and why: it downloads when you leave them, and is saved in the Skipped folder when you move them there. The Skipped folder is not searched again.</li><li><b>Stop</b> is safe at any time. Files already read are remembered.</li><li>Empty folders left behind are not removed.</li><li>Big piles take a while: every file that shares its size with another one has to be read in full, then the extras are read a second time for the byte-for-byte check.</li></ul>`;
-window.DF={CFG,S,Sha256,sha256File,eqBytes,sameFile,groupIdentical,marks,baseName,RANK,opts};
+window.DF={CFG,S,S2,CMPF,DE,Sha256,sha256File,eqBytes,sameFile,groupIdentical,marks,baseName,RANK,opts};

@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-20 - Round 19: Folder Tools 1.7 and File Tools 1.10
+
+* The **Duplicate Finder** tab can also **compare two folders and copy what is not in both** into a third folder (File Toolkit 2.10 inside). Choose folder 1, folder 2 and a folder for the copies, click **Compare the folders**, then **Copy the files that are not in both**. EXFO Tools 1.12 is unchanged.
+* Previous hub versions are in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-20 - Round 18: EXFO Tools 1.12
 
 * The **Rename** tab of EXFO Tools has the new Rename type **Trace files and PDFs together, each with its own name** (one name for the `.sor` and `.trc` files, another for the PDFs, with saved pairs). This is OTDR Trace Tools 2.14 inside. Folder Tools 1.6 and File Tools 1.9 are unchanged.

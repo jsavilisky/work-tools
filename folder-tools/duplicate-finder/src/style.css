@@ -9,7 +9,7 @@ h1{font-size:19px;margin:0}.ver{font-size:13px;font-weight:400;color:var(--mut);
 #wrap{display:flex;gap:16px;padding:16px 20px;align-items:flex-start}main{flex:1;min-width:0}
 aside{width:350px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
 aside h3{margin:0 0 8px;font-size:15px}aside h4{margin:14px 0 4px;font-size:14px}aside p,aside li{font-size:14px}aside ol,aside ul{padding-left:20px}aside li{margin-bottom:3px}
-@media(max-width:900px){#wrap{flex-direction:column}aside{width:100%;position:static;max-height:none}}
+@media(max-width:900px){#wrap{flex-direction:column}main{align-self:stretch}aside{width:100%;position:static;max-height:none}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
 .card>b:first-child{display:block;margin-bottom:2px}
 button{font:inherit;padding:7px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
@@ -26,7 +26,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:4px 8px;b
 .warn{background:#fde8e6;color:#8c1d18;padding:10px 20px}
 .mix{list-style:none;padding:0}.mix li{padding:2px 0}
 code{font:13px ui-monospace,Consolas,monospace;background:var(--hi);padding:0 4px;border-radius:3px}
-.rep table.wide td,.rep table.wide th{white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}aside code{word-break:break-all}
+.rep table.wide td,.rep table.wide th{white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}.rep table.cmpt td,.rep table.cmpt th{white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}.rep table.cmpt td[style*="white-space:normal"]{max-width:none}aside code{word-break:break-all}
 
 .sv{display:inline-flex;align-items:center;gap:6px;margin:0 4px 0 8px;font-size:13px;color:var(--ink)}.sv select{width:auto;margin-top:0}
 /*tt:css*/
