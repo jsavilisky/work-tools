@@ -83,10 +83,16 @@ TT.info.rules({
 'Folder names start with': ['Folder names start with', 'The start of every new folder name. They are numbered with enough digits to stay in order, for example Batch_01, Batch_02.'],
 'Deal the files out in order of': ['Order of the files', 'The order the files are dealt out in: by file name, or by the date they were last changed, oldest first.'],
 /* ---- Duplicate Finder ---- */
+'Task': ['Task', '<b>Find duplicates inside one folder</b>: looks inside one folder for files that are identical byte for byte, and can move the extra copies aside.', '<b>Compare two folders and copy what is not in both</b>: looks at folder 1 and folder 2 and copies every file that is only in one of them into a third folder. Folders 1 and 2 are only read, and nothing is deleted.', 'Your choice is remembered on this computer.'],
 'Which copy stays where it is': ['Which copy stays', 'Files that are exact copies of each other form a set. One stays where it is (marked KEEP); the others are the extra copies that get moved. <b>Cleanest name</b>: the one without “(2)” or “Copy” in its name, then the shortest. <b>First by folder and name</b>: A to Z. <b>The oldest</b> or <b>the newest</b>: by the date last changed.'],
 'Move the extra copies into this folder': ['Folder for the extra copies', 'The name of the folder the extra copies are moved into. It is made inside the chosen folder, and each extra keeps its folder path inside it. Nothing is deleted.'],
 'Only look at these file types*': ['Only look at these file types', 'List the file endings you care about, separated by commas, for example <code>trc, sor, pdf</code>. Leave it empty to look at every file.'],
-'Ignore empty files': ['Ignore empty files', 'Files with nothing in them are all identical, so they would all be called duplicates. Tick this to leave them out.'],
+'Ignore empty files': ['Ignore empty files', 'Files with nothing in them are all identical, so they would all be called duplicates. Tick this to leave them out. When you compare two folders, an empty file in one folder counts as being in both if the other folder also has one; ticked, empty files are neither compared nor copied.'],
+'Set': ['Set', 'A number for each set of exact copies. Every row with the same number is a copy of the same file.'],
+'Where': ['Where', 'Which folder the file is in (folder 1 or folder 2), and whether it is only there or also in the other folder.'],
+'How it was decided': ['How it was decided', 'Why the file counts as only in one folder or in both: no file of that size in the other folder, a different fingerprint, or identical to a file in the other folder after every byte was compared.'],
+'Modified': ['Modified', 'When the file was last changed.'],
+'What happened': ['What happened', 'What was done to this file: it was copied, it was not copied and why, or the problem that stopped it.'],
 /* ---- Excel Match ---- */
 'Mode': ['Mode', '<b>Between two workbooks</b>: look each value up in the other workbook and copy a column across. <b>Inside one sheet</b>: bring the matching rows up onto the same row. Either way a copy is saved and your original is never changed.'],
 'Sheet': ['Sheet', 'The sheet of the workbook to use. An Excel file can hold several sheets (the tabs along the bottom).'],

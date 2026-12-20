@@ -33,7 +33,7 @@
   "folder": {
     "title": "Folder Tools",
     "file": "Folder_Tools",
-    "version": "1.6",
+    "version": "1.7",
     "sub": "Sort, copy, check, rename and create folders and files",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
@@ -51,7 +51,7 @@
       {"name": "Check", "tabs": [
         {"id": "report", "label": "Folder Report", "part": "ft", "pick": {"sel": "#tabs button[data-t=report]"}, "desc": "List folder names, folder sizes, or every file, and save the list as a text file, Excel or CSV."},
         {"id": "check", "label": "Folder Check", "part": "ft", "pick": {"sel": "#tabs button[data-t=check]"}, "desc": "Find folders with no PDF, empty folders, and names that break your rules."},
-        {"id": "dupes", "label": "Duplicate Finder", "part": "ft", "pick": {"sel": "#tabs button[data-t=dupes]"}, "desc": "Find files that are identical byte for byte and move the extra copies aside. Nothing is deleted."}
+        {"id": "dupes", "label": "Duplicate Finder", "part": "ft", "pick": {"sel": "#tabs button[data-t=dupes]"}, "desc": "Find files that are identical byte for byte and move the extra copies aside, or compare two folders and copy every file that is not in both into a third folder. Nothing is deleted."}
       ]},
       {"name": "Create", "tabs": [
         {"id": "dates", "label": "Date Folder Creator", "part": "dfc", "pick": null, "desc": "Make year, month, week and day folders for a date range."}
@@ -61,7 +61,7 @@
   "file": {
     "title": "File Tools",
     "file": "File_Tools",
-    "version": "1.9",
+    "version": "1.10",
     "sub": "Work with Excel workbooks, lists, PDFs and labels",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",

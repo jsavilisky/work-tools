@@ -2,6 +2,15 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Duplicate Finder v2.8 - 2026-12-20
+
+- **Compare two folders and copy what is not in both.** A **Task** box at the top of the program: **Find duplicates inside one folder** (as before) or **Compare two folders and copy what is not in both**. Choose folder 1, folder 2 and a folder for the copies; the three must be separate. The program looks at every file in both folders (sub-folders too). A file is **in both** when a file with exactly the same bytes is in the other folder, whatever its name (same size, then SHA-256 of the whole file, then a byte-for-byte comparison). Every file that is in only one folder is copied into the third folder, keeping its folder path. A name already used by a different file gets `(2)`, `(3)`. Folders 1 and 2 are only read. Each copy is checked byte for byte.
+- The result is in tabs (**Only in folder 1**, **Only in folder 2**, **In both**, **Could not be read**) and **Download list** saves it as Excel, CSV or text, with how each file was decided. Compare first, then copy; a copy can be run again and files already there are not copied twice. A file that changed after the comparison is skipped, with the usual skipped-files choice and log.
+- The two-folder engine is shared with the Duplicate Finder tab of File Toolkit 2.10, so both give the same answer.
+- On a phone, the result tables no longer make the page wider than the screen.
+- New test `duplicate-finder/tests/t_two.py` (made-up files only). Date Folder Creator is unchanged at 2.7.
+- **Retired:** Duplicate Finder 2.7 is in [`retired/folder-tools/`](../retired/README.md).
+
 ## Date Folder Creator v2.7 and Duplicate Finder v2.7 - 2026-12-18
 
 - **A "Save a log file" tick** above the log's file name. It starts ticked, so nothing changes until you untick it; unticked, the program saves no log file (the messages on the screen still show what happened). Your choice is remembered on this computer, and it applies to every tool in the program. It has an **i** like every other setting.
