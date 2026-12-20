@@ -108,7 +108,7 @@ TT.info.rules({
 'Checks': ['Checks', 'Information about the reading itself: where each value came from, whether the name agrees with the content, and any notes.'],
 'Presets': ['Presets', 'Save the fields you have ticked as a preset, so you can tick the same fields again with one click.'],
 /* ---- Rename ---- */
-'Rename type': ['Rename type', '<b>Your naming convention</b>: names every file like <code>39260002224-R133-C0022_16F_22M_connector1_FB_MP_BE</code> (serial, cable ID, fibres, length, connector, companies). <b>Build my own name</b>: you choose the fields and the separators.'],
+'Rename type': ['Rename type', '<b>Your naming convention</b>: names every file like <code>39260002224-R133-C0022_16F_22M_connector1_FB_MP_BE</code> (serial, cable ID, fibres, length, connector, companies). <b>Build my own name</b>: you choose the fields and the separators. <b>Trace files and PDFs together</b>: one run that gives the .sor and .trc files one name and the PDFs another, each built from fields or by the naming convention.'],
 'Fibre count, length and company codes a file doesn’t have': ['Fibre count, length and company codes', 'The naming convention needs the fibre count, the length and the company codes. A PDF or trace may not hold them.', '<b>Leave them out of the name</b>: the name simply has no such part. <b>Borrow them from other files of the same cable that already follow the convention</b>: they are copied from a file of the same cable that already has them.'],
 'If the new name is already used': ['If the new name is already used', 'Two files can end up with the same new name.', '<b>Keep both</b> adds (2), (3)… to the later ones. <b>Skip the file</b> leaves it with its old name. No file is ever overwritten.'],
 'then this separator': ['Separator', 'The text placed between this spot and the next one in the new name, for example an underscore or a dash. It can be empty.'],
@@ -119,6 +119,9 @@ TT.info.rules({
 'Your naming convention': ['Your naming convention', 'The rename that makes every file name follow the same rule: serial number and cable ID, fibres, length, connector and company codes.'],
 'Build my own name from trace fields': ['Build my own name from trace fields', 'Make the new name from the fields stored in each .sor or .trc trace, in the order you choose.'],
 'Build my own name from PDF report fields': ['Build my own name from PDF report fields', 'Make the new name from the fields printed in each PDF report, in the order you choose.'],
+'Trace files and PDFs together, each with its own name': ['Trace files and PDFs together', 'Rename the trace files (.sor and .trc) and the PDF reports in one run, each kind with its own name. The two names do not have to match: each is built from its own fields, or by the naming convention.'],
+'How are the names made?': ['How are the names made?', 'Choose how this kind of file gets its new name. <b>Build the name from fields</b> lets you pick the fields and separators for each spot. <b>Use the naming convention</b> gives the files the convention name (serial number, cable ID, fibres, length, connector, companies); its settings are in the Naming convention settings section.'],
+'Pairs': ['Pairs', 'A pair saves both names together: how the trace files are named and how the PDFs are named, with their spots and settings. Pick one and press <b>Load pair</b>, or press <b>Save both as a pair</b> to keep the two you built. Each name also has its own recipes.'],
 'Old name': ['Old name', 'The name the file has now.'],
 'New name': ['New name', 'The name the file will get. A file that cannot be renamed says why instead.'],
 /* ---- shared by every tab ---- */

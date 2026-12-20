@@ -46,7 +46,7 @@ with sync_playwright() as p:
     # ---- the Rename tab, naming convention
     VIS = ['What kind of rename?', '1. Choose the folder', 'Which files', '2. Naming convention']
     check(panel().locator('.cz-bar button').count() == 2 and panel().locator('.cz-bar button').nth(0).inner_text() == 'Collapse all sections' and panel().locator('.cz-bar button').nth(1).inner_text() == 'Expand all sections', 'the bar has Collapse all sections and Expand all sections')
-    check(panel().locator('button.cz-btn').count() == 6, 'six sections have a button (four on screen, two for the own-name kinds)', panel().locator('button.cz-btn').count())
+    check(panel().locator('button.cz-btn').count() == 9, 'nine sections have a button (four on screen, two for the own-name kinds, three for the two-name type)', panel().locator('button.cz-btn').count())
     check(all(btn(t).get_attribute('aria-expanded') == 'true' and not closed(t) for t in VIS), 'every section starts open (aria-expanded true)')
     check(panel().locator('.pkSrc').is_visible() and panel().locator('.sAll').is_visible(), 'the folder button and the Which files choice are on screen')
     check(panel().locator('.cz-sum').locator('visible=true').count() == 0, 'no summary line while open')
@@ -127,7 +127,7 @@ with sync_playwright() as p:
     # ---- Refresh starts open
     panel().locator('.cz-all').click()
     pg.locator('main > div:visible .tt-panelhead button.tt-refresh').click(); pg.wait_for_timeout(500)
-    check(panel().locator('.cz-closed').count() == 0 and panel().locator('button.cz-btn').count() == 6, 'Refresh starts the tab over with everything open')
+    check(panel().locator('.cz-closed').count() == 0 and panel().locator('button.cz-btn').count() == 9, 'Refresh starts the tab over with everything open')
     # ---- phone width, dark look
     pg.set_viewport_size({'width': 390, 'height': 800}); pg.wait_for_timeout(200)
     btn('1. Choose the folder').click(); pg.wait_for_timeout(100)
@@ -147,7 +147,7 @@ with sync_playwright() as p:
     pg.click('#tabs button[data-id=rename]'); pg.wait_for_timeout(1500)
     fr = pg.frame_locator('iframe[data-part=otdr].on')
     sec = fr.locator('main > div:visible section').first
-    check(sec.locator('button.cz-btn').count() == 6 and sec.locator('.cz-bar').count() == 1, 'EXFO Tools: the Rename tab has the same sections and bar')
+    check(sec.locator('button.cz-btn').count() == 9 and sec.locator('.cz-bar').count() == 1, 'EXFO Tools: the Rename tab has the same sections and bar')
     sec.locator('.cz-all').click(); pg.wait_for_timeout(200)
     check(sec.locator('.cz-closed').count() == 4 and sec.locator('button.pv').is_visible(), 'EXFO Tools: Collapse all folds the four sections on screen and leaves the buttons')
     check(not errs, 'EXFO Tools: no page errors', errs)
