@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-20 - Round 18: EXFO Tools 1.12
+
+* The **Rename** tab of EXFO Tools has the new Rename type **Trace files and PDFs together, each with its own name** (one name for the `.sor` and `.trc` files, another for the PDFs, with saved pairs). This is OTDR Trace Tools 2.14 inside. Folder Tools 1.6 and File Tools 1.9 are unchanged.
+* Previous hub version is in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-18 - Round 17: EXFO Tools 1.11
 
 * The **Rename** tab of EXFO Tools can fold its sections away (**▾** on each title, **Collapse all sections** / **Expand all sections** at the top). This is OTDR Trace Tools 2.13 inside. Folder Tools 1.6 and File Tools 1.9 are unchanged.

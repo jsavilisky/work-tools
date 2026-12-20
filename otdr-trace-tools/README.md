@@ -1,23 +1,23 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.13](../downloads/single/OTDR_Trace_Tools_v2.13.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for OTDR Trace Tools v2.14](../downloads/single/OTDR_Trace_Tools_v2.14.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
 
-## OTDR Trace Tools v2.13
+## OTDR Trace Tools v2.14
 
 One program for EXFO OTDR results: `.sor` and `.trc` trace files and PDF reports. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Try it on a copy of your files first.
 
-Program: [`OTDR_Trace_Tools_v2.13.html`](OTDR_Trace_Tools_v2.13.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
+Program: [`OTDR_Trace_Tools_v2.14.html`](OTDR_Trace_Tools_v2.14.html) · Open it in the browser at the permanent address [`open/otdr-trace-tools/`](https://jsavilisky.github.io/work-tools/open/otdr-trace-tools/) (no version number in it, so a bookmark keeps working)
 
 | Tab | What it does | Works on |
 |---|---|---|
 | **Sort by ID** | Reads the Cable ID inside each file and puts it in a folder for that serial number and cable ID. Copy or move, exact-copy handling, typo warnings, downloadable plan. | PDF, `.sor`, `.trc` |
 | **Join PDFs by cable** | Joins every PDF of one cable into one PDF, in connector order, with a bookmark for each connector. Looks through all the folders you add and only makes the cables that are not done. | PDF |
 | **Read fields to Excel / CSV** | Choose columns, preview, save column presets, export. | Trace files (`.sor`, `.trc`) or PDF reports |
-| **Rename** | Your naming convention, or a name you build from fields inside each file. Preview, downloadable plan, saved recipes (one list for trace fields and PDF fields). | Convention: PDF, `.sor`, `.trc`. Own name: trace files or PDF reports |
+| **Rename** | Your naming convention, or a name you build from fields inside each file, or **both kinds at once with a different name for the trace files and for the PDFs**. Preview, downloadable plan, saved recipes (one list for trace fields and PDF fields) and saved pairs. | Convention: PDF, `.sor`, `.trc`. Own name: trace files or PDF reports. Together: all three |
 
 Step-by-step instructions are in the panel on the right of each tab.
 
-### What's new in v2.13
+### What's new in v2.14
 
 - **Fold away the sections of the Rename tab.** Press the **▾** on a section's title to fold it down to one line (a short summary of what is set stays beside the title), and press it again to open it. **Collapse all sections** and **Expand all sections** at the top do every section on screen. With everything folded, **Preview first 20**, **Rename now**, the progress bar and the log are on the first screen. The page and **Refresh** always start open. The other tabs are not changed yet.
 - New test `tests/t_collapse.py`. **Retired:** v2.12 is in [`retired/`](../retired/README.md).

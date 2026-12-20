@@ -1,5 +1,14 @@
 # Changelog: OTDR Trace Tools
 
+## 2.14 (2026-12-20)
+
+- **Rename trace files and PDFs in one run, each with its own name.** A new *Rename type*: **Trace files and PDFs together, each with its own name**. It has one name box for the `.sor` and `.trc` files and one for the PDFs, so the two kinds do not have to match. One Preview, one plan and one **Rename now** do both.
+- **Each side** builds its own name from fields (trace fields for the trace files; PDF report fields for the PDFs, after **Find fields**), or uses the **naming convention**. Each side has its own *Dates look like*, *If a chosen field is empty*, *If the new name is already used* (so one side can keep both and the other skip) and *IDs* choices.
+- **Recipes:** each side loads and saves recipes from the same shared list (a recipe made for the other kind keeps every spot; a spot whose field is not there is left empty to pick). **Save both as a pair** keeps the two names together under one name (*Saved pairs*), so one click loads both.
+- **The shared parts** (folder, *Which files*, Cable ID formats, the log) are used by both sides. The Preview shows about half of each kind and has a **Kind** column. The saved plan has **File kind** and **Name made by** columns. The log lists both name patterns and each side's settings.
+- Nothing is previewed, saved or renamed while a spot of a side that is needed is empty (a side whose files are not ticked is not needed). The other Rename types, the recipes list and the other tabs work as before.
+- New test `tests/t_both.py`. **Retired:** v2.13 is in [`retired/`](../retired/README.md).
+
 ## 2.13 (2026-12-18)
 
 - **Fold away the sections of the Rename tab.** Every section (*What kind of rename?*, *1. Choose the folder*, *Which files*, *2. Naming convention* or *2. Build the new name*, *Saved recipes*) has a **▾** on its title. Press the title to fold the section down to one line; a short summary of what is set in it shows beside the title (the folder and file types, *The whole folder*, the example name, the recipe that is loaded). Press it again to open it. Tab and Enter or Space work too.
