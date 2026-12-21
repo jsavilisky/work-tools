@@ -4,7 +4,7 @@
 
 A browser-based tool for sorting, renaming, checking, copying and cleaning up big piles of files and folders, and for matching Excel lists. Built for work where one folder can hold thousands of files and a silent mistake is costly.
 
-**Release 2.11** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
+**Release 2.12** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
 
 Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
@@ -97,7 +97,7 @@ Tested by [`tests/t_refresh.py`](tests/t_refresh.py): all 11 tabs have the butto
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.11.html`](dist/FileToolkit_v2.11.html) (also in the thumb-drive `Programs/` folder) | 2.11 | Nine tool tabs, plus About and Settings |
+| **File Toolkit** | [`dist/FileToolkit_v2.12.html`](dist/FileToolkit_v2.12.html) (also in the thumb-drive `Programs/` folder) | 2.12 | Nine tool tabs, plus About and Settings |
 | **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.6.html` | 1.5 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
@@ -112,7 +112,7 @@ The version number is in the file name, the page title, the page header and ever
 | **Folder Report** | Folder names to a `.txt`; folder sizes; every file to Excel or CSV | Folder Name List, Folder Size Report, Inventory Export |
 | **Folder Check** | Folders with no PDF; empty folders; names that break your rules | No-PDF Check, Empty Folder Cleaner, Name Pattern Checker |
 | **Bulk Renamer** | Serial number to the front; find and replace; find and replace by pattern (`R###C####` → `R###-C####`); add text; remove characters | Bulk Renamer |
-| **Split into Batches** | Folders of N files, or N folders | Split into Batches |
+| **Split into Batches** | Folders of N files or N folders, or deal out the folders inside a folder into batch folders | Split into Batches |
 | **Duplicate Finder** | Find files that are identical byte for byte and move the extras aside; or **compare two folders** and copy the files that are only in one of them (folder 1's, folder 2's or both, as you choose) into a third folder; save the list | Duplicate Finder |
 | **Excel Match** | Between two workbooks, or inside one sheet | Excel Match |
 
@@ -145,17 +145,17 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.11.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.12.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.11.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.6.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.12.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.6.html` from inside it.
 
 ```
 E:\FileToolkit\
 ├── Launcher_v1.6.html
 ├── Programs\
-│   ├── FileToolkit_v2.11.html
+│   ├── FileToolkit_v2.12.html
 │   └── OTDR_Trace_Tools_v2.4.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
@@ -226,7 +226,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.11.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.12.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -250,10 +250,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.11.html
+│   ├── FileToolkit_v2.12.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
 │       ├── Launcher_v1.6.html
-│       ├── Programs/FileToolkit_v2.11.html
+│       ├── Programs/FileToolkit_v2.12.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (the tabs)

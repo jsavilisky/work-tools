@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-21 - Round 21: Folder Tools 1.9 and File Tools 1.12
+
+* The **Split into Batches** tab has **What to split**: **Files** (as before) or **Folders**. With Folders, the folders inside the chosen folder are dealt out into new batch folders and each folder keeps everything inside it, for example 1,000 folders at 100 per batch become 10 batch folders (File Toolkit 2.12 inside). EXFO Tools 1.12 is unchanged.
+* Previous hub versions are in [`retired/hubs/`](../retired/README.md).
+
 ## 2026-12-21 - Round 20: Folder Tools 1.8 and File Tools 1.11
 
 * The **Duplicate Finder** tab has **Copy which files** when it compares two folders: the files only in folder 1, the files only in folder 2, or both (File Toolkit 2.11 inside). It starts on Both each time. EXFO Tools 1.12 is unchanged.

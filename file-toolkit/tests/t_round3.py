@@ -6,7 +6,7 @@ import base64, csv, hashlib, io, os, re, sys, tempfile, openpyxl
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.11.html')
+PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'dist', 'FileToolkit_v2.12.html')
 VER = re.search(r'_v([0-9.]+)\.html$', PROG).group(1)
 HTML = open(PROG, encoding='utf-8').read()
 fails = []

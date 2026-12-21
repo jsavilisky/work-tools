@@ -29,8 +29,8 @@
     "sha": "c8ab45fc7f9278fe"
    },
    "ft": {
-    "file": "FileToolkit_v2.11.html",
-    "sha": "bbe70ec1b64637d0"
+    "file": "FileToolkit_v2.12.html",
+    "sha": "926d899b206a7b13"
    },
    "lbl": {
     "file": "Label_Maker_v1.7.html",
@@ -51,7 +51,7 @@
   },
   "shell": "67a34e3d83536b64",
   "tabs": "e1e11aca304be470",
-  "version": "1.11"
+  "version": "1.12"
  },
  "folder": {
   "parts": {
@@ -60,12 +60,12 @@
     "sha": "1c563d33b26a058c"
    },
    "ft": {
-    "file": "FileToolkit_v2.11.html",
-    "sha": "bbe70ec1b64637d0"
+    "file": "FileToolkit_v2.12.html",
+    "sha": "926d899b206a7b13"
    }
   },
   "shell": "67a34e3d83536b64",
-  "tabs": "2658efb3e3a934a3",
-  "version": "1.8"
+  "tabs": "5122f086732f0464",
+  "version": "1.9"
  }
 }

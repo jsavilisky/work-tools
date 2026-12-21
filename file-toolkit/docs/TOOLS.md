@@ -155,19 +155,22 @@ A folder is empty only if it holds no files, in it or in any folder inside it. H
 
 ## Split into Batches
 
-**What it does:** splits the files in one folder into several new folders with the same number of files in each. For example, 10,000 files become 10 folders of 1,000.
+**What it does:** splits the files in one folder, or the folders in one folder, into several new folders with the same number in each. For example, 10,000 files become 10 folders of 1,000, or 1,000 folders become 10 batch folders of 100 folders each (every folder keeps all of its files).
 
 **Steps**
 
-1. Choose the folder that holds the files.
-2. Pick **Files per folder** and enter 1000, or pick **Number of folders** and enter 10.
-3. Type what the folder names start with. They are numbered Batch_01, Batch_02 and so on, with enough digits to keep them in order.
-4. Choose the order the files are dealt out in: by file name, or by date modified (oldest first).
-5. Choose **Move** or **Copy**.
-6. Click **Preview**. Each folder is shown with its first and last file.
-7. Click **Split now** and confirm.
+1. Choose the folder that holds the files or folders.
+2. Pick **What to split**: **Files** or **Folders**.
+3. Pick **Files per folder** (**Folders per batch**) and enter 1000 (or 100), or pick **Number of folders** (**Number of batches**) and enter 10.
+4. Type what the new folder names start with. They are numbered Batch_01, Batch_02 and so on, with enough digits to keep them in order.
+5. Choose the order they are dealt out in: by name, or by date modified (oldest first; a folder counts as the date of the newest file inside it).
+6. Choose **Move** or **Copy**.
+7. Click **Preview**. Each new folder is shown with its first and last file or folder.
+8. Click **Split now** and confirm.
 
-**Watch out for:** only files directly in the chosen folder are split. With files per folder, the last folder gets whatever is left over (2,345 files at 1,000 each gives 1,000, 1,000 and 345). With number of folders, files are shared out as evenly as possible. Moving copies each file and then deletes the original, so very large files take longer.
+**Watch out for:** only files (or folders) directly in the chosen folder are split. With files per folder, the last folder gets whatever is left over (2,345 files at 1,000 each gives 1,000, 1,000 and 345). With number of folders, they are shared out as evenly as possible. Moving copies each file and then deletes the original, so very large files take longer.
+
+**Splitting folders:** each folder is copied into its batch with everything inside it, every file is checked to be identical to the original, and only then, when you chose **Move**, is the original folder removed (the browser cannot move a folder in one step, so a big job takes a while). If a file does not match or cannot be read, the half-made copy is removed and the original is left alone. Loose files next to the folders are left where they are, and the log says how many. Batch folders from an earlier run (a name that starts with the batch name and ends in digits) are not dealt out again. A folder whose name is already used in the batch folder is skipped and listed in the skipped-files log; with **Put them in a folder** its files are moved into the Skipped folder, with their subfolders.
 
 **Log file:** every time this tool changes, copies, renames, removes, saves or exports something, it downloads a log called FileToolkit_(tool)_(date)_(time).log.txt. The log lists the settings used, every file it touched and any problems. Previews don’t make one. Chrome may ask you to allow multiple downloads the first time.
 

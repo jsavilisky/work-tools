@@ -33,7 +33,7 @@
   "folder": {
     "title": "Folder Tools",
     "file": "Folder_Tools",
-    "version": "1.8",
+    "version": "1.9",
     "sub": "Sort, copy, check, rename and create folders and files",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
@@ -46,7 +46,7 @@
         {"id": "gather", "label": "Gather Files", "part": "ft", "pick": {"sel": "#tabs button[data-t=gather]"}, "desc": "Flatten folders, collect all the PDFs, or pull the files on a list."},
         {"id": "copycmp", "label": "Copy and Compare", "part": "ft", "pick": {"sel": "#tabs button[data-t=copycmp]"}, "desc": "Preview a copy, copy and verify it, or compare two folders."},
         {"id": "rename", "label": "Bulk Renamer", "part": "ft", "pick": {"sel": "#tabs button[data-t=rename]"}, "desc": "Put a serial number in front, find and replace, add text, or remove characters in file names."},
-        {"id": "split", "label": "Split into Batches", "part": "ft", "pick": {"sel": "#tabs button[data-t=split]"}, "desc": "Divide a big folder into folders of N files, or into N folders."}
+        {"id": "split", "label": "Split into Batches", "part": "ft", "pick": {"sel": "#tabs button[data-t=split]"}, "desc": "Divide a big folder of files or folders into folders of N, or into N folders."}
       ]},
       {"name": "Check", "tabs": [
         {"id": "report", "label": "Folder Report", "part": "ft", "pick": {"sel": "#tabs button[data-t=report]"}, "desc": "List folder names, folder sizes, or every file, and save the list as a text file, Excel or CSV."},
@@ -61,7 +61,7 @@
   "file": {
     "title": "File Tools",
     "file": "File_Tools",
-    "version": "1.11",
+    "version": "1.12",
     "sub": "Work with Excel workbooks, lists, PDFs and labels",
     "parts": {
       "ft":  {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
