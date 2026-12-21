@@ -6,27 +6,28 @@ Back to the [front page](../README.md).
 
 ## From File Toolkit
 
-All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.11](../file-toolkit/README.md) unless another program is named. File Toolkit v2.10 on 2026-12-21, v2.9 on 2026-12-20, v2.8 and v2.7 on 2026-12-18, v2.6 and v2.5 on 2026-12-16, v2.4 on 2026-12-15, v2.3 on 2026-12-14, v2.2 on 2026-12-10 and v2.1 on 2026-12-09.
+All retired 2026-12-01. The replacements are tabs in [File Toolkit v2.12](../file-toolkit/README.md) unless another program is named. File Toolkit v2.11 and v2.10 on 2026-12-21, v2.9 on 2026-12-20, v2.8 and v2.7 on 2026-12-18, v2.6 and v2.5 on 2026-12-16, v2.4 on 2026-12-15, v2.3 on 2026-12-14, v2.2 on 2026-12-10 and v2.1 on 2026-12-09.
 
 | Retired program | Replaced by |
 |---|---|
-| [File Toolkit v2.10](file-toolkit/FileToolkit_v2.10.html?raw=true) | File Toolkit v2.11: when the **Duplicate Finder** tab compares two folders, **Copy which files** chooses what is copied: the files only in folder 1, the files only in folder 2, or both |
-| [File Toolkit v2.9](file-toolkit/FileToolkit_v2.9.html?raw=true) | File Toolkit v2.11: the **Duplicate Finder** tab can also compare two folders and copy every file that is not in both into a third folder |
-| [File Toolkit v2.8](file-toolkit/FileToolkit_v2.8.html?raw=true) | File Toolkit v2.11: the **Save a log file** tick on every tab: untick it and no log file is saved (your choice is remembered) |
+| [File Toolkit v2.11](file-toolkit/FileToolkit_v2.11.html?raw=true) | File Toolkit v2.12: the **Split into Batches** tab has **What to split**, so it can also deal out the folders inside a folder into batch folders (each folder keeps everything inside it) |
+| [File Toolkit v2.10](file-toolkit/FileToolkit_v2.10.html?raw=true) | File Toolkit v2.12: when the **Duplicate Finder** tab compares two folders, **Copy which files** chooses what is copied: the files only in folder 1, the files only in folder 2, or both |
+| [File Toolkit v2.9](file-toolkit/FileToolkit_v2.9.html?raw=true) | File Toolkit v2.12: the **Duplicate Finder** tab can also compare two folders and copy every file that is not in both into a third folder |
+| [File Toolkit v2.8](file-toolkit/FileToolkit_v2.8.html?raw=true) | File Toolkit v2.12: the **Save a log file** tick on every tab: untick it and no log file is saved (your choice is remembered) |
 | [Launcher v1.5](file-toolkit/Launcher_v1.5.html?raw=true) | Launcher v1.6: shared code update, nothing you will notice |
-| [File Toolkit v2.7](file-toolkit/FileToolkit_v2.7.html?raw=true) | File Toolkit v2.11: the little **i** next to each setting and result, with a short explanation (the step-by-step help stays) |
+| [File Toolkit v2.7](file-toolkit/FileToolkit_v2.7.html?raw=true) | File Toolkit v2.12: the little **i** next to each setting and result, with a short explanation (the step-by-step help stays) |
 | [Launcher v1.4](file-toolkit/Launcher_v1.4.html?raw=true) | Launcher v1.6: shared code update, nothing you will notice |
-| [File Toolkit v2.6](file-toolkit/FileToolkit_v2.6.html?raw=true) | File Toolkit v2.11: every column in the Columns box has a tick box, so you can leave out the ones you do not need |
+| [File Toolkit v2.6](file-toolkit/FileToolkit_v2.6.html?raw=true) | File Toolkit v2.12: every column in the Columns box has a tick box, so you can leave out the ones you do not need |
 | [Launcher v1.3](file-toolkit/Launcher_v1.3.html?raw=true) | Launcher v1.6: shared code update, nothing you will notice |
-| [File Toolkit v2.5](file-toolkit/FileToolkit_v2.5.html?raw=true) | File Toolkit v2.11: **Bulk Renamer** can find and replace by pattern (`R###C####` becomes `R###-C####`), with an Advanced box and a legend of commands |
-| [File Toolkit v2.4](file-toolkit/FileToolkit_v2.4.html?raw=true) | File Toolkit v2.11: drag to sort the columns, and you choose what happens to skipped files (leave them, or put them in a Skipped folder), with an Excel log of why |
+| [File Toolkit v2.5](file-toolkit/FileToolkit_v2.5.html?raw=true) | File Toolkit v2.12: **Bulk Renamer** can find and replace by pattern (`R###C####` becomes `R###-C####`), with an Advanced box and a legend of commands |
+| [File Toolkit v2.4](file-toolkit/FileToolkit_v2.4.html?raw=true) | File Toolkit v2.12: drag to sort the columns, and you choose what happens to skipped files (leave them, or put them in a Skipped folder), with an Excel log of why |
 | [Launcher v1.2](file-toolkit/Launcher_v1.2.html?raw=true) | Launcher v1.6: shared code update, nothing you will notice |
-| [File Toolkit v2.3](file-toolkit/FileToolkit_v2.3.html?raw=true) | File Toolkit v2.11: light and dark, a name for every download, a Columns order for saved previews, drag a folder in |
+| [File Toolkit v2.3](file-toolkit/FileToolkit_v2.3.html?raw=true) | File Toolkit v2.12: light and dark, a name for every download, a Columns order for saved previews, drag a folder in |
 | [Launcher v1.1](file-toolkit/Launcher_v1.1.html?raw=true) | Launcher v1.6: light and dark |
-| [File Toolkit v2.2](file-toolkit/FileToolkit_v2.2.html?raw=true) | File Toolkit v2.11: the same tools, plus a **Refresh** button on every tab that starts only that tab over, and the Tabby Technologies look |
-| [File Toolkit v2.1](file-toolkit/FileToolkit_v2.1.html?raw=true) | File Toolkit v2.11 (the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte, and since 2.3 a **Refresh** button on every tab): the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte |
-| [File Toolkit v2.0](file-toolkit/FileToolkit_v2.0.html?raw=true) | File Toolkit v2.11 (v2.1 only removed the Snarky How-To tab) |
-| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.11, plus OTDR Trace Tools for its two PDF tabs |
+| [File Toolkit v2.2](file-toolkit/FileToolkit_v2.2.html?raw=true) | File Toolkit v2.12: the same tools, plus a **Refresh** button on every tab that starts only that tab over, and the Tabby Technologies look |
+| [File Toolkit v2.1](file-toolkit/FileToolkit_v2.1.html?raw=true) | File Toolkit v2.12 (the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte, and since 2.3 a **Refresh** button on every tab): the same tools with a better progress bar, **Save the preview as** Excel, CSV or text on every tab, and a Duplicate Finder that compares every byte |
+| [File Toolkit v2.0](file-toolkit/FileToolkit_v2.0.html?raw=true) | File Toolkit v2.12 (v2.1 only removed the Snarky How-To tab) |
+| [File Toolkit v1.0](file-toolkit/FileToolkit_v1.0.html?raw=true) | File Toolkit v2.12, plus OTDR Trace Tools for its two PDF tabs |
 | [Smart Organizer v1.0](file-toolkit/single-tools/SmartOrganizer_v1.0.html?raw=true) | **Organizer** |
 | [Organize by List v1.0](file-toolkit/single-tools/OrganizeByList_v1.0.html?raw=true) | **Organizer**, *A list of IDs that I paste* |
 | [Flatten Folders v1.0](file-toolkit/single-tools/FlattenFolders_v1.0.html?raw=true) | **Gather Files**, *Flatten folders* |
@@ -181,37 +182,39 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [File Tools v1.10](hubs/File_Tools_v1.10.html?raw=true) | 2026-12-21 | [File Tools v1.11](../hubs/README.md): the programs inside have File Toolkit 2.11, whose Duplicate Finder tab can choose which files to copy when it compares two folders |
-| [Folder Tools v1.7](hubs/Folder_Tools_v1.7.html?raw=true) | 2026-12-21 | [Folder Tools v1.8](../hubs/README.md): the Duplicate Finder tab can choose which files to copy when it compares two folders (only in folder 1, only in folder 2, or both) |
-| [File Tools v1.9](hubs/File_Tools_v1.9.html?raw=true) | 2026-12-20 | [File Tools v1.11](../hubs/README.md): the programs inside have File Toolkit 2.10, whose Duplicate Finder tab can compare two folders |
-| [Folder Tools v1.6](hubs/Folder_Tools_v1.6.html?raw=true) | 2026-12-20 | [Folder Tools v1.8](../hubs/README.md): the Duplicate Finder tab can compare two folders and copy every file that is not in both into a third folder |
-| [File Tools v1.8](hubs/File_Tools_v1.8.html?raw=true) | 2026-12-18 | [File Tools v1.11](../hubs/README.md): the programs inside have the **Save a log file** tick |
-| [Folder Tools v1.5](hubs/Folder_Tools_v1.5.html?raw=true) | 2026-12-18 | [Folder Tools v1.8](../hubs/README.md): the programs inside have the **Save a log file** tick |
+| [Folder Tools v1.8](hubs/Folder_Tools_v1.8.html?raw=true) | 2026-12-21 | [Folder Tools v1.9](../hubs/README.md): the Split into Batches tab can also deal out the folders inside a folder into batch folders |
+| [File Tools v1.11](hubs/File_Tools_v1.11.html?raw=true) | 2026-12-21 | [File Tools v1.12](../hubs/README.md): the programs inside have File Toolkit 2.12, whose Split into Batches tab can also split folders |
+| [File Tools v1.10](hubs/File_Tools_v1.10.html?raw=true) | 2026-12-21 | [File Tools v1.12](../hubs/README.md): the programs inside have File Toolkit 2.11, whose Duplicate Finder tab can choose which files to copy when it compares two folders |
+| [Folder Tools v1.7](hubs/Folder_Tools_v1.7.html?raw=true) | 2026-12-21 | [Folder Tools v1.9](../hubs/README.md): the Duplicate Finder tab can choose which files to copy when it compares two folders (only in folder 1, only in folder 2, or both) |
+| [File Tools v1.9](hubs/File_Tools_v1.9.html?raw=true) | 2026-12-20 | [File Tools v1.12](../hubs/README.md): the programs inside have File Toolkit 2.10, whose Duplicate Finder tab can compare two folders |
+| [Folder Tools v1.6](hubs/Folder_Tools_v1.6.html?raw=true) | 2026-12-20 | [Folder Tools v1.9](../hubs/README.md): the Duplicate Finder tab can compare two folders and copy every file that is not in both into a third folder |
+| [File Tools v1.8](hubs/File_Tools_v1.8.html?raw=true) | 2026-12-18 | [File Tools v1.12](../hubs/README.md): the programs inside have the **Save a log file** tick |
+| [Folder Tools v1.5](hubs/Folder_Tools_v1.5.html?raw=true) | 2026-12-18 | [Folder Tools v1.9](../hubs/README.md): the programs inside have the **Save a log file** tick |
 | [EXFO Tools v1.11](hubs/EXFO_Tools_v1.11.html?raw=true) | 2026-12-20 | [EXFO Tools v1.12](../hubs/README.md): the Rename tab can rename trace files and PDFs in one run, each with its own name |
 | [EXFO Tools v1.10](hubs/EXFO_Tools_v1.10.html?raw=true) | 2026-12-18 | [EXFO Tools v1.12](../hubs/README.md): the sections of the **Rename** tab fold away |
 | [EXFO Tools v1.9](hubs/EXFO_Tools_v1.9.html?raw=true) | 2026-12-18 | [EXFO Tools v1.12](../hubs/README.md): the programs inside have the **Save a log file** tick |
 | [EXFO Tools v1.8](hubs/EXFO_Tools_v1.8.html?raw=true) | 2026-12-18 | [EXFO Tools v1.12](../hubs/README.md): a new **Trace to PDF** tab, and one list of Rename recipes for trace fields and PDF fields |
 | [EXFO Tools v1.7](hubs/EXFO_Tools_v1.7.html?raw=true) | 2026-12-18 | [EXFO Tools v1.12](../hubs/README.md): the programs inside have the little **i** next to each setting and result, and OTDR Trace Tools and Test Times have Cable ID formats |
-| [Folder Tools v1.4](hubs/Folder_Tools_v1.4.html?raw=true) | 2026-12-18 | [Folder Tools v1.8](../hubs/README.md): the programs inside have the little **i** next to each setting and result |
-| [File Tools v1.7](hubs/File_Tools_v1.7.html?raw=true) | 2026-12-18 | [File Tools v1.11](../hubs/README.md): the programs inside have the little **i** next to each setting and result |
+| [Folder Tools v1.4](hubs/Folder_Tools_v1.4.html?raw=true) | 2026-12-18 | [Folder Tools v1.9](../hubs/README.md): the programs inside have the little **i** next to each setting and result |
+| [File Tools v1.7](hubs/File_Tools_v1.7.html?raw=true) | 2026-12-18 | [File Tools v1.12](../hubs/README.md): the programs inside have the little **i** next to each setting and result |
 | [EXFO Tools v1.6](hubs/EXFO_Tools_v1.6.html?raw=true) | 2026-12-17 | [EXFO Tools v1.12](../hubs/README.md): the **Test times** tab was taken out; it is now its own program, [Test Times by Fiber Count](../test-times/README.md) |
 | [EXFO Tools v1.5](hubs/EXFO_Tools_v1.5.html?raw=true) | 2026-12-17 | [EXFO Tools v1.12](../hubs/README.md): the **Test times** tab is now its own program, [Test Times by Fiber Count](../test-times/README.md) |
 | [EXFO Tools v1.4](hubs/EXFO_Tools_v1.4.html?raw=true) | 2026-12-17 | [EXFO Tools v1.12](../hubs/README.md): the **Test times** tab (v1.5 and v1.6 only) is now its own program, [Test Times by Fiber Count](../test-times/README.md) |
 | [EXFO Tools v1.3](hubs/EXFO_Tools_v1.3.html?raw=true) | 2026-12-17 | [EXFO Tools v1.12](../hubs/README.md): the new **Join PDFs by cable** tab |
 | [EXFO Tools v1.2](hubs/EXFO_Tools_v1.2.html?raw=true) | 2026-12-16 | [EXFO Tools v1.12](../hubs/README.md): leave out columns you do not need, and the Sort by ID report has two tabs |
-| [Folder Tools v1.3](hubs/Folder_Tools_v1.3.html?raw=true) | 2026-12-16 | [Folder Tools v1.8](../hubs/README.md): leave out columns you do not need, and Duplicate Finder's result lists are tabs |
-| [File Tools v1.6](hubs/File_Tools_v1.6.html?raw=true) | 2026-12-17 | [File Tools v1.11](../hubs/README.md): the **Test Time Averages** tab was taken out (the program itself is still in the Office tools download) |
-| [File Tools v1.5](hubs/File_Tools_v1.5.html?raw=true) | 2026-12-17 | [File Tools v1.11](../hubs/README.md): choose which columns go into the cleaned file, the merged file and the split files |
-| [File Tools v1.4](hubs/File_Tools_v1.4.html?raw=true) | 2026-12-16 | [File Tools v1.11](../hubs/README.md): leave out columns you do not need, and Excel Cleanup shows tabs |
-| [Folder Tools v1.2](hubs/Folder_Tools_v1.2.html?raw=true) | 2026-12-16 | [Folder Tools v1.8](../hubs/README.md): find and replace by pattern in Bulk Renamer |
-| [File Tools v1.3](hubs/File_Tools_v1.3.html?raw=true) | 2026-12-16 | [File Tools v1.11](../hubs/README.md): find and replace by pattern in Excel Cleanup |
+| [Folder Tools v1.3](hubs/Folder_Tools_v1.3.html?raw=true) | 2026-12-16 | [Folder Tools v1.9](../hubs/README.md): leave out columns you do not need, and Duplicate Finder's result lists are tabs |
+| [File Tools v1.6](hubs/File_Tools_v1.6.html?raw=true) | 2026-12-17 | [File Tools v1.12](../hubs/README.md): the **Test Time Averages** tab was taken out (the program itself is still in the Office tools download) |
+| [File Tools v1.5](hubs/File_Tools_v1.5.html?raw=true) | 2026-12-17 | [File Tools v1.12](../hubs/README.md): choose which columns go into the cleaned file, the merged file and the split files |
+| [File Tools v1.4](hubs/File_Tools_v1.4.html?raw=true) | 2026-12-16 | [File Tools v1.12](../hubs/README.md): leave out columns you do not need, and Excel Cleanup shows tabs |
+| [Folder Tools v1.2](hubs/Folder_Tools_v1.2.html?raw=true) | 2026-12-16 | [Folder Tools v1.9](../hubs/README.md): find and replace by pattern in Bulk Renamer |
+| [File Tools v1.3](hubs/File_Tools_v1.3.html?raw=true) | 2026-12-16 | [File Tools v1.12](../hubs/README.md): find and replace by pattern in Excel Cleanup |
 | [EXFO Tools v1.1](hubs/EXFO_Tools_v1.1.html?raw=true) | 2026-12-15 | [EXFO Tools v1.12](../hubs/README.md): drag to sort the columns, and skipped files in Sort by ID |
-| [Folder Tools v1.1](hubs/Folder_Tools_v1.1.html?raw=true) | 2026-12-15 | [Folder Tools v1.8](../hubs/README.md): drag to sort the columns, and you choose what happens to skipped files |
-| [File Tools v1.2](hubs/File_Tools_v1.2.html?raw=true) | 2026-12-15 | [File Tools v1.11](../hubs/README.md): drag to sort the columns, and a skipped-files log in Excel Match |
+| [Folder Tools v1.1](hubs/Folder_Tools_v1.1.html?raw=true) | 2026-12-15 | [Folder Tools v1.9](../hubs/README.md): drag to sort the columns, and you choose what happens to skipped files |
+| [File Tools v1.2](hubs/File_Tools_v1.2.html?raw=true) | 2026-12-15 | [File Tools v1.12](../hubs/README.md): drag to sort the columns, and a skipped-files log in Excel Match |
 | [EXFO Tools v1.0](hubs/EXFO_Tools_v1.0.html?raw=true) | 2026-12-14 | [EXFO Tools v1.12](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
-| [Folder Tools v1.0](hubs/Folder_Tools_v1.0.html?raw=true) | 2026-12-14 | [Folder Tools v1.8](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
-| [File Tools v1.1](hubs/File_Tools_v1.1.html?raw=true) | 2026-12-14 | [File Tools v1.11](../hubs/README.md): a **Look** button (light and dark), and the newer programs inside |
-| [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.11](../hubs/README.md): a **Look** button (light and dark), and Label Maker 1.2 (plain paper) |
+| [Folder Tools v1.0](hubs/Folder_Tools_v1.0.html?raw=true) | 2026-12-14 | [Folder Tools v1.9](../hubs/README.md): a **Look** button (light and dark) and the newer programs inside |
+| [File Tools v1.1](hubs/File_Tools_v1.1.html?raw=true) | 2026-12-14 | [File Tools v1.12](../hubs/README.md): a **Look** button (light and dark), and the newer programs inside |
+| [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.12](../hubs/README.md): a **Look** button (light and dark), and Label Maker 1.2 (plain paper) |
 
 ## Known problems in the old versions
 

@@ -2,6 +2,18 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.12 (2026-12-21)
+
+- **File Toolkit 2.12:**
+  - **Split into Batches: What to split.** A new first setting, **Files** (as before) or **Folders**. With **Folders**, the folders directly inside the chosen folder are dealt out into new batch folders (Batch_01, Batch_02, …) and every folder keeps everything inside it: its files and its own subfolders. For example 1,000 folders at **Folders per batch** 100 become 10 batch folders with 100 folders in each; **Number of batches** shares them out evenly over the number you give.
+  - **Move** copies each folder into its batch, checks every file byte for byte, and only then removes the original folder (the browser cannot move a folder in one step). If a file cannot be read or does not match, the half-made copy is removed and the original is left alone. **Copy** keeps the originals. **Stop** works between files.
+  - Loose files next to the folders are left where they are, and the log says how many. Batch folders from an earlier run (a name that starts with the batch name and ends in digits, and the skipped-files folder) are not dealt out again. A folder whose name is already used in the batch folder is skipped and listed; with **Put them in a folder** its files go into the Skipped folder with their subfolders.
+  - The order can be **Folder name** or **Date modified (oldest first)**, where a folder counts as the date of the newest file inside it. The amount starts at 100 for folders (1000 for files) until you type your own number. The batch name cannot be empty when you split folders.
+  - The settings, the preview, the question before it starts, the log and the info boxes say folders where they mean folders. Splitting files works as before.
+  - New test `tests/t_batches.py` (made-up folders only).
+- **Launcher 1.6:** unchanged.
+- **Retired:** File Toolkit 2.11 is in [`retired/file-toolkit/`](../retired/README.md).
+
 ## Release 2.11 (2026-12-21)
 
 - **File Toolkit 2.11:**
