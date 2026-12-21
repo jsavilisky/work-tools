@@ -5,7 +5,7 @@ import base64, csv, hashlib, io, os, random, re, sys, openpyxl
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.8.html')
+PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.9.html')
 HTML = open(PROG, encoding='utf-8').read()
 fails = []
 def check(name, ok, extra=''):
@@ -143,7 +143,7 @@ with sync_playwright() as p:
     check('the Excel list has every file once in the right sheet', {r[3] if r[2] == '(main folder)' else r[2] + '/' + r[3] for r in S['Only in folder 1'][1:]} == o1, S['Only in folder 1'][:3])
     check('the Excel "In both" sheet lists both copies of each set', len(S['In both']) - 1 == len(b1) + len(b2))
     check('the Excel list says how each file was decided', all(r[7] for r in S['Only in folder 1'][1:]) and any('different SHA-256' in (r[7] or '') for r in S['Only in folder 1'][1:]) and any('No file of this size' in (r[7] or '') for r in S['Only in folder 1'][1:]))
-    check('the saved name is the standard one', re.match(r'DuplicateFinder_v2\.8_.*\.xlsx$', d.suggested_filename or ''), d.suggested_filename)
+    check('the saved name is the standard one', re.match(r'DuplicateFinder_v2\.9_.*\.xlsx$', d.suggested_filename or ''), d.suggested_filename)
     pg.select_option('.sf2', 'c'); d = take_download(lambda: pg.click('.dx2')); t = dltext(d)
     rows = list(csv.reader(io.StringIO(t)))
     check('the CSV has a heading row and every file', rows[0][0] == 'Where' and len(rows) - 1 == len(o1) + len(o2) + len(b1) + len(b2), (rows[0], len(rows)))

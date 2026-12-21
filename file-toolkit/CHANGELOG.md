@@ -2,6 +2,16 @@
 
 Version numbers are in the file name of every program, in its page title and header, and in every log it writes. `dist/VERSIONS.txt` lists the exact files of a build. How to bump them is in the README under *Versioning*.
 
+## Release 2.11 (2026-12-21)
+
+- **File Toolkit 2.11:**
+  - **Duplicate Finder, compare two folders: Copy which files.** A drop-down next to **Copy the files that are not in both**: **Both** (the files only in folder 1 and the files only in folder 2, as before, and where it starts every time), **Only the files that are only in folder 1**, or **Only the files that are only in folder 2**. The lists always show everything; only the copy is limited. A file you did not choose is marked **Not copied** and a later copy with the other choice copies it, without comparing again.
+  - The question before copying, the log and the log file say which files were chosen. It has an **i** explanation and goes on its own line on a phone. The choice is not remembered.
+  - The engine is the same file as the Duplicate Finder program 2.9 uses (`src/compare.js`).
+  - New test `tests/t_which.py` (made-up files only).
+- **Launcher 1.6:** unchanged.
+- **Retired:** File Toolkit 2.10 is in [`retired/file-toolkit/`](../retired/README.md).
+
 ## Release 2.10 (2026-12-20)
 
 - **File Toolkit 2.10:**

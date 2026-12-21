@@ -3,7 +3,7 @@
    What it does: looks at every file in folder 1 and folder 2 (sub-folders too) and sorts them into
      - files that are IN BOTH (the same bytes exist on the other side, whatever the name), and
      - files that are ONLY IN ONE folder.
-   Then it can copy the files that are only in one folder into a third folder, keeping each file's sub-folder path.
+   Then it can copy the files that are only in one folder into a third folder, keeping each file's sub-folder path. Round 20: the person chooses which of the two sets is copied (only in folder 1, only in folder 2, or both).
    Nothing is ever moved or deleted. Folders 1 and 2 are only read.
    D  = {pool, sha256File, groupIdentical, sameFile, fileOf, exists, copyChecked, extOf}   (the program's own byte-for-byte functions)
    ui = {get stop(), log(msg,cls), phase(), prog(v,max,text), yld(), rec(line), skipped(item)}  ===== */
@@ -101,6 +101,23 @@ async function copy(D,list,dest,o,ui){
     finally{ui.prog(++n,jobs.length,`${num(n)} of ${num(jobs.length)} files`);await ui.yld()}},ui);
   return{total:jobs.length,copied,there,renamed,changed,fail,bytes}}
 
+/* ---- which files get copied (Round 20): the files only in folder 1, the files only in folder 2, or both. The comparison always shows everything; only the copy is limited ---- */
+const WHICH=[['both','Both: the files only in folder 1 and in folder 2'],['1','Only the files that are only in folder 1'],['2','Only the files that are only in folder 2']];
+const whichSides=w=>w==='1'?[1]:w==='2'?[2]:[1,2];
+const whichText=w=>(WHICH.find(x=>x[0]===w)||WHICH[0])[1];
+const DONE=/^(Copied|Not copied: an identical)/;
+/* what is still to copy for this choice: the chosen side(s), without the files that were already copied (or already there) in an earlier run */
+function toCopy(R,w){const s=whichSides(w),list=[];let found=0;
+  [0,1].forEach(i=>{if(!s.includes(i+1))return;found+=R.only[i].length;list.push(...R.only[i].filter(x=>!DONE.test(x.res||'')))});
+  return{list,found,sides:s}}
+/* the line of the question before copying that says which files these are (N = the two folder names) */
+const whichNote=(w,N)=>w==='1'?`These are the files that are only in folder 1 (“${N[0]}”), as chosen in “Copy which files”. The files that are only in folder 2 and the files that are in both folders are not copied.`
+  :w==='2'?`These are the files that are only in folder 2 (“${N[1]}”), as chosen in “Copy which files”. The files that are only in folder 1 and the files that are in both folders are not copied.`
+  :`These are the files that are only in folder 1 (“${N[0]}”) or only in folder 2 (“${N[1]}”). Files that are in both folders are not copied.`;
+/* the files of the side that was not chosen are marked, so the saved list says why they were not copied; a later copy with another choice copies them */
+function markLeft(R,w){const s=whichSides(w);let n=0;
+  [0,1].forEach(i=>{if(s.includes(i+1))return;R.only[i].forEach(x=>{if(!DONE.test(x.res||'')){x.res=`Not copied: you chose to copy only the files that are only in folder ${w}`;n++}})});return n}
+
 /* ---- the lists that can be saved (all of them, however many show on screen) ---- */
 const H=['Where','Set','Folder','File name','Size (bytes)','Modified','SHA-256 (whole file)','How it was decided','What happened'];
 function rows(R,when){const r=(where,x,set)=>[where,set||'',dirOf(x),x.n,x.size==null?'':x.size,x.t?when(x.t):'',x.hash||'',x.how||'',x.res||''];
@@ -118,4 +135,4 @@ function text(R,o,when){const t=R.stats,L=[o.program.toUpperCase()+' – folder 
   if(R.both.length){L.push('IN BOTH ('+R.both.length+' sets)','');R.both.forEach(s=>{L.push(`Set ${s.n}  (${fmt(s.size)} each, SHA-256 ${s.hash})`);s.files.forEach(x=>L.push(`   folder ${x.side}  ${path(x)}  (${when(x.t)})`));L.push('')})}
   if(R.lost.length){L.push('COULD NOT BE READ ('+R.lost.length+')');R.lost.forEach(x=>L.push(`   folder ${x.side}  ${path(x)}  – ${x.err}`));L.push('')}
   return L}
-return{compare,copy,H,rows,sumRows,text,dirOf,path,pl,fmt,coll}})();
+return{compare,copy,WHICH,whichSides,whichText,whichNote,toCopy,markLeft,H,rows,sumRows,text,dirOf,path,pl,fmt,coll}})();
