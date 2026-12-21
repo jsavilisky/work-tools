@@ -2,6 +2,15 @@
 
 Newest first. The version number is in each program's file name, page title, header and log.
 
+## Duplicate Finder v2.9 - 2026-12-21
+
+- **Copy which files.** In **Compare two folders and copy what is not in both**, a drop-down next to the copy button chooses what is copied: **Both** (the files only in folder 1 and the files only in folder 2, as before), **Only the files that are only in folder 1**, or **Only the files that are only in folder 2**. The comparison and its tabs always show everything; only the copy is limited.
+- A file you did not choose is left alone and marked **Not copied** in the list. Choose the other side and click **Copy** again (no new comparison needed) to copy it. A file already copied is not copied twice.
+- The question before copying, the log and the log file say which files were chosen. It starts on **Both** each time the program opens (not remembered), has an **i** explanation, and goes on its own line on a phone.
+- The engine is still shared with the Duplicate Finder tab of File Toolkit 2.11, so both give the same answer.
+- New test `duplicate-finder/tests/t_which.py` (made-up files only). Date Folder Creator is unchanged at 2.7.
+- **Retired:** Duplicate Finder 2.8 is in [`retired/folder-tools/`](../retired/README.md).
+
 ## Duplicate Finder v2.8 - 2026-12-20
 
 - **Compare two folders and copy what is not in both.** A **Task** box at the top of the program: **Find duplicates inside one folder** (as before) or **Compare two folders and copy what is not in both**. Choose folder 1, folder 2 and a folder for the copies; the three must be separate. The program looks at every file in both folders (sub-folders too). A file is **in both** when a file with exactly the same bytes is in the other folder, whatever its name (same size, then SHA-256 of the whole file, then a byte-for-byte comparison). Every file that is in only one folder is copied into the third folder, keeping its folder path. A name already used by a different file gets `(2)`, `(3)`. Folders 1 and 2 are only read. Each copy is checked byte for byte.

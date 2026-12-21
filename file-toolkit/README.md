@@ -4,7 +4,7 @@
 
 A browser-based tool for sorting, renaming, checking, copying and cleaning up big piles of files and folders, and for matching Excel lists. Built for work where one folder can hold thousands of files and a silent mistake is costly.
 
-**Release 2.10** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
+**Release 2.11** · one program with nine tool tabs, plus the Launcher · single `.html` files · no install, no internet, no server · runs from a thumb drive in Chrome or Edge.
 
 Reading and renaming OTDR reports and traces is done by [OTDR Trace Tools](../otdr-trace-tools/README.md).
 
@@ -97,7 +97,7 @@ Tested by [`tests/t_refresh.py`](tests/t_refresh.py): all 11 tabs have the butto
 
 | Program | File | Version | What it does |
 |---|---|---|---|
-| **File Toolkit** | [`dist/FileToolkit_v2.10.html`](dist/FileToolkit_v2.10.html) (also in the thumb-drive `Programs/` folder) | 2.10 | Nine tool tabs, plus About and Settings |
+| **File Toolkit** | [`dist/FileToolkit_v2.11.html`](dist/FileToolkit_v2.11.html) (also in the thumb-drive `Programs/` folder) | 2.11 | Nine tool tabs, plus About and Settings |
 | **Launcher** | `dist/thumb-drive/FileToolkit/Launcher_v1.6.html` | 1.5 | A menu for the programs on your thumb drive; add, remove, group |
 
 The version number is in the file name, the page title, the page header and every log the program writes. `dist/VERSIONS.txt` lists the exact files in the current build. The single-tool programs, older versions of File Toolkit and Kit Builder are in [`retired/`](../retired/README.md).
@@ -113,7 +113,7 @@ The version number is in the file name, the page title, the page header and ever
 | **Folder Check** | Folders with no PDF; empty folders; names that break your rules | No-PDF Check, Empty Folder Cleaner, Name Pattern Checker |
 | **Bulk Renamer** | Serial number to the front; find and replace; find and replace by pattern (`R###C####` → `R###-C####`); add text; remove characters | Bulk Renamer |
 | **Split into Batches** | Folders of N files, or N folders | Split into Batches |
-| **Duplicate Finder** | Find files that are identical byte for byte and move the extras aside; or **compare two folders** and copy every file that is not in both into a third folder; save the list | Duplicate Finder |
+| **Duplicate Finder** | Find files that are identical byte for byte and move the extras aside; or **compare two folders** and copy the files that are only in one of them (folder 1's, folder 2's or both, as you choose) into a third folder; save the list | Duplicate Finder |
 | **Excel Match** | Between two workbooks, or inside one sheet | Excel Match |
 
 Full step-by-step instructions are in [`docs/TOOLS.md`](docs/TOOLS.md). They are also in the side panel of each tab.
@@ -125,7 +125,7 @@ Full step-by-step instructions are in [`docs/TOOLS.md`](docs/TOOLS.md). They are
 - **Better progress bar on every tool:** what it is doing, "x of y", the percent and about how long is left. It works while folders are being read too, and **Stop** works at any point. The screen is kept awake.
 - **Save the preview as Excel, CSV or text** on every tab that shows a preview or a result list. The file holds every row.
 - **Duplicate Finder** compares every byte (same size, SHA-256 of the whole file, then byte for byte). The two rough modes were removed. A `.pdf`, a `.trc` and a `.sor` with the same information are different files.
-- **Duplicate Finder, compare two folders** (new in 2.10): set **Task** to *Compare two folders and copy what is not in both*, choose folder 1, folder 2 and a folder for the copies (three separate folders), click **Compare the folders** (read only), then **Copy the files that are not in both**. A file is *in both* when a file with exactly the same bytes is in the other folder, whatever its name. Folder 1 has 1, 2, 3 and folder 2 has 2, 3, 4: 1 and 4 are copied. Each file keeps its folder path; a name already used by a different file gets `(2)`; the originals are never touched; each copy is checked byte for byte. The same task is in the [Duplicate Finder program](../folder-tools/duplicate-finder/README.md) (2.8).
+- **Duplicate Finder, compare two folders** (new in 2.10): set **Task** to *Compare two folders and copy what is not in both*, choose folder 1, folder 2 and a folder for the copies (three separate folders), click **Compare the folders** (read only), then choose **Copy which files** and click **Copy the files that are not in both**. A file is *in both* when a file with exactly the same bytes is in the other folder, whatever its name. Folder 1 has 1, 2, 3 and folder 2 has 2, 3, 4: 1 and 4 are copied. Each file keeps its folder path; a name already used by a different file gets `(2)`; the originals are never touched; each copy is checked byte for byte. **Copy which files** (new in 2.11) is **Both** to start with (the files only in folder 1 and the files only in folder 2), or *Only the files that are only in folder 1*, or *Only the files that are only in folder 2*. It only limits the copy: the lists always show everything, the files you did not choose are marked *Not copied* and a later copy with the other choice copies them, and the choice is not remembered. The same task and choice are in the [Duplicate Finder program](../folder-tools/duplicate-finder/README.md) (2.9).
 
 ## What changed in 2.0
 
@@ -145,17 +145,17 @@ The tools were combined without dropping a job. These behaviours are different o
 
 ### 1. Just the program
 
-Open `FileToolkit_v2.10.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
+Open `FileToolkit_v2.11.html` in Chrome or Edge. Click a tab, click **Choose folder…**, and follow the panel on the right. The **Settings** tab lets you hide tabs you don't use and put the rest in your preferred order.
 
 ### 2. A thumb drive with the Launcher
 
-Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.10.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.6.html` from inside it.
+Download the [thumb drive set](../downloads/File-Toolkit-ThumbDrive_v2.11.zip?raw=true), unzip it and copy the `FileToolkit` folder to the drive. Then open `Launcher_v1.6.html` from inside it.
 
 ```
 E:\FileToolkit\
 ├── Launcher_v1.6.html
 ├── Programs\
-│   ├── FileToolkit_v2.10.html
+│   ├── FileToolkit_v2.11.html
 │   └── OTDR_Trace_Tools_v2.4.html
 └── Data\                     written by the Launcher (launcher.json, launcher-log.txt)
 ```
@@ -226,7 +226,7 @@ A small menu program for a thumb drive.
 
 ## Versioning
 
-Every program shows its version number in four places: the file name (`FileToolkit_v2.10.html`), the browser tab title, the page header, and its logs.
+Every program shows its version number in four places: the file name (`FileToolkit_v2.11.html`), the browser tab title, the page header, and its logs.
 
 Where the numbers live: the `VERSIONS` and `RELEASE` constants at the top of [`build.py`](build.py).
 
@@ -250,10 +250,10 @@ file-toolkit/
 ├── build.py                 builds everything in dist/ (Python 3, nothing else needed)
 ├── dist/                    the finished programs; open these
 │   ├── VERSIONS.txt
-│   ├── FileToolkit_v2.10.html
+│   ├── FileToolkit_v2.11.html
 │   └── thumb-drive/FileToolkit/         copy this folder to a drive
 │       ├── Launcher_v1.6.html
-│       ├── Programs/FileToolkit_v2.10.html
+│       ├── Programs/FileToolkit_v2.11.html
 │       └── Data/
 ├── src/
 │   ├── toolkit.src.html     source for File Toolkit (the tabs)
@@ -267,7 +267,8 @@ file-toolkit/
 │   └── TOOLS.md             step-by-step reference, one section per tab
 ├── tests/
 │   ├── t_toolkit.py         browser test: progress, Stop, saved previews, Duplicate Finder
-│   └── t_two.py             browser test: Duplicate Finder, compare two folders
+│   ├── t_two.py             browser test: Duplicate Finder, compare two folders
+│   └── t_which.py           browser test: Duplicate Finder, "Copy which files"
 └── test-data/
     ├── README.md
     ├── FileToolkit_TestData.zip

@@ -5,11 +5,11 @@
 - [Date Folder Creator](#date-folder-creator-v26): make year, month, week and day folders for a date range
 - [Duplicate Finder](#duplicate-finder-v26): find files that are identical byte for byte, and set the extras aside
 
-## Duplicate Finder v2.8
+## Duplicate Finder v2.9
 
-Finds files that are the same **byte for byte** (same size, then a SHA-256 of the whole file, then each extra copy compared with the copy that stays), lists them in sets, saves the list as Excel, CSV or text, and can move the extras into a `Duplicates` folder. It can also **compare two folders** and copy every file that is not in both into a third folder (new in 2.8). A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted.
+Finds files that are the same **byte for byte** (same size, then a SHA-256 of the whole file, then each extra copy compared with the copy that stays), lists them in sets, saves the list as Excel, CSV or text, and can move the extras into a `Duplicates` folder. It can also **compare two folders** and copy the files that are only in one of them (folder 1's, folder 2's or both, as you choose) into a third folder (new in 2.8; the choice is new in 2.9). A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted.
 
-Program: [`programs/Duplicate_Finder_v2.8.html`](programs/Duplicate_Finder_v2.8.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
+Program: [`programs/Duplicate_Finder_v2.9.html`](programs/Duplicate_Finder_v2.9.html) · Details, safety rules and tests: [`duplicate-finder/README.md`](duplicate-finder/README.md)
 
 ## Date Folder Creator v2.6
 
@@ -17,7 +17,16 @@ Makes a tree of date folders for a date range, so you don't have to type hundred
 
 Program: [`programs/Date_Folder_Creator_v2.7.html`](programs/Date_Folder_Creator_v2.7.html) · In the browser at the permanent address [`open/date-folder-creator/`](https://jsavilisky.github.io/work-tools/open/date-folder-creator/)
 
-### What's new in Duplicate Finder v2.8
+### What's new in Duplicate Finder v2.9
+
+- **Copy which files.** When you compare two folders, a drop-down next to **Copy the files that are not in both** chooses what is copied: **Both** (the files only in folder 1 and the files only in folder 2, as before), **Only the files that are only in folder 1**, or **Only the files that are only in folder 2**. The comparison and its lists always show everything; the choice only limits the copy.
+- A file you did not choose is left alone and marked **Not copied** in the list (the **What happened** column of the saved list says why). Choose the other side and click Copy again, without comparing again, to copy it. A file already copied is not copied twice.
+- The question before copying, the log and the log file say which files were chosen. It starts on **Both** every time the program opens (the choice is not remembered), and it has an **i** explanation.
+- On a phone the drop-down goes on its own line.
+- Tests: new `tests/t_which.py` in `duplicate-finder/tests/` (made-up files only). The same choice is in the Duplicate Finder tab of File Toolkit 2.11.
+- **Retired:** Duplicate Finder 2.8 is in [`retired/folder-tools/`](../retired/README.md). Date Folder Creator stays at 2.7.
+
+### What was new in Duplicate Finder v2.8
 
 - **Compare two folders and copy what is not in both.** A **Task** box at the top. Choose folder 1, folder 2 and a folder for the copies. A file counts as in both when a file with exactly the same bytes is in the other folder (the name does not matter). Every file that is in only one folder is copied into the third folder, keeping its folder path; the originals are not touched. Folder 1 has 1, 2, 3 and folder 2 has 2, 3, 4: 1 and 4 are copied. The result is in tabs and can be saved as Excel, CSV or text. Details in the [Duplicate Finder README](duplicate-finder/README.md#compare-two-folders-and-copy-what-is-not-in-both).
 - On a phone, the result tables no longer make the page wider than the screen.

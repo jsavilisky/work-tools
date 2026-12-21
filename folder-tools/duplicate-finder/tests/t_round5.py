@@ -5,7 +5,7 @@ import base64, csv, hashlib, io, os, random, re, sys, time, openpyxl
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.8.html')
+PROG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'programs', 'Duplicate_Finder_v2.9.html')
 HTML = open(PROG, encoding='utf-8').read()
 fails = []
 def check(name, ok, extra=''):
