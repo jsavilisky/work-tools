@@ -1,12 +1,12 @@
 # Job Bid Calculator
 
-**Just want to download?** [Tap here for Job Bid Calculator v1.0](../downloads/single/Job_Bid_Calculator_v1.0.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** [Tap here for Job Bid Calculator v1.1](../downloads/single/Job_Bid_Calculator_v1.1.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. (Version 1.0, the first round, is still here too: [v1.0](../downloads/single/Job_Bid_Calculator_v1.0.zip?raw=true).)
 
-## Job Bid Calculator v1.0
+## Job Bid Calculator v1.1
 
 Turns the numbers from [Test Times by Fiber Count](../test-times/README.md) into **hours and days for a bid**. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Test Times by Fiber Count is not changed: this is its own program.
 
-Program: [`Job_Bid_Calculator_v1.0.html`](Job_Bid_Calculator_v1.0.html) · Open it in the browser at the permanent address [`open/job-bid-calculator/`](https://jsavilisky.github.io/work-tools/open/job-bid-calculator/)
+Program: [`Job_Bid_Calculator_v1.1.html`](Job_Bid_Calculator_v1.1.html) · Open it in the browser at the permanent address [`open/job-bid-calculator/`](https://jsavilisky.github.io/work-tools/open/job-bid-calculator/) · The first version, [`Job_Bid_Calculator_v1.0.html`](Job_Bid_Calculator_v1.0.html), stays at [`open/job-bid-calculator-1-0/`](https://jsavilisky.github.io/work-tools/open/job-bid-calculator-1-0/) until it is removed on request.
 
 It has two tabs, and an **i** button next to every setting and every column that explains it in plain words. Time is written the way people say it, **1 hour 34 minutes**, with the decimal beside it (**1.57 h**) so a manager can check the math by hand.
 
@@ -34,10 +34,20 @@ Type the job; the result and the working update as you type, and the job is kept
 - Working time on the cables = (hours per cable × cables, added up over the lines + minutes between cables × cables) × (1 + the three percents). Setup and tear down per cable is added to that, the total is divided by the testers, and setup and tear down for the job is added. Work in one day = working day − breaks − lunch − setup and tear down per day. Days = working time ÷ work in one day.
 - Keep the memory file private: it holds Cable IDs and file names. It is never part of this repository.
 
-### Later (version 1.1)
+### What version 1.1 adds (made for managers who are not technical)
 
-Save and reopen a bid, the Excel and PDF bid sheet, and a shared settings file with the company-wide start values.
+- **The big button.** At the top of both tabs one big button always says what to do next: *Start here: pick your memory file*, then *Next: type the cables in your job*, *Next: type a name for this job*, *Next: save this bid*, *Next: make the bid sheet to print or send*. Pressing it does the step.
+- **How to use this.** Three steps with a picture each. It opens the first time the page is opened and is one tap away after that.
+- **Plain words.** The memory file and the bid file each have a sentence beside them. The word JSON is never shown. A message that says something is wrong also says what to do about it.
+- **Save and reopen a bid.** *Save this bid* writes a **bid file**: the job, the result that was on screen, and **the rates it was made with** (the memory file name and date, the rate table, the counting settings, the cables still to check). *Open a saved bid* brings everything back exactly. *Save as a new file* makes a second bid file. The page says when the bid has changed since it was saved, and the browser warns before the tab is closed with unsaved changes.
+- **A reopened bid keeps its old rates.** If a newer memory file is picked, a bid that is already made does not move. **Refresh the rates from the latest memory file** shows how many hours and days the bid would go up or down, then asks. The older bid file is only replaced when you press Save this bid (or save the refreshed one as a new file to keep both).
+- **Bid sheet.** A **PDF** or an **Excel** file for a manager: job and result, the cables, the working step by step, how far each percent box can move it, and the rates used with where they came from. The Excel file has the sheets Bid, Job lines, The working, Minus and plus and Rates used.
+- **Company settings file.** One file with the company start values: the working day, breaks and lunch, how to count, the date to start from and the Cable ID formats. It is opened and saved on the Rates tab. A box on the job that was already changed by hand keeps what was typed; boxes still at the old start value take the new one. A new job starts from the company values.
+- **Use only tests from this date.** A cable whose first counted test is before that date is left out as a whole.
+- **Cables still to check.** The Rates tab lists the cables that still have a flag in Test Times, and the Job result shows a red warning with the count.
+
+Version 1.0 stays unchanged and still opens and works. The memory file is only ever read. A saved bid file is a private record of what was quoted: keep it out of this repository (it names the memory file and the rates, and the memory file holds Cable IDs).
 
 ### Tests
 
-`python3 bid-calculator/tests/t_bid.py` (every PDF and cable in it is made up).
+`python3 bid-calculator/tests/t_bid.py` (checks 1.0 and 1.1) and `python3 bid-calculator/tests/t_bid11.py` (the 1.1 features: the big button, the bid file, the old and refreshed rates, the Excel and PDF sheet, the settings file). Set `VERSION=1.0` to test the first version. Every PDF and cable in them is made up.
