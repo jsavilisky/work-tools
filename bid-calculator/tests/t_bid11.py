@@ -358,11 +358,11 @@ with sync_playwright() as p:
     # ---------- 12. the cables still to check ----------
     fresh(); pickmem('mem1.json'); tab('rat')
     tab('rat')
-    check('the Rates tab says how many cables still have a flag in Test Times', pg.locator('#pRat .flagbox summary').inner_text().startswith('14 cables to check'), pg.locator('#pRat .flagbox summary').inner_text() if pg.locator('#pRat .flagbox').count() else 'no box')
+    check('the Rates tab says how many cables still have a flag in Test Times', pg.locator('#pRat .flagbox h3').inner_text().startswith('14 cables still need a fiber count or may have a wrong one'), pg.locator('#pRat .flagbox h3').inner_text() if pg.locator('#pRat .flagbox').count() else 'no box')
     ft = pg.locator('#pRat .flagbox').text_content()
     check('the list gives the cable and why (connectors missing between 1 and N)', 'missing between 1 and' in ft and '39261000001-R101-C0001' in ft, ft[:300])
     tab('job'); line(0, 12, 10); pg.wait_for_timeout(200)
-    check('the Job result carries a red warning about the flags', '14 cables in the memory file still have a flag' in pg.locator('#pJob .jobRes .note.bad').first.inner_text())
+    check('the Job result carries a red warning about the flags', '14 cables in the memory file still need a fiber count or may have a wrong one' in pg.locator('#pJob .jobRes .note.bad').first.inner_text(), pg.locator('#pJob .jobRes .note.bad').all_inner_texts())
     fresh(); pickmem('mem_fixed.json'); tab('rat')
     check('when every cable is fixed there is no flag box and no warning', pg.locator('#pRat .flagbox').count() == 0)
     tab('job'); line(0, 12, 10); pg.wait_for_timeout(200)

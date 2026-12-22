@@ -1,5 +1,17 @@
 # Changelog: Job Bid Calculator
 
+## 1.2 (2026-12-22)
+
+Made after a photo of the Rates tab on real data: "1,028 cables to check" next to a table of 79 cables looked like a mistake. The numbers were right, the words were not.
+
+- **The red box now says what it means:** *1,028 cables still need a fiber count or may have a wrong one*, and how many of them have no fiber count at all (those are **not in the rate table**). It used to say *to check*, which sounded finished.
+- **A new tile, In the rate table:** *79 of 1,194*, with why the others are left out (no fiber count, only one test, over the limit).
+- **A suggestion, never switched on by itself:** when cables have no fiber count, the red box has a button **Work out the fiber count from the connectors…**. It shows how many cables it would add, which new fiber counts appear, and how many cables with only one connector would land in a 2F row, and asks. **Cancel** changes nothing; **Turn it on** ticks the setting (it can be turned off again under How to count).
+- **A red warning on the Job result when the rate table uses under half of the cables found**, with how many have no fiber count and what to do. The warning about cables that still need a fiber count is in the same plain words.
+- **The bid sheet (PDF and Excel) says how many cables the rates came from**, out of how many were found, and why the others were left out. The warnings are on the sheet too.
+- A bid saved with 1.1 opens in 1.2 and shows the same new warning and tile (they are worked out from the rates saved in the bid; the bid file format is unchanged).
+- Tests: `tests/t_bid12.py` (new, made-up cables only: a memory file where most cables have no fiber count in their names); `t_bid.py` and `t_bid11.py` pass on 1.2.
+
 ## 1.1 (2026-12-22)
 
 Round 2. Made for managers who are not technical: plain words, one big button that always says what to do next, and nothing to learn first.
