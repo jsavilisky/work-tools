@@ -219,11 +219,10 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 ## Job Bid Calculator
 
-Job Bid Calculator v1.0 is **not** retired: it stays on the tools page beside the newest version until you say to remove it.
-
 | Retired program | Retired | Replaced by |
 |---|---|---|
 | [Job Bid Calculator v1.1](bid-calculator/Job_Bid_Calculator_v1.1.html?raw=true) | 2026-12-22 | [Job Bid Calculator v1.2](../bid-calculator/README.md): the Rates tab says how many cables are in the rate table (for example 79 of 1,194), the red box says in plain words what it means and offers the connector setting with a preview, and the Job result warns when the table uses under half of the cables |
+| [Job Bid Calculator v1.0](bid-calculator/Job_Bid_Calculator_v1.0.html?raw=true) | 2026-12-22 | [Job Bid Calculator v1.2](../bid-calculator/README.md): the first round, which turned the Test Times memory file into a rate table and a job calculator. Version 1.1 added saving a bid, the bid sheet and the company settings file, and 1.2 says how many cables the rates really use. |
 
 ## Known problems in the old versions
 

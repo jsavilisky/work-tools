@@ -1,4 +1,4 @@
-"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.3
+"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.4
 Run from the repository folder:  py tools\\make_index.py   (Windows)
 
 index.html is the page at https://jsavilisky.github.io/work-tools/ . Each program is a row: name, then
@@ -28,7 +28,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.3"
+PAGE_VERSION = "1.4"
 
 # web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
 # zip: the download.
@@ -60,11 +60,6 @@ TOOLS = [
          zip="downloads/single/Job_Bid_Calculator_v*.zip",
          desc="Turn the Test Times memory file into hours and days for a bid: a rate table by fiber count, and a job calculator with breaks, lunch, setup, tear down and plus-or-minus percent boxes. The working is shown so you can check it by hand. Version 1.1 added a big Start here button, saving and reopening a bid (it keeps the rates the bid was made with), a PDF or Excel bid sheet, and a company settings file. Version 1.2 says how many cables the rate table really uses and warns when that is a small part of them."),
     # kept on the page next to the newest version until you say to remove it (see retired/README.md for how a version is retired)
-    dict(name="Job Bid Calculator, first version",
-         web="bid-calculator/Job_Bid_Calculator_v1.0.html",
-         fixed="open/job-bid-calculator-1-0/",
-         zip="downloads/single/Job_Bid_Calculator_v1.0.zip",
-         desc="Round 1 of the Job Bid Calculator, kept here beside the newest version until you say to remove it: the rate table by fiber count and the job calculator, without saving a bid or the bid sheet."),
     dict(name="Cable Scan Log",
          web="cable-scan-log/programs/Cable_Scan_Log_v*.html",
          fixed="cable-scan-log/programs/",

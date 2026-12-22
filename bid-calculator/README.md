@@ -1,12 +1,12 @@
 # Job Bid Calculator
 
-**Just want to download?** [Tap here for Job Bid Calculator v1.2](../downloads/single/Job_Bid_Calculator_v1.2.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. (Version 1.0, the first round, is still here too: [v1.0](../downloads/single/Job_Bid_Calculator_v1.0.zip?raw=true).)
+**Just want to download?** [Tap here for Job Bid Calculator v1.2](../downloads/single/Job_Bid_Calculator_v1.2.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. (Version 1.0, the first round, is retired: its file is in the [retired](../retired/README.md) folder.)
 
 ## Job Bid Calculator v1.2
 
 Turns the numbers from [Test Times by Fiber Count](../test-times/README.md) into **hours and days for a bid**. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Test Times by Fiber Count is not changed: this is its own program.
 
-Program: [`Job_Bid_Calculator_v1.2.html`](Job_Bid_Calculator_v1.2.html) · Open it in the browser at the permanent address [`open/job-bid-calculator/`](https://jsavilisky.github.io/work-tools/open/job-bid-calculator/) · The first version, [`Job_Bid_Calculator_v1.0.html`](Job_Bid_Calculator_v1.0.html), stays at [`open/job-bid-calculator-1-0/`](https://jsavilisky.github.io/work-tools/open/job-bid-calculator-1-0/) until it is removed on request.
+Program: [`Job_Bid_Calculator_v1.2.html`](Job_Bid_Calculator_v1.2.html) · Open it in the browser at the permanent address [`open/job-bid-calculator/`](https://jsavilisky.github.io/work-tools/open/job-bid-calculator/) · The first version, 1.0, was retired on 2026-12-22 (its file is in the [retired](../retired/README.md) folder, and it has no web address any more).
 
 It has two tabs, and an **i** button next to every setting and every column that explains it in plain words. Time is written the way people say it, **1 hour 34 minutes**, with the decimal beside it (**1.57 h**) so a manager can check the math by hand.
 
@@ -53,8 +53,8 @@ Type the job; the result and the working update as you type, and the job is kept
 - **A suggestion for cables with no fiber count.** The red box has the button **Work out the fiber count from the connectors…**. It shows how many cables it would add, the new fiber counts, and how many cables with only one connector would land in a 2F row, then asks. Nothing is switched on until you press **Turn it on**; it can be turned off again under How to count. A cable that was only partly tested lands in the wrong row, so look at the table afterward.
 - **A red warning on the Job result when the table uses under half of the cables found**, so a manager sees it where the bid is. It is on the bid sheet too, with a line saying how many cables the rates came from.
 
-Version 1.0 stays unchanged and still opens and works (version 1.1 is in the [retired](../retired/README.md) folder). The memory file is only ever read. A saved bid file is a private record of what was quoted: keep it out of this repository (it names the memory file and the rates, and the memory file holds Cable IDs).
+Versions 1.0 and 1.1 are in the [retired](../retired/README.md) folder. The memory file is only ever read. A saved bid file is a private record of what was quoted: keep it out of this repository (it names the memory file and the rates, and the memory file holds Cable IDs).
 
 ### Tests
 
-`python3 bid-calculator/tests/t_bid.py` (checks 1.0 and the newest version), `python3 bid-calculator/tests/t_bid11.py` (the 1.1 features: the big button, the bid file, the old and refreshed rates, the Excel and PDF sheet, the settings file) and `python3 bid-calculator/tests/t_bid12.py` (the 1.2 features: the rate table count, the red box, the connector suggestion, the under-half warning). Set `VERSION=1.0` to test the first version. Every PDF and cable in them is made up.
+`python3 bid-calculator/tests/t_bid.py` (checks the newest version), `python3 bid-calculator/tests/t_bid11.py` (the 1.1 features: the big button, the bid file, the old and refreshed rates, the Excel and PDF sheet, the settings file) and `python3 bid-calculator/tests/t_bid12.py` (the 1.2 features: the rate table count, the red box, the connector suggestion, the under-half warning). Set `VERSION=1.0` to test the retired first version. Every PDF and cable in them is made up.

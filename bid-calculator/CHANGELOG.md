@@ -1,5 +1,9 @@
 # Changelog: Job Bid Calculator
 
+## 1.0 retired (2026-12-22)
+
+Version 1.0, the first round, was taken off the tools page at your request. Its file is in [`retired/bid-calculator/`](../retired/README.md), it has no web address or download any more, and version 1.2 is unchanged.
+
 ## 1.2 (2026-12-22)
 
 Made after a photo of the Rates tab on real data: "1,028 cables to check" next to a table of 79 cables looked like a mistake. The numbers were right, the words were not.
@@ -25,7 +29,7 @@ Round 2. Made for managers who are not technical: plain words, one big button th
 - **Company settings file:** one file that holds the company start values (working day, breaks, lunch, how to count, the date to start from, the Cable ID formats). A box already changed by hand on the job keeps what was typed. Saved and opened from the Rates tab.
 - **Use only tests from this date:** a cable whose first counted test is before that day is left out as a whole.
 - **Cables still to check:** the Rates tab lists the cables that still have a flag in Test Times (for example connectors missing), and the Job result shows a red warning with the count.
-- Everything in 1.0 works the same, with the same numbers. 1.0 stays on the tools page next to 1.1 until you say to remove it.
+- Everything in 1.0 works the same, with the same numbers. 1.0 stayed on the tools page next to 1.1 until it was retired on 2026-12-22.
 - Tests: `tests/t_bid11.py` (new) and `tests/t_bid.py` (still passes on 1.1).
 
 ## 1.0 (2026-12-22)

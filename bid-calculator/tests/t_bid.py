@@ -1,5 +1,5 @@
 """Job Bid Calculator: the memory file (read only), the rate table, the job arithmetic, the plus and minus, the hours-and-minutes words and the "i" buttons.
-Run:  python3 bid-calculator/tests/t_bid.py          (tests the newest Job_Bid_Calculator_v*.html;  VERSION=1.0 python3 ... tests that one)
+Run:  python3 bid-calculator/tests/t_bid.py          (tests the newest Job_Bid_Calculator_v*.html;  VERSION=1.0 python3 ... tests that one from retired/bid-calculator/)
 Everything here is made up: the memory file is built in this script from invented cables, and the file picker is stood in for with the browser's private storage."""
 import glob, json, os, re, sys
 from playwright.sync_api import sync_playwright
@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def vkey(p): return tuple(int(x) for x in re.search(r'_v([\d.]+)\.html$', p).group(1).split('.'))
 VERSION = os.environ.get('VERSION')
-FILES = sorted(glob.glob(ROOT + '/Job_Bid_Calculator_v*.html'), key=vkey)
+FILES = sorted(glob.glob(ROOT + '/Job_Bid_Calculator_v*.html') + (glob.glob(ROOT + '/../retired/bid-calculator/Job_Bid_Calculator_v*.html') if VERSION else []), key=vkey)
 FILE = [f for f in FILES if VERSION and f.endswith('_v%s.html' % VERSION)][0] if VERSION else FILES[-1]
 HTML = open(FILE, encoding='utf-8').read()
 VER = re.search(r'_v([\d.]+)\.html$', FILE).group(1)
