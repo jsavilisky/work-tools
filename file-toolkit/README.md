@@ -1,6 +1,6 @@
 # File Toolkit
 
-**Just want to download?** Go to the [front page](../README.md).
+**Just want to download?** Go to the [front page](../README.md). File Toolkit's tabs are in **Folder Tools** and **File Tools**, and the **File Toolkit thumb drive** set still holds the whole program. **Where to get it now:** Folder Tools (eight tabs) and File Tools (Excel Match). It is no longer listed on its own on the tools page. The file stays in this folder and the old web address still opens the newest version.
 
 A browser-based tool for sorting, renaming, checking, copying and cleaning up big piles of files and folders, and for matching Excel lists. Built for work where one folder can hold thousands of files and a silent mistake is costly.
 

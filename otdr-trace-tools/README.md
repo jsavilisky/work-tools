@@ -1,6 +1,6 @@
 # OTDR Trace Tools
 
-**Just want to download?** [Tap here for OTDR Trace Tools v2.14](../downloads/single/OTDR_Trace_Tools_v2.14.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** Go to the [front page](../README.md) and download **EXFO Tools**: its first four tabs are this program. **Where to get it now:** all four tabs are in **EXFO Tools**, and the File Toolkit thumb drive set still holds the program. It is no longer listed on its own on the tools page. The file stays in this folder and the old web address still opens the newest version.
 
 ## OTDR Trace Tools v2.14
 

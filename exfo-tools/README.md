@@ -1,6 +1,6 @@
 # EXFO tools
 
-**Just want to download?** Go to the [front page](../README.md).
+**Just want to download?** Go to the [front page](../README.md). **Where to get it now:** the Job Builder is four tabs of **EXFO Tools** (Jobs, Lists, Columns, How to). It is no longer listed on its own on the tools page. The file stays in this folder and the old web address still opens the newest version.
 
 Reading and renaming OTDR reports and traces is a separate program: see [OTDR Trace Tools](../otdr-trace-tools/README.md).
 

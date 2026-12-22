@@ -4,7 +4,7 @@
 
 Three web pages, each with one row of tabs, replace the pile of separate programs. Every tab is an existing program (or one tab of File Toolkit) running inside the page, so **nothing about how the tools work changed**. Each is still a single `.html` file: open it in Chrome or Edge, no install, no internet, nothing uploaded.
 
-> **Status: on the tools page for testing.** The old programs are still listed and still work. Nothing is retired until the owner says so.
+> **Status: these three pages are how you get these tools.** The stand-alone programs they are made from are no longer listed on the tools page (December 2026). Their files stay in the repository, because the pages are built from them, and their old web addresses (for example `open/file-toolkit/`) still open the newest version.
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
@@ -21,8 +21,8 @@ The permanent addresses have no version number, so a bookmark keeps working when
 | **EXFO Tools** | OTDR traces | Sort by ID · Join PDFs by cable · Read fields to Excel / CSV · Rename · Trace to PDF | OTDR Trace Tools 2.14 (the first four), Trace to PDF 1.2 |
 | | Job builder | Jobs · Lists · Columns · How to | EXFO Exchange Job Builder 1.6 |
 | | Checks | Check a Folder Against a List | List Compare 2.7 (its folder check) |
-| **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.10 |
-| | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.10 |
+| **Folder Tools** | Move and rename | Organizer · Gather Files · Copy and Compare · Bulk Renamer · Split into Batches | File Toolkit 2.12 |
+| | Check | Folder Report · Folder Check · Duplicate Finder | File Toolkit 2.12 |
 | | Create | Date Folder Creator | Date Folder Creator 2.7 |
 | **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split | File Toolkit 2.12 (Excel Match), List Compare 2.7 (its two-list compare), Excel Cleanup 1.10, Workbook Merge and Split 1.8 |
 | | PDF | PDF Merge and Split | PDF Merge and Split 1.7 |
@@ -32,7 +32,7 @@ Every page has a **Look** button next to the **About** button. It cycles **Auto*
 
 Every page also has an **About** button at the top right. It lists the tabs, what each one does and the version of the program behind it. The Cable Scan Log (computer and phone) is not part of these pages. It stays on its own.
 
-The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-256 of the whole file, then every extra copy compared with the copy that stays, **byte for byte**. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted. There is no separate Duplicate Finder program in these pages, and none is planned. The standalone Duplicate Finder 2.2 is still in the repository, untouched, until it is retired.
+The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-256 of the whole file, then every extra copy compared with the copy that stays, **byte for byte**. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted. There is no separate Duplicate Finder program in these pages, and none is planned. The stand-alone Duplicate Finder 2.9 is still in the repository, but it is not listed on the tools page any more.
 
 ## How it behaves
 

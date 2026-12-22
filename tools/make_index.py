@@ -1,4 +1,4 @@
-"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.2
+"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.3
 Run from the repository folder:  py tools\\make_index.py   (Windows)
 
 index.html is the page at https://jsavilisky.github.io/work-tools/ . Each program is a row: name, then
@@ -14,6 +14,8 @@ cable-scan-log/programs/mobile/, kept by make_downloads.py.  The desktop Cable S
 cable-scan-log/programs/ because it reads the template list from the mobile/templates/ folder beside it.)
 Run this after tools\\make_downloads.py whenever a program is added or its version changes.
 To add a program, add one entry to TOOLS below.
+A program that a combined page has taken over is moved to UNLISTED: it leaves the page and the README table, but its
+permanent address keeps working and is still copied and checked here.
 
   --check   change nothing; stop with an error if index.html or the README tables are out of date,
             a linked file is missing, or a program and its zip have different versions
@@ -26,7 +28,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.2"
+PAGE_VERSION = "1.3"
 
 # web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
 # zip: the download.
@@ -47,16 +49,6 @@ TOOLS = [
          fixed="open/file-tools/",
          zip="downloads/single/File_Tools_v*.zip",
          desc="All in one page: Excel Match, compare two lists, Excel Cleanup, workbook and PDF merge and split, and Label Maker."),
-    dict(name="File Toolkit",
-         web="file-toolkit/dist/FileToolkit_v*.html",
-         fixed="open/file-toolkit/",
-         zip="downloads/File-Toolkit-AllInOne_v*.zip",
-         desc="Organize, copy, check, rename and match files and folders, as tabs in one program. Every tab that shows a preview can save it as Excel, CSV or text."),
-    dict(name="OTDR Trace Tools",
-         web="otdr-trace-tools/OTDR_Trace_Tools_v*.html",
-         fixed="open/otdr-trace-tools/",
-         zip="downloads/single/OTDR_Trace_Tools_v*.zip",
-         desc="Sort .sor, .trc and PDF reports by cable ID, join a cable's PDFs into one file, read their fields into Excel or CSV, and rename them."),
     dict(name="Test Times by Fiber Count",
          web="test-times/Test_Times_by_Fiber_Count_v*.html",
          fixed="open/test-times/",
@@ -73,51 +65,6 @@ TOOLS = [
          fixed="open/job-bid-calculator-1-0/",
          zip="downloads/single/Job_Bid_Calculator_v1.0.zip",
          desc="Round 1 of the Job Bid Calculator, kept here beside the newest version until you say to remove it: the rate table by fiber count and the job calculator, without saving a bid or the bid sheet."),
-    dict(name="Trace to PDF",
-         web="trace-pdf/Trace_to_PDF_v*.html",
-         fixed="open/trace-to-pdf/",
-         zip="downloads/single/Trace_to_PDF_v*.zip",
-         desc="Make a PDF report from every .sor and .trc trace file in a folder, saved next to the trace file. Laid out like the report the EXFO instrument makes (without the EXFO logo): the graph, event table, Pass or Fail and the test details."),
-    dict(name="EXFO Exchange Job Builder",
-         web="exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html",
-         fixed="open/exfo-job-builder/",
-         zip="downloads/single/EXFO_Exchange_Job_Builder_v*.zip",
-         desc="Build the job file EXFO Exchange imports: jobs, cables, connectors, fibers and test types. Saves Excel and CSV."),
-    dict(name="List Compare",
-         web="office-tools/programs/List_Compare_v*.html",
-         fixed="open/list-compare/",
-         zip="downloads/single/List_Compare_v*.zip",
-         desc="Compare two lists, or check a list of IDs against the files in a folder."),
-    dict(name="Excel Cleanup",
-         web="office-tools/programs/Excel_Cleanup_v*.html",
-         fixed="open/excel-cleanup/",
-         zip="downloads/single/Excel_Cleanup_v*.zip",
-         desc="Trim, fix case, remove duplicates, and split or combine columns."),
-    dict(name="Workbook Merge and Split",
-         web="office-tools/programs/Workbook_Merge_and_Split_v*.html",
-         fixed="open/workbook-merge-split/",
-         zip="downloads/single/Workbook_Merge_and_Split_v*.zip",
-         desc="Combine many workbooks into one, or cut one sheet into many files."),
-    dict(name="PDF Merge and Split",
-         web="office-tools/programs/PDF_Merge_and_Split_v*.html",
-         fixed="open/pdf-merge-split/",
-         zip="downloads/single/PDF_Merge_and_Split_v*.zip",
-         desc="Join PDFs into packets, or cut one apart by page."),
-    dict(name="Label Maker",
-         web="office-tools/programs/Label_Maker_v*.html",
-         fixed="open/label-maker/",
-         zip="downloads/single/Label_Maker_v*.zip",
-         desc="Print labels with barcodes or QR codes from an Excel list, on label sheets, label rolls or plain paper."),
-    dict(name="Date Folder Creator",
-         web="folder-tools/programs/Date_Folder_Creator_v*.html",
-         fixed="open/date-folder-creator/",
-         zip="downloads/single/Date_Folder_Creator_v*.zip",
-         desc="Make year, month, week and day folders for a date range, in any mix."),
-    dict(name="Duplicate Finder",
-         web="folder-tools/programs/Duplicate_Finder_v*.html",
-         fixed="open/duplicate-finder/",
-         zip="downloads/single/Duplicate_Finder_v*.zip",
-         desc="Find files that are identical byte for byte, save the list, and set the extras aside. A .pdf, a .trc and a .sor with the same information count as different files."),
     dict(name="Cable Scan Log",
          web="cable-scan-log/programs/Cable_Scan_Log_v*.html",
          fixed="cable-scan-log/programs/",
@@ -129,6 +76,45 @@ TOOLS = [
          zip="downloads/single/Cable_Scan_Log_Mobile_v*.zip",
          extra=("Folder version with the templates", "downloads/Cable-Scan-Log-Mobile_v*.zip"),
          desc="The same log for iPhone and Android. Works with no signal once it has been opened. Add it to the Home screen before the first scan."),
+]
+
+# Programs that are NOT listed on the page any more because a combined page (EXFO Tools, Folder Tools or File Tools)
+# has every one of their features.  Their permanent addresses keep working, and are still made and checked here,
+# so an old bookmark opens the newest version.  Their files stay where they are: the combined pages are built from them.
+UNLISTED = [
+    dict(name="File Toolkit",
+         web="file-toolkit/dist/FileToolkit_v*.html",
+         fixed="open/file-toolkit/"),
+    dict(name="OTDR Trace Tools",
+         web="otdr-trace-tools/OTDR_Trace_Tools_v*.html",
+         fixed="open/otdr-trace-tools/"),
+    dict(name="Trace to PDF",
+         web="trace-pdf/Trace_to_PDF_v*.html",
+         fixed="open/trace-to-pdf/"),
+    dict(name="EXFO Exchange Job Builder",
+         web="exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html",
+         fixed="open/exfo-job-builder/"),
+    dict(name="List Compare",
+         web="office-tools/programs/List_Compare_v*.html",
+         fixed="open/list-compare/"),
+    dict(name="Excel Cleanup",
+         web="office-tools/programs/Excel_Cleanup_v*.html",
+         fixed="open/excel-cleanup/"),
+    dict(name="Workbook Merge and Split",
+         web="office-tools/programs/Workbook_Merge_and_Split_v*.html",
+         fixed="open/workbook-merge-split/"),
+    dict(name="PDF Merge and Split",
+         web="office-tools/programs/PDF_Merge_and_Split_v*.html",
+         fixed="open/pdf-merge-split/"),
+    dict(name="Label Maker",
+         web="office-tools/programs/Label_Maker_v*.html",
+         fixed="open/label-maker/"),
+    dict(name="Date Folder Creator",
+         web="folder-tools/programs/Date_Folder_Creator_v*.html",
+         fixed="open/date-folder-creator/"),
+    dict(name="Duplicate Finder",
+         web="folder-tools/programs/Duplicate_Finder_v*.html",
+         fixed="open/duplicate-finder/"),
 ]
 
 SETS = [
@@ -188,6 +174,15 @@ def resolve():
         ver, path = newest(s["zip"])
         sets.append(dict(name=s["name"], ver=ver, zip=path, desc=s["desc"]))
     return tools, sets, problems
+
+
+def resolve_unlisted():
+    """the permanent addresses of the programs that are not listed any more: (name, address, (newest file, address page))"""
+    out = []
+    for t in UNLISTED:
+        _ver, wpath = newest(t["web"])
+        out.append(dict(name=t["name"], web=t["fixed"], copy=(wpath, t["fixed"] + "index.html")))
+    return out
 
 
 def exists_problems(tools, sets):
@@ -411,10 +406,11 @@ def patch_readme(text, blocks):
 def main():
     check = "--check" in sys.argv[1:]
     tools, sets, problems = resolve()
+    unlisted = resolve_unlisted()
     if not check:
-        write_copies(tools)
+        write_copies(tools + unlisted)
     problems += exists_problems(tools, sets)
-    problems += copy_problems(tools)
+    problems += copy_problems(tools + unlisted)
     page = web_page(tools, sets)
     readme_path = os.path.join(REPO, "README.md")
     with open(readme_path, encoding="utf-8", newline="") as f:
@@ -432,7 +428,7 @@ def main():
             problems.append("README.md tables are out of date (run tools/make_index.py)")
         if problems:
             raise SystemExit("\n".join(problems))
-        print("OK: index.html and the README tables match %d programs and %d full sets" % (len(tools), len(sets)))
+        print("OK: index.html and the README tables match %d programs and %d full sets (%d more permanent addresses kept, not listed)" % (len(tools), len(sets), len(unlisted)))
         return
     if problems:
         print("Check these:\n  " + "\n  ".join(problems))
