@@ -1,6 +1,6 @@
 # Duplicate Finder
 
-**Just want to download?** Go to the [front page](../../README.md). Part of [Folder tools](../README.md).
+**Just want to download?** Go to the [front page](../../README.md). Part of [Folder tools](../README.md). **Where to get it now:** the **Duplicate Finder** tab of **Folder Tools**, which uses the same engine. It is no longer listed on its own on the tools page. The file stays in this folder and the old web address still opens the newest version.
 
 Finds files that are identical **byte for byte**, shows them in sets with the copy that stays (KEEP) and the extras, saves the list as Excel, CSV or text, and can move the extras aside. It can also **compare two folders** and copy the files that are only in one of them into a third folder (you choose folder 1's, folder 2's or both). It is **a single `.html` file**: open it in Chrome or Edge, pick a folder, and it works. No install, no internet, nothing uploaded.
 

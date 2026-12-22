@@ -1,6 +1,6 @@
 # Office Tools
 
-**Just want to download?** Go to the [front page](../README.md).
+**Just want to download?** Go to the [front page](../README.md). **Where to get it now:** **File Tools** (Compare Two Lists, Excel Cleanup, Workbook Merge and Split, PDF Merge and Split, Label Maker) and **EXFO Tools** (the folder check of List Compare). The **Office tools** set still holds the files. It is no longer listed on its own on the tools page. The file stays in this folder and the old web address still opens the newest version.
 
 Six small desktop-style utilities for everyday office and field-office paperwork. Each one is **a single `.html` file**: double-click it, it opens in Chrome or Edge, and it works with no install, no internet and no account. Your files are processed inside the browser tab and **never uploaded anywhere**.
 

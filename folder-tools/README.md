@@ -1,6 +1,6 @@
 # Folder tools
 
-**Just want to download?** Go to the [front page](../README.md).
+**Just want to download?** Go to the [front page](../README.md). **Where to get it now:** **Folder Tools** has both: its **Date Folder Creator** tab and its **Duplicate Finder** tab (the one inside File Toolkit). It is no longer listed on its own on the tools page. The file stays in this folder and the old web address still opens the newest version.
 
 - [Date Folder Creator](#date-folder-creator-v26): make year, month, week and day folders for a date range
 - [Duplicate Finder](#duplicate-finder-v26): find files that are identical byte for byte, and set the extras aside

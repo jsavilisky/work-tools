@@ -1,6 +1,6 @@
 # Trace to PDF v1.1
 
-**Just want to download?** [Tap here for Trace to PDF v1.1](../downloads/single/Trace_to_PDF_v1.2.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. No install, no internet needed, and nothing is uploaded.
+**Just want to download?** Go to the [front page](../README.md) and download **EXFO Tools**: this program is its **Trace to PDF** tab. **Where to get it now:** the **Trace to PDF** tab of **EXFO Tools**. It is no longer listed on its own on the tools page. The file stays in this folder and the old web address still opens the newest version. No install, no internet needed, and nothing is uploaded.
 
 It is also a tab in **EXFO Tools** (the **Trace to PDF** tab, in the OTDR traces group). Permanent address: [`open/trace-to-pdf/`](https://jsavilisky.github.io/work-tools/open/trace-to-pdf/) (the old address `open/trace-to-pdf-exfo-look/` forwards to it).
 
