@@ -123,7 +123,7 @@ with sync_playwright() as p:
               and fn(min(ms) / 60) + ' h' in r[5] and fn(max(ms) / 60) + ' h' in r[6], r)
     check('24F has only 3 cables and is marked thin, 12F and 16F are not', 'thin' in rows[2][0] and 'thin' not in rows[0][0] and 'thin' not in rows[1][0], [r[0] for r in rows])
     check('a note says one fiber count is thin', '1 fiber count has fewer than 5 cables' in pg.locator('#pRat .rateOut').inner_text())
-    check('the time from one cable to the next is 5 minutes', '5 minutes' in pg.locator('#pRat .tile').nth(1).inner_text(), pg.locator('#pRat .tile').nth(1).inner_text())
+    check('the time from one cable to the next is 5 minutes', '5 minutes' in pg.locator('#pRat .tile', has_text='From one cable to the next').inner_text(), pg.locator('#pRat .tile').all_inner_texts())
     check('the plus and minus columns use the combined percent (three boxes at 0 = 3 × 10% = 30%)', 'Minus 30%' in pg.locator('#pRat table.rt').inner_text() and 'Plus 30%' in pg.locator('#pRat table.rt').inner_text())
     check('12F minus 30% is 70% of 1.25 h and plus 30% is 130%', fn(1.25 * 0.7) + ' h' in rows[0][7] and fn(1.25 * 1.3) + ' h' in rows[0][8], rows[0])
     if SHOTS: pg.screenshot(path=SHOTS + '/rates.png', full_page=True)

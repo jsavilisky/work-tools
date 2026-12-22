@@ -217,6 +217,14 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 | [File Tools v1.1](hubs/File_Tools_v1.1.html?raw=true) | 2026-12-14 | [File Tools v1.12](../hubs/README.md): a **Look** button (light and dark), and the newer programs inside |
 | [File Tools v1.0](hubs/File_Tools_v1.0.html?raw=true) | 2026-12-14 | [File Tools v1.12](../hubs/README.md): a **Look** button (light and dark), and Label Maker 1.2 (plain paper) |
 
+## Job Bid Calculator
+
+Job Bid Calculator v1.0 is **not** retired: it stays on the tools page beside the newest version until you say to remove it.
+
+| Retired program | Retired | Replaced by |
+|---|---|---|
+| [Job Bid Calculator v1.1](bid-calculator/Job_Bid_Calculator_v1.1.html?raw=true) | 2026-12-22 | [Job Bid Calculator v1.2](../bid-calculator/README.md): the Rates tab says how many cables are in the rate table (for example 79 of 1,194), the red box says in plain words what it means and offers the connector setting with a preview, and the Job result warns when the table uses under half of the cables |
+
 ## Known problems in the old versions
 
 These were fixed in the replacements, not in the files above.
