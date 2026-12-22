@@ -76,7 +76,7 @@ def main():
         check(tables.count() == 2, "two tables (programs, full sets)")
         prog_rows = tables.nth(0).locator("tbody tr")
         set_rows = tables.nth(1).locator("tbody tr")
-        check(prog_rows.count() == 17, "17 program rows, got %d" % prog_rows.count())
+        check(prog_rows.count() == 18, "18 program rows, got %d" % prog_rows.count())
         check(set_rows.count() == 2, "2 full-set rows")
         heads = [t.strip() for t in tables.nth(0).locator("thead th").all_inner_texts()]
         check(heads == ["Program", "Open or download", "What it does"], "three columns: %s" % heads)
@@ -106,7 +106,7 @@ def main():
 
         # permanent addresses: no version number, and the page served there is the newest versioned file, byte for byte
         tools, _sets, _problems = make_index.resolve()
-        check(len(tools) == 17, "17 programs known to make_index, got %d" % len(tools))
+        check(len(tools) == 18, "18 programs known to make_index, got %d" % len(tools))
         for r in tools:
             check(not re.search(r"_v\d", r["web"]) and r["web"].endswith("/"), r["name"] + ": open address has no version number: " + r["web"])
             row_href = pg.locator('a.btn.open[href="%s"]' % r["web"])

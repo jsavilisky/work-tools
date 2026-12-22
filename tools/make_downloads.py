@@ -28,6 +28,7 @@ CABLE = os.path.join(REPO, "cable-scan-log", "programs")
 CABLE_MOBILE = os.path.join(CABLE, "mobile")
 OTDR = os.path.join(REPO, "otdr-trace-tools")
 TIMES = os.path.join(REPO, "test-times")
+BID = os.path.join(REPO, "bid-calculator")
 TRACEPDF = os.path.join(REPO, "trace-pdf")
 OUT = os.path.join(REPO, "downloads")
 STAMP = (2026, 1, 1, 0, 0, 0)  # fixed, so unchanged programs give identical zips
@@ -178,7 +179,7 @@ def main():
         raise SystemExit("No programs found in " + CABLE_MOBILE)
     write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v%s.zip" % version), mobile)
 
-    for p in html_files(HUBS) + html_files(OFFICE) + html_files(FOLDER) + html_files(EXFO) + html_files(OTDR) + html_files(TIMES) + html_files(TRACEPDF) + html_files(CABLE) + html_files(CABLE_MOBILE):
+    for p in html_files(HUBS) + html_files(OFFICE) + html_files(FOLDER) + html_files(EXFO) + html_files(OTDR) + html_files(TIMES) + html_files(BID) + html_files(TRACEPDF) + html_files(CABLE) + html_files(CABLE_MOBILE):
         name = os.path.basename(p)
         if name == "index.html":
             continue  # the fixed-address copy of the phone app; its own versioned file already has a download
