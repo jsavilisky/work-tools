@@ -147,7 +147,7 @@ with sync_playwright() as p:
 
     # ---- the page: two tabs, an i next to every setting
     fresh()
-    check('the page says version 1.5', 'v1.5' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
+    check('the page says version 1.6', 'v1.6' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
     check('there are exactly two tabs, Settings and Results', [t.inner_text().replace('\n', ' ').strip() for t in pg.locator('#tabs button').all()] == ['1 Settings', '2 Results'], [t.inner_text() for t in pg.locator('#tabs button').all()])
     check('it opens on Settings', pg.locator('#pSet').is_visible() and pg.locator('#pRes').is_hidden())
     labs = {'PDF folders': 'folders', 'Test unit': 'unit', 'Leave out anything longer than (minutes)': 'limit', 'A PDF with no usable Cable ID': 'nfb', 'Old PDFs with only a serial number': 'join', 'Work out the fiber count from the connectors': 'fromconn', 'Fibers per connector': 'fpc', 'Which Cable IDs to count': 'formats'}

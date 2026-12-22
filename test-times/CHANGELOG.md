@@ -1,5 +1,10 @@
 # Changelog: Test Times by Fiber Count
 
+## 1.6 (2026-12-22)
+
+- Inside the new **Bid Tools** page, Test Times tells the Job Bid tab which memory file it uses and when it saves it, so the Job Bid tab can use the same file by itself. Nothing but the file's handle and a few numbers is passed, and nothing is written or sent. **Opened on its own (or anywhere else) nothing changes at all**: there is no page around it, so nothing is told.
+- Tests: `tests/t_memory.py` and `tests/t_fiber.py` unchanged and passing; the hand-over is tested in [`hubs/tests/t_bidtools.py`](../hubs/tests/t_bidtools.py). **Retired:** v1.5 is in [`retired/`](../retired/README.md).
+
 ## 1.5 (2026-12-22)
 
 - **Memory file.** Pick (or start) a small file on the Settings tab. It remembers the Cable ID, Fiber ID, test date, test time and test unit of every PDF it has read, so next time **only the new PDFs are opened**. A PDF counts as the same when its name, size and date changed are the same; a changed one is read again and its old record is replaced. PDFs that are no longer in the folders stay in the numbers until you press **Forget**. The file is saved when a run ends and when you press **Stop**. One earlier version is kept inside the file, with **Go back to the earlier version**. The browser can remember the file and the folders for next time (**Use them again**). A file that is not a memory file is refused in plain words.

@@ -115,6 +115,9 @@ with sync_playwright() as p:
                 elif t['part'] == 'tpdf':
                     # Trace to PDF is one tab of the page, but it has its own Settings and Results views: its title bar is hidden and that small row is kept
                     check(not hidden['head'] and hidden['tabs'], tag + '"%s": the title bar is hidden, its Settings / Results row is kept' % t['label'], hidden)
+                elif t['part'] in ('tt', 'bid'):
+                    # Bid Tools: Test Times and Job Bid each keep their own tab row (their steps); only the title bar is hidden
+                    check(not hidden['head'] and hidden['tabs'] is True, tag + '"%s": the title bar is hidden, its own tab row is kept' % t['label'], hidden)
                 else:
                     check(not hidden['head'] and not hidden['tabs'], tag + '"%s": the program\'s own title bar and tab row are hidden' % t['label'], hidden)
                 pg.wait_for_timeout(50)

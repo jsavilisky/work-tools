@@ -55,6 +55,10 @@ def prepare_part(key, spec):
 def build(hub_id, hub, lock):
     parts, scripts, meta, cfg_parts = {}, ['<script>var PARTS={};</script>'], [], {}
     lock_parts = {}
+    glue = None
+    if 'glue' in hub:   # a small script this page needs before its programs start (only some pages have one)
+        glue = rd(ROOT + '/' + hub['glue'])
+        scripts.append('<script>' + glue.replace('</', '<\\/') + '</script>')
     for key, spec in hub['parts'].items():
         path, html = prepare_part(key, spec)
         parts[key] = html
@@ -79,7 +83,9 @@ def build(hub_id, hub, lock):
     for k, v in rep.items(): out = out.replace(k, v)
     if '@@' in re.sub(r'<script>PARTS\[.*?</script>', '', out, flags=re.S): sys.exit('ERROR: a placeholder was left in the page')
     name = '%s_v%s.html' % (hub['file'], hub['version'])
-    return name, out, {'version': hub['version'], 'shell': sha(shell), 'tabs': sha(json.dumps(hub['groups'], sort_keys=True)), 'parts': lock_parts}
+    lk = {'version': hub['version'], 'shell': sha(shell), 'tabs': sha(json.dumps(hub['groups'], sort_keys=True)), 'parts': lock_parts}
+    if glue is not None: lk['glue'] = sha(glue)
+    return name, out, lk
 
 def main():
     args = sys.argv[1:]

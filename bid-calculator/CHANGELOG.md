@@ -1,5 +1,12 @@
 # Changelog: Job Bid Calculator
 
+## 1.3 (2026-12-22)
+
+- Inside the new **Bid Tools** page, next to Test Times, this program **uses the memory file Test Times has open by itself**, and reads it again whenever Test Times saves it (new PDFs, a typed fiber count). The memory line then ends with *updates itself when Test Times saves it*. The file is still only read.
+- **Nothing is switched behind your back.** If you picked a different memory file, or pressed *Don't use it*, a card shows the file Test Times is using with a **Use that file** button. A saved bid keeps its own rates.
+- **Opened on its own, nothing changes:** there is no Test Times next to it, so the new card never shows.
+- Tests: `tests/t_bid.py` unchanged and passing; the hand-over is tested in [`hubs/tests/t_bidtools.py`](../hubs/tests/t_bidtools.py). **Retired:** v1.2 is in [`retired/`](../retired/README.md).
+
 ## 1.0 retired (2026-12-22)
 
 Version 1.0, the first round, was taken off the tools page at your request. Its file is in [`retired/bid-calculator/`](../retired/README.md), it has no web address or download any more, and version 1.2 is unchanged.

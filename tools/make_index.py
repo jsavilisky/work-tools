@@ -28,7 +28,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.4"
+PAGE_VERSION = "1.5"
 
 # web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
 # zip: the download.
@@ -49,16 +49,11 @@ TOOLS = [
          fixed="open/file-tools/",
          zip="downloads/single/File_Tools_v*.zip",
          desc="All in one page: Excel Match, compare two lists, Excel Cleanup, workbook and PDF merge and split, and Label Maker."),
-    dict(name="Test Times by Fiber Count",
-         web="test-times/Test_Times_by_Fiber_Count_v*.html",
-         fixed="open/test-times/",
-         zip="downloads/single/Test_Times_by_Fiber_Count_v*.zip",
-         desc="Read the test PDFs and see how long a cable takes, by fiber count: the time to do a cable, the minutes per connector and the time from one cable to the next. One test unit or all. Saves Excel, CSV, text or PDF."),
-    dict(name="Job Bid Calculator",
-         web="bid-calculator/Job_Bid_Calculator_v*.html",
-         fixed="open/job-bid-calculator/",
-         zip="downloads/single/Job_Bid_Calculator_v*.zip",
-         desc="Turn the Test Times memory file into hours and days for a bid: a rate table by fiber count, and a job calculator with breaks, lunch, setup, tear down and plus-or-minus percent boxes. The working is shown so you can check it by hand. Version 1.1 added a big Start here button, saving and reopening a bid (it keeps the rates the bid was made with), a PDF or Excel bid sheet, and a company settings file. Version 1.2 says how many cables the rate table really uses and warns when that is a small part of them."),
+    dict(name="Bid Tools",
+         web="hubs/programs/Bid_Tools_v*.html",
+         fixed="open/bid-tools/",
+         zip="downloads/single/Bid_Tools_v*.zip",
+         desc="Two programs on one page: Test Times by Fiber Count reads the test PDFs and shows how long a cable takes by fiber count, and Job Bid Calculator turns those times into hours, days and a bid. The Job Bid tab picks up the memory file Test Times uses by itself and follows it when Test Times saves."),
     # kept on the page next to the newest version until you say to remove it (see retired/README.md for how a version is retired)
     dict(name="Cable Scan Log",
          web="cable-scan-log/programs/Cable_Scan_Log_v*.html",
@@ -73,10 +68,16 @@ TOOLS = [
          desc="The same log for iPhone and Android. Works with no signal once it has been opened. Add it to the Home screen before the first scan."),
 ]
 
-# Programs that are NOT listed on the page any more because a combined page (EXFO Tools, Folder Tools or File Tools)
+# Programs that are NOT listed on the page any more because a combined page (EXFO Tools, Folder Tools, File Tools or Bid Tools)
 # has every one of their features.  Their permanent addresses keep working, and are still made and checked here,
 # so an old bookmark opens the newest version.  Their files stay where they are: the combined pages are built from them.
 UNLISTED = [
+    dict(name="Test Times by Fiber Count",
+         web="test-times/Test_Times_by_Fiber_Count_v*.html",
+         fixed="open/test-times/"),
+    dict(name="Job Bid Calculator",
+         web="bid-calculator/Job_Bid_Calculator_v*.html",
+         fixed="open/job-bid-calculator/"),
     dict(name="File Toolkit",
          web="file-toolkit/dist/FileToolkit_v*.html",
          fixed="open/file-toolkit/"),
