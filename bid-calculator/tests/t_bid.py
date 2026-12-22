@@ -81,7 +81,7 @@ with sync_playwright() as p:
     pg.add_init_script(INIT)
     def put(name, obj): pg.evaluate(PUT, ['memD', name, obj if isinstance(obj, str) else json.dumps(obj)])
     def fresh(clear=True):
-        if clear: pg.evaluate("()=>{try{localStorage.clear()}catch(e){}}")
+        if clear: pg.evaluate("()=>{try{localStorage.clear();localStorage.setItem('bid.seenHow','true')}catch(e){}}")
         pg.evaluate("()=>new Promise(r=>{const q=indexedDB.deleteDatabase('bid-handles');q.onsuccess=q.onerror=q.onblocked=()=>r()})")
         pg.reload(); pg.wait_for_timeout(500)
     pg.goto('http://localhost/bid.html'); pg.wait_for_timeout(500)
@@ -130,7 +130,7 @@ with sync_playwright() as p:
 
     # ---------- 3. a file that is not a memory file ----------
     put('not_memory.json', {'hello': 1}); put('newer.json', {'program': 'Test Times by Fiber Count', 'format': 9, 'pdfs': []}); put('broken.json', '{not json')
-    for nm, word in (('not_memory.json', 'not a Test Times memory file'), ('newer.json', 'newer version'), ('broken.json', 'cannot be read')):
+    for nm, word in (('not_memory.json', 'not a Test Times memory file' if VER == '1.0' else 'not a memory file'), ('newer.json', 'newer version'), ('broken.json', 'cannot be read')):
         pick(nm)
         check(f'{nm}: a clear message is shown', word in pg.locator('#pRat .memErr').inner_text() and pg.locator('#pRat .memErr').is_visible(), pg.locator('#pRat .memErr').inner_text())
     check('after a bad file the first memory file is still in use', '12F' in pg.locator('#pRat .rateOut').inner_text())
