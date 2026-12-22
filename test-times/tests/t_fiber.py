@@ -1,4 +1,4 @@
-"""Test Times by Fiber Count 1.3. Run:  python3 test-times/tests/t_fiber.py
+"""Test Times by Fiber Count 1.5. Run:  python3 test-times/tests/t_fiber.py
 The PDFs are made up (reportlab). Each has a Locations section with "Serial number ..." (1111111 = unit 1, 2222222 = unit 2).
 Every number checked below is worked out by hand from the times written here."""
 import base64, glob, io, os, re, sys, tempfile, csv
@@ -147,7 +147,7 @@ with sync_playwright() as p:
 
     # ---- the page: two tabs, an i next to every setting
     fresh()
-    check('the page says version 1.4', 'v1.4' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
+    check('the page says version 1.5', 'v1.5' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
     check('there are exactly two tabs, Settings and Results', [t.inner_text().replace('\n', ' ').strip() for t in pg.locator('#tabs button').all()] == ['1 Settings', '2 Results'], [t.inner_text() for t in pg.locator('#tabs button').all()])
     check('it opens on Settings', pg.locator('#pSet').is_visible() and pg.locator('#pRes').is_hidden())
     labs = {'PDF folders': 'folders', 'Test unit': 'unit', 'Leave out anything longer than (minutes)': 'limit', 'A PDF with no usable Cable ID': 'nfb', 'Old PDFs with only a serial number': 'join', 'Work out the fiber count from the connectors': 'fromconn', 'Fibers per connector': 'fpc', 'Which Cable IDs to count': 'formats'}
@@ -158,7 +158,7 @@ with sync_playwright() as p:
     check('the Results tab says there are no results yet and has a way back to Settings', 'No results yet' in pg.locator('#pRes').inner_text() and pg.locator('#pRes .toSet').count() == 1, pg.locator('#pRes').inner_text()[:200])
     pg.locator('#pRes .toSet').click(); pg.wait_for_timeout(150)
     check('the button goes back to Settings', pg.locator('#pSet').is_visible())
-    pg.locator('#pSet .ti').first.click(); pg.wait_for_timeout(150)
+    pg.locator('#pSet .card', has_text='2. PDF folders').locator('.ti').first.click(); pg.wait_for_timeout(150)
     pop = pg.locator('.pop')
     check('an i button opens a box that explains the setting', pop.is_visible() and 'PDF folders' in pop.inner_text() and len(pop.inner_text()) > 80, pop.inner_text())
     pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
@@ -279,7 +279,7 @@ with sync_playwright() as p:
     n0 = len(downloads); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(900)
     xd = [d for d in downloads[n0:] if d.suggested_filename.endswith('.xlsx')][0]
     wb = openpyxl.load_workbook(saved(xd))
-    check('the Excel file has Overall average, By fiber count and PDFs not used sheets', wb.sheetnames == ['Overall average', 'By fiber count', 'PDFs not used'], wb.sheetnames)
+    check('the Excel file has Overall average, By fiber count, Check the fiber counts and PDFs not used sheets', wb.sheetnames == ['Overall average', 'By fiber count', 'Check the fiber counts', 'PDFs not used'], wb.sheetnames)
     ov = {r[0].value: r[1].value for r in wb['Overall average'].iter_rows() if r[0].value}
     check('the Overall average sheet has the three averages', near(ov['Time to do one cable (average minutes)'], 185 / 6) and near(ov['Minutes per connector (average)'], 61.25 / 6) and near(ov['From one cable to the next (average minutes)'], 550 / 6), ov)
     check('and the counts', ov['Cables timed'] == 7 and ov['Cables counted in the averages'] == 6 and ov['Cables with one test (not counted)'] == 1 and ov['Gaps between cables counted'] == 6 and ov['PDFs found'] == 21 and ov['PDFs not used'] == 2 and ov['Tests'] == 19, ov)
