@@ -147,11 +147,12 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [Test Times by Fiber Count v1.4](test-times/Test_Times_by_Fiber_Count_v1.4.html?raw=true) | 2026-12-22 | [Test Times by Fiber Count v1.5](../test-times/README.md): a memory file so only the new PDFs are read, read only some cables, and a Check the fiber counts list with a Fix box |
-| [Test Times by Fiber Count v1.3](test-times/Test_Times_by_Fiber_Count_v1.3.html?raw=true) | 2026-12-18 | [Test Times by Fiber Count v1.5](../test-times/README.md): shared code update, nothing you will notice |
-| [Test Times by Fiber Count v1.2](test-times/Test_Times_by_Fiber_Count_v1.2.html?raw=true) | 2026-12-18 | [Test Times by Fiber Count v1.5](../test-times/README.md): Cable ID formats (the same list as OTDR Trace Tools), and the **i** explanations get a heading |
-| [Test Times by Fiber Count v1.1](test-times/Test_Times_by_Fiber_Count_v1.1.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.5](../test-times/README.md): a box to count only Cable IDs like R###-C#### |
-| [Test Times by Fiber Count v1.0](test-times/Test_Times_by_Fiber_Count_v1.0.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.5](../test-times/README.md): a setting that works out the fiber count from the connectors when the file name has none, and a box to count only Cable IDs like R###-C#### |
+| [Test Times by Fiber Count v1.5](test-times/Test_Times_by_Fiber_Count_v1.5.html?raw=true) | 2026-12-22 | [Test Times by Fiber Count v1.6](../test-times/README.md): inside Bid Tools it tells the Job Bid tab which memory file it uses and when it saves it (nothing changes when it is opened on its own) |
+| [Test Times by Fiber Count v1.4](test-times/Test_Times_by_Fiber_Count_v1.4.html?raw=true) | 2026-12-22 | [Test Times by Fiber Count v1.6](../test-times/README.md): a memory file so only the new PDFs are read, read only some cables, and a Check the fiber counts list with a Fix box |
+| [Test Times by Fiber Count v1.3](test-times/Test_Times_by_Fiber_Count_v1.3.html?raw=true) | 2026-12-18 | [Test Times by Fiber Count v1.6](../test-times/README.md): shared code update, nothing you will notice |
+| [Test Times by Fiber Count v1.2](test-times/Test_Times_by_Fiber_Count_v1.2.html?raw=true) | 2026-12-18 | [Test Times by Fiber Count v1.6](../test-times/README.md): Cable ID formats (the same list as OTDR Trace Tools), and the **i** explanations get a heading |
+| [Test Times by Fiber Count v1.1](test-times/Test_Times_by_Fiber_Count_v1.1.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.6](../test-times/README.md): a box to count only Cable IDs like R###-C#### |
+| [Test Times by Fiber Count v1.0](test-times/Test_Times_by_Fiber_Count_v1.0.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.6](../test-times/README.md): a setting that works out the fiber count from the connectors when the file name has none, and a box to count only Cable IDs like R###-C#### |
 
 ## Trace to PDF
 
@@ -221,8 +222,9 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [Job Bid Calculator v1.1](bid-calculator/Job_Bid_Calculator_v1.1.html?raw=true) | 2026-12-22 | [Job Bid Calculator v1.2](../bid-calculator/README.md): the Rates tab says how many cables are in the rate table (for example 79 of 1,194), the red box says in plain words what it means and offers the connector setting with a preview, and the Job result warns when the table uses under half of the cables |
-| [Job Bid Calculator v1.0](bid-calculator/Job_Bid_Calculator_v1.0.html?raw=true) | 2026-12-22 | [Job Bid Calculator v1.2](../bid-calculator/README.md): the first round, which turned the Test Times memory file into a rate table and a job calculator. Version 1.1 added saving a bid, the bid sheet and the company settings file, and 1.2 says how many cables the rates really use. |
+| [Job Bid Calculator v1.2](bid-calculator/Job_Bid_Calculator_v1.2.html?raw=true) | 2026-12-22 | [Job Bid Calculator v1.3](../bid-calculator/README.md): inside Bid Tools it uses the memory file the Test Times tab uses, by itself, and follows it when Test Times saves (nothing changes when it is opened on its own) |
+| [Job Bid Calculator v1.1](bid-calculator/Job_Bid_Calculator_v1.1.html?raw=true) | 2026-12-22 | [Job Bid Calculator v1.3](../bid-calculator/README.md): the Rates tab says how many cables are in the rate table (for example 79 of 1,194), the red box says in plain words what it means and offers the connector setting with a preview, and the Job result warns when the table uses under half of the cables |
+| [Job Bid Calculator v1.0](bid-calculator/Job_Bid_Calculator_v1.0.html?raw=true) | 2026-12-22 | [Job Bid Calculator v1.3](../bid-calculator/README.md): the first round, which turned the Test Times memory file into a rate table and a job calculator. Version 1.1 added saving a bid, the bid sheet and the company settings file, and 1.2 says how many cables the rates really use. |
 
 ## Known problems in the old versions
 

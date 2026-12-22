@@ -1,16 +1,17 @@
-# Combined pages: EXFO Tools, Folder Tools and File Tools
+# Combined pages: EXFO Tools, Folder Tools, File Tools and Bid Tools
 
 **Just want to download?** Go to the [front page](../README.md).
 
-Three web pages, each with one row of tabs, replace the pile of separate programs. Every tab is an existing program (or one tab of File Toolkit) running inside the page, so **nothing about how the tools work changed**. Each is still a single `.html` file: open it in Chrome or Edge, no install, no internet, nothing uploaded.
+Four web pages, each with one row of tabs, replace the pile of separate programs. Every tab is an existing program (or one tab of File Toolkit) running inside the page, so **nothing about how the tools work changed**. Each is still a single `.html` file: open it in Chrome or Edge, no install, no internet, nothing uploaded.
 
-> **Status: these three pages are how you get these tools.** The stand-alone programs they are made from are no longer listed on the tools page (December 2026). Their files stay in the repository, because the pages are built from them, and their old web addresses (for example `open/file-toolkit/`) still open the newest version.
+> **Status: these pages are how you get these tools.** The stand-alone programs they are made from are no longer listed on the tools page (December 2026). Their files stay in the repository, because the pages are built from them, and their old web addresses (for example `open/file-toolkit/`) still open the newest version.
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
 | **EXFO Tools** | [`programs/EXFO_Tools_v1.12.html`](programs/EXFO_Tools_v1.12.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.12 |
 | **Folder Tools** | [`programs/Folder_Tools_v1.9.html`](programs/Folder_Tools_v1.9.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.9 |
 | **File Tools** | [`programs/File_Tools_v1.12.html`](programs/File_Tools_v1.12.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.12 |
+| **Bid Tools** | [`programs/Bid_Tools_v1.0.html`](programs/Bid_Tools_v1.0.html) | [`open/bid-tools/`](https://jsavilisky.github.io/work-tools/open/bid-tools/) | 1.0 |
 
 The permanent addresses have no version number, so a bookmark keeps working when a page is updated. Add `#` and a tab name to open on that tab, for example `open/file-tools/#cleanup`. `tools/make_index.py` keeps each address an exact copy of the newest page.
 
@@ -27,12 +28,27 @@ The permanent addresses have no version number, so a bookmark keeps working when
 | **File Tools** | Excel and lists | Excel Match · Compare Two Lists · Excel Cleanup · Workbook Merge and Split | File Toolkit 2.12 (Excel Match), List Compare 2.7 (its two-list compare), Excel Cleanup 1.10, Workbook Merge and Split 1.8 |
 | | PDF | PDF Merge and Split | PDF Merge and Split 1.7 |
 | | Labels | Label Maker | Label Maker 1.7 |
+| **Bid Tools** | Bid | Test Times · Job Bid | Test Times by Fiber Count 1.6, Job Bid Calculator 1.3 (each keeps its own steps row: Settings and Results, Rates and Job) |
 
 Every page has a **Look** button next to the **About** button. It cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and one click switches every tab together; your choice is remembered. Inside the tabs, every download has a name box, saved tables have a **Columns…** button for the column order, and folders and files can be dragged onto their boxes (see each program's page).
 
 Every page also has an **About** button at the top right. It lists the tabs, what each one does and the version of the program behind it. The Cable Scan Log (computer and phone) is not part of these pages. It stays on its own.
 
 The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-256 of the whole file, then every extra copy compared with the copy that stays, **byte for byte**. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted. There is no separate Duplicate Finder program in these pages, and none is planned. The stand-alone Duplicate Finder 2.9 is still in the repository, but it is not listed on the tools page any more.
+
+## Bid Tools: the memory file passes from Test Times to Job Bid by itself
+
+The Test Times tab keeps the memory file (the test times from past jobs). The Job Bid tab only reads it. In this page the Job Bid tab uses **the same file the Test Times tab has open** without being asked, and follows it:
+
+- Test Times starts, picks or saves its memory file (after reading PDFs, or after you type a fiber count in the Check list) and the Job Bid tab reads the file again within a second. Its memory line says **updates itself when Test Times saves it**.
+- The Job Bid tab can be opened at any time: it asks the page which file Test Times has and uses it.
+- **A different file is never switched.** If you picked another memory file in the Job Bid tab, or pressed **Don't use it**, nothing changes by itself: a card shows the file Test Times is using and a **Use that file** button.
+- **A saved bid keeps its own rates.** Only the live rates move; the *Rates used by this bid* card offers the refresh as before.
+- If Test Times lets go of its file, the Job Bid tab keeps the copy it has and stops saying it updates itself.
+- Only the file's handle and a few numbers pass between the tabs, inside the page. Nothing is written, uploaded or kept.
+- Opened on their own (`open/test-times/`, `open/job-bid-calculator/`), the two programs behave as before: there is no page around them, so nothing is handed over.
+
+How it works: `hubs/src/bus.glue.js` gives this one page a small message board (`window.TTBUS`). Test Times 1.6 calls `TTBUS.emit('memory', …)` after it attaches, saves or drops its file; Job Bid 1.3 listens with `TTBUS.on('memory', 'bid', …)` and asks `TTBUS.last('memory')` when it opens. The other three pages have no such board and their programs never look for one. The test is `python3 hubs/tests/t_bidtools.py`.
 
 ## How it behaves
 
@@ -56,6 +72,7 @@ python3 hubs/build_hubs.py             build every page
 python3 hubs/build_hubs.py --check     fail if a page is out of date
 python3 hubs/build_hubs.py --relock    accept a change without a new version number (only before a release)
 python3 hubs/tests/t_hubs.py           the tests
+python3 hubs/tests/t_bidtools.py       the Bid Tools hand-over test
 ```
 
 ## Tests

@@ -1,12 +1,12 @@
 # Test Times by Fiber Count
 
-**Just want to download?** [Tap here for Test Times by Fiber Count v1.5](../downloads/single/Test_Times_by_Fiber_Count_v1.5.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge.
+**Just want to download?** Test Times by Fiber Count is a tab of **Bid Tools**, next to the Job Bid Calculator: [Tap here for Bid Tools v1.0](../downloads/single/Bid_Tools_v1.0.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. (The program on its own is still at the address below.)
 
-## Test Times by Fiber Count v1.5
+## Test Times by Fiber Count v1.6
 
 Reads your test PDFs and tells you **how long a cable takes**, by fiber count. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded, and the PDFs are only read: nothing in your folders is changed, moved or deleted.
 
-Program: [`Test_Times_by_Fiber_Count_v1.5.html`](Test_Times_by_Fiber_Count_v1.5.html) · Open it in the browser at the permanent address [`open/test-times/`](https://jsavilisky.github.io/work-tools/open/test-times/) (no version number in it, so a bookmark keeps working)
+Program: [`Test_Times_by_Fiber_Count_v1.6.html`](Test_Times_by_Fiber_Count_v1.6.html) · Open it in the browser at the permanent address [`open/test-times/`](https://jsavilisky.github.io/work-tools/open/test-times/) (no version number in it, so a bookmark keeps working)
 
 It has two tabs, and an **i** button next to every setting and every result that explains it in plain words.
 
@@ -46,6 +46,8 @@ Changing the test unit, the limit or the two Cable ID settings updates the Resul
 - **Test units:** the unit's serial number is looked for on page 1, and on later pages only when it is not there. With all units together, the time from one cable to the next is worked out **for each unit on its own** and then averaged, so two testers working at once do not overlap. A cable tested on more than one unit is timed from its first test to its last across the units; with one unit picked, only that unit's tests are used. A PDF with no serial number is left out and listed. If **no** PDF has a serial number, the units cannot be told apart and everything is counted together (the program says so).
 
 ### The memory file (v1.5)
+
+- **In Bid Tools (v1.6):** the Job Bid tab next to this one uses this memory file by itself and follows it when it is saved. This program only tells the page which file it has and when it saves it; on its own it behaves exactly as before. See [`hubs/README.md`](../hubs/README.md).
 
 - **Why:** reading thousands of PDFs takes long, and most were read last time. The memory file keeps, for each PDF, its Cable ID, Fiber ID, test date, test time and test unit. A PDF that is in it is **not opened again**.
 - **How:** on the Settings tab press **Pick my memory file…** (or **Start a new memory file…** the first time). Then read as usual. The file is saved again when a run ends, and also when you press **Stop** (what was read so far is kept, so the next run carries on from there). It is a small `.json` file, saved straight to the file you picked.

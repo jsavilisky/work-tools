@@ -1,12 +1,12 @@
 # Job Bid Calculator
 
-**Just want to download?** [Tap here for Job Bid Calculator v1.2](../downloads/single/Job_Bid_Calculator_v1.2.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. (Version 1.0, the first round, is retired: its file is in the [retired](../retired/README.md) folder.)
+**Just want to download?** [Tap here for Bid Tools v1.0](../downloads/single/Bid_Tools_v1.0.zip?raw=true) (the Job Bid Calculator is a tab of it, next to Test Times), unzip it, and open the `.html` file in Chrome or Edge. (Version 1.0, the first round, is retired: its file is in the [retired](../retired/README.md) folder.)
 
-## Job Bid Calculator v1.2
+## Job Bid Calculator v1.3
 
 Turns the numbers from [Test Times by Fiber Count](../test-times/README.md) into **hours and days for a bid**. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded. Test Times by Fiber Count is not changed: this is its own program.
 
-Program: [`Job_Bid_Calculator_v1.2.html`](Job_Bid_Calculator_v1.2.html) · Open it in the browser at the permanent address [`open/job-bid-calculator/`](https://jsavilisky.github.io/work-tools/open/job-bid-calculator/) · The first version, 1.0, was retired on 2026-12-22 (its file is in the [retired](../retired/README.md) folder, and it has no web address any more).
+Program: [`Job_Bid_Calculator_v1.3.html`](Job_Bid_Calculator_v1.3.html) · Open it in the browser at the permanent address [`open/job-bid-calculator/`](https://jsavilisky.github.io/work-tools/open/job-bid-calculator/) · The first version, 1.0, was retired on 2026-12-22 (its file is in the [retired](../retired/README.md) folder, and it has no web address any more).
 
 It has two tabs, and an **i** button next to every setting and every column that explains it in plain words. Time is written the way people say it, **1 hour 34 minutes**, with the decimal beside it (**1.57 h**) so a manager can check the math by hand.
 
@@ -46,6 +46,10 @@ Type the job; the result and the working update as you type, and the job is kept
 - **Use only tests from this date.** A cable whose first counted test is before that date is left out as a whole.
 - **Cables still to check.** The Rates tab lists the cables that still have a flag in Test Times, and the Job result shows a red warning with the count.
 
+### What version 1.3 adds
+
+- **Inside Bid Tools it uses the memory file Test Times has open, by itself.** The Test Times tab sits next to this one. When it picks, saves or drops its memory file, this program reads the file again (it is still only read) and the memory line ends with *updates itself when Test Times saves it*. It never switches behind your back: if you picked another file, or pressed *Don't use it*, a card shows the file Test Times is using and a **Use that file** button. A saved bid keeps its own rates. On its own (the permanent address below) nothing changes. See [`hubs/README.md`](../hubs/README.md).
+
 ### What version 1.2 adds
 
 - **The Rates tab tells you how many cables the rate table really uses.** A tile, **In the rate table**, says for example *79 of 1,194* and why the others are left out (no fiber count in the file names, only one test, over the limit). The cables with no fiber count are not in the table, however many were timed.
@@ -53,7 +57,7 @@ Type the job; the result and the working update as you type, and the job is kept
 - **A suggestion for cables with no fiber count.** The red box has the button **Work out the fiber count from the connectors…**. It shows how many cables it would add, the new fiber counts, and how many cables with only one connector would land in a 2F row, then asks. Nothing is switched on until you press **Turn it on**; it can be turned off again under How to count. A cable that was only partly tested lands in the wrong row, so look at the table afterward.
 - **A red warning on the Job result when the table uses under half of the cables found**, so a manager sees it where the bid is. It is on the bid sheet too, with a line saying how many cables the rates came from.
 
-Versions 1.0 and 1.1 are in the [retired](../retired/README.md) folder. The memory file is only ever read. A saved bid file is a private record of what was quoted: keep it out of this repository (it names the memory file and the rates, and the memory file holds Cable IDs).
+Versions 1.0, 1.1 and 1.2 are in the [retired](../retired/README.md) folder. The memory file is only ever read. A saved bid file is a private record of what was quoted: keep it out of this repository (it names the memory file and the rates, and the memory file holds Cable IDs).
 
 ### Tests
 

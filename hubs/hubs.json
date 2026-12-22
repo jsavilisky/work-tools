@@ -86,5 +86,23 @@
         {"id": "labels", "label": "Label Maker", "part": "lbl", "pick": null, "desc": "Print labels with barcodes or QR codes from an Excel list."}
       ]}
     ]
+  },
+  "bid": {
+    "title": "Bid Tools",
+    "file": "Bid_Tools",
+    "version": "1.0",
+    "sub": "Read the test PDFs, see how long each cable takes, and turn those times into a job bid",
+    "glue": "hubs/src/bus.glue.js",
+    "about": "Test Times by Fiber Count reads the finished test PDFs and keeps a memory file of the test times from past jobs. Job Bid Calculator turns those times into a bid. Here they sit side by side: when Test Times saves the memory file, the Job Bid tab picks up the same file by itself and shows the new rates (it only reads the file). If the Job Bid tab already has a different memory file, or you pressed Don't use it, nothing is switched: the Job Bid tab shows the file Test Times is using and a button to use it. A saved bid keeps its own rates and is never changed by this.",
+    "parts": {
+      "tt":  {"name": "Test Times by Fiber Count", "glob": "test-times/Test_Times_by_Fiber_Count_v*.html", "css": "header.tt-head{display:none!important}"},
+      "bid": {"name": "Job Bid Calculator", "glob": "bid-calculator/Job_Bid_Calculator_v*.html", "css": "header.tt-head{display:none!important}"}
+    },
+    "groups": [
+      {"name": "Bid", "tabs": [
+        {"id": "times", "label": "Test Times", "part": "tt", "pick": null, "desc": "Read the test PDFs, find how long each cable takes for each fiber count, and keep the memory file of test times."},
+        {"id": "bid", "label": "Job Bid", "part": "bid", "pick": null, "desc": "Work out the hours and the price of a job from the memory file (it uses the file Test Times has open)."}
+      ]}
+    ]
   }
 }

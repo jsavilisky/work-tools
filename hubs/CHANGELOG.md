@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-22 - Round 28: Bid Tools 1.0
+
+* **New page, Bid Tools 1.0:** the **Test Times** tab (Test Times by Fiber Count 1.6) and the **Job Bid** tab (Job Bid Calculator 1.3) side by side. The Job Bid tab uses the memory file the Test Times tab has open **by itself** and follows it when Test Times saves (a different file, or Don't use it, is never switched; a saved bid keeps its own rates). See [README](README.md).
+* `build_hubs.py` can add a small script to one page (`"glue"` in `hubs.json`); only Bid Tools has one, so the other three pages are byte for byte as before.
+* Test: `tests/t_bidtools.py`.
+
 ## 2026-12-21 - Round 21: Folder Tools 1.9 and File Tools 1.12
 
 * The **Split into Batches** tab has **What to split**: **Files** (as before) or **Folders**. With Folders, the folders inside the chosen folder are dealt out into new batch folders and each folder keeps everything inside it, for example 1,000 folders at 100 per batch become 10 batch folders (File Toolkit 2.12 inside). EXFO Tools 1.12 is unchanged.
