@@ -1,5 +1,15 @@
 # Changelog: Test Times by Fiber Count
 
+## 1.5 (2026-12-22)
+
+- **Memory file.** Pick (or start) a small file on the Settings tab. It remembers the Cable ID, Fiber ID, test date, test time and test unit of every PDF it has read, so next time **only the new PDFs are opened**. A PDF counts as the same when its name, size and date changed are the same; a changed one is read again and its old record is replaced. PDFs that are no longer in the folders stay in the numbers until you press **Forget**. The file is saved when a run ends and when you press **Stop**. One earlier version is kept inside the file, with **Go back to the earlier version**. The browser can remember the file and the folders for next time (**Use them again**). A file that is not a memory file is refused in plain words.
+- **Read only some cables.** A folded card: only these fiber counts (from the file name), what to do with a name that shows no fiber count, skip a Cable ID that matches no format, and only PDFs last changed between two dates. A PDF that does not fit is never opened and is listed under PDFs not used with the reason. The picks are remembered.
+- **Just count them:** says how many PDFs there are, how many the memory file knows and how many would be read, without reading any.
+- **Check the fiber counts** on the Results tab: every cable with the fiber count used, where it came from, the connectors found as ranges, and what looks wrong in plain words (names that disagree, a name that does not fit the connectors tested, a connector missing in the middle, no fiber count). A **Fix** box sets the right fiber count; it is saved in the memory file. A note, an Excel sheet, the text file and the log list the cables to check.
+- The chips, the notes, the Excel summary, the text file, the PDF report and the log say whether a memory file was used and which picks were on.
+- Settings are in three steps: 1 memory file, 2 PDF folders, 3 read. New **i** buttons explain every new setting and every column of the check list.
+- Tests: `tests/t_memory.py` (98 checks, new) and `tests/t_fiber.py` (165 checks, repointed). **Retired:** v1.4 is in [`retired/`](../retired/README.md).
+
 ## 1.4 (2026-12-18)
 
 - Shared code update. The **Also save a log file with every download** tick was already there (and remembered); nothing else changes. **Retired:** v1.3 is in [`retired/`](../retired/README.md).

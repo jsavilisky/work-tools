@@ -147,10 +147,11 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
-| [Test Times by Fiber Count v1.3](test-times/Test_Times_by_Fiber_Count_v1.3.html?raw=true) | 2026-12-18 | [Test Times by Fiber Count v1.4](../test-times/README.md): shared code update, nothing you will notice |
-| [Test Times by Fiber Count v1.2](test-times/Test_Times_by_Fiber_Count_v1.2.html?raw=true) | 2026-12-18 | [Test Times by Fiber Count v1.4](../test-times/README.md): Cable ID formats (the same list as OTDR Trace Tools), and the **i** explanations get a heading |
-| [Test Times by Fiber Count v1.1](test-times/Test_Times_by_Fiber_Count_v1.1.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.4](../test-times/README.md): a box to count only Cable IDs like R###-C#### |
-| [Test Times by Fiber Count v1.0](test-times/Test_Times_by_Fiber_Count_v1.0.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.4](../test-times/README.md): a setting that works out the fiber count from the connectors when the file name has none, and a box to count only Cable IDs like R###-C#### |
+| [Test Times by Fiber Count v1.4](test-times/Test_Times_by_Fiber_Count_v1.4.html?raw=true) | 2026-12-22 | [Test Times by Fiber Count v1.5](../test-times/README.md): a memory file so only the new PDFs are read, read only some cables, and a Check the fiber counts list with a Fix box |
+| [Test Times by Fiber Count v1.3](test-times/Test_Times_by_Fiber_Count_v1.3.html?raw=true) | 2026-12-18 | [Test Times by Fiber Count v1.5](../test-times/README.md): shared code update, nothing you will notice |
+| [Test Times by Fiber Count v1.2](test-times/Test_Times_by_Fiber_Count_v1.2.html?raw=true) | 2026-12-18 | [Test Times by Fiber Count v1.5](../test-times/README.md): Cable ID formats (the same list as OTDR Trace Tools), and the **i** explanations get a heading |
+| [Test Times by Fiber Count v1.1](test-times/Test_Times_by_Fiber_Count_v1.1.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.5](../test-times/README.md): a box to count only Cable IDs like R###-C#### |
+| [Test Times by Fiber Count v1.0](test-times/Test_Times_by_Fiber_Count_v1.0.html?raw=true) | 2026-12-17 | [Test Times by Fiber Count v1.5](../test-times/README.md): a setting that works out the fiber count from the connectors when the file name has none, and a box to count only Cable IDs like R###-C#### |
 
 ## Trace to PDF
 
