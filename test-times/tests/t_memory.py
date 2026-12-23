@@ -1,4 +1,4 @@
-"""Test Times by Fiber Count 1.7: the memory file, reading only some cables, and Check the fiber counts. Run:  python3 test-times/tests/t_memory.py
+"""Test Times by Fiber Count 1.8: the memory file, reading only some cables, and Check the fiber counts. Run:  python3 test-times/tests/t_memory.py
 Every PDF here is made up (reportlab) and the cables are invented; the file pickers are stood in for with the browser's private storage."""
 import base64, glob, io, json, os, re, sys, tempfile
 import openpyxl
@@ -98,7 +98,7 @@ with sync_playwright() as p:
             if r[0] == label: return r
         return None
     def ck_rows():
-        return pg.evaluate("()=>[...document.querySelectorAll('#pRes table.ckt tbody tr')].map(r=>[...r.cells].map((c,i)=>i===6?(c.querySelector('input')||{}).value:c.textContent.trim()))")
+        return pg.evaluate("()=>[...document.querySelectorAll('#pRes table.ckt tbody tr')].map(r=>[...r.cells].slice(1).map((c,i)=>i===6?(c.querySelector('input')||{}).value:c.textContent.trim()))")
     def ck_open():
         d = pg.locator('#pRes details.chk')
         if d.count() and not d.evaluate('e=>e.open'): d.locator('summary').click(); pg.wait_for_timeout(150)
@@ -120,7 +120,7 @@ with sync_playwright() as p:
 
     # ---- the Settings page: three steps, an i on everything new
     fresh()
-    check('the page says version 1.7', 'v1.7' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
+    check('the page says version 1.8', 'v1.8' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
     cards = [c.inner_text().split('\n')[0] for c in pg.locator('#pSet .card:visible').all()]
     check('Settings starts with the memory file, then the PDF folders, and the read button is step 3', cards[0].startswith('1. Memory file') and cards[1].startswith('2. PDF folders') and '3. Read the PDFs' in pg.locator('#pSet').inner_text(), cards)
     check('with no memory file the page says every PDF is read each time, and the usual button label', memstat() == 'No memory file: every PDF is read each time.' and pg.locator('#pSet .goBtn').inner_text() == 'Read the PDFs and show the results', (memstat(), pg.locator('#pSet .goBtn').inner_text()))

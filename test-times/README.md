@@ -1,12 +1,12 @@
 # Test Times by Fiber Count
 
-**Just want to download?** [Tap here for Test Times by Fiber Count v1.7](../downloads/single/Test_Times_by_Fiber_Count_v1.7.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. It is also the Test Times tab of **Bid Tools**, next to the Job Bid Calculator ([Bid Tools v1.0](../downloads/single/Bid_Tools_v1.0.zip?raw=true)); Bid Tools still has version 1.6 of Test Times inside, and it is updated when you ask.
+**Just want to download?** [Tap here for Test Times by Fiber Count v1.8](../downloads/single/Test_Times_by_Fiber_Count_v1.8.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. It is also the Test Times tab of **Bid Tools**, next to the Job Bid Calculator ([Bid Tools v1.0](../downloads/single/Bid_Tools_v1.0.zip?raw=true)); Bid Tools still has version 1.6 of Test Times inside, and it is updated when you ask.
 
-## Test Times by Fiber Count v1.7
+## Test Times by Fiber Count v1.8
 
 Reads your test PDFs and tells you **how long a cable takes**, by fiber count. It is **a single `.html` file** with no install and no internet needed. Nothing is uploaded, and the PDFs are only read: nothing in your folders is changed, moved or deleted.
 
-Program: [`Test_Times_by_Fiber_Count_v1.7.html`](Test_Times_by_Fiber_Count_v1.7.html) · Open it in the browser at the permanent address [`open/test-times/`](https://jsavilisky.github.io/work-tools/open/test-times/) (no version number in it, so a bookmark keeps working)
+Program: [`Test_Times_by_Fiber_Count_v1.8.html`](Test_Times_by_Fiber_Count_v1.8.html) · Open it in the browser at the permanent address [`open/test-times/`](https://jsavilisky.github.io/work-tools/open/test-times/) (no version number in it, so a bookmark keeps working)
 
 It has two tabs, and an **i** button next to every setting and every result that explains it in plain words.
 
@@ -78,6 +78,12 @@ Changing the test unit, the limit or the two Cable ID settings updates the Resul
 - **Fix:** type the right fiber count and press Enter. The cable goes in that row at once, the box is kept, and it is saved in the memory file (without a memory file it is only kept until the program is closed). Empty the box to go back.
 - The Excel file has a **Check the fiber counts** sheet with every cable, the text file and the log list the ones to check.
 
+**Filter and fix many cables at once (v1.8).**
+- **Connectors found** drop-down: it lists every different value with how many cables have it (for example **1-8 (214 cables)**, **1-12 (60 cables)**), the most common first. Pick one and only those cables are listed. It works together with **Only the cables to check** and **Find a cable**.
+- **Select all** ticks **every cable that matches the filters**, not only the 100 shown (you can also tick single cables in the first column). A line says how many are selected.
+- When something is ticked, a bar appears: type a **fiber count** and press **Set the fiber count**. It asks first ("Set 214 cables to 16F?") and says how many already had a fix, which is replaced. It does the same as typing the number in the Fix column of each cable: the count is **typed by you**, wins over the file name and the connectors, and is **never moved** by your list of fiber counts. With a memory file the fixes are saved in it; without one they are kept until you close the program.
+- **Clear the fix on the selected** takes the typed counts off again (it asks first). **Unselect all** only clears the ticks. Changing a filter also clears the ticks, so a count is never set for a cable that is not on the screen.
+
 ### Cable ID formats (v1.3)
 
 - **Why:** the newer cables were tested after the practice, so the older ones with other Cable IDs should not pull the times up. And some Cable IDs have no serial number in front (like `MSG 2 to MSG 1`).
@@ -101,6 +107,8 @@ Changing the test unit, the limit or the two Cable ID settings updates the Resul
 [`tests/t_memory.py`](tests/t_memory.py) (98 checks) covers v1.5 with made-up PDFs: the memory file (new, picked, refused when it is not one, saved when a run ends and on Stop, only new PDFs read, a changed PDF read again, missing PDFs kept and forgotten, the earlier version and going back, last time), the picks (fiber counts, no fiber count, Cable ID formats, dates), Check the fiber counts (every flag, search, Fix, Excel sheet), every **i**, and a phone-width screen.
 
 [`tests/t_sizes.py`](tests/t_sizes.py) (53 checks) covers v1.7 with made-up PDFs: with the list empty nothing changes; with the list 23, 22, 20 and 11 move up while 19, 7 and 2000 stay; the notes, the chip and the Check the fiber counts rows; the connector option together with the list (11 connectors x 2 = 22 goes to 24F); the limit box and its errors; a typed fiber count is never moved; and double the times (the numbers, the limit on the real time, the labels, the Excel, CSV, text and PDF names and contents, back to the real numbers, and what is remembered).
+
+[`tests/t_bulk.py`](tests/t_bulk.py) (38 checks) covers v1.8 with made-up PDFs (120 cables): the Connectors found drop-down and its counts, the filter with the other two filters, the tick boxes and Select all (including 110 cables with only 100 shown), the question before setting (Cancel changes nothing), a typed count that a list of sizes does not move, replacing a fix, clearing, the error messages, and the fixes in the saved Excel file.
 
 ### Building
 

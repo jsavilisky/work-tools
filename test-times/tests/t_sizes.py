@@ -1,4 +1,4 @@
-"""Test Times by Fiber Count 1.7: the list of fiber counts we have, and double the times.
+"""Test Times by Fiber Count 1.7 and later: the list of fiber counts we have, and double the times.
 Run:  python3 test-times/tests/t_sizes.py
 The PDFs are made up (reportlab). Every number checked below is worked out by hand from the times written here."""
 import base64, glob, io, os, re, sys, tempfile
@@ -81,7 +81,7 @@ with sync_playwright() as p:
     def chips(): return pg.locator('#pRes .chip').all_inner_texts()
     def setv(sel, v): pg.locator('#pSet ' + sel).fill(v); pg.wait_for_timeout(700)
     def ck_rows():
-        return pg.evaluate("()=>[...document.querySelectorAll('#pRes .ckBody tr')].map(r=>[...r.cells].slice(0,6).map(c=>c.textContent.trim()))")
+        return pg.evaluate("()=>[...document.querySelectorAll('#pRes .ckBody tr')].map(r=>[...r.cells].slice(1,7).map(c=>c.textContent.trim()))")
     def show_all_ck():
         if pg.locator('#pRes .ckOnly').is_checked(): pg.locator('#pRes .ckOnly').uncheck(); pg.wait_for_timeout(200)
         if pg.locator('#pRes details.chk').count() and not pg.locator('#pRes details.chk').get_attribute('open') is not None:
@@ -91,7 +91,7 @@ with sync_playwright() as p:
         n0 = len(downloads); pg.locator('#pRes .sx').click(); pg.wait_for_timeout(1000)
         d = downloads[n0]; path = os.path.join(TMP, d.suggested_filename); d.save_as(path); return d.suggested_filename, path
 
-    check('the page says version 1.7', 'v1.7' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
+    check('the page says version 1.8', 'v1.8' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
     # the new boxes
     check('the Settings tab has the Fiber counts we have box, its limit box and the double tick', pg.locator('#pSet input.sizes').count() == 1 and pg.locator('#pSet input.lim').count() == 1 and pg.locator('#pSet input.dbl').count() == 1)
     check('each of the three has an i button', all(pg.locator('#pSet .fld', has=pg.locator(f'input.{k}')).locator('.ti').count() == 1 for k in ('sizes', 'lim', 'dbl')))
