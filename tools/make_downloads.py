@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files, and keep the phone app's fixed address in step.  Version 2.4
+"""Rebuild the downloads folder from the current program files, and keep the phone app's fixed address in step.  Version 2.5
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 
@@ -27,6 +27,7 @@ HUBS = os.path.join(REPO, "hubs", "programs")
 CABLE = os.path.join(REPO, "cable-scan-log", "programs")
 CABLE_MOBILE = os.path.join(CABLE, "mobile")
 OTDR = os.path.join(REPO, "otdr-trace-tools")
+TIMES = os.path.join(REPO, "test-times")
 OUT = os.path.join(REPO, "downloads")
 STAMP = (2026, 1, 1, 0, 0, 0)  # fixed, so unchanged programs give identical zips
 
@@ -171,10 +172,10 @@ def main():
         raise SystemExit("No programs found in " + CABLE_MOBILE)
     write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v%s.zip" % version), mobile)
 
-    # one download for each program on the tools page: the four combined pages (EXFO, Folder, File and Bid Tools), the Cable Scan Log.
+    # one download for each program on the tools page: the four combined pages (EXFO, Folder, File and Bid Tools), Test Times by Fiber Count, the Cable Scan Log.
     # Test Time Averages is in the Office tools set and keeps its own download; the five office programs that File Tools holds do not.
     office_own = [p for p in html_files(OFFICE) if os.path.basename(p).startswith("Test_Time_Averages_")]
-    for p in html_files(HUBS) + office_own + html_files(CABLE) + html_files(CABLE_MOBILE):
+    for p in html_files(HUBS) + office_own + html_files(TIMES) + html_files(CABLE) + html_files(CABLE_MOBILE):
         name = os.path.basename(p)
         if name == "index.html":
             continue  # the fixed-address copy of the phone app; its own versioned file already has a download

@@ -4,7 +4,7 @@
 
 Four web pages, each with one row of tabs, replace the pile of separate programs. Every tab is an existing program (or one tab of File Toolkit) running inside the page, so **nothing about how the tools work changed**. Each is still a single `.html` file: open it in Chrome or Edge, no install, no internet, nothing uploaded.
 
-> **Status: these pages are how you get these tools.** The stand-alone programs they are made from are no longer listed on the tools page (December 2026). Their files stay in the repository, because the pages are built from them, and their old web addresses (for example `open/file-toolkit/`) still open the newest version.
+> **Status: these pages are how you get these tools.** The stand-alone programs they are made from are no longer listed on the tools page (December 2026), except **Test Times by Fiber Count**, which is listed again on its own. Their files stay in the repository, because the pages are built from them, and their old web addresses (for example `open/file-toolkit/`) still open the newest version.
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
