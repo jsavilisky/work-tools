@@ -1,6 +1,6 @@
 # Test Times by Fiber Count
 
-**Just want to download?** Test Times by Fiber Count is a tab of **Bid Tools**, next to the Job Bid Calculator: [Tap here for Bid Tools v1.0](../downloads/single/Bid_Tools_v1.0.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. (The program on its own is still at the address below.)
+**Just want to download?** [Tap here for Test Times by Fiber Count v1.6](../downloads/single/Test_Times_by_Fiber_Count_v1.6.zip?raw=true), unzip it, and open the `.html` file in Chrome or Edge. It is also the Test Times tab of **Bid Tools**, next to the Job Bid Calculator ([Bid Tools v1.0](../downloads/single/Bid_Tools_v1.0.zip?raw=true)).
 
 ## Test Times by Fiber Count v1.6
 

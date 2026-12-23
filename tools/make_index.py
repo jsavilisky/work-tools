@@ -1,4 +1,4 @@
-"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.4
+"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.5
 Run from the repository folder:  py tools\\make_index.py   (Windows)
 
 index.html is the page at https://jsavilisky.github.io/work-tools/ . Each program is a row: name, then
@@ -28,7 +28,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.5"
+PAGE_VERSION = "1.6"
 
 # web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
 # zip: the download.
@@ -49,6 +49,11 @@ TOOLS = [
          fixed="open/file-tools/",
          zip="downloads/single/File_Tools_v*.zip",
          desc="All in one page: Excel Match, compare two lists, Excel Cleanup, workbook and PDF merge and split, and Label Maker."),
+    dict(name="Test Times by Fiber Count",
+         web="test-times/Test_Times_by_Fiber_Count_v*.html",
+         fixed="open/test-times/",
+         zip="downloads/single/Test_Times_by_Fiber_Count_v*.zip",
+         desc="Read the test PDFs and see how long a cable takes, by fiber count: the time to do a cable, the minutes per connector and the time from one cable to the next. One test unit or all. Saves Excel, CSV, text or PDF. It is also the Test Times tab of Bid Tools."),
     dict(name="Bid Tools",
          web="hubs/programs/Bid_Tools_v*.html",
          fixed="open/bid-tools/",
@@ -72,9 +77,6 @@ TOOLS = [
 # has every one of their features.  Their permanent addresses keep working, and are still made and checked here,
 # so an old bookmark opens the newest version.  Their files stay where they are: the combined pages are built from them.
 UNLISTED = [
-    dict(name="Test Times by Fiber Count",
-         web="test-times/Test_Times_by_Fiber_Count_v*.html",
-         fixed="open/test-times/"),
     dict(name="Job Bid Calculator",
          web="bid-calculator/Job_Bid_Calculator_v*.html",
          fixed="open/job-bid-calculator/"),
