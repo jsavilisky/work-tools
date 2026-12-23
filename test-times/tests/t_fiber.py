@@ -147,7 +147,7 @@ with sync_playwright() as p:
 
     # ---- the page: two tabs, an i next to every setting
     fresh()
-    check('the page says version 1.7', 'v1.7' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
+    check('the page says version 1.8', 'v1.8' in pg.locator('h1').inner_text() and 'Test Times by Fiber Count' in pg.locator('h1').inner_text(), pg.locator('h1').inner_text())
     check('there are exactly two tabs, Settings and Results', [t.inner_text().replace('\n', ' ').strip() for t in pg.locator('#tabs button').all()] == ['1 Settings', '2 Results'], [t.inner_text() for t in pg.locator('#tabs button').all()])
     check('it opens on Settings', pg.locator('#pSet').is_visible() and pg.locator('#pRes').is_hidden())
     labs = {'PDF folders': 'folders', 'Test unit': 'unit', 'Leave out anything longer than (minutes)': 'limit', 'A PDF with no usable Cable ID': 'nfb', 'Old PDFs with only a serial number': 'join', 'Work out the fiber count from the connectors': 'fromconn', 'Fibers per connector': 'fpc', 'Which Cable IDs to count': 'formats'}
@@ -205,12 +205,12 @@ with sync_playwright() as p:
 
     # ---- every i on the Results tab explains something
     bad = []
-    for i in range(pg.locator('#pRes .ti').count()):
-        pg.locator('#pRes .ti').nth(i).scroll_into_view_if_needed(); pg.locator('#pRes .ti').nth(i).click(); pg.wait_for_timeout(80)
+    for i in range(pg.locator('#pRes .ti:visible').count()):      # 1.8: the i next to the fiber count bar is only there while a cable is ticked
+        pg.locator('#pRes .ti:visible').nth(i).scroll_into_view_if_needed(); pg.locator('#pRes .ti:visible').nth(i).click(); pg.wait_for_timeout(80)
         t = pop.inner_text()
         if not (pop.is_visible() and len(t) > 25): bad.append((i, t))
         pg.keyboard.press('Escape')
-    n_i = pg.locator('#pRes .ti').count()
+    n_i = pg.locator('#pRes .ti:visible').count()
     check('every i on the Results tab opens an explanation (' + str(n_i) + ' of them: 3 tiles, the table and its 8 headings, the notes, the save box)', not bad and n_i >= 14, (n_i, bad))
     pg.locator('#pRes .tile').nth(2).locator('.ti').click(); pg.wait_for_timeout(100)
     check('the between-cables explanation says what it means', 'finished' in pop.inner_text() and 'started' in pop.inner_text(), pop.inner_text())

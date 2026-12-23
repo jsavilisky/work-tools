@@ -1,4 +1,4 @@
-"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.6
+"""Build the tools page (index.html) and the program tables in README.md from the files in this repository.  Version 1.7
 Run from the repository folder:  py tools\\make_index.py   (Windows)
 
 index.html is the page at https://jsavilisky.github.io/work-tools/ . Each program is a row: name, then
@@ -28,7 +28,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.7"
+PAGE_VERSION = "1.8"
 
 # web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
 # zip: the download.
@@ -53,7 +53,7 @@ TOOLS = [
          web="test-times/Test_Times_by_Fiber_Count_v*.html",
          fixed="open/test-times/",
          zip="downloads/single/Test_Times_by_Fiber_Count_v*.zip",
-         desc="Read the test PDFs and see how long a cable takes, by fiber count: the time to do a cable, the minutes per connector and the time from one cable to the next. One test unit or all. Type the fiber counts you really have (23 becomes 24) and double the times to check as if both fibers were tested. Saves Excel, CSV, text or PDF. It is also the Test Times tab of Bid Tools (which still has the earlier version inside)."),
+         desc="Read the test PDFs and see how long a cable takes, by fiber count: the time to do a cable, the minutes per connector and the time from one cable to the next. One test unit or all. Type the fiber counts you really have (23 becomes 24), double the times to check as if both fibers were tested, and fix the fiber count of many cables at once. Saves Excel, CSV, text or PDF. It is also the Test Times tab of Bid Tools (which still has the earlier version inside)."),
     dict(name="Bid Tools",
          web="hubs/programs/Bid_Tools_v*.html",
          fixed="open/bid-tools/",

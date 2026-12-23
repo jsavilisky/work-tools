@@ -1,5 +1,12 @@
 # Changelog: Test Times by Fiber Count
 
+## 1.8 (2026-12-23)
+
+- **Filter Check the fiber counts by the connectors found.** A drop-down lists every different **Connectors found** value with how many cables have it (1-8 (214 cables), 1-12 (60 cables), ...). It works together with Only the cables to check and Find a cable.
+- **Select all, and one fiber count for many cables.** A tick box on every row and a **Select all** tick (every cable that matches the filters, not only the 100 shown). A bar then takes a fiber count and **Set the fiber count** puts it on every ticked cable, after asking ("Set 214 cables to 16F?", and how many already had a fix, which is replaced). It is the same as typing the number in each cable's Fix column: typed by you, it wins over everything, is never moved by the list of fiber counts, and is saved in the memory file when one is used. **Clear the fix on the selected** takes the typed counts off again. Changing a filter clears the ticks.
+- Everything else is as in 1.7. **Bid Tools is not updated** (it still has Test Times 1.6 inside).
+- Tests: new `tests/t_bulk.py` (38 checks, 120 made-up cables); `tests/t_sizes.py`, `tests/t_fiber.py` and `tests/t_memory.py` pass (they read the Check table from its second column now). **Retired:** v1.7 is in [`retired/`](../retired/README.md).
+
 ## 1.7 (2026-12-23)
 
 - **Fiber counts we have.** A new box on the Settings tab: type the fiber counts your cables really come in. A cable whose fiber count is not on the list moves **up** to the next size on it (23 becomes 24, 22 becomes 24), for counts from the file name and for counts worked out from the connectors. A count on the list is never changed; a count you type yourself in Check the fiber counts is never moved; a count bigger than your biggest size stays as it is. Empty = off (nothing changes).
