@@ -1,5 +1,15 @@
 # Changelog: Test Times by Fiber Count
 
+## 1.7 (2026-12-23)
+
+- **Fiber counts we have.** A new box on the Settings tab: type the fiber counts your cables really come in. A cable whose fiber count is not on the list moves **up** to the next size on it (23 becomes 24, 22 becomes 24), for counts from the file name and for counts worked out from the connectors. A count on the list is never changed; a count you type yourself in Check the fiber counts is never moved; a count bigger than your biggest size stays as it is. Empty = off (nothing changes).
+- **A limit for the move.** A second box (starts at 5): a count is left alone when the next size is that many fibers away or more (19 stays 19, 20 goes to 24). A count that was left alone has its own row and a reason in Check the fiber counts.
+- **Where it shows.** A note under the table says how many cables moved (for example 23F to 24F) and how many were left alone, a chip says the list is on, **Where it came from** in Check the fiber counts says "file name (23F), moved up to 24F", and the Excel, text and log files list the sizes and how many cables moved.
+- **Double the times.** A tick box for checking: the time to do a cable, the minutes per connector, and the shortest and longest cable are doubled, as if both fibers of each duplex pair were tested. The time from one cable to the next and the number of cables are not changed, and the limit is checked on the real time. It starts off every time. A chip, the tile names, a note, the Excel sheet **Overall average**, the text and PDF reports and the log all say **times doubled**, and the saved file names end in **(times doubled)**. The **By fiber count** sheet keeps the same headings and rows, so a doubled file does not look different inside that sheet; the file name is what tells them apart.
+- "Work out the fiber count from the connectors" and "Fibers per connector" are unchanged. The list works after them.
+- **Bid Tools is not updated in this version.** Bid Tools 1.0 still has Test Times 1.6 inside (`hubs/hubs.json` points at the 1.6 file in `retired/test-times/`), and is updated when you ask.
+- Tests: new `tests/t_sizes.py` (53 checks); `tests/t_fiber.py` and `tests/t_memory.py` pass. **Retired:** v1.6 is in [`retired/`](../retired/README.md) (and is still the one inside Bid Tools).
+
 ## 1.6 (2026-12-22)
 
 - Inside the new **Bid Tools** page, Test Times tells the Job Bid tab which memory file it uses and when it saves it, so the Job Bid tab can use the same file by itself. Nothing but the file's handle and a few numbers is passed, and nothing is written or sent. **Opened on its own (or anywhere else) nothing changes at all**: there is no page around it, so nothing is told.

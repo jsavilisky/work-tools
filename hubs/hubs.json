@@ -95,7 +95,7 @@
     "glue": "hubs/src/bus.glue.js",
     "about": "Test Times by Fiber Count reads the finished test PDFs and keeps a memory file of the test times from past jobs. Job Bid Calculator turns those times into a bid. Here they sit side by side: when Test Times saves the memory file, the Job Bid tab picks up the same file by itself and shows the new rates (it only reads the file). If the Job Bid tab already has a different memory file, or you pressed Don't use it, nothing is switched: the Job Bid tab shows the file Test Times is using and a button to use it. A saved bid keeps its own rates and is never changed by this.",
     "parts": {
-      "tt":  {"name": "Test Times by Fiber Count", "glob": "test-times/Test_Times_by_Fiber_Count_v*.html", "css": "header.tt-head{display:none!important}"},
+      "tt":  {"name": "Test Times by Fiber Count", "glob": "retired/test-times/Test_Times_by_Fiber_Count_v1.6.html", "css": "header.tt-head{display:none!important}"},
       "bid": {"name": "Job Bid Calculator", "glob": "bid-calculator/Job_Bid_Calculator_v*.html", "css": "header.tt-head{display:none!important}"}
     },
     "groups": [
