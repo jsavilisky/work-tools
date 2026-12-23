@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 2026-12-23 - Round 30: Bid Tools is not changed (it keeps Test Times 1.6)
+
+* Test Times by Fiber Count 1.7 is out on its own (see [`test-times/CHANGELOG.md`](../test-times/CHANGELOG.md)). **Bid Tools 1.0 is not updated:** the Test Times part in `hubs.json` points at the 1.6 file kept in `retired/test-times/`, so the page is byte for byte as before and `parts.lock.json` does not change. To put 1.7 into Bid Tools, change that part's `glob` back to `test-times/Test_Times_by_Fiber_Count_v*.html` and raise Bid Tools to version 1.1.
+
 ## 2026-12-22 - Round 28: Bid Tools 1.0
 
 * **New page, Bid Tools 1.0:** the **Test Times** tab (Test Times by Fiber Count 1.6) and the **Job Bid** tab (Job Bid Calculator 1.3) side by side. The Job Bid tab uses the memory file the Test Times tab has open **by itself** and follows it when Test Times saves (a different file, or Don't use it, is never switched; a saved bid keeps its own rates). See [README](README.md).

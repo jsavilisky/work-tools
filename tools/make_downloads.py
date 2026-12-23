@@ -1,4 +1,4 @@
-"""Rebuild the downloads folder from the current program files, and keep the phone app's fixed address in step.  Version 2.5
+"""Rebuild the downloads folder from the current program files, and keep the phone app's fixed address in step.  Version 2.6
 Run from the repository folder:  py tools\\make_downloads.py   (Windows)
 Afterwards, update the links in README.md if any version number changed.
 

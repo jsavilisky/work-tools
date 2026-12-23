@@ -30,6 +30,8 @@ The permanent addresses have no version number, so a bookmark keeps working when
 | | Labels | Label Maker | Label Maker 1.7 |
 | **Bid Tools** | Bid | Test Times · Job Bid | Test Times by Fiber Count 1.6, Job Bid Calculator 1.3 (each keeps its own steps row: Settings and Results, Rates and Job) |
 
+*Bid Tools 1.0 still has Test Times 1.6 inside (Test Times 1.7 is out on its own). It is updated when you ask.*
+
 Every page has a **Look** button next to the **About** button. It cycles **Auto** (follows the computer's own light or dark setting), **Light** and **Dark**, and one click switches every tab together; your choice is remembered. Inside the tabs, every download has a name box, saved tables have a **Columns…** button for the column order, and folders and files can be dragged onto their boxes (see each program's page).
 
 Every page also has an **About** button at the top right. It lists the tabs, what each one does and the version of the program behind it. The Cable Scan Log (computer and phone) is not part of these pages. It stays on its own.
