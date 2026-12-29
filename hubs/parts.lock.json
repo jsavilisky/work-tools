@@ -3,8 +3,8 @@
   "glue": "c6f5c4ea16552d54",
   "parts": {
    "bid": {
-    "file": "Job_Bid_Calculator_v1.3.html",
-    "sha": "7094134e7ba0f662"
+    "file": "Job_Bid_Calculator_v1.4.html",
+    "sha": "af86f05278f4e75f"
    },
    "tt": {
     "file": "Test_Times_by_Fiber_Count_v1.6.html",
@@ -13,7 +13,7 @@
   },
   "shell": "67a34e3d83536b64",
   "tabs": "3bf311ff9081428c",
-  "version": "1.0"
+  "version": "1.1"
  },
  "exfo": {
   "parts": {

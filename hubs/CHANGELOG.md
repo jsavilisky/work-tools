@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-29 - Round 32: Bid Tools 1.1 (Bid Tools 1.0 is kept)
+
+* **Bid Tools 1.1:** the Job Bid tab is Job Bid Calculator 1.4 (the time for the job stays at the top while you scroll, each cable is done by one tester, a Scoping card; see [`bid-calculator/CHANGELOG.md`](../bid-calculator/CHANGELOG.md)). The Test Times tab is still Test Times 1.6, as asked.
+* **Bid Tools 1.0 stays exactly as it was:** `programs/Bid_Tools_v1.0.html` and its zip are byte for byte the same, and it has its own address on the tools page, `open/bid-tools-1-0/`. `build_hubs.py` has a new `"keep"` list in `hubs.json` for this: a version listed there is not moved to `retired/hubs/` when a newer one is built.
+* Tests: `tests/t_bidtools.py` and `tools/t_index.py` (two Bid Tools rows and two zips).
+
 ## 2026-12-23 - Round 30: Bid Tools is not changed (it keeps Test Times 1.6)
 
 * Test Times by Fiber Count 1.7 is out on its own (see [`test-times/CHANGELOG.md`](../test-times/CHANGELOG.md)). **Bid Tools 1.0 is not updated:** the Test Times part in `hubs.json` points at the 1.6 file kept in `retired/test-times/`, so the page is byte for byte as before and `parts.lock.json` does not change. To put 1.7 into Bid Tools, change that part's `glob` back to `test-times/Test_Times_by_Fiber_Count_v*.html` and raise Bid Tools to version 1.1.

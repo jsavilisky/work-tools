@@ -90,7 +90,8 @@
   "bid": {
     "title": "Bid Tools",
     "file": "Bid_Tools",
-    "version": "1.0",
+    "version": "1.1",
+    "keep": ["1.0"],
     "sub": "Read the test PDFs, see how long each cable takes, and turn those times into a job bid",
     "glue": "hubs/src/bus.glue.js",
     "about": "Test Times by Fiber Count reads the finished test PDFs and keeps a memory file of the test times from past jobs. Job Bid Calculator turns those times into a bid. Here they sit side by side: when Test Times saves the memory file, the Job Bid tab picks up the same file by itself and shows the new rates (it only reads the file). If the Job Bid tab already has a different memory file, or you pressed Don't use it, nothing is switched: the Job Bid tab shows the file Test Times is using and a button to use it. A saved bid keeps its own rates and is never changed by this.",

@@ -1,5 +1,13 @@
 # Changelog: Job Bid Calculator
 
+## 1.4 (2026-12-29)
+
+- **The time for the job stays at the top of the Job tab.** The bar with the result (for example *0 days 2 hours 5 minutes (0.25 days) · 2 hours 5 minutes (2.08 h) of working time*) now stays on screen while you scroll, so a box far down the page can be changed without scrolling back up. It is small on a phone.
+- **Each cable is done by one tester.** Before, the time was shared evenly (4 testers and 1 cable of 3 hours gave 45 minutes). Now whole cables are dealt out, longest first, each to the tester with the least so far, and the busiest tester sets the time: 1 cable of 3 hours with 4 testers is **3 hours**, 5 cables of 3 hours with 4 testers is **6 hours**. The working lists each tester with the cables they do, says when only some of the testers have a cable (*4 testers (1 used)*), and the result, the minus and plus table and both bid sheets follow it. One tester is exactly as before.
+- **A Scoping card.** *Minutes per connector* (the connectors come from the fiber count and the *Fibers per connector* setting, 2 to start) and *Minutes per cable*, both empty until you type them, a note, and **who scopes**: *the tech testing the cables also scopes* (the scoping time is added to each cable the tester does) or *another tech scopes* (with a *Techs scoping* box, 1 to start; the job takes the **longer** of the testers and the scoping techs, because they work at the same time). The percent boxes change the testers' time, not the scoping. It is on both bid sheets, in the bid file and in the working.
+- **Bid files are format 2 from this version on.** Job Bid Calculator 1.3 and Bid Tools 1.0 will say *saved by a newer version* instead of opening a bid they would work out wrongly. A bid saved by 1.3 or earlier opens here; when it has more than one tester and the time is not the same any more, a note on the Result says what it was saved with and what it says now, until you save it again.
+- Tests: `tests/t_bid14.py` (new); `t_bid.py` works out the sharing the new way, `t_bid11.py` expects format 2. **Retired:** v1.3 is in [`retired/`](../retired/README.md) and is still inside Bid Tools 1.0.
+
 ## 1.3 (2026-12-22)
 
 - Inside the new **Bid Tools** page, next to Test Times, this program **uses the memory file Test Times has open by itself**, and reads it again whenever Test Times saves it (new PDFs, a typed fiber count). The memory line then ends with *updates itself when Test Times saves it*. The file is still only read.

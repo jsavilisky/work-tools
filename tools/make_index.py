@@ -28,7 +28,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.8"
+PAGE_VERSION = "1.9"
 
 # web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
 # zip: the download.
@@ -58,7 +58,12 @@ TOOLS = [
          web="hubs/programs/Bid_Tools_v*.html",
          fixed="open/bid-tools/",
          zip="downloads/single/Bid_Tools_v*.zip",
-         desc="Two programs on one page: Test Times by Fiber Count reads the test PDFs and shows how long a cable takes by fiber count, and Job Bid Calculator turns those times into hours, days and a bid. The Job Bid tab picks up the memory file Test Times uses by itself and follows it when Test Times saves."),
+         desc="Two programs on one page: Test Times by Fiber Count reads the test PDFs and shows how long a cable takes by fiber count, and Job Bid Calculator turns those times into hours, days and a bid. The Job Bid tab picks up the memory file Test Times uses by itself and follows it when Test Times saves. The time for the job stays at the top of the Job Bid tab while you scroll, each cable is done by one tester (4 testers and 1 cable is the time of that one cable), and a Scoping card adds scoping time, done by the tech testing the cables or by another tech."),
+    dict(name="Bid Tools, first version",
+         web="hubs/programs/Bid_Tools_v1.0.html",
+         fixed="open/bid-tools-1-0/",
+         zip="downloads/single/Bid_Tools_v1.0.zip",
+         desc="The first Bid Tools (1.0), kept exactly as it was: the same two tabs, with the time for the job in the Result box and the testers sharing the cables evenly. Bids saved in Bid Tools 1.0 open in the newest one too."),
     # kept on the page next to the newest version until you say to remove it (see retired/README.md for how a version is retired)
     dict(name="Cable Scan Log",
          web="cable-scan-log/programs/Cable_Scan_Log_v*.html",
