@@ -108,10 +108,10 @@ def main():
             continue
         open(path, 'w', encoding='utf-8', newline='\n').write(text)
         print('built %s  (%d KB)' % (os.path.relpath(path, ROOT), len(text.encode('utf-8')) // 1024))
-        # an older version of the same page moves to retired/hubs/
+        # an older version of the same page moves to retired/hubs/ (unless hubs.json lists it under "keep")
         for f in os.listdir(OUT):
             m = re.match(r'^(.*)_v(\d+(?:\.\d+)*)\.html$', f)
-            if m and m.group(1) == hub['file'] and f != name:
+            if m and m.group(1) == hub['file'] and f != name and m.group(2) not in hub.get('keep', []):   # "keep": versions that stay in place next to the newest (the first version of Bid Tools)
                 os.makedirs(ROOT + '/retired/hubs', exist_ok=True)
                 os.replace(OUT + '/' + f, ROOT + '/retired/hubs/' + f); print('  retired', f)
     if bad: sys.exit(1)

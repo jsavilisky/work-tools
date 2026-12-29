@@ -64,7 +64,12 @@ def ref(lines, testers=1, day=10, brk=2, brkMin=15, lunch=60, su=(0, 0, 0), td=(
     g = (bt if bt is not None else GAP) if btOn else 0
     btH = nC * g / 60; work = testH + btH
     s = (sum(pct) / 100) if S is None else S
-    workP = work * (1 + s); cab = nC * (su[2] + td[2]) / 60; crew = (workP + cab) / testers
+    workP = work * (1 + s); cab = nC * (su[2] + td[2]) / 60
+    # from Job Bid Calculator 1.4 each cable is done by one tester: whole cables are dealt out, longest first, each to the tester with the least so far; the busiest tester sets the time
+    items = sorted([(h + g / 60) * (1 + s) + (su[2] + td[2]) / 60 for h, n in lines for _ in range(n)], reverse=True)
+    used = max(1, min(max(1, testers), len(items))); loads = [0.0] * used
+    for x in items: loads[loads.index(min(loads))] += x
+    crew = max(loads) if testers > 1 else (workP + cab)   # one tester: every cable is theirs, so the plain sum (same order as the page adds it)
     need = crew + su[0] + td[0]; P = day - brk * brkMin / 60 - lunch / 60 - su[1] - td[1]
     return dict(nC=nC, testH=testH, btH=btH, work=work, workP=workP, need=need, P=P, days=need / P if P > 0 else None)
 

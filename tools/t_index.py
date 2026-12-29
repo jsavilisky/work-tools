@@ -76,7 +76,7 @@ def main():
         check(tables.count() == 2, "two tables (programs, full sets)")
         prog_rows = tables.nth(0).locator("tbody tr")
         set_rows = tables.nth(1).locator("tbody tr")
-        check(prog_rows.count() == 7, "7 program rows, got %d" % prog_rows.count())
+        check(prog_rows.count() == 8, "8 program rows, got %d" % prog_rows.count())
         check(set_rows.count() == 2, "2 full-set rows")
         heads = [t.strip() for t in tables.nth(0).locator("thead th").all_inner_texts()]
         check(heads == ["Program", "Open or download", "What it does"], "three columns: %s" % heads)
@@ -106,7 +106,7 @@ def main():
 
         # permanent addresses: no version number, and the page served there is the newest versioned file, byte for byte
         tools, _sets, _problems = make_index.resolve()
-        check(len(tools) == 7, "7 programs known to make_index, got %d" % len(tools))
+        check(len(tools) == 8, "8 programs known to make_index, got %d" % len(tools))
         for r in tools:
             check(not re.search(r"_v\d", r["web"]) and r["web"].endswith("/"), r["name"] + ": open address has no version number: " + r["web"])
             row_href = pg.locator('a.btn.open[href="%s"]' % r["web"])
@@ -134,12 +134,17 @@ def main():
                      "Workbook_Merge_and_Split_v", "PDF_Merge_and_Split_v", "Label_Maker_v", "Date_Folder_Creator_v", "Duplicate_Finder_v"):
             check(gone not in page_html, "the page no longer links to a download of " + gone)
         names_on_page = [t.strip() for t in pg.eval_on_selector_all("table:first-of-type tbody tr td.name a", "els => els.map(e => e.childNodes[0].textContent)")]
-        check(names_on_page == ["EXFO Tools", "Folder Tools", "File Tools", "Test Times by Fiber Count", "Bid Tools",
-                                "Cable Scan Log", "Cable Scan Log Mobile"], "the seven rows, in order: %s" % names_on_page)
+        check(names_on_page == ["EXFO Tools", "Folder Tools", "File Tools", "Test Times by Fiber Count", "Bid Tools", "Bid Tools, first version",
+                                "Cable Scan Log", "Cable Scan Log Mobile"], "the eight rows, in order: %s" % names_on_page)
         # Test Times is listed on its own again (and is also a tab of Bid Tools); Job Bid is only a tab of Bid Tools
         check("Job_Bid_Calculator_v" not in page_html and "open/job-bid-calculator/" not in page_html, "the page does not list or link Job Bid on its own")
         check("Test_Times_by_Fiber_Count_v" in page_html and "open/test-times/" in page_html, "the page lists Test Times on its own, with its download")
         check(ctx.request.get(base + "open/bid-tools/").status == 200, "open/bid-tools/ is served")
+        # Bid Tools 1.0 stays as it was, beside the newest one: its own address, its own zip, its own page file
+        check(ctx.request.get(base + "open/bid-tools-1-0/").status == 200 and 'href="open/bid-tools-1-0/"' in page_html, "open/bid-tools-1-0/ is served and linked (Bid Tools, first version)")
+        with open(os.path.join(REPO, "hubs", "programs", "Bid_Tools_v1.0.html"), "rb") as f:
+            check(ctx.request.get(base + "open/bid-tools-1-0/").body() == f.read(), "the first-version address is identical to hubs/programs/Bid_Tools_v1.0.html")
+        check(ctx.request.get(base + "open/bid-tools-1-0/").body() != ctx.request.get(base + "open/bid-tools/").body(), "the two Bid Tools addresses hold different versions")
         check(ctx.request.get(base + "open/test-times/").status == 200, "open/test-times/ is served")
         # Job Bid Calculator 1.0 is retired: not on the page, no address, no zip, and its file is in retired/
         check("Job_Bid_Calculator_v1.0" not in page_html and "job-bid-calculator-1-0" not in page_html, "the page does not link to Job Bid Calculator 1.0")
@@ -153,7 +158,7 @@ def main():
                      "Workbook_Merge_and_Split_v", "PDF_Merge_and_Split_v", "Label_Maker_v", "Date_Folder_Creator_v", "Duplicate_Finder_v",
                      "Job_Bid_Calculator_v"):
             check(not [x for x in single if x.startswith(gone)], "no single zip of " + gone.rstrip("_v") + " is left in downloads/single")
-        check(len([x for x in single if x.startswith("Bid_Tools_v")]) == 1, "one Bid Tools zip in downloads/single")
+        check(sorted(x for x in single if x.startswith("Bid_Tools_v")) == ["Bid_Tools_v1.0.zip", "Bid_Tools_v1.1.zip"], "two Bid Tools zips in downloads/single (1.0 kept as it was, and the newest): %s" % [x for x in single if x.startswith("Bid_Tools_v")])
         check(len([x for x in single if x.startswith("Test_Times_by_Fiber_Count_v")]) == 1, "one Test Times by Fiber Count zip in downloads/single")
 
         # every link resolves; zips are good zips

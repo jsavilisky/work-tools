@@ -159,6 +159,20 @@ with sync_playwright() as p:
     check('when Test Times picks the same file again, the Job Bid tab follows again without being asked', 'TT_memory.json' in bstat() and 'updates itself' in bstat(), bstat())
     check('no page or console errors across the hand-over', not errs, errs[:3])
 
+    # ---- 7b. the time bar of the Job tab stays at the top inside the page (Bid Tools 1.1 and later, Job Bid Calculator 1.4 and later) ----
+    if 'jobSum' in BID:
+        tab('bid'); f = bid(); f.locator('#tabjob').click(); pg.wait_for_timeout(150)
+        f.locator('#pJob .btOn').uncheck() if f.locator('#pJob .btOn').is_checked() else None
+        r0 = f.locator('#pJob .lnList .ln').first
+        r0.locator('.lnF').fill(''); r0.locator('.lnN').fill('1'); r0.locator('.lnO').fill('3'); f.locator('#pJob .jTest').fill('4'); pg.wait_for_timeout(250)
+        check('Bid Tools: 4 testers and 1 cable of 3 hours is 3 hours, at the top of the Job Bid tab', f.locator('#pJob .jobSum').inner_text().startswith('0 days 3 hours (0.35 days)') and '3 hours (3 h) of working time' in f.locator('#pJob .jobSum').inner_text(), f.locator('#pJob .jobSum').inner_text())
+        h = f.evaluate("()=>[document.documentElement.scrollHeight, innerHeight]")
+        check('the Job Bid tab is longer than its window (so the scrolling is real)', h[0] > h[1] + 300, h)
+        f.evaluate("()=>window.scrollTo(0,document.documentElement.scrollHeight)"); pg.wait_for_timeout(250)
+        top = f.evaluate("()=>document.querySelector('#pJob .jobSum').getBoundingClientRect().top")
+        check('scrolled to the bottom of the Job Bid tab inside Bid Tools, the time bar is still at the top of the window', abs(top) < 2, top)
+        f.evaluate("()=>window.scrollTo(0,0)")
+
     # ---- 8. on their own, nothing changes ----
     errs.clear()
     for url in ('http://localhost/times.html', 'http://localhost/jobbid.html'):

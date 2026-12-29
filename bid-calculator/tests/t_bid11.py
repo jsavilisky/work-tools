@@ -172,7 +172,7 @@ with sync_playwright() as p:
     pg.locator('.startGo').click(); pg.wait_for_timeout(900)
     check('the big button saves it with a name that starts with words: Bid - Hospital job.json', pg.evaluate('window.__saved') == ['Bid - Hospital job.json'], pg.evaluate('window.__saved'))
     bid = saved_json('Bid - Hospital job.json')
-    check('the bid file says what it is (a Job Bid Calculator bid, format 1, version ' + VER + ')', bid['program'] == 'Job Bid Calculator' and bid['kind'] == 'bid' and bid['format'] == 1 and bid['version'] == VER, {k: bid[k] for k in ('program', 'kind', 'format', 'version')})
+    check('the bid file says what it is (a Job Bid Calculator bid, format 2 from version 1.4 on, 1 before, version ' + VER + ')', bid['program'] == 'Job Bid Calculator' and bid['kind'] == 'bid' and bid['format'] == (2 if tuple(int(x) for x in VER.split('.')) >= (1, 4) else 1) and bid['version'] == VER, {k: bid[k] for k in ('program', 'kind', 'format', 'version')})
     j = bid['job']
     check('it holds everything typed in: job, manager, lines, notes, setup, percent, nights', j['name'] == 'Hospital job' and j['mgr'] == 'Pat' and [(l['f'], l['n']) for l in j['lines']] == [('12', '10'), ('20', '2')] and j['pct']['r'] == '10' and j['pct']['nr'] == 'new crew' and j['su']['j'] == '1.5' and j['su']['note'] == 'long walk' and j['nights'] == '2' and j['day'] == '10' and j['lunch'] == '60', j)
     rr = bid['rates']
