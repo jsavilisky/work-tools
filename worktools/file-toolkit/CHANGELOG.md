@@ -1,4 +1,14 @@
-# Changelog (File Toolkit 2.13, Work Tools' own copy)
+# Changelog (File Toolkit 2.14, Work Tools' own copy)
+
+## 2.14 - 2026-12-30
+
+* **Undo journal** on five tabs: **Bulk Renamer, Organizer, Gather Files, Split into Batches, Copy and Compare**. A new tick, **Keep an undo journal** (ticked to begin with, remembered for each tab), sits under the buttons, with a line that says where the runs are saved and a button to choose the undo folder or open the list of runs. It only works inside Work Tools (the page offers the journal; a single program has none, and the tick is not shown).
+* Before a tab changes anything it writes down what it is about to do (every rename, move, copy, folder made and empty folder removed) in the undo folder, a few lines at a time, so the lines are on disk before the changes happen. If the journal cannot be written the run stops before changing the next file. With no undo folder chosen the tab works as before and says *this change cannot be undone*; if the folder needs the browser's OK again it asks first (OK = go on without undo, Cancel = stop).
+* The log file of a run is kept beside its journal.
+* Files that **Skipped files** moves into a folder are written to the journal when that step is done.
+* A stopped run is still undoable: only what was done is undone.
+* The shared code is in the page (`hubs/src/shell_work.src.html`); the undo itself is done from the Undo folder panel.
+
 
 ## 2.13 - 2026-12-30
 

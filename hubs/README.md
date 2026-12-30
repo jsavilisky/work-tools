@@ -8,7 +8,7 @@ Four web pages, each with one row of tabs, replace the pile of separate programs
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
-| **Work Tools** | [`programs/Work_Tools_v1.1.html`](programs/Work_Tools_v1.1.html) | [`open/work-tools/`](https://jsavilisky.github.io/work-tools/open/work-tools/) | 1.1 |
+| **Work Tools** | [`programs/Work_Tools_v1.2.html`](programs/Work_Tools_v1.2.html) | [`open/work-tools/`](https://jsavilisky.github.io/work-tools/open/work-tools/) | 1.2 |
 | **EXFO Tools** | [`programs/EXFO_Tools_v1.12.html`](programs/EXFO_Tools_v1.12.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.12 |
 | **Folder Tools** | [`programs/Folder_Tools_v1.9.html`](programs/Folder_Tools_v1.9.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.9 |
 | **File Tools** | [`programs/File_Tools_v1.12.html`](programs/File_Tools_v1.12.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.12 |
@@ -51,7 +51,7 @@ The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-2
 * `#tool` addresses work as on the other pages, for example `open/work-tools/#gather`. Ids are the same as on the other pages except two that would have clashed: `bulkrename` (Bulk Renamer) and `joblists` (the job builder's Lists).
 * One copy of each program is loaded, the first time one of its tools is opened: File Toolkit serves nine tools (the Folder Tools ones and Excel Match) and List Compare two. The page is about 9 MB.
 * Work Tools keeps its own File Toolkit settings (`filetoolkit.work`), apart from the other pages.
-* **Work Tools 1.1 has its own File Toolkit, 2.13** (built from [`worktools/file-toolkit/`](../worktools/file-toolkit/README.md)): **Split into Batches** can carry on an earlier run. The other pages and the stand-alone File Toolkit keep 2.12.
+* **Work Tools has its own File Toolkit, 2.14** (built from [`worktools/file-toolkit/`](../worktools/file-toolkit/README.md)): **Split into Batches** can carry on an earlier run (2.13), and five tools keep an **undo journal** (2.14, Work Tools 1.2): Bulk Renamer, Organizer, Gather Files, Split into Batches and Copy and Compare. Pick the **Undo folder** once (top right); the tools write down what they do before they do it, and the Undo folder button lists the last runs, newest first, with **Undo…** (a check first, then **Undo now**; anything that changed since is left alone and listed). **Clear old journals** keeps the last 30 of each tool. The other pages and the stand-alone File Toolkit keep 2.12.
 * **EXFO Tools, Folder Tools, File Tools and Bid Tools are not changed.** They are built as before, from the same programs; `build_hubs.py` can give a page its own shell (`"shell"` in `hubs.json`; Work Tools uses `src/shell_work.src.html`), so the other pages keep `src/shell.src.html` byte for byte. Tests: `worktools/tests/t_worktools.py`.
 
 ## Bid Tools: the memory file passes from Test Times to Job Bid by itself
