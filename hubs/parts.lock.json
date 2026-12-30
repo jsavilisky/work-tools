@@ -95,8 +95,8 @@
     "sha": "1c563d33b26a058c"
    },
    "ft": {
-    "file": "FileToolkit_v2.12.html",
-    "sha": "162aa9c1fb1154c3"
+    "file": "FileToolkit_v2.13.html",
+    "sha": "4ba7b69bc27057ba"
    },
    "job": {
     "file": "EXFO_Exchange_Job_Builder_v1.6.html",
@@ -130,6 +130,6 @@
   "shell": "135ce42484181240",
   "tabs": "d4971e344be76442",
   "tops": "005570682e87c272",
-  "version": "1.0"
+  "version": "1.1"
  }
 }

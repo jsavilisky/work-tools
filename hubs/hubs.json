@@ -109,7 +109,7 @@
   "work": {
     "title": "Work Tools",
     "file": "Work_Tools",
-    "version": "1.0",
+    "version": "1.1",
     "shell": "hubs/src/shell_work.src.html",
     "sub": "Every tool in one place: EXFO traces and jobs, folders and files, Excel, PDF and labels",
     "about": "All the EXFO, folder and file tools in one page, with the list of tools down the left side. Open a heading to see its tools, or type in the Find box. The older pages (EXFO Tools, Folder Tools and File Tools) are still there and work as before.",
@@ -119,7 +119,7 @@
       "tpdf": {"name": "Trace to PDF", "glob": "trace-pdf/Trace_to_PDF_v*.html", "css": "header.tt-head{display:none!important}"},
       "job": {"name": "EXFO Exchange Job Builder", "glob": "exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html", "css": "#bars header.tt-head .tt-logo,#bars header.tt-head h1,#bars header.tt-head .tt-theme,#bars nav{display:none!important}#bars header.tt-head{background:var(--t-card);color:var(--t-ink);min-height:0;padding:8px 16px;gap:8px;border-bottom:1px solid var(--t-line)}"},
       "lc": {"name": "List Compare", "glob": "office-tools/programs/List_Compare_v*.html", "css": "header.tt-head,#mtabs .tabs{display:none!important}"},
-      "ft": {"name": "File Toolkit", "glob": "file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
+      "ft": {"name": "File Toolkit", "glob": "worktools/file-toolkit/dist/FileToolkit_v*.html", "css": "header.tt-head,#tabs{display:none!important}",
               "patch": [["KEY='filetoolkit.v2'", "KEY='filetoolkit.work'"]]},
       "dfc": {"name": "Date Folder Creator", "glob": "folder-tools/programs/Date_Folder_Creator_v*.html", "css": "header.tt-head{display:none!important}"},
       "cln": {"name": "Excel Cleanup", "glob": "office-tools/programs/Excel_Cleanup_v*.html", "css": "header.tt-head{display:none!important}"},
