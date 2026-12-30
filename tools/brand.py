@@ -23,6 +23,7 @@ B = ROOT + '/brand'
 # (path, family, regions)  - edited by hand when a program is added
 SOURCES = [
     ('file-toolkit/src/toolkit.src.html', 'teal', 'css js logo icon'),
+    ('worktools/file-toolkit/src/toolkit.src.html', 'teal', 'css js logo icon'),
     ('file-toolkit/src/launcher.src.html', 'teal', 'css logo icon'),
     ('otdr-trace-tools/src/otdr.src.html', 'teal', 'css js logo icon'),
     ('test-times/src/times.src.html', 'teal', 'css js logo icon'),
@@ -47,6 +48,7 @@ HAND = [
 # built programs: only checked, never edited here (the build scripts carry the regions through)
 BUILT = [
     ('file-toolkit/dist/FileToolkit_v*.html', 'teal', 'css js logo icon'),
+    ('worktools/file-toolkit/dist/FileToolkit_v*.html', 'teal', 'css js logo icon'),
     ('otdr-trace-tools/OTDR_Trace_Tools_v*.html', 'teal', 'css js logo icon'),
     ('test-times/Test_Times_by_Fiber_Count_v*.html', 'teal', 'css js logo icon'),
     ('bid-calculator/Job_Bid_Calculator_v*.html', 'teal', 'css js logo icon'),

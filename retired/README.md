@@ -186,6 +186,7 @@ The sources for Kit Builder are in [`file-toolkit/source/`](file-toolkit/source/
 
 | Retired program | Retired | Replaced by |
 |---|---|---|
+| [Work Tools v1.0](hubs/Work_Tools_v1.0.html?raw=true) | 2026-12-30 | [Work Tools v1.1](../hubs/README.md): the Split into Batches tool can carry on an earlier run (File Toolkit 2.13 inside) |
 | [Folder Tools v1.8](hubs/Folder_Tools_v1.8.html?raw=true) | 2026-12-21 | [Folder Tools v1.9](../hubs/README.md): the Split into Batches tab can also deal out the folders inside a folder into batch folders |
 | [File Tools v1.11](hubs/File_Tools_v1.11.html?raw=true) | 2026-12-21 | [File Tools v1.12](../hubs/README.md): the programs inside have File Toolkit 2.12, whose Split into Batches tab can also split folders |
 | [File Tools v1.10](hubs/File_Tools_v1.10.html?raw=true) | 2026-12-21 | [File Tools v1.12](../hubs/README.md): the programs inside have File Toolkit 2.11, whose Duplicate Finder tab can choose which files to copy when it compares two folders |

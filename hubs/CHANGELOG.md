@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-30 - Round 34: Work Tools 1.1 (Split into Batches carries on where it stopped)
+
+* **Work Tools 1.1:** the tools that come from File Toolkit are File Toolkit **2.13**, which is Work Tools' own copy (`worktools/file-toolkit/`). **Split into Batches** has a new tick, **Carry on an earlier run (skip what is already in a batch folder)**, ticked to begin with. A run you stopped (the Stop button, or the browser closed) carries on where it left off: what is already inside a batch folder counts as done, the batch it stopped in is topped up, the numbering goes on after the highest batch with the same digits, the preview says how many are done and how many are left, and the log ends with *Stopped: 540 of 1,000 done. Run it again with the same settings to carry on.* Files and folders, Move and Copy. See [`worktools/file-toolkit/CHANGELOG.md`](../worktools/file-toolkit/CHANGELOG.md).
+* **EXFO Tools 1.12, Folder Tools 1.9, File Tools 1.12 and Bid Tools 1.0 / 1.1 are byte for byte as they were**, and so are the stand-alone programs (File Toolkit stays at 2.12 for them).
+* Tests: `worktools/file-toolkit/tests/t_carryon.py` (new), `t_batches.py` and `t_round3.py` (copies that run the earlier behaviour with the tick off), and the other File Toolkit tests run against 2.13; `worktools/tests/t_worktools.py` checks the tick is in Work Tools and not in the other pages.
+
 ## 2026-12-30 - Round 33: Work Tools 1.0 (new page; the other pages are not touched)
 
 * **New page, Work Tools 1.0:** all 25 tools of EXFO Tools, Folder Tools and File Tools in one page, with the list of tools down the left side (layout B of the four mock-ups): three folding headings, section labels, a **Find a tool** box, **Open all / Close all**, and `#tool` addresses. On a phone the list is behind a **Menu** button.

@@ -47,6 +47,9 @@ def addr(how, frag=''):
     return (('file://' + PROG + '/' + FILE) if how == 'file' else 'http://127.0.0.1:%d/%s' % (PORT, FILE)) + frag
 
 TOOLS = [t for g in H['groups'] for t in g['tabs']]
+for stem in ('EXFO_Tools', 'Folder_Tools', 'File_Tools', 'Bid_Tools'):
+    for f in glob.glob(PROG + '/%s_v*.html' % stem):
+        check('Carry on an earlier run' not in open(f, encoding='utf-8').read(), os.path.basename(f) + ' is not changed: no carry-on tick in it')
 BY_TOP = {top['id']: sum(len(g['tabs']) for g in H['groups'] if g['top'] == top['id']) for top in H['tops']}
 
 def inner(pg, part):
@@ -112,6 +115,12 @@ with sync_playwright() as p:
         frames_now = pg.eval_on_selector_all('#stage iframe', 'els=>els.map(e=>e.dataset.part)')
         check(sorted(frames_now) == sorted(H['parts'].keys()), tag + 'ten programs, each loaded once (File Toolkit and List Compare are shared by two headings)', frames_now)
         check(pg.evaluate('(()=>{const t=document.querySelector("iframe[data-part=ft]").contentDocument;return !!t.querySelector("#hub-hide")})()'), tag + 'the program\'s own title bar and tab row are hidden')
+
+        # ---- Split into Batches is the one with "Carry on an earlier run" (File Toolkit 2.13 in Work Tools only)
+        pg.click('#list button.tb[data-id=split]'); inner_on(pg, [t for t in TOOLS if t['id'] == 'split'][0])
+        has_tick = inner(pg, 'ft').evaluate("()=>{const l=[...document.querySelectorAll('section:not([hidden]) label')].find(l=>l.textContent.trim().startsWith('Carry on an earlier run'));return !!l&&l.querySelector('input').checked}")
+        check(has_tick, tag + 'Split into Batches has the tick "Carry on an earlier run", ticked')
+        check(inner(pg, 'ft').evaluate("()=>document.title") .startswith('File Toolkit v2.13'), tag + 'the File Toolkit inside is 2.13', inner(pg, 'ft').evaluate("()=>document.title"))
 
         # ---- work in a tool is still there after looking at another tool
         pg.click('#list button.tb[data-id=lists]'); inner_on(pg, [t for t in TOOLS if t['id'] == 'lists'][0])
