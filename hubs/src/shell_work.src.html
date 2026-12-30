@@ -786,6 +786,90 @@ var aboutBtn=$('header .ab');aboutBtn.addEventListener('click',function(){show('
 aboutBtn.insertAdjacentElement('afterend',TT.theme.button());
 TT.theme.onSet.push(function(){for(var k in frames)pushLook(frames[k])});
 
+
+/* ================= fold-away sections: every tool's titled sections fold down to one line (done here, so the programs inside are not changed) =================
+   A section is a .card whose first child is a title (b, h2, h3 or a .chead). Click the title or press Enter / Space. Everything starts open, nothing is remembered.
+   A folded section keeps a one-line summary of what is set in it. Collapse all / Expand all sit at the top of a tool with three or more sections;
+   Collapse all leaves alone the sections that hold the Run / progress / log, so those buttons stay on the first screen (they can still be folded by hand). */
+var FOLDCSS=
+'.wt-ft{cursor:pointer;-webkit-user-select:none;user-select:none}'+
+'.wt-ft::before{content:"\\25BE";display:inline-block;width:1.15em;font-size:.9em;font-weight:400;opacity:.65}'+
+'.wt-ft:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}'+
+'.wt-closed>.wt-ft::before{content:"\\25B8"}'+
+'.wt-closed>*:not(.wt-ft):not(.wt-fs){display:none!important}'+
+'.wt-fs{display:none}'+
+'.wt-closed>.wt-fs{display:inline;margin-left:.7em;font-size:.85rem;font-weight:400;opacity:.75;line-height:1.4}'+
+'.wt-closed>.wt-ft{display:inline-block!important;margin-bottom:0!important;vertical-align:baseline}'+
+'.wt-closed>.chead.wt-ft{display:inline-flex!important}'+
+'.wt-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}'+
+'.wt-bar button{font:inherit;font-size:.85rem;padding:3px 10px;border-radius:6px;cursor:pointer;border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit}'+
+'.wt-bar button:hover{background:rgba(128,128,128,.15)}';
+function foldInit(f){
+  var doc,win;try{doc=f.contentDocument;win=f.contentWindow}catch(e){return}
+  if(!doc||!doc.body||doc.URL==='about:blank'||doc.__wtfold)return;doc.__wtfold=1;
+  var st=doc.createElement('style');st.textContent=FOLDCSS;doc.head.appendChild(st);
+  var NO='.rep,.tt-ask,[role=dialog],[aria-modal=true]';
+  function titleOf(c){var t=c.firstElementChild;if(!t)return null;
+    if(/^(B|H2|H3|H4)$/.test(t.tagName)||(t.classList.contains('chead')&&t.querySelector('h2,h3,h4,b')))return t;return null}
+  function isAct(c){
+    if(c.querySelector('progress,.log,[role=log],button[data-a=go],#go'))return true;
+    var b=c.querySelectorAll('button.pri,button.primary');
+    for(var i=0;i<b.length;i++){if(/^(run|create|clean|join|rename|copy|move|merge|split|print|make|start|organi[sz]e|gather|compare|check|export|download|build|match|apply|find)\b/i.test(b[i].textContent.trim()))return true}
+    return false}
+  function cut(t,n){t=String(t||'').replace(/\s+/g,' ').trim();if(t.length<=n)return t;var u=t.slice(0,n-1),k=u.lastIndexOf(' ');return (k>n*0.5?u.slice(0,k):u).replace(/[\s,;:(\-]+$/,'')+'…'}
+  function summary(c,t){
+    var out=[];
+    try{
+      c.querySelectorAll('select').forEach(function(x){if(x.closest(NO)||!x.offsetParent&&!c.classList.contains('wt-closed'))return;var o=x.selectedOptions&&x.selectedOptions[0];if(!o||x.disabled)return;
+        var v=cut(o.textContent.replace(/\s*[(:\u2014].*$/,''),26);if(v&&!/^(choose|select|none|\u2014)$/i.test(v))out.push(v)});
+      c.querySelectorAll('input[type=text],input[type=number],input[type=date],input[type=time],input:not([type]),textarea').forEach(function(x){if(x.closest(NO)||x.disabled)return;var v=cut(x.value,24);if(v)out.push(v)});
+      c.querySelectorAll('.path,.srcName,.dstName,.path2,.pathName,[class$=Name]').forEach(function(x){if(x.closest(NO)||t.contains(x))return;var v=cut(x.textContent,40);if(v&&!/^(no |none|nothing|\u2014)/i.test(v))out.push(v)});
+      var n=c.querySelectorAll('input[type=checkbox]:checked').length;if(n>1)out.push(n+' ticked');
+    }catch(e){}
+    out=out.filter(function(v,i){return out.indexOf(v)===i});
+    return out.slice(0,3).join(' \u00B7 ')+(out.length>3?' \u00B7 +'+(out.length-3)+' more':'');
+  }
+  function setClosed(c,closed){
+    var t=c.__wtT,s=c.__wtS;c.classList.toggle('wt-closed',closed);t.setAttribute('aria-expanded',closed?'false':'true');
+    s.textContent=closed?summary(c,t):'';
+  }
+  function make(c){
+    var t=titleOf(c);if(!t)return;c.classList.add('wt-fc');
+    t.classList.add('wt-ft');t.setAttribute('role','button');t.setAttribute('tabindex','0');t.setAttribute('aria-expanded','true');
+    if(!t.title)t.title='Fold this section away, or open it again';
+    var s=doc.createElement('span');s.className='wt-fs';t.insertAdjacentElement('afterend',s);
+    c.__wtT=t;c.__wtS=s;
+    t.addEventListener('click',function(e){if(e.target.closest('button,a,input,select,textarea,label')&&e.target!==t&&!e.target.classList.contains('wt-ft'))return;setClosed(c,!c.classList.contains('wt-closed'))});
+    t.addEventListener('keydown',function(e){if(e.target!==t)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();setClosed(c,!c.classList.contains('wt-closed'))}});
+  }
+  function shown(c){return !c.hidden&&c.offsetParent!==null}
+  function bar(parent){
+    var b=doc.createElement('div');b.className='wt-bar';
+    [['Collapse all sections',true],['Expand all sections',false]].forEach(function(x){
+      var bt=doc.createElement('button');bt.type='button';bt.textContent=x[0];
+      bt.addEventListener('click',function(){
+        [].slice.call(parent.children).forEach(function(c){if(!c.classList.contains('wt-fc')||!shown(c))return;
+          if(x[1]&&isAct(c))return;setClosed(c,x[1])})});
+      b.appendChild(bt)});
+    return b}
+  function scan(){
+    var parents=[];
+    doc.querySelectorAll('.card:not(.wt-fc)').forEach(function(c){if(c.closest(NO))return;make(c)});
+    doc.querySelectorAll('.wt-fc').forEach(function(c){var p=c.parentElement;if(p&&parents.indexOf(p)<0)parents.push(p)});
+    parents.forEach(function(p){
+      if(p.__wtBar||p.querySelector(':scope>.cz-bar'))return;
+      var cards=[].slice.call(p.children).filter(function(c){return c.classList.contains('wt-fc')});
+      if(cards.length<3)return;
+      var b=bar(p);p.__wtBar=b;p.insertBefore(b,cards[0])});
+  }
+  var tm=0,later=function(){clearTimeout(tm);tm=setTimeout(scan,120)};
+  new win.MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='childList'&&[].some.call(m.addedNodes,function(n){return n.nodeType===1&&!n.classList.contains('wt-fs')&&!n.classList.contains('wt-bar')})){later();return}}}).observe(doc.body,{childList:true,subtree:true});
+  /* the one-line summaries follow the settings while a section is folded */
+  var st2=0,refresh=function(){clearTimeout(st2);st2=setTimeout(function(){doc.querySelectorAll('.wt-closed').forEach(function(c){c.__wtS.textContent=summary(c,c.__wtT)})},80)};
+  ['input','change','click'].forEach(function(ev){doc.addEventListener(ev,refresh,true)});
+  scan();
+}
+
 /* each program sits in its own frame, made the first time one of its tools is opened and kept after that */
 function frameFor(part){
   var f=frames[part];if(f)return f;
@@ -793,6 +877,8 @@ function frameFor(part){
   f.title=CFG.parts[part].name;
   f.setAttribute('allow','clipboard-read; clipboard-write');
   f.dataset.part=part;
+  /* a frame fires load for its empty first page too, so the fold-away titles are put on every page that loads in it */
+  f.addEventListener('load',function(){try{foldInit(f)}catch(e){try{console.error('fold',e)}catch(e2){}}});
   f.ready=new Promise(function(res){f.addEventListener('load',function(){pushLook(f);res()},{once:true})});
   stage.append(f);
   f.srcdoc=PARTS[part];PARTS[part]=null;
@@ -861,7 +947,8 @@ function buildAbout(){
    'The Refresh button at the top right of a tool starts only that tool over. The other tools are not touched.',
    'The padlock at the top right lets you put the tools in your own order. It is locked every time the page opens.',
    'Nothing is uploaded. Everything runs in your browser, and it works with no internet.',
-   'Undo: choose the Undo folder once (the button at the top right). Bulk Renamer, Organizer, Gather Files, Split into Batches and Copy and Compare then write down what they do before they do it, and the Undo folder button lists the last runs with an Undo button. Each of those tools has a tick, Keep an undo journal, to switch it off.',
+   'Undo: choose the Undo folder once (the button at the top right). Every tool that changes files or folders (Bulk Renamer, Organizer, Gather Files, Split into Batches, Copy and Compare, Duplicate Finder, Date Folder Creator, Sort by ID, Join PDFs by cable and Rename) then writes down what it does before it does it, and the Undo folder button lists the last runs with an Undo button. Each of them has a tick, Keep an undo journal, to switch it off.',
+   'Fold-away sections: press the title of a section to fold it down to one line (it keeps a short summary of what is set in it) and press it again to open it. A tool with three or more sections has Collapse all sections and Expand all sections at the top; sections with the Run button or the progress bar are left open by Collapse all. Everything starts open every time.',
    'Use Google Chrome or Microsoft Edge on a computer. Other browsers cannot open folders.',
    'Bookmark this page while you are on a tool and the bookmark opens on that tool.'].forEach(function(x){ul.append(el('li',null,x))});
   pg.append(ul);
@@ -1122,6 +1209,9 @@ var LOG=(function(){
     if(op.o==='rd')return op.p;return'';
   }
   async function plan(roots,ops,tick){
+    /* a file written down before it was written (size not known yet) and again when it was finished: only the finished line counts; the first one matters only when the run stopped in between */
+    var fin={};ops.forEach(function(o){if(o.o==='cp'&&!(o.s<0))fin[o.r2+'|'+(o.d2||'')+'|'+o.b]=1});
+    ops=ops.filter(function(o){return !(o.o==='cp'&&o.s<0&&fin[o.r2+'|'+(o.d2||'')+'|'+o.b])});
     var fs=Fs(roots),res={fs:fs,items:[],do:0,done:0,no:0,by:{}};
     for(var i=ops.length-1,c=0;i>=0;i--,c++){
       if(tick&&c%10===0)await tick(c,ops.length);

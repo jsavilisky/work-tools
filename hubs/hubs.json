@@ -109,7 +109,7 @@
   "work": {
     "title": "Work Tools",
     "file": "Work_Tools",
-    "version": "1.3",
+    "version": "1.4",
     "shell": "hubs/src/shell_work.src.html",
     "sub": "Every tool in one place: EXFO traces and jobs, folders and files, Excel, PDF and labels",
     "about": "All the EXFO, folder and file tools in one page, with the list of tools down the left side. Open a heading to see its tools, or type in the Find box. The older pages (EXFO Tools, Folder Tools and File Tools) are still there and work as before.",
