@@ -77,7 +77,7 @@ def main():
         check(tables.count() == 2, "two tables (programs, full sets)")
         prog_rows = tables.nth(0).locator("tbody tr")
         set_rows = tables.nth(1).locator("tbody tr")
-        check(prog_rows.count() == 9, "9 program rows, got %d" % prog_rows.count())
+        check(prog_rows.count() == 10, "10 program rows, got %d" % prog_rows.count())
         check(set_rows.count() == 2, "2 full-set rows")
         heads = [t.strip() for t in tables.nth(0).locator("thead th").all_inner_texts()]
         check(heads == ["Program", "Open or download", "What it does"], "three columns: %s" % heads)
@@ -107,7 +107,7 @@ def main():
 
         # permanent addresses: no version number, and the page served there is the newest versioned file, byte for byte
         tools, _sets, _problems = make_index.resolve()
-        check(len(tools) == 9, "9 programs known to make_index, got %d" % len(tools))
+        check(len(tools) == 10, "10 programs known to make_index, got %d" % len(tools))
         for r in tools:
             check(not re.search(r"_v\d", r["web"]) and r["web"].endswith("/"), r["name"] + ": open address has no version number: " + r["web"])
             row_href = pg.locator('a.btn.open[href="%s"]' % r["web"])
@@ -135,8 +135,8 @@ def main():
                      "Workbook_Merge_and_Split_v", "PDF_Merge_and_Split_v", "Label_Maker_v", "Date_Folder_Creator_v", "Duplicate_Finder_v"):
             check(gone not in page_html, "the page no longer links to a download of " + gone)
         names_on_page = [t.strip() for t in pg.eval_on_selector_all("table:first-of-type tbody tr td.name a", "els => els.map(e => e.childNodes[0].textContent)")]
-        check(names_on_page == ["Work Tools", "EXFO Tools", "Folder Tools", "File Tools", "Test Times by Fiber Count", "Bid Tools", "Bid Tools, first version",
-                                "Cable Scan Log", "Cable Scan Log Mobile"], "the nine rows, in order: %s" % names_on_page)
+        check(names_on_page == ["Work Tools", "Work Tools Fast", "EXFO Tools", "Folder Tools", "File Tools", "Test Times by Fiber Count", "Bid Tools", "Bid Tools, first version",
+                                "Cable Scan Log", "Cable Scan Log Mobile"], "the ten rows, in order: %s" % names_on_page)
         # Test Times is listed on its own again (and is also a tab of Bid Tools); Job Bid is only a tab of Bid Tools
         check("Job_Bid_Calculator_v" not in page_html and "open/job-bid-calculator/" not in page_html, "the page does not list or link Job Bid on its own")
         check("Test_Times_by_Fiber_Count_v" in page_html and "open/test-times/" in page_html, "the page lists Test Times on its own, with its download")
@@ -144,6 +144,10 @@ def main():
         with open(max(glob.glob(os.path.join(REPO, "hubs", "programs", "Work_Tools_v*.html")), key=lambda q: tuple(int(x) for x in re.search(r"_v([\d.]+)\.html$", q).group(1).split("."))), "rb") as f:
             check(ctx.request.get(base + "open/work-tools/").body() == f.read(), "the Work Tools address is identical to the newest hubs/programs/Work_Tools file")
         check(any(x.startswith("Work_Tools_v") for x in os.listdir(os.path.join(REPO, "downloads", "single"))), "a Work Tools zip is in downloads/single")
+        check(ctx.request.get(base + "open/work-tools-fast/").status == 200 and 'href="open/work-tools-fast/"' in page_html, "open/work-tools-fast/ is served and linked (Work Tools Fast)")
+        with open(max(glob.glob(os.path.join(REPO, "hubs", "programs", "Work_Tools_Fast_v*.html")), key=lambda q: tuple(int(x) for x in re.search(r"_v([\d.]+)\.html$", q).group(1).split("."))), "rb") as f:
+            check(ctx.request.get(base + "open/work-tools-fast/").body() == f.read(), "the Work Tools Fast address is identical to the newest hubs/programs/Work_Tools_Fast file")
+        check(any(x.startswith("Work_Tools_Fast_v") for x in os.listdir(os.path.join(REPO, "downloads", "single"))), "a Work Tools Fast zip is in downloads/single")
         check(ctx.request.get(base + "open/bid-tools/").status == 200, "open/bid-tools/ is served")
         # Bid Tools 1.0 stays as it was, beside the newest one: its own address, its own zip, its own page file
         check(ctx.request.get(base + "open/bid-tools-1-0/").status == 200 and 'href="open/bid-tools-1-0/"' in page_html, "open/bid-tools-1-0/ is served and linked (Bid Tools, first version)")

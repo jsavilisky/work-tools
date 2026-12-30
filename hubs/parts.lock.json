@@ -131,5 +131,53 @@
   "tabs": "d4971e344be76442",
   "tops": "005570682e87c272",
   "version": "1.4"
+ },
+ "workfast": {
+  "parts": {
+   "cln": {
+    "file": "Excel_Cleanup_v1.10.html",
+    "sha": "c8ab45fc7f9278fe"
+   },
+   "dfc": {
+    "file": "Date_Folder_Creator_v2.8.html",
+    "sha": "5a5620a656d26377"
+   },
+   "ft": {
+    "file": "FileToolkit_v3.0.html",
+    "sha": "a586875cb137361d"
+   },
+   "job": {
+    "file": "EXFO_Exchange_Job_Builder_v1.6.html",
+    "sha": "298db76105f3e29c"
+   },
+   "lbl": {
+    "file": "Label_Maker_v1.7.html",
+    "sha": "862db1a350eafcb5"
+   },
+   "lc": {
+    "file": "List_Compare_v2.7.html",
+    "sha": "0d6beed6bded3fb9"
+   },
+   "otdr": {
+    "file": "OTDR_Trace_Tools_v2.16.html",
+    "sha": "77178d6c7b2d718a"
+   },
+   "pdf": {
+    "file": "PDF_Merge_and_Split_v1.7.html",
+    "sha": "4c8dd3c7f0b10651"
+   },
+   "tpdf": {
+    "file": "Trace_to_PDF_v1.2.html",
+    "sha": "44829c687e0b2ab0"
+   },
+   "wms": {
+    "file": "Workbook_Merge_and_Split_v1.8.html",
+    "sha": "13c44bdb39ac3fbd"
+   }
+  },
+  "shell": "5cf99e1f11c7b8a8",
+  "tabs": "d4971e344be76442",
+  "tops": "005570682e87c272",
+  "version": "1.0"
  }
 }

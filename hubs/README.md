@@ -1,4 +1,4 @@
-# Combined pages: Work Tools, EXFO Tools, Folder Tools, File Tools and Bid Tools
+# Combined pages: Work Tools, Work Tools Fast, EXFO Tools, Folder Tools, File Tools and Bid Tools
 
 **Just want to download?** Go to the [front page](../README.md).
 
@@ -9,6 +9,7 @@ Four web pages, each with one row of tabs, replace the pile of separate programs
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
 | **Work Tools** | [`programs/Work_Tools_v1.4.html`](programs/Work_Tools_v1.4.html) | [`open/work-tools/`](https://jsavilisky.github.io/work-tools/open/work-tools/) | 1.4 |
+| **Work Tools Fast** | [`programs/Work_Tools_Fast_v1.0.html`](programs/Work_Tools_Fast_v1.0.html) | [`open/work-tools-fast/`](https://jsavilisky.github.io/work-tools/open/work-tools-fast/) | 1.0 |
 | **EXFO Tools** | [`programs/EXFO_Tools_v1.12.html`](programs/EXFO_Tools_v1.12.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.12 |
 | **Folder Tools** | [`programs/Folder_Tools_v1.9.html`](programs/Folder_Tools_v1.9.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.9 |
 | **File Tools** | [`programs/File_Tools_v1.12.html`](programs/File_Tools_v1.12.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.12 |
@@ -56,6 +57,18 @@ The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-2
 * **Work Tools has its own File Toolkit, 2.15** (built from [`worktools/file-toolkit/`](../worktools/file-toolkit/README.md)): **Split into Batches** can carry on an earlier run (2.13), and five tools keep an **undo journal** (2.14, Work Tools 1.2): Bulk Renamer, Organizer, Gather Files, Split into Batches and Copy and Compare. Pick the **Undo folder** once (top right); the tools write down what they do before they do it, and the Undo folder button lists the last runs, newest first, with **Undo…** (a check first, then **Undo now**; anything that changed since is left alone and listed). **Clear old journals** keeps the last 30 of each tool. The other pages and the stand-alone File Toolkit keep 2.12.
 * **EXFO Tools, Folder Tools, File Tools and Bid Tools are not changed.** They are built as before, from the same programs; `build_hubs.py` can give a page its own shell (`"shell"` in `hubs.json`; Work Tools uses `src/shell_work.src.html`), so the other pages keep `src/shell.src.html` byte for byte. Tests: `worktools/tests/t_worktools.py`.
 
+## Work Tools Fast: the same page with faster file and folder tools
+
+**Work Tools Fast 1.0** is Work Tools 1.4 with one thing changed: the tools that move and copy many files. It is a separate page, so the two can be run side by side on the same folders and timed. Work Tools 1.4 is byte for byte as it was.
+
+* **A move is one rename.** Organizer, Gather Files, Split into Batches (files and folders) and the skipped-files copy move a file with the browser's own move (`FileSystemFileHandle.move`), which changes the folder entry and never touches the contents. No new file is written and no old one deleted, so the date modified is kept and nothing is left half done. The browser cannot move a folder, so Split into Batches makes the batch folder and renames each file into it, and removes the old folder only when it is empty. If the browser refuses a rename, that file is left where it is and listed. Only when the browser says it has no rename at all does the tool copy, check and delete as before (and says so once).
+* **Every copy is compared byte for byte** straight after it is written (File Toolkit 2.15 compared byte for byte only in Split's folder mode). A copy that does not match is removed (or emptied, when it fills an existing file) and reported; the original is not touched. **Copy and Compare** has a new tick, **Compare every file byte for byte (slower, strictest)**, ticked to begin with; unticked, it checks the file is there and the same size, as before.
+* **Several files at once.** Each of those tools has a **Files at once** box (1 to 8, starting at 4). The tool keeps a lock per destination name so two files that would get the same name are never written together; the result is identical to one at a time (tested). Copy and Compare also reads several folders' files at once when it plans and checks.
+* **Undo:** a rename in the undo journal is undone by renaming the file back (date modified kept); only if that is refused does it copy back and check as before.
+* **Carry-on of Split into Batches:** a folder that was stopped half way is finished by renaming the rest of its files in; files whose name is already in the batch folder are left in the old folder and listed (nothing is replaced). A folder in the last batch is treated as a cut-off copy (and made again) only when every file in it is byte for byte the same as the original.
+* Work Tools Fast keeps its own File Toolkit settings (`filetoolkit.workfast`) and its own File Toolkit, **3.0** ([`workfast/file-toolkit/`](../workfast/README.md)). The shell is `src/shell_workfast.src.html` (a copy of Work Tools' with the undo for a move changed and one line in About). Everything else is the same programs as Work Tools 1.4.
+* Not changed in this round: Bulk Renamer, Duplicate Finder, the Folder checks other than their copy (which gets the byte check), the OTDR tools and the Excel tools.
+
 ## Bid Tools: the memory file passes from Test Times to Job Bid by itself
 
 The Test Times tab keeps the memory file (the test times from past jobs). The Job Bid tab only reads it. In this page the Job Bid tab uses **the same file the Test Times tab has open** without being asked, and follows it:
@@ -93,6 +106,7 @@ python3 hubs/build_hubs.py --check     fail if a page is out of date
 python3 hubs/build_hubs.py --relock    accept a change without a new version number (only before a release)
 python3 hubs/tests/t_hubs.py           the tests
 python3 hubs/tests/t_bidtools.py       the Bid Tools hand-over test
+python3 workfast/tests/t_fast.py       Work Tools Fast (rename moves, byte check, several files at once, undo, stop and carry on)
 ```
 
 ## Tests
