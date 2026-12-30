@@ -35,9 +35,9 @@ PROGRAMS = [
     'folder-tools/programs/Duplicate_Finder_v*.html', 'folder-tools/programs/Date_Folder_Creator_v*.html', 'exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html',
     'office-tools/programs/List_Compare_v*.html', 'office-tools/programs/Excel_Cleanup_v*.html', 'office-tools/programs/Workbook_Merge_and_Split_v*.html',
     'office-tools/programs/PDF_Merge_and_Split_v*.html', 'office-tools/programs/Label_Maker_v*.html', 'office-tools/programs/Test_Time_Averages_v*.html',
-    'hubs/programs/EXFO_Tools_v*.html', 'hubs/programs/File_Tools_v*.html', 'hubs/programs/Folder_Tools_v*.html',
+    'hubs/programs/EXFO_Tools_v*.html', 'hubs/programs/File_Tools_v*.html', 'hubs/programs/Folder_Tools_v*.html', 'hubs/programs/Work_Tools_v*.html',
 ]
-TABS = '#tabs button, [role=tab], nav.tabs button, .tt-tabs button, .tt-tab, #bars nav button, #nav button, nav button'
+TABS = '#tabs button, [role=tab], nav.tabs button, .tt-tabs button, .tt-tab, #bars nav button, #nav button, nav button, #list button.tb'
 
 
 def frames_with_info(pg):
@@ -80,9 +80,13 @@ def run(browser, path, phone):
     # every tab
     seen = set(); bad = set(missing_everywhere(pg)); most = sum(f.locator('.tt-i').count() for f in frames_with_info(pg))
     n = pg.locator(TABS).count()
+    if pg.locator('#openall').count():   # Work Tools: every heading open, so every tool is in the list
+        if phone and not pg.evaluate("document.body.classList.contains('menu-open')"): pg.click('#menu'); pg.wait_for_timeout(300)
+        pg.click('#openall'); pg.wait_for_timeout(150); n = pg.locator(TABS).count()
     for k in range(n):
         b = pg.locator(TABS).nth(k)
         try:
+            if phone and pg.locator('#menu').count() and not pg.evaluate("document.body.classList.contains('menu-open')"): pg.click('#menu'); pg.wait_for_timeout(300)
             if not b.is_visible(): continue
             t = b.inner_text().strip()
             if t in seen: continue

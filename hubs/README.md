@@ -1,4 +1,4 @@
-# Combined pages: EXFO Tools, Folder Tools, File Tools and Bid Tools
+# Combined pages: Work Tools, EXFO Tools, Folder Tools, File Tools and Bid Tools
 
 **Just want to download?** Go to the [front page](../README.md).
 
@@ -8,6 +8,7 @@ Four web pages, each with one row of tabs, replace the pile of separate programs
 
 | Page | File | In the browser (permanent address) | Version |
 |---|---|---|---|
+| **Work Tools** | [`programs/Work_Tools_v1.0.html`](programs/Work_Tools_v1.0.html) | [`open/work-tools/`](https://jsavilisky.github.io/work-tools/open/work-tools/) | 1.0 |
 | **EXFO Tools** | [`programs/EXFO_Tools_v1.12.html`](programs/EXFO_Tools_v1.12.html) | [`open/exfo-tools/`](https://jsavilisky.github.io/work-tools/open/exfo-tools/) | 1.12 |
 | **Folder Tools** | [`programs/Folder_Tools_v1.9.html`](programs/Folder_Tools_v1.9.html) | [`open/folder-tools/`](https://jsavilisky.github.io/work-tools/open/folder-tools/) | 1.9 |
 | **File Tools** | [`programs/File_Tools_v1.12.html`](programs/File_Tools_v1.12.html) | [`open/file-tools/`](https://jsavilisky.github.io/work-tools/open/file-tools/) | 1.12 |
@@ -38,6 +39,19 @@ Every page has a **Look** button next to the **About** button. It cycles **Auto*
 Every page also has an **About** button at the top right. It lists the tabs, what each one does and the version of the program behind it. The Cable Scan Log (computer and phone) is not part of these pages. It stays on its own.
 
 The Duplicate Finder tab is the one inside File Toolkit: same size, then a SHA-256 of the whole file, then every extra copy compared with the copy that stays, **byte for byte**. A `.pdf`, a `.trc` and a `.sor` with the same information are different files and are never called duplicates. Nothing is deleted. There is no separate Duplicate Finder program in these pages, and none is planned. The stand-alone Duplicate Finder 2.9 is still in the repository, but it is not listed on the tools page any more.
+
+## Work Tools: every tool in one page, list down the left
+
+**Work Tools** holds the 25 tools of EXFO Tools, Folder Tools and File Tools in one page. The list of tools is down the left side, under three headings that fold open and shut (EXFO Tools 10, Folder Tools 9, File Tools 6), with the sections (OTDR traces, Job builder, Move and rename ...) as small labels. The tool you pick opens on the right.
+
+* **Find a tool** box at the top of the list; **Open all** and **Close all** fold every heading.
+* **Padlock** (top right): the page always opens locked. Unlock it to put the tools in your own order: drag a row by its dots, or use its up and down arrows. A tool stays inside its section, a section inside its heading, and the three headings can change places. **Reset to the original order** puts it all back. The order is kept in the browser, and also in the undo folder when one is chosen (see below).
+* **Undo folder** button (top right): one parent folder for all the tools (for example `Tool Logs`), picked once and remembered by the browser (Chrome asks for permission again on each visit; the button turns amber and says *click to allow*). The undo journals of the tools will go in a folder of their own for each tool inside it. Version 1.0 uses it only for the order of the tools.
+* **Phone:** the list is behind a **Menu** button; the Undo folder and padlock buttons are at the bottom of that menu.
+* `#tool` addresses work as on the other pages, for example `open/work-tools/#gather`. Ids are the same as on the other pages except two that would have clashed: `bulkrename` (Bulk Renamer) and `joblists` (the job builder's Lists).
+* One copy of each program is loaded, the first time one of its tools is opened: File Toolkit serves nine tools (the Folder Tools ones and Excel Match) and List Compare two. The page is about 9 MB.
+* Work Tools keeps its own File Toolkit settings (`filetoolkit.work`), apart from the other pages.
+* **EXFO Tools, Folder Tools, File Tools and Bid Tools are not changed.** They are built as before, from the same programs; `build_hubs.py` can give a page its own shell (`"shell"` in `hubs.json`; Work Tools uses `src/shell_work.src.html`), so the other pages keep `src/shell.src.html` byte for byte. Tests: `worktools/tests/t_worktools.py`.
 
 ## Bid Tools: the memory file passes from Test Times to Job Bid by itself
 

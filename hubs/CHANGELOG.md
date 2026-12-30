@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-30 - Round 33: Work Tools 1.0 (new page; the other pages are not touched)
+
+* **New page, Work Tools 1.0:** all 25 tools of EXFO Tools, Folder Tools and File Tools in one page, with the list of tools down the left side (layout B of the four mock-ups): three folding headings, section labels, a **Find a tool** box, **Open all / Close all**, and `#tool` addresses. On a phone the list is behind a **Menu** button.
+* **Padlock** to arrange the tools in your own order (drag or up/down arrows; locked every time the page opens; **Reset to the original order**) and an **Undo folder** button (one parent folder for all the tools, remembered by the browser; version 1.0 keeps the order of the tools in it, the undo journals come in the next rounds).
+* The programs inside are the same as in the three older pages (File Toolkit 2.12, OTDR Trace Tools 2.14, Date Folder Creator 2.7 ...). **EXFO Tools 1.12, Folder Tools 1.9, File Tools 1.12 and Bid Tools 1.0 and 1.1 are byte for byte as they were**, and so are their zips and addresses. On the tools page there is one new row, Work Tools, at the top (the colour stripes of the other rows moved down one place with it).
+* `build_hubs.py` 1.1: a page can name its own shell (`"shell"`) and headings (`"tops"`) in `hubs.json`; the pages without them build exactly as before.
+* Tests: `worktools/tests/t_worktools.py` (new, file:// and http://, desktop and phone); `tools/t_index.py` and `tools/t_info.py` know the new page; `hubs/tests/t_hubs.py` skips it (it has its own test).
+
 ## 2026-12-29 - Round 32: Bid Tools 1.1 (Bid Tools 1.0 is kept)
 
 * **Bid Tools 1.1:** the Job Bid tab is Job Bid Calculator 1.4 (the time for the job stays at the top while you scroll, each cable is done by one tester, a Scoping card; see [`bid-calculator/CHANGELOG.md`](../bid-calculator/CHANGELOG.md)). The Test Times tab is still Test Times 1.6, as asked.

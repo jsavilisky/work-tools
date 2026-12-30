@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build_hubs.py v1.0 - builds the combined pages (EXFO Tools, Folder Tools, File Tools).
+"""build_hubs.py v1.1 - builds the combined pages (EXFO Tools, Folder Tools, File Tools, Bid Tools, Work Tools).
 
 Each combined page is one .html file: a small page with a row of tabs, and the existing programs inside it.
 The programs are not rewritten.  Each one is copied in as it is (the newest version found in its folder),
@@ -69,12 +69,17 @@ def build(hub_id, hub, lock):
         scripts.append('<script>PARTS[%s]=%s;</script>' % (js_string(key), js_string(html)))
     cfg = {'title': hub['title'], 'version': hub['version'], 'sub': hub['sub'], 'groups': hub['groups'], 'parts': cfg_parts}
     if 'about' in hub: cfg['about'] = hub['about']
+    if 'tops' in hub:   # a page with headings above the sections (Work Tools): every section names the heading it belongs to
+        cfg['tops'] = hub['tops']
+        top_ids = [t['id'] for t in hub['tops']]
+        for g in hub['groups']:
+            if g.get('top') not in top_ids: sys.exit('ERROR: %s: section %r has no valid "top"' % (hub_id, g['name']))
     for g in hub['groups']:
         for t in g['tabs']:
             if t['part'] not in hub['parts']: sys.exit('ERROR: tab %r uses unknown part %r' % (t['id'], t['part']))
     ids = [t['id'] for g in hub['groups'] for t in g['tabs']]
     if len(set(ids)) != len(ids) or 'about' in ids: sys.exit('ERROR: %s: tab ids must be unique and not "about"' % hub_id)
-    shell = rd(SHELL)
+    shell = rd(ROOT + '/' + hub['shell'] if 'shell' in hub else SHELL)   # most pages use the tab-row shell; a page can name its own
     rep = {'@@TITLE@@': hub['title'], '@@VER@@': hub['version'], '@@SUB@@': hub['sub'], '@@HUBID@@': hub_id,
            '@@PARTSMETA@@': '; '.join(meta),
            '@@CFG@@': json.dumps(cfg).replace('</', '<\\/'),
@@ -85,6 +90,7 @@ def build(hub_id, hub, lock):
     name = '%s_v%s.html' % (hub['file'], hub['version'])
     lk = {'version': hub['version'], 'shell': sha(shell), 'tabs': sha(json.dumps(hub['groups'], sort_keys=True)), 'parts': lock_parts}
     if glue is not None: lk['glue'] = sha(glue)
+    if 'tops' in hub: lk['tops'] = sha(json.dumps(hub['tops'], sort_keys=True))
     return name, out, lk
 
 def main():
