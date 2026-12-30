@@ -35,7 +35,7 @@ PROGRAMS = [
     'folder-tools/programs/Duplicate_Finder_v*.html', 'folder-tools/programs/Date_Folder_Creator_v*.html', 'exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html',
     'office-tools/programs/List_Compare_v*.html', 'office-tools/programs/Excel_Cleanup_v*.html', 'office-tools/programs/Workbook_Merge_and_Split_v*.html',
     'office-tools/programs/PDF_Merge_and_Split_v*.html', 'office-tools/programs/Label_Maker_v*.html', 'office-tools/programs/Test_Time_Averages_v*.html',
-    'hubs/programs/EXFO_Tools_v*.html', 'hubs/programs/File_Tools_v*.html', 'hubs/programs/Folder_Tools_v*.html', 'hubs/programs/Work_Tools_v*.html',
+    'hubs/programs/EXFO_Tools_v*.html', 'hubs/programs/File_Tools_v*.html', 'hubs/programs/Folder_Tools_v*.html', 'hubs/programs/Work_Tools_v*.html', 'hubs/programs/Work_Tools_Fast_v*.html',
 ]
 TABS = '#tabs button, [role=tab], nav.tabs button, .tt-tabs button, .tt-tab, #bars nav button, #nav button, nav button, #list button.tb'
 

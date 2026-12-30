@@ -38,6 +38,7 @@ SOURCES = [
     ('office-tools/source/build.js', None, 'logo icon'),
     ('hubs/src/shell.src.html', 'teal', 'css js logo icon'),
     ('hubs/src/shell_work.src.html', 'teal', 'css js logo icon'),
+    ('hubs/src/shell_workfast.src.html', 'teal', 'css js logo icon'),
 ]
 # hand-edited programs: the newest version of each (the glob picks the highest vX.Y)
 HAND = [

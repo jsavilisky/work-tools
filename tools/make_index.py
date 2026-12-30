@@ -28,7 +28,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.10"
+PAGE_VERSION = "1.11"
 
 # web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
 # zip: the download.
@@ -39,6 +39,11 @@ TOOLS = [
          fixed="open/work-tools/",
          zip="downloads/single/Work_Tools_v*.zip",
          desc="Every tool in one page, with the list of tools down the left side: the EXFO, folder and file tools below. Open a heading or type in the Find box, and arrange the tools in your own order with the padlock. EXFO Tools, Folder Tools and File Tools stay below as they were."),
+    dict(name="Work Tools Fast",
+         web="hubs/programs/Work_Tools_Fast_v*.html",
+         fixed="open/work-tools-fast/",
+         zip="downloads/single/Work_Tools_Fast_v*.zip",
+         desc="Work Tools with faster file and folder tools, to compare with Work Tools: Organizer, Gather Files, Split into Batches and Copy and Compare move files by renaming them (the file is not copied and deleted), check every copy byte for byte, and work on several files at once. Everything else is the same as Work Tools."),
     dict(name="EXFO Tools",
          web="hubs/programs/EXFO_Tools_v*.html",
          fixed="open/exfo-tools/",
