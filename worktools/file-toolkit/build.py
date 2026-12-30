@@ -9,7 +9,7 @@ import base64, os, shutil
 ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = ROOT + '/src'; DIST = ROOT + '/dist'
 REPO = os.path.dirname(os.path.dirname(ROOT))
 # ---- version number: bump it when you change the program, then rebuild ----
-VERSION = '2.13'
+VERSION = '2.14'
 def rd(p): return open(p, encoding='utf-8').read()
 def lib(i, f): return f'<script type="text/plain" id="{i}">' + base64.b64encode(open(f, 'rb').read()).decode() + '</script>\n'
 shutil.rmtree(DIST, ignore_errors=True)

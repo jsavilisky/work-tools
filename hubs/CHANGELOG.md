@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-30 - Round 35: Work Tools 1.2 (undo journal, first five tools)
+
+* **Work Tools 1.2:** the **Undo folder** button now does something. The tools that come from File Toolkit are **2.14** (Work Tools' own copy): **Bulk Renamer, Organizer, Gather Files, Split into Batches and Copy and Compare** have a tick, **Keep an undo journal** (ticked to begin with), and write down every rename, move, copy, folder made and empty folder removed in the undo folder *before* they do it (one small file at a time, so a long run never rewrites what it has written). If the journal cannot be written the run stops before changing the next file. With no undo folder chosen they work as before and say the change cannot be undone; if the folder needs the browser's OK again they ask first.
+* The Undo folder panel lists the last runs (newest first, with how many changes, whether it finished, and the folders it worked in). **Undo…** checks what is on the disk now and says what will be undone and what cannot be (changed since), then **Undo now**. Moves are copied back, checked byte for byte and only then removed; copies and folders the run made are removed only if they still look the way the run left them; whatever changed is left alone and listed. A stopped run can be undone, and a run can be undone in more than one go. The folders of an old run are asked for again by name if the browser no longer holds them. **Clear old journals** keeps the last 30 of each tool.
+* **EXFO Tools 1.12, Folder Tools 1.9, File Tools 1.12 and Bid Tools 1.0 / 1.1 are byte for byte as they were**, and so are the stand-alone programs.
+* Not yet: Duplicate Finder, the OTDR tools (Sort by ID, Join PDFs by cable, Rename) and Date Folder Creator have no journal yet (next round).
+* Tests: `worktools/tests/t_undo.py` (new: 17 scenarios with made-up folders), `t_worktools.py` (the tick is in the tools, the page opened from a file reaches the journal), and the File Toolkit tests run against 2.14.
+
 ## 2026-12-30 - Round 34: Work Tools 1.1 (Split into Batches carries on where it stopped)
 
 * **Work Tools 1.1:** the tools that come from File Toolkit are File Toolkit **2.13**, which is Work Tools' own copy (`worktools/file-toolkit/`). **Split into Batches** has a new tick, **Carry on an earlier run (skip what is already in a batch folder)**, ticked to begin with. A run you stopped (the Stop button, or the browser closed) carries on where it left off: what is already inside a batch folder counts as done, the batch it stopped in is topped up, the numbering goes on after the highest batch with the same digits, the preview says how many are done and how many are left, and the log ends with *Stopped: 540 of 1,000 done. Run it again with the same settings to carry on.* Files and folders, Move and Copy. See [`worktools/file-toolkit/CHANGELOG.md`](../worktools/file-toolkit/CHANGELOG.md).

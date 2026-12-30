@@ -1,6 +1,6 @@
-# File Toolkit 2.13 (Work Tools' own copy)
+# File Toolkit 2.14 (Work Tools' own copy)
 
-A copy of [`file-toolkit/`](../../file-toolkit/README.md) (2.12) that **only Work Tools uses**. EXFO Tools, Folder Tools, File Tools and the stand-alone File Toolkit are built from `file-toolkit/` and are not touched by anything here. Built with `python3 worktools/file-toolkit/build.py` into `dist/FileToolkit_v2.13.html` (no Launcher, no thumb-drive folder). The zip library is read from `file-toolkit/src/vendor/`. At version 2.12 this build is byte for byte the same as `file-toolkit/dist/FileToolkit_v2.12.html` (checked when it was made).
+A copy of [`file-toolkit/`](../../file-toolkit/README.md) (2.12) that **only Work Tools uses**. EXFO Tools, Folder Tools, File Tools and the stand-alone File Toolkit are built from `file-toolkit/` and are not touched by anything here. Built with `python3 worktools/file-toolkit/build.py` into `dist/FileToolkit_v2.14.html` (no Launcher, no thumb-drive folder). The zip library is read from `file-toolkit/src/vendor/`. At version 2.12 this build is byte for byte the same as `file-toolkit/dist/FileToolkit_v2.12.html` (checked when it was made).
 
 Everything not listed in [`CHANGELOG.md`](CHANGELOG.md) works as in the File Toolkit [README](../../file-toolkit/README.md).
 
@@ -17,3 +17,17 @@ Tick **Carry on an earlier run (skip what is already in a batch folder)** (it st
 * Untick the tick to start over as before (the numbering starts again at 01).
 
 Tests (made-up folders only): `python3 worktools/file-toolkit/tests/t_carryon.py`. `tests/t_batches.py` and `tests/t_round3.py` are copies of the File Toolkit tests that run the earlier behaviour with the tick off; the other File Toolkit tests (`file-toolkit/tests/t_toolkit.py`, `t_round2.py` ... `t_refresh.py`) are run against this build by giving them its path.
+
+## Undo journal (Bulk Renamer, Organizer, Gather Files, Split into Batches, Copy and Compare)
+
+Only inside Work Tools. Under the buttons of these five tabs is a tick, **Keep an undo journal** (ticked to begin with). Before the tab changes a file or folder it writes the change down in the **undo folder** (the button at the top of the page), in a folder named after the tool, in a folder for the run (`2026-12-30 09-41-12`), as small files `p0001.jsonl`, `p0002.jsonl` and so on. The log file of the run is saved beside them as `log.txt`.
+
+What is written down, one line each: a rename (`rn`), a file moved (`mv`) or copied (`cp`), a folder moved (`mvd`) or copied (`cpd`) with its file count and size, a folder made (`md`), an empty folder removed (`rd`). Lines are written a few at a time (every 20 changes, or 1 second) **before** the changes they describe. If the computer loses power, the last second of changes may be missing from the journal.
+
+The **Undo folder** button at the top lists the last runs (newest first). **Undo…** opens a check first: it looks at what is on the disk now for every line and says how many changes will be undone and how many cannot be (a file that is gone, a name that is taken, a copy that is a different size now), then waits for **Undo now**. Renamed files are renamed back; moved files are copied back, checked byte for byte and only then removed from where they went; copies the run made are removed (only if they still have the size they had); folders the run made are removed only if they are empty; empty folders it removed are made again. Anything that does not look as the run left it is left alone and listed. Only the newest run of a tool can be undone first. A run can be undone in more than one go.
+
+If the browser no longer holds a folder the run worked in (another computer, or the browser was cleared), the Undo asks you to choose it again by name. **Clear old journals** keeps the last 30 runs of each tool.
+
+Limits: a copy is recognised by name and size, not by reading it again, so a copy you changed without changing its size is removed with the others. Files moved by the skipped-files step are written down after that step finishes, not before.
+
+Tests (made-up folders only): `python3 worktools/tests/t_undo.py`.

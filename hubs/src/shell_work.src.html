@@ -223,13 +223,22 @@ header.tt-head button.hb.ic{padding:0 10px}
 .over-b{box-shadow:0 -3px 0 var(--t-teal)}
 .over-a{box-shadow:0 3px 0 var(--t-teal)}
 .dragging{opacity:.45}
-#logpanel{position:fixed;z-index:200;top:56px;right:14px;width:min(380px,calc(100vw - 28px));box-sizing:border-box;background:var(--card);color:var(--ink);border:1.5px solid var(--t-mocha);border-top-width:5px;border-radius:10px;padding:14px 16px;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+#logpanel{position:fixed;z-index:200;top:56px;right:14px;width:min(460px,calc(100vw - 28px));max-height:calc(100vh - 76px);overflow:auto;box-sizing:border-box;background:var(--card);color:var(--ink);border:1.5px solid var(--t-mocha);border-top-width:5px;border-radius:10px;padding:14px 16px;box-shadow:0 12px 34px rgba(0,0,0,.28)}
 #logpanel[hidden]{display:none}
 #logpanel .ph{margin:0 0 6px;font-size:16px;font-weight:700}
 #logpanel p{margin:0 0 10px;font-size:13.5px;line-height:1.5}
 #logpanel .row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 #logpanel .nm{font-weight:700;word-break:break-all}
 #logpanel .st{font-size:13px;color:var(--mut)}
+#logpanel .runs{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+#logpanel .sub{margin:0 0 6px;font-size:14.5px;font-weight:700}
+#logpanel .run{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+#logpanel .run .rt{font-size:13.5px}
+#logpanel .run .rs{grid-column:1;font-size:12.5px;color:var(--mut)}
+#logpanel .run button{grid-column:2;grid-row:1 / span 2}
+#logpanel .ul{margin:0 0 10px;max-height:240px;overflow:auto}
+#logpanel .li{font-size:12.5px;line-height:1.4;padding:3px 0;border-bottom:1px dotted var(--line);word-break:break-word}
+#logpanel .runs .row{margin-top:10px}
 #about{position:absolute;inset:0;overflow:auto;padding:20px}
 #about .pg{max-width:900px;margin:0 auto}
 #about h2{margin:0 0 6px;font-size:20px}
@@ -852,6 +861,7 @@ function buildAbout(){
    'The Refresh button at the top right of a tool starts only that tool over. The other tools are not touched.',
    'The padlock at the top right lets you put the tools in your own order. It is locked every time the page opens.',
    'Nothing is uploaded. Everything runs in your browser, and it works with no internet.',
+   'Undo: choose the Undo folder once (the button at the top right). Bulk Renamer, Organizer, Gather Files, Split into Batches and Copy and Compare then write down what they do before they do it, and the Undo folder button lists the last runs with an Undo button. Each of those tools has a tick, Keep an undo journal, to switch it off.',
    'Use Google Chrome or Microsoft Edge on a computer. Other browsers cannot open folders.',
    'Bookmark this page while you are on a tool and the bookmark opens on that tool.'].forEach(function(x){ul.append(el('li',null,x))});
   pg.append(ul);
@@ -872,6 +882,7 @@ var LOG=(function(){
     btn2.querySelector('.lt').textContent=t;btn2.className=L.state==='ok'?'ok':L.state==='ask'?'ask':'';
     btn.title=btn2.title=L.state==='ok'?'The undo folder is '+L.name:'The folder where the undo journals are kept';
     if(!panel.hidden)fill();
+    if(L.api)notify();
   }
   async function check(request){
     if(!L.dir){L.state='none';L.name='';return}
@@ -901,7 +912,7 @@ var LOG=(function(){
     panel.textContent='';
     panel.append(el('div','ph','Undo folder'));
     if(L.state==='none'){
-      panel.append(el('p',null,'No folder is chosen. Pick one folder, for example Tool Logs on your thumb drive or in OneDrive. Every tool will keep its own undo journal in a folder of its own inside it. Your order of the tools is saved there too.'));
+      panel.append(el('p',null,'No folder is chosen. Pick one folder, for example Tool Logs on your thumb drive or in OneDrive. The tools that rename, move or copy files keep an undo journal in a folder of their own inside it, and you can undo a run from here. Your order of the tools is saved there too.'));
     }else{
       var p=el('p');p.append(el('span','nm',L.name),el('br'),el('span','st',L.state==='ok'?'Allowed. Your order of the tools is saved here.':'The browser needs your OK again for this folder.'));panel.append(p);
     }
@@ -911,6 +922,7 @@ var LOG=(function(){
     var c=el('button',L.state==='none'?'pri':null,L.state==='none'?'Choose folder':'Change folder');c.type='button';c.onclick=choose;row.append(c);
     var x=el('button',null,'Close');x.type='button';x.onclick=function(){hide()};row.append(x);
     panel.append(row);
+    if(L.state==='ok'){var runs=el('div','runs');panel.append(runs);L.drawRuns(runs)}
   }
   async function choose(){
     if(!window.showDirectoryPicker){L.errors='This browser cannot open folders. Use Google Chrome or Microsoft Edge.';fill();return}
@@ -921,11 +933,292 @@ var LOG=(function(){
     }catch(e){if(e&&e.name!=='AbortError'){L.errors='That folder could not be opened: '+(e.message||e);fill()}}
   }
   function show(){panel.hidden=false;btn.setAttribute('aria-expanded','true');fill()}
-  function hide(){panel.hidden=true;btn.setAttribute('aria-expanded','false')}
+  function hide(){panel.hidden=true;btn.setAttribute('aria-expanded','false');L.resetView&&L.resetView()}
   btn.addEventListener('click',function(e){e.stopPropagation();if(panel.hidden)show();else hide()});
   btn2.addEventListener('click',function(e){e.stopPropagation();closeMenu();if(panel.hidden)show();else hide()});
-  document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&!btn.contains(e.target)&&!btn2.contains(e.target))hide()});
+  document.addEventListener('click',function(e){if(!e.target.isConnected)return;if(!panel.hidden&&!panel.contains(e.target)&&!btn.contains(e.target)&&!btn2.contains(e.target))hide()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){hide();btn.focus()}});
+  /* ================= the undo journal =================
+     <undo folder>/<Program> - <Tool>/<date time>/p0001.jsonl, p0002.jsonl ...  (one new small file at every flush, so a long run never rewrites what it already wrote)
+     A tool calls begin() once, add() before every change it makes (the line is on disk before the change happens, up to FLUSH_N changes or FLUSH_MS apart), end() when it is done.
+     Undo reads the lines, looks at what is on the disk now for each one, and only puts back what is still exactly as the run left it. */
+  var FLUSH_N=20,FLUSH_MS=1000,KEEP=30,SHOW=20,watchers=[];
+  function pad2(n){return n<10?'0'+n:''+n}
+  function stampOf(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+'-'+pad2(d.getMinutes())+'-'+pad2(d.getSeconds())}
+  function safeName(s){return String(s).replace(/[\\\/:*?"<>|]+/g,'_').replace(/\s+/g,' ').trim()||'Tool'}
+  function kvDel(k){return idb().then(function(db){return new Promise(function(res){var tx=db.transaction('kv','readwrite');tx.objectStore('kv').delete(k);tx.oncomplete=function(){res(true)};tx.onerror=function(){res(false)}})}).catch(function(){return false})}
+  async function putText(dir,name,text){var fh=await dir.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(text);await w.close()}
+  async function entriesOf(dir){var o=[];for await(var e of dir.entries())o.push(e);return o}
+  function notify(){watchers.forEach(function(f){try{f()}catch(e){}})}
+
+  /* ---- writing ---- */
+  async function begin(o){
+    var d=L.dirHandle();if(!d)throw new Error('No undo folder is available.');
+    var R={n:0,part:0,buf:[],pend:0,last:0,broken:null,ended:false,dir:null,id:null,tf:null,name:'',onFail:o.onFail||null};
+    var head={v:1,h:1,t:Date.now(),prog:o.prog,tool:o.tool,key:o.key||'',roots:{},app:CFG.title+' '+CFG.version,what:o.what||''};
+    for(var k in o.roots)head.roots[k]={name:o.roots[k].name};
+    R.buf.push(JSON.stringify(head));
+    async function open(){
+      var tf=await d.getDirectoryHandle(safeName(o.prog+' - '+o.tool),{create:true}),base=stampOf(new Date(head.t)),name=base,i=1;
+      for(;;){try{await tf.getDirectoryHandle(name);i++;name=base+' ('+i+')'}catch(e){break}}
+      R.dir=await tf.getDirectoryHandle(name,{create:true});R.tf=tf;R.name=name;R.id=tf.name+'/'+name;
+      await kvSet('run:'+R.id,{roots:o.roots});
+    }
+    async function flush(){
+      if(!R.buf.length)return;var lines=R.buf;R.buf=[];R.pend=0;
+      try{if(!R.dir)await open();await putText(R.dir,'p'+String(R.part+1).padStart(4,'0')+'.jsonl',lines.join('\n')+'\n');R.part++;R.last=Date.now()}
+      catch(e){R.buf=lines.concat(R.buf);R.broken=new Error('The undo journal could not be written ('+(e.message||e)+'). Nothing more was changed.');if(R.onFail)try{R.onFail(R.broken)}catch(x){}throw R.broken}
+    }
+    R.add=async function(op){
+      if(R.broken)throw R.broken;
+      R.buf.push(JSON.stringify(op));R.n++;R.pend++;
+      if(R.n===1||R.pend>=FLUSH_N||Date.now()-R.last>=FLUSH_MS)await flush();
+    };
+    R.end=async function(status,sum){
+      if(R.ended)return;R.ended=true;
+      if(!R.part&&R.dir){try{await R.tf.removeEntry(R.name,{recursive:true});await kvDel('run:'+R.id)}catch(e){}notify();return}
+      if(!R.n)return;
+      if(!R.broken){R.buf.push(JSON.stringify({e:1,st:status,t:Date.now(),n:R.n,sum:sum||''}));try{await flush()}catch(e){}}
+      notify();
+    };
+    R.saveLog=async function(text){if(!R.dir||!R.part)return;try{await putText(R.dir,'log.txt','\ufeff'+text)}catch(e){}};
+    return R;
+  }
+
+  /* ---- reading ---- */
+  function parseLines(text,into){text.split('\n').forEach(function(l){l=l.trim();if(!l)return;try{into.push(JSON.parse(l))}catch(e){}})}
+  async function runInfo(th,name,rh){
+    var ents=await entriesOf(rh),parts=ents.filter(function(e){return /^p\d+\.jsonl$/.test(e[0])}).map(function(e){return e}).sort(function(a,b){return a[0]<b[0]?-1:1}),
+        marks=ents.filter(function(e){return /^undo-\d+\.json$/.test(e[0])}).sort(function(a,b){return a[0]<b[0]?-1:1});
+    if(!parts.length)return null;
+    var first=[],last=[],head=null,end=null,undone=null;
+    parseLines(await(await parts[0][1].getFile()).text(),first);head=first.filter(function(x){return x.h})[0];if(!head)return null;
+    if(parts.length>1)parseLines(await(await parts[parts.length-1][1].getFile()).text(),last);else last=first;
+    end=last.filter(function(x){return x.e})[0]||null;
+    if(marks.length){try{undone=JSON.parse(await(await marks[marks.length-1][1].getFile()).text())}catch(e){}}
+    return{id:th.name+'/'+name,tf:th,name:name,dir:rh,head:head,end:end,undone:undone,marks:marks.length,t:head.t,tool:head.tool,prog:head.prog,n:end?end.n:null}
+  }
+  async function listRuns(){
+    var d=L.dirHandle(),out=[];if(!d)return out;
+    var tools=(await entriesOf(d)).filter(function(e){return e[1].kind==='directory'});
+    for(var ti=0;ti<tools.length;ti++){
+      var th=tools[ti][1],runs=(await entriesOf(th)).filter(function(e){return e[1].kind==='directory'}).sort(function(a,b){return a[0]<b[0]?1:-1}).slice(0,SHOW),mine=[];
+      for(var i=0;i<runs.length;i++){try{var r=await runInfo(th,runs[i][0],runs[i][1]);if(r)mine.push(r)}catch(e){}}
+      var first=true;mine.forEach(function(r){r.latest=false;if(first&&!(r.undone&&r.undone.left===0)){r.latest=true;first=false}});
+      out=out.concat(mine);
+    }
+    out.sort(function(a,b){return b.t-a.t});return out.slice(0,SHOW);
+  }
+  async function readOps(run){
+    var ents=await entriesOf(run.dir),parts=ents.filter(function(e){return /^p\d+\.jsonl$/.test(e[0])}).sort(function(a,b){return a[0]<b[0]?-1:1}),all=[];
+    for(var i=0;i<parts.length;i++)parseLines(await(await parts[i][1].getFile()).text(),all);
+    return all.filter(function(x){return !x.h&&!x.e});
+  }
+  async function clearOld(){
+    var d=L.dirHandle(),gone=0;if(!d)return 0;
+    var tools=(await entriesOf(d)).filter(function(e){return e[1].kind==='directory'});
+    for(var ti=0;ti<tools.length;ti++){
+      var th=tools[ti][1],runs=(await entriesOf(th)).filter(function(e){return e[1].kind==='directory'}).sort(function(a,b){return a[0]<b[0]?1:-1});
+      for(var i=KEEP;i<runs.length;i++){try{await th.removeEntry(runs[i][0],{recursive:true});await kvDel('run:'+th.name+'/'+runs[i][0]);gone++}catch(e){}}
+    }
+    notify();return gone;
+  }
+
+  /* ---- looking at the disk and undoing ---- */
+  function Fs(roots){
+    var cache={};
+    function segs(p){return String(p||'').split('/').filter(Boolean)}
+    async function dir(r,p,create){
+      var key=r+'|'+segs(p).join('/');if(cache[key])return cache[key];
+      var h=roots[r];if(!h)return null;
+      for(var i=0,s=segs(p);i<s.length;i++){try{h=await h.getDirectoryHandle(s[i],{create:!!create})}catch(e){return null}}
+      cache[key]=h;return h}
+    async function ent(r,p,n){var d=await dir(r,p);if(!d)return null;try{return await d.getFileHandle(n)}catch(e){}try{return await d.getDirectoryHandle(n)}catch(e){}return null}
+    return{dir:dir,ent:ent,reset:function(){cache={}}};
+  }
+  async function sizeOf(h){return(await h.getFile()).size}
+  async function sameFile(a,b){var x=await a.getFile(),y=await b.getFile();if(x.size!==y.size)return false;var step=4194304;for(var o=0;o<x.size;o+=step){var pr=await Promise.all([x.slice(o,o+step).arrayBuffer(),y.slice(o,o+step).arrayBuffer()]),u=new Uint8Array(pr[0]),v=new Uint8Array(pr[1]);for(var i=0;i<u.length;i++)if(u[i]!==v[i])return false}return true}
+  async function treeStat(h){var n=0,s=0;async function w(d){for await(var e of d.values()){if(e.kind==='file'){n++;s+=(await e.getFile()).size}else await w(e)}}await w(h);return{n:n,s:s}}
+  async function copyTree(src,dst){for await(var e of src.entries()){var nm=e[0],h=e[1];
+    if(h.kind==='file'){var f=await h.getFile(),fh=await dst.getFileHandle(nm,{create:true}),w=await fh.createWritable();await f.stream().pipeTo(w);if(!await sameFile(h,fh))throw new Error('the copy of “'+nm+'” did not match')}
+    else await copyTree(h,await dst.getDirectoryHandle(nm,{create:true}))}}
+  async function treesEqual(a,b){var x={},c=0;for await(var e of a.entries())x[e[0]]=e[1];for await(var f of b.entries()){c++;if(!(f[0] in x))return false}
+    if(Object.keys(x).length!==c)return false;
+    for(var k in x){var o;try{o=x[k].kind==='file'?await b.getFileHandle(k):await b.getDirectoryHandle(k)}catch(e){return false}
+      if(x[k].kind==='file'){if(!await sameFile(x[k],o))return false}else if(!await treesEqual(x[k],o))return false}
+    return true}
+  async function isEmpty(d){for await(var e of d.keys())return false;return true}
+  var KIND={rn:'renamed back',mv:'moved back',mvd:'moved back',cp:'copy removed',cpd:'copy removed',md:'folder removed',rd:'folder put back'};
+  /* what is true on the disk now for one line of the journal: {s:'do'|'done'|'no', why} */
+  async function look(fs,op){
+    var A,B,i;
+    if(op.o==='rn'){A=await fs.ent(op.r,op.d,op.a);B=await fs.ent(op.r,op.d,op.b);
+      if(B&&B.kind==='file'&&!A)return{s:'do'};
+      if(A&&!B)return{s:'done'};if(!A&&!B)return{s:'no',why:'“'+op.b+'” is not there any more (moved, renamed or deleted since)'};
+      return{s:'no',why:'a file called “'+op.a+'” is in that place again, next to “'+op.b+'”'}}
+    if(op.o==='mv'){A=await fs.ent(op.r,op.d,op.a);B=await fs.ent(op.r2,op.d2,op.b);
+      if(!B)return A?{s:'done'}:{s:'no',why:'“'+op.b+'” is not in “'+op.d2+'” any more'};
+      if(B.kind!=='file')return{s:'no',why:'“'+op.b+'” is a folder now'};
+      var sz=await sizeOf(B);if(sz!==op.s)return{s:'no',why:'“'+op.b+'” changed since (it is '+sz+' bytes now, it was '+op.s+')'};
+      if(!A)return{s:'do'};
+      if(A.kind==='file'&&await sameFile(A,B))return{s:'do'};
+      return{s:'no',why:'a different file called “'+op.a+'” is in the old place'}}
+    if(op.o==='cp'){B=await fs.ent(op.r2,op.d2,op.b);if(!B)return{s:'done'};if(B.kind!=='file')return{s:'no',why:'“'+op.b+'” is a folder now'};
+      i=await sizeOf(B);return i===op.s?{s:'do'}:{s:'no',why:'“'+op.b+'” changed since (it is '+i+' bytes now, it was '+op.s+')'}}
+    if(op.o==='md'){B=await fs.ent(op.r2,op.d2,op.b);return B?(B.kind==='directory'?{s:'do'}:{s:'no',why:'“'+op.b+'” is a file now'}):{s:'done'}}
+    if(op.o==='rd'){B=await fs.ent(op.r,op.p.split('/').slice(0,-1).join('/'),op.p.split('/').pop());return B?{s:'done'}:{s:'do'}}
+    if(op.o==='mvd'){A=await fs.ent(op.r,op.d,op.a);B=await fs.ent(op.r2,op.d2,op.b);
+      if(!B)return A?{s:'done'}:{s:'no',why:'the folder “'+op.b+'” is not in “'+op.d2+'” any more'};
+      if(B.kind!=='directory')return{s:'no',why:'“'+op.b+'” is a file now'};
+      var st=await treeStat(B);if(st.n!==op.n||st.s!==op.s)return{s:'no',why:'the folder “'+op.b+'” changed since ('+st.n+' files now, it had '+op.n+')'};
+      if(!A)return{s:'do'};
+      if(A.kind==='directory'&&await treesEqual(A,B))return{s:'do'};
+      return{s:'no',why:'a different folder called “'+op.a+'” is in the old place'}}
+    if(op.o==='cpd'){B=await fs.ent(op.r2,op.d2,op.b);if(!B)return{s:'done'};if(B.kind!=='directory')return{s:'no',why:'“'+op.b+'” is a file now'};
+      var s2=await treeStat(B);return s2.n===op.n&&s2.s===op.s?{s:'do'}:{s:'no',why:'the folder “'+op.b+'” changed since ('+s2.n+' files now, it had '+op.n+')'}}
+    return{s:'no',why:'a line of this journal is not understood by this version'}
+  }
+  async function doIt(fs,op){
+    var A,B,d,dd;
+    if(op.o==='rn'){B=await fs.ent(op.r,op.d,op.b);A=await fs.ent(op.r,op.d,op.a);
+      try{await B.move(op.a)}catch(e){d=await fs.dir(op.r,op.d);var f=await B.getFile(),w=await(await d.getFileHandle(op.a,{create:true})).createWritable();await f.stream().pipeTo(w);await d.removeEntry(op.b)}return}
+    if(op.o==='mv'){B=await fs.ent(op.r2,op.d2,op.b);A=await fs.ent(op.r,op.d,op.a);dd=await fs.dir(op.r2,op.d2);
+      if(!A){d=await fs.dir(op.r,op.d,true);if(!d)throw new Error('the folder “'+op.d+'” could not be made');
+        var f2=await B.getFile(),fh=await d.getFileHandle(op.a,{create:true}),w2=await fh.createWritable();await f2.stream().pipeTo(w2);
+        if(!await sameFile(B,fh)){try{await d.removeEntry(op.a)}catch(e){}throw new Error('the copy of “'+op.a+'” did not match, so nothing was removed')}}
+      await dd.removeEntry(op.b);return}
+    if(op.o==='cp'){dd=await fs.dir(op.r2,op.d2);if(op.f){var fw=await(await dd.getFileHandle(op.b)).createWritable();await fw.close()}else await dd.removeEntry(op.b);return}
+    if(op.o==='md'){dd=await fs.dir(op.r2,op.d2);B=await dd.getDirectoryHandle(op.b);if(!await isEmpty(B))throw new Error('the folder “'+op.b+'” still has files in it, so it was left');await dd.removeEntry(op.b);fs.reset();return}
+    if(op.o==='rd'){await fs.dir(op.r,op.p,true);fs.reset();for(var si=0,sb=op.sub||[];si<sb.length;si++)await fs.dir(op.r,op.p+'/'+sb[si],true);return}
+    if(op.o==='mvd'){B=await fs.ent(op.r2,op.d2,op.b);A=await fs.ent(op.r,op.d,op.a);dd=await fs.dir(op.r2,op.d2);
+      if(!A){d=await fs.dir(op.r,op.d,true);if(!d)throw new Error('the folder “'+op.d+'” could not be made');var nd=await d.getDirectoryHandle(op.a,{create:true});
+        try{await copyTree(B,nd)}catch(e){try{await d.removeEntry(op.a,{recursive:true})}catch(x){}throw new Error('“'+op.a+'”: '+e.message+'. The half-made copy was removed and nothing was taken away')}
+        if(!await treesEqual(B,nd)){try{await d.removeEntry(op.a,{recursive:true})}catch(x){}throw new Error('the copy of “'+op.a+'” did not match, so nothing was removed')}}
+      await dd.removeEntry(op.b,{recursive:true});fs.reset();return}
+    if(op.o==='cpd'){dd=await fs.dir(op.r2,op.d2);await dd.removeEntry(op.b,{recursive:true});fs.reset();return}
+    throw new Error('not understood');
+  }
+  function describe(op){
+    function P(d,n){return(d?d:'')+n}
+    if(op.o==='rn')return P(op.d,op.b)+'  →  '+op.a;
+    if(op.o==='mv'||op.o==='mvd')return P(op.d2,op.b)+'  →  '+P(op.d,op.a);
+    if(op.o==='cp'||op.o==='cpd'||op.o==='md')return P(op.d2,op.b);
+    if(op.o==='rd')return op.p;return'';
+  }
+  async function plan(roots,ops,tick){
+    var fs=Fs(roots),res={fs:fs,items:[],do:0,done:0,no:0,by:{}};
+    for(var i=ops.length-1,c=0;i>=0;i--,c++){
+      if(tick&&c%10===0)await tick(c,ops.length);
+      var r;try{r=await look(fs,ops[i])}catch(e){r={s:'no',why:'it could not be checked ('+(e.message||e)+')'}}
+      res.items.push({op:ops[i],s:r.s,why:r.why||''});res[r.s]++;
+      if(r.s==='do')res.by[KIND[ops[i].o]]=(res.by[KIND[ops[i].o]]||0)+1;
+    }
+    return res;
+  }
+  async function perform(pl,tick,stopped){
+    var out={did:0,left:[],failed:[]};var todo=pl.items.filter(function(x){return x.s==='do'});
+    for(var i=0;i<todo.length;i++){
+      if(stopped&&stopped()){out.stopped=true;break}
+      if(tick&&i%5===0)await tick(i,todo.length);
+      try{await doIt(pl.fs,todo[i].op);out.did++}catch(e){out.failed.push({op:todo[i].op,why:e.message||String(e)})}
+    }
+    pl.items.forEach(function(x){if(x.s==='no')out.left.push({op:x.op,why:x.why})});
+    return out;
+  }
+  async function writeMark(run,out,plan){
+    var n=run.marks+1;run.marks=n;
+    var left=out.left.length+out.failed.length+(out.stopped?(plan.do-out.did-out.failed.length):0);
+    var m={t:Date.now(),did:out.did,left:left,stopped:!!out.stopped,items:out.left.concat(out.failed).slice(0,50).map(function(x){return{n:describe(x.op),why:x.why}})};
+    try{await putText(run.dir,'undo-'+String(n).padStart(3,'0')+'.json',JSON.stringify(m,null,1))}catch(e){}
+    return m;
+  }
+  /* the folders the run worked in: remembered handles, or the person picks them again */
+  async function rootsFor(run){
+    var rec=await kvGet('run:'+run.id),roots={},missing=[],head=run.head;
+    for(var k in head.roots){
+      var h=rec&&rec.roots&&rec.roots[k],ok=false;
+      if(h){try{var p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'});ok=p==='granted'}catch(e){ok=false}}
+      if(ok)roots[k]=h;else missing.push({k:k,name:head.roots[k].name});
+    }
+    return{roots:roots,missing:missing};
+  }
+
+  /* ---- the panel part: the list of runs, and undoing one ---- */
+  var view={mode:'list'};
+  function whenText(t){var d=new Date(t),today=new Date(),y=new Date();y.setDate(y.getDate()-1);var hm=pad2(d.getHours())+':'+pad2(d.getMinutes());
+    if(d.toDateString()===today.toDateString())return'today '+hm;if(d.toDateString()===y.toDateString())return'yesterday '+hm;return d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+hm}
+  function stText(r){
+    if(r.undone&&r.undone.left===0)return'undone';
+    if(r.undone)return'partly undone ('+r.undone.left+' left)';
+    if(!r.end)return'did not finish (stopped or closed)';
+    return r.end.st==='stopped'?'stopped part way':'finished'}
+  async function drawList(box){
+    box.textContent='';
+    var h=el('div','sub','Undo a run'),msg=el('p','st','Reading the journals…');box.append(h,msg);
+    var runs;try{runs=await listRuns()}catch(e){msg.textContent='The journals could not be read: '+(e.message||e);return}
+    if(!box.isConnected)return;
+    if(!runs.length){msg.textContent='No runs are saved yet. Each time a tool changes your files, it saves a journal here so you can undo it.'}
+    else{msg.remove();runs.forEach(function(r){
+      var row=el('div','run'),a=el('div','rt'),b=el('div','rs'),rn=[];
+      a.append(el('b',null,r.tool),' '+whenText(r.t));
+      for(var k in r.head.roots)rn.push(r.head.roots[k].name);
+      b.textContent=(r.n!=null?r.n+' change'+(r.n===1?'':'s'):'changes not counted')+' · '+stText(r)+' · '+rn.join(', ');
+      row.append(a,b);
+      var fully=r.undone&&r.undone.left===0;
+      if(!fully){var u=el('button',r.latest?'pri':null,'Undo…');u.type='button';
+        if(!r.latest){u.disabled=true;u.title='Undo the newer run of this tool first'}
+        u.onclick=function(){view={mode:'undo',run:r};drawUndo(box)};row.append(u)}
+      box.append(row)})}
+    var row2=el('div','row');var c=el('button',null,'Clear old journals (keep the last '+KEEP+' of each tool)');c.type='button';
+    c.onclick=async function(){c.disabled=true;var n=await clearOld();c.textContent=n?n+' old journal'+(n===1?'':'s')+' cleared':'Nothing old to clear';setTimeout(function(){if(box.isConnected&&view.mode==='list')drawList(box)},900)};
+    row2.append(c);box.append(row2);
+  }
+  async function drawUndo(box){
+    var run=view.run,stop=false,token=view.token=(view.token||0)+1;
+    box.textContent='';
+    box.append(el('div','sub','Undo: '+run.tool+', '+whenText(run.t)));
+    var info=el('p','st','Opening the folders…'),list=el('div','ul'),row=el('div','row');box.append(info,list,row);
+    function back(){view={mode:'list'};drawList(box)}
+    function btn(txt,cls,fn){var b=el('button',cls,txt);b.type='button';b.onclick=fn;row.append(b);return b}
+    function items(arr,n){list.textContent='';arr.slice(0,n||15).forEach(function(x){list.append(el('div','li',x))});if(arr.length>(n||15))list.append(el('div','li','…and '+(arr.length-(n||15))+' more'))}
+    var R;try{R=await rootsFor(run)}catch(e){info.textContent='The folders could not be opened: '+(e.message||e);btn('Back',null,back);return}
+    if(R.missing.length){
+      info.textContent='This browser does not hold the folder'+(R.missing.length===1?'':'s')+' this run worked in any more. Choose '+(R.missing.length===1?'it':'them')+' again so the undo knows where to look.';
+      R.missing.forEach(function(m){btn('Choose “'+m.name+'”…','pri',async function(){
+        try{var d=await window.showDirectoryPicker({id:'wt-undo-root',mode:'readwrite'});
+          if(d.name!==m.name&&!confirm('This folder is called “'+d.name+'”, but the run worked in “'+m.name+'”. Use it anyway?'))return;
+          var rec=(await kvGet('run:'+run.id))||{roots:{}};rec.roots[m.k]=d;await kvSet('run:'+run.id,rec);drawUndo(box)}catch(e){if(e&&e.name!=='AbortError')info.textContent='That folder could not be opened: '+(e.message||e)}})});
+      btn('Back',null,back);return}
+    info.textContent='Reading the journal…';
+    var ops;try{ops=await readOps(run)}catch(e){info.textContent='The journal could not be read: '+(e.message||e);btn('Back',null,back);return}
+    var pl;try{pl=await plan(R.roots,ops,async function(i,n){if(view.token===token&&box.isConnected)info.textContent='Checking what is on the disk now: '+i+' of '+n+'…';await new Promise(function(r){setTimeout(r,0)})})}catch(e){info.textContent='The check stopped: '+(e.message||e);btn('Back',null,back);return}
+    if(view.token!==token||!box.isConnected)return;
+    var parts=[];for(var k in pl.by)parts.push(pl.by[k]+' '+k);
+    var sum=pl.do?pl.do+' change'+(pl.do===1?'':'s')+' will be undone'+(parts.length?' ('+parts.join(', ')+')':'')+'.':'Nothing needs to be undone.';
+    if(pl.done)sum+=' '+pl.done+' '+(pl.done===1?'is':'are')+' already back as before.';
+    if(pl.no)sum+=' '+pl.no+' cannot be undone, because '+(pl.no===1?'it has':'they have')+' changed since. '+(pl.no===1?'It is':'They are')+' left alone.';
+    info.textContent=sum;
+    var no=pl.items.filter(function(x){return x.s==='no'}).map(function(x){return describe(x.op)+': '+x.why});items(no);
+    if(pl.do)btn('Undo now','pri',async function(){
+      row.textContent='';var sb=btn('Stop',null,function(){stop=true;sb.disabled=true});list.textContent='';
+      var out;try{out=await perform(pl,async function(i,n){info.textContent='Undoing '+(i+1)+' of '+n+'…';await new Promise(function(r){setTimeout(r,0)})},function(){return stop})}catch(e){info.textContent='The undo stopped: '+(e.message||e);row.textContent='';btn('Back',null,back);return}
+      var m=await writeMark(run,out,pl);
+      var s2=out.did+' change'+(out.did===1?'':'s')+' undone.';
+      if(out.stopped)s2+=' You stopped it; run Undo again to carry on.';
+      if(out.failed.length)s2+=' '+out.failed.length+' could not be undone.';
+      if(pl.no)s2+=' '+pl.no+' left alone because '+(pl.no===1?'it':'they')+' changed since.';
+      info.textContent=s2;items(out.failed.map(function(x){return describe(x.op)+': '+x.why}).concat(no),20);
+      row.textContent='';btn('Back to the list','pri',back);notify()});
+    btn('Back',null,back);
+  }
+  L.drawRuns=function(box){if(view.mode==='undo')drawUndo(box);else drawList(box)};
+  L.resetView=function(){view={mode:'list'}};
+  L.api={
+    status:function(){return{state:L.state,name:L.name}},
+    begin:begin,
+    openPanel:function(){L.resetView();show()},
+    onchange:function(f){watchers.push(f)}
+  };
   L.writeSettings=writeSettings;
   L.init=async function(){var h=await kvGet('logdir');if(h){L.dir=h;await check(false);await readSettings()}paint()};
   L.dirHandle=function(){return L.state==='ok'?L.dir:null};
