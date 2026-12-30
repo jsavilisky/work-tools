@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-30 - Round 36: Work Tools 1.3 (undo journal, the rest of the tools)
+
+* **Work Tools 1.3:** the undo journal now also covers **Duplicate Finder** (both ways: moving the extra copies aside, and copying into a third folder), **Date Folder Creator**, and the three OTDR tabs that change files: **Sort by ID, Join PDFs by cable and Rename**. Each has the same tick, **Keep an undo journal** (ticked to begin with), and the Undo folder panel undoes them the same way as the first five.
+* **Versions inside:** File Toolkit **2.15** (Work Tools' own copy), Date Folder Creator **2.8** (new copy in `worktools/date-folder-creator/`) and OTDR Trace Tools **2.15** (new copy in `worktools/otdr-trace-tools/`). The 2.12, 2.7 and 2.14 programs that the other pages use are not touched.
+* **New in the journal:** a file removed because an identical copy was already there (Duplicate Finder, Sort by ID) is put back from that copy, and only while the copy is still the same size. A joined PDF that **replaces an older joined PDF** cannot be put back (the older file is gone); the undo says so and leaves it alone, and the PDFs it was made from were never changed. A joined PDF that is new is removed on undo.
+* The journal now writes one change at a time even when a tool works on several files at once (Duplicate Finder reads four at a time).
+* **EXFO Tools 1.12, Folder Tools 1.9, File Tools 1.12 and Bid Tools 1.0 / 1.1 are byte for byte as they were**, and so are the stand-alone programs.
+* Not yet: Join PDFs by cable also putting a copy in the original folder, and fold-away sections in every tool (next round).
+* Tests: `worktools/tests/t_undo.py` now has 25 scenarios (Duplicate Finder both ways, a removed duplicate put back, Date Folder Creator with a folder that has your file in it, Sort by ID move and copy, Join PDFs by cable including the replaced PDF, Rename); the original File Toolkit, OTDR Trace Tools and Date Folder Creator tests run against the new copies (copies of the OTDR and Date Folder Creator tests live next to them).
+
 ## 2026-12-30 - Round 35: Work Tools 1.2 (undo journal, first five tools)
 
 * **Work Tools 1.2:** the **Undo folder** button now does something. The tools that come from File Toolkit are **2.14** (Work Tools' own copy): **Bulk Renamer, Organizer, Gather Files, Split into Batches and Copy and Compare** have a tick, **Keep an undo journal** (ticked to begin with), and write down every rename, move, copy, folder made and empty folder removed in the undo folder *before* they do it (one small file at a time, so a long run never rewrites what it has written). If the journal cannot be written the run stops before changing the next file. With no undo folder chosen they work as before and say the change cannot be undone; if the folder needs the browser's OK again they ask first.

@@ -1,4 +1,4 @@
-# File Toolkit 2.14 (Work Tools' own copy)
+# File Toolkit 2.15 (Work Tools' own copy)
 
 A copy of [`file-toolkit/`](../../file-toolkit/README.md) (2.12) that **only Work Tools uses**. EXFO Tools, Folder Tools, File Tools and the stand-alone File Toolkit are built from `file-toolkit/` and are not touched by anything here. Built with `python3 worktools/file-toolkit/build.py` into `dist/FileToolkit_v2.14.html` (no Launcher, no thumb-drive folder). The zip library is read from `file-toolkit/src/vendor/`. At version 2.12 this build is byte for byte the same as `file-toolkit/dist/FileToolkit_v2.12.html` (checked when it was made).
 
@@ -18,7 +18,9 @@ Tick **Carry on an earlier run (skip what is already in a batch folder)** (it st
 
 Tests (made-up folders only): `python3 worktools/file-toolkit/tests/t_carryon.py`. `tests/t_batches.py` and `tests/t_round3.py` are copies of the File Toolkit tests that run the earlier behaviour with the tick off; the other File Toolkit tests (`file-toolkit/tests/t_toolkit.py`, `t_round2.py` ... `t_refresh.py`) are run against this build by giving them its path.
 
-## Undo journal (Bulk Renamer, Organizer, Gather Files, Split into Batches, Copy and Compare)
+## Undo journal (Bulk Renamer, Organizer, Gather Files, Split into Batches, Copy and Compare, Duplicate Finder)
+
+*Duplicate Finder (2.15): both ways have the tick. Moving the extra copies aside is written down file by file; a file removed because an identical copy was already in the Duplicates folder is put back from that copy on undo (while the copy is the same size). Comparing two folders and copying into a third changes only the third folder, and only that is written down.*
 
 Only inside Work Tools. Under the buttons of these five tabs is a tick, **Keep an undo journal** (ticked to begin with). Before the tab changes a file or folder it writes the change down in the **undo folder** (the button at the top of the page), in a folder named after the tool, in a folder for the run (`2026-12-30 09-41-12`), as small files `p0001.jsonl`, `p0002.jsonl` and so on. The log file of the run is saved beside them as `log.txt`.
 

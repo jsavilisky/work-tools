@@ -146,17 +146,17 @@ const move=async()=>{if(!S.sets.length)return log(el,'Click “Find duplicates�
   const t=S.opts.tf,jobs=[],SL=SK.list();for(const s of S.sets){s.ok=null;for(const x of s.files.slice(1))if(!/^(Moved|Copied)/.test(x.res||''))jobs.push({x,s})}
   if(!jobs.length)return log(el,'Nothing left to move. Click “Find duplicates” again to check.','ok');const bytes=jobs.reduce((a,j)=>a+j.x.size,0);
   if(!confirm(`Move ${pl(jobs.length,'extra copy','extra copies')} (${fmt(bytes)}) into the folder “${t}” inside “${el.fd.name}”?\n\n• In each set the KEEP copy stays where it is.\n• Each file keeps its folder path inside “${t}”, so it is easy to put back.\n• Nothing is deleted. A file is skipped if it changed after the comparison.`+(SK.mode()=='put'?`\n• A skipped file is moved into “${SK.folder()}”, with a log of why.`:'')))return log(el,'Cancelled. Nothing was changed.');
-  el.real=1;
+  if(!await jstart(el))return;el.real=1;
   const keepOK=s=>s.ok||(s.ok=(async()=>{try{const k=s.files[0],f=await k.h.getFile();return f.size===k.size&&f.lastModified===k.t}catch{return false}})());
-  const dirs=new Map(),dirFor=p=>{let r=dirs.get(p);if(!r){r=(async()=>{let d=await el.fd.getDirectoryHandle(t,{create:true});for(const s of p.split('/').filter(Boolean))d=await d.getDirectoryHandle(s,{create:true});return d})();dirs.set(p,r)}return r};
+  const dirs=new Map(),dirFor=p=>{let r=dirs.get(p);if(!r){r=(async()=>{let d=await jdir(el,'A','',el.fd,t),pp=t+'/';for(const s of p.split('/').filter(Boolean)){d=await jdir(el,'A',pp,d,s);pp+=s+'/'}return d})();dirs.set(p,r)}return r};
   let n=0,moved=0,there=0,changed=0,keepBad=0,fail=0,mb=0;log(el,`Moving ${pl(jobs.length,'file')}…`);phase(el);
   await D.pool(jobs,4,async({x,s})=>{const was=x.p+x.n;
     try{if(!await keepOK(s)){keepBad++;x.res='Not moved: the KEEP copy changed or is missing';el.rec.push(`SKIPPED  ${was}  (the KEEP copy ${s.files[0].p}${s.files[0].n} changed or is missing)`);SL.add({n:x.n,p:x.p,d:x.d,h:x.h,why:`the KEEP copy (${s.files[0].p}${s.files[0].n}) changed or is missing, so this copy was not treated as a duplicate`});return}
       const f0=await x.h.getFile();if(f0.size!==x.size||f0.lastModified!==x.t){changed++;x.res='Not moved: the file changed after the comparison';el.rec.push(`SKIPPED  ${was}  (the file changed after the comparison; run Find again)`);SL.add({n:x.n,p:x.p,d:x.d,h:x.h,why:'the file changed after the comparison, so it was not moved as a duplicate'});return}
       const dir=await dirFor(x.p);let name=x.n,note='';const eh=await D.fileOf(dir,name);
-      if(eh){if(await D.sameFile(f0,await eh.getFile())){await x.d.removeEntry(x.n);there++;mb+=x.size;x.res=`Moved: an identical file was already in ${t}/${x.p}${name}, so only the original was removed`;el.rec.push(`MOVED    ${was}  →  ${t}/${x.p}${name}  (an identical file was already there, so only the original was removed)  [set ${s.n}, same as ${s.files[0].p}${s.files[0].n}]`);return}name=await D.uniqName(dir,x.n);note=`  (name already used, saved as ${name})`}
+      if(eh){if(await D.sameFile(f0,await eh.getFile())){await jop(el,{o:'rm',r:'A',d:x.p,a:x.n,r2:'A',d2:t+'/'+x.p,b:name,s:x.size});await x.d.removeEntry(x.n);there++;mb+=x.size;x.res=`Moved: an identical file was already in ${t}/${x.p}${name}, so only the original was removed`;el.rec.push(`MOVED    ${was}  →  ${t}/${x.p}${name}  (an identical file was already there, so only the original was removed)  [set ${s.n}, same as ${s.files[0].p}${s.files[0].n}]`);return}name=await D.uniqName(dir,x.n);note=`  (name already used, saved as ${name})`}
       else if(await D.exists(dir,name)){name=await D.uniqName(dir,x.n);note=`  (name already used, saved as ${name})`}
-      let tail='';
+      let tail='';await jop(el,{o:'mv',r:'A',d:x.p,a:x.n,r2:'A',d2:t+'/'+x.p,b:name,s:x.size});
       try{if(CFG.noMove||typeof x.h.move!=='function')throw 0;await x.h.move(dir,name)}
       catch{await D.copyChecked(x.h,dir,name);try{await x.d.removeEntry(x.n)}catch(e){tail='  – COPIED, but the original could not be removed: '+(e.message||e);fail++;log(el,was+tail,'bad')}}
       moved++;mb+=x.size;x.res=(tail?'Copied, original NOT removed: ':'Moved to ')+`${t}/${x.p}${name}`;el.rec.push(`${tail?'COPIED  ':'MOVED   '} ${was}  →  ${t}/${x.p}${name}${note}  [set ${s.n}, same as ${s.files[0].p}${s.files[0].n}]${tail}`)}
@@ -169,6 +169,7 @@ const move=async()=>{if(!S.sets.length)return log(el,'Click “Find duplicates�
   offer()};
 mk(el,`<div class="card"><b>Settings</b><div class="grid"><label class="one">Which copy stays where it is<select class="kp"><option value="clean">Cleanest name (no “(2)” or “Copy”), then shortest<option value="path">First by folder and name (A to Z)<option value="old">The oldest<option value="new">The newest</select></label><label class="one">Move the extra copies into this folder<input class="tf" value="Duplicates"></label><label>Only look at these file types (empty = every file)<input class="ex" placeholder="for example: trc, sor, pdf"></label><label class="ck"><input type="checkbox" class="ne" checked> Ignore empty (0 byte) files</label></div></div>`,
   `<button data-a="sc" class="pri one">Find duplicates</button><button data-a="mv" class="one">Move the extra copies</button><button data-a="c2" class="pri tw" hidden>Compare the folders</button><label class="sv cwl tw" hidden>Copy which files <select class="cw"></select></label><button data-a="k2" class="tw" hidden>Copy the files that are not in both</button>`,{sc:find,mv:move,c2:()=>cmp2(),k2:()=>cpy2()});
+jbox(el);
 q(el,'.cw').innerHTML=CMPF.WHICH.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');   /* starts on Both every time the tab opens; the choice is not remembered */
 const SK=skipBox(el,'dupes',{moves:()=>M!=='two'});
 el.onfolder=()=>{S=fresh();cache.clear();noPrev(el)};
@@ -200,7 +201,7 @@ q(el,'.pk').onclick=()=>M==='two'?pickN(1):pick(el);
 q(el,'.pk2').onclick=()=>pickN(2);q(el,'.pk3').onclick=()=>pickN(3);
 TT.drop.pick(q(el,'.pk2').closest('.card'),q(el,'.pk2'),'folder');TT.drop.pick(q(el,'.pk3').closest('.card'),q(el,'.pk3'),'folder');
 /* the two new buttons need only the folders of this task, so they have their own click handler */
-['c2','k2'].forEach(k=>{const b=q(el,`[data-a=${k}]`);b.onclick=async()=>{if(!D2[0]||!D2[1])return log(el,'Choose folder 1 and folder 2 first.','bad');el.rec=[];el.real=0;el.act=b.textContent;await guarded(el,()=>(k==='c2'?cmp2:cpy2)());if(el.real)endLog(el)}});
+['c2','k2'].forEach(k=>{const b=q(el,`[data-a=${k}]`);b.onclick=async()=>{if(!D2[0]||!D2[1])return log(el,'Choose folder 1 and folder 2 first.','bad');el.rec=[];el.real=0;el.jdone=0;el.jr=null;el.act=b.textContent;await guarded(el,()=>(k==='c2'?cmp2:cpy2)());await jend(el);if(el.real)endLog(el)}});
 function showMode(){el.querySelectorAll('.one').forEach(c=>c.hidden=M==='two');el.querySelectorAll('.tw').forEach(c=>c.hidden=M!=='two');titleOf().textContent=M==='two'?'Folder 1':'Folder';SK.refresh();paths()}
 function setMode(m){if(m===M)return;if(M==='one')ONE.fd=el.fd;M=m;el.fd=m==='two'?D2[0]:ONE.fd;el.f2=m==='two'?D2[1]:null;noPrev(el);showMode();if(m==='two')offer2();else{q(el,'.res2').innerHTML='';offer()};lsSet(KEY2,{...lsGet(KEY2,{}),mode:m})}
 q(el,'.dmode').onchange=()=>{const v=q(el,'.dmode').value;if(el.run){q(el,'.dmode').value=M;return log(el,'Wait until the job has finished (or click Stop) before you change the task.','bad')}setMode(v)};
@@ -249,10 +250,10 @@ async function cpy2(){const R=R2;if(!R)return log(el,'Click “Compare the folde
   if(!list.length)return log(el,!T.found?(w==='both'?'Nothing to copy: every file is in both folders.':`Nothing to copy: no file is only in folder ${w}.`+(R.only[other].length?` The ${pl(R.only[other].length,'file')} only in folder ${other+1} ${R.only[other].length===1?'is':'are'} not copied because of your choice in “Copy which files”.`:'')):'Nothing left to copy. Click “Compare the folders” again to check.','ok');
   const bytes=list.reduce((t,x)=>t+x.size,0);
   if(!confirm(`Copy ${pl(list.length,'file')} (${fmt(bytes)}) into the folder “${c.name}”?\n\n• ${CMPF.whichNote(w,[a.name,b.name])}\n• Each file keeps its folder path inside “${c.name}”. If a name is already used there by a file with different contents, (2), (3)… is added.\n• The originals stay where they are and nothing is deleted. Each copy is checked byte for byte.`+(SK.mode()=='put'?`\n• A skipped file is copied into “${SK.folder()}” inside “${c.name}”, with a log of why.`:'')))return log(el,'Cancelled. Nothing was copied.');
-  el.real=1;el.rec.push(`Folder for the copies: ${c.name}`,`Copy which files: ${CMPF.whichText(w)}`);
+  if(!await jstart(el,{C:c}))return;el.real=1;el.rec.push(`Folder for the copies: ${c.name}`,`Copy which files: ${CMPF.whichText(w)}`);
   const left=CMPF.markLeft(R,w);log(el,`Copy which files: ${CMPF.whichText(w)}.`);
   const SL=SK.list();SL2=SL;let r;
-  try{r=await CMPF.copy(DE,list,c,{destName:c.name},ui)}finally{SL2=null}
+  try{r=await CMPF.copy(DE,list,c,{destName:c.name,j:el.jr?{op:op=>jop(el,op),dir:(pp,d,n)=>jdir(el,'C',pp,d,n)}:null},ui)}finally{SL2=null}
   await skipEnd(el,SK,SL,{root:c,moves:false});
   log(el,`${pl(r.copied,'file')} copied into “${c.name}” (${fmt(r.bytes)})${r.there?`; ${r.there} not copied because an identical file was already there`:''}${r.renamed?`; ${r.renamed} got a number added because the name was already used`:''}.${r.changed?` ${r.changed} skipped because they changed.`:''}${r.fail?` ${r.fail} had problems (see the log).`:''}${left?` ${pl(left,'file')} that are only in folder ${w==='1'?2:1} ${left===1?'was':'were'} left alone, as you chose.`:''}`,r.fail?'bad':'ok');
   if(el.stop){log(el,'Stopped. What was already copied stays copied. Click “Compare the folders” again to see what is left.','bad');el.rec.push('STOPPED by the user')}
