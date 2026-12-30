@@ -28,12 +28,17 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jsavilisky.github.io/work-tools/"
-PAGE_VERSION = "1.9"
+PAGE_VERSION = "1.10"
 
 # web: the versioned program file (a pattern, newest version wins).  fixed: the permanent address it is copied to.
 # zip: the download.
 # extra: optional second download, as (label, pattern).
 TOOLS = [
+    dict(name="Work Tools",
+         web="hubs/programs/Work_Tools_v*.html",
+         fixed="open/work-tools/",
+         zip="downloads/single/Work_Tools_v*.zip",
+         desc="Every tool in one page, with the list of tools down the left side: the EXFO, folder and file tools below. Open a heading or type in the Find box, and arrange the tools in your own order with the padlock. EXFO Tools, Folder Tools and File Tools stay below as they were."),
     dict(name="EXFO Tools",
          web="hubs/programs/EXFO_Tools_v*.html",
          fixed="open/exfo-tools/",

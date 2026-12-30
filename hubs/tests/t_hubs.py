@@ -89,6 +89,7 @@ with sync_playwright() as p:
     b = launch(p)
     for how in ('file', 'http'):
         for hub, H in MAN.items():
+            if 'tops' in H: continue   # Work Tools has its own layout and its own tests (worktools/tests/t_worktools.py)
             tag = '[%s %s] ' % (H['title'], how)
             ctx = b.new_context(accept_downloads=True, viewport={'width': 1366, 'height': 800})
             pg = ctx.new_page(); errs = []

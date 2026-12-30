@@ -172,7 +172,7 @@ def main():
         raise SystemExit("No programs found in " + CABLE_MOBILE)
     write_zip(os.path.join(OUT, "Cable-Scan-Log-Mobile_v%s.zip" % version), mobile)
 
-    # one download for each program on the tools page: the four combined pages (EXFO, Folder, File and Bid Tools), Test Times by Fiber Count, the Cable Scan Log.
+    # one download for each program on the tools page: the five combined pages (Work, EXFO, Folder, File and Bid Tools), Test Times by Fiber Count, the Cable Scan Log.
     # Test Time Averages is in the Office tools set and keeps its own download; the five office programs that File Tools holds do not.
     office_own = [p for p in html_files(OFFICE) if os.path.basename(p).startswith("Test_Time_Averages_")]
     for p in html_files(HUBS) + office_own + html_files(TIMES) + html_files(CABLE) + html_files(CABLE_MOBILE):
