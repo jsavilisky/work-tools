@@ -116,13 +116,13 @@ with sync_playwright() as p:
         check(sorted(frames_now) == sorted(H['parts'].keys()), tag + 'ten programs, each loaded once (File Toolkit and List Compare are shared by two headings)', frames_now)
         check(pg.evaluate('(()=>{const t=document.querySelector("iframe[data-part=ft]").contentDocument;return !!t.querySelector("#hub-hide")})()'), tag + 'the program\'s own title bar and tab row are hidden')
 
-        # ---- Split into Batches is the one with "Carry on an earlier run" (File Toolkit 2.14 in Work Tools only)
+        # ---- Split into Batches is the one with "Carry on an earlier run" (File Toolkit 2.15 in Work Tools only)
         pg.click('#list button.tb[data-id=split]'); inner_on(pg, [t for t in TOOLS if t['id'] == 'split'][0])
         has_tick = inner(pg, 'ft').evaluate("()=>{const l=[...document.querySelectorAll('section:not([hidden]) label')].find(l=>l.textContent.trim().startsWith('Carry on an earlier run'));return !!l&&l.querySelector('input').checked}")
         check(has_tick, tag + 'Split into Batches has the tick "Carry on an earlier run", ticked')
         jb = inner(pg, 'ft').evaluate("()=>{const r=document.querySelector('section:not([hidden]) .jrow');return r?{on:r.querySelector('.jr').checked,txt:r.querySelector('.jrs').textContent,btn:r.querySelector('.jrb').textContent}:null}")
         check(jb and jb['on'] and 'No undo folder is chosen yet' in jb['txt'] and jb['btn'] == 'Choose undo folder…', tag + 'the tool reaches the page\'s undo journal: tick “Keep an undo journal” ticked, no folder chosen yet', jb)
-        check(inner(pg, 'ft').evaluate("()=>document.title") .startswith('File Toolkit v2.14'), tag + 'the File Toolkit inside is 2.14', inner(pg, 'ft').evaluate("()=>document.title"))
+        check(inner(pg, 'ft').evaluate("()=>document.title") .startswith('File Toolkit v2.15'), tag + 'the File Toolkit inside is 2.15', inner(pg, 'ft').evaluate("()=>document.title"))
 
         # ---- work in a tool is still there after looking at another tool
         pg.click('#list button.tb[data-id=lists]'); inner_on(pg, [t for t in TOOLS if t['id'] == 'lists'][0])

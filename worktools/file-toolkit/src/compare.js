@@ -80,7 +80,7 @@ async function copy(D,list,dest,o,ui){
   const keyOf=(x,k)=>(x.p+numbered(D,x.n,k)).toLowerCase(),taken=new Set();
   const jobs=list.slice().sort((a,b)=>coll(path(a),path(b))||a.side-b.side);
   for(const x of jobs){let k=1;while(taken.has(keyOf(x,k)))k++;taken.add(keyOf(x,k));x.k=k}
-  const dirs=new Map(),dirFor=p=>{let r=dirs.get(p);if(!r){r=(async()=>{let d=dest;for(const s of p.split('/').filter(Boolean))d=await d.getDirectoryHandle(s,{create:true});return d})();dirs.set(p,r)}return r};
+  const dirs=new Map(),dirFor=p=>{let r=dirs.get(p);if(!r){r=(async()=>{let d=dest,pp='';for(const s of p.split('/').filter(Boolean)){d=o.j?await o.j.dir(pp,d,s):await d.getDirectoryHandle(s,{create:true});pp+=s+'/'}return d})();dirs.set(p,r)}return r};
   const dn=o.destName,side=x=>`folder ${x.side}`;
   let n=0,copied=0,there=0,renamed=0,changed=0,fail=0,bytes=0;
   ui.log(`Copying ${pl(jobs.length,'file')}…`);ui.phase();
@@ -94,6 +94,7 @@ async function copy(D,list,dest,o,ui){
         k++;while(taken.has(keyOf(x,k)))k++;taken.add(keyOf(x,k))}                    /* taken by something else: the next number */
       const to=`${dn}/${x.p}${name}`;
       if(already){there++;x.res=`Not copied: an identical file is already in ${to}`;ui.rec(`ALREADY  ${was}  →  ${to}  (an identical file was already there)`);return}
+      if(o.j)await o.j.op({o:'cp',r2:'C',d2:x.p,b:name,s:x.size});
       await D.copyChecked(x.h,dir,name);
       copied++;bytes+=x.size;const clash=name!==x.n;if(clash)renamed++;
       x.res=`Copied to ${to}`+(clash?' (the name was already used, so a number was added)':'');ui.rec(`COPIED   ${was}  →  ${to}${clash?'  (name already used, saved as '+name+')':''}`)}

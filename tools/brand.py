@@ -26,6 +26,7 @@ SOURCES = [
     ('worktools/file-toolkit/src/toolkit.src.html', 'teal', 'css js logo icon'),
     ('file-toolkit/src/launcher.src.html', 'teal', 'css logo icon'),
     ('otdr-trace-tools/src/otdr.src.html', 'teal', 'css js logo icon'),
+    ('worktools/otdr-trace-tools/src/otdr.src.html', 'teal', 'css js logo icon'),
     ('test-times/src/times.src.html', 'teal', 'css js logo icon'),
     ('bid-calculator/src/bid.src.html', 'teal', 'css js logo icon'),
     ('trace-pdf/src/app.src.html', 'teal', 'css js logo icon'),
@@ -41,6 +42,7 @@ SOURCES = [
 # hand-edited programs: the newest version of each (the glob picks the highest vX.Y)
 HAND = [
     ('folder-tools/programs/Date_Folder_Creator_v*.html', 'teal', 'css js logo icon'),
+    ('worktools/date-folder-creator/Date_Folder_Creator_v*.html', 'teal', 'css js logo icon'),
     ('exfo-tools/programs/EXFO_Exchange_Job_Builder_v*.html', 'exfo', 'css js logo icon'),
     ('cable-scan-log/programs/Cable_Scan_Log_v*.html', 'csl', 'css js logo icon'),
     ('cable-scan-log/programs/mobile/Cable_Scan_Log_Mobile_v*.html', 'csl', 'css js logo'),
@@ -50,6 +52,7 @@ BUILT = [
     ('file-toolkit/dist/FileToolkit_v*.html', 'teal', 'css js logo icon'),
     ('worktools/file-toolkit/dist/FileToolkit_v*.html', 'teal', 'css js logo icon'),
     ('otdr-trace-tools/OTDR_Trace_Tools_v*.html', 'teal', 'css js logo icon'),
+    ('worktools/otdr-trace-tools/OTDR_Trace_Tools_v*.html', 'teal', 'css js logo icon'),
     ('test-times/Test_Times_by_Fiber_Count_v*.html', 'teal', 'css js logo icon'),
     ('bid-calculator/Job_Bid_Calculator_v*.html', 'teal', 'css js logo icon'),
     ('trace-pdf/Trace_to_PDF_v*.html', 'teal', 'css js logo icon'),

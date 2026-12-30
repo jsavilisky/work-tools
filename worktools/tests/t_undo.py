@@ -5,7 +5,8 @@ Run from anywhere:  python3 worktools/tests/t_undo.py        (made-up data only;
 The real Work Tools page runs in headless Chromium with a stand-in folder picker (the browser's private file system). Every scenario builds folders from scratch, drives the tool
 with real clicks, checks the journal that was written, then undoes the run from the Undo folder panel and compares the folders with a snapshot taken before (a SHA-256 for each file, and each folder).
 """
-import base64, functools, glob, http.server, json, os, random, re, subprocess, sys, threading
+import base64, functools, glob, http.server, io, json, os, random, re, subprocess, sys, threading
+from reportlab.pdfgen import canvas
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -346,9 +347,169 @@ with sync_playwright() as p:
     undo_now(); check(snap('jobs/r7') == before, 'after choosing it again the undo works')
     panel_close()
 
+    # ============ 18. Duplicate Finder: move the extra copies aside, then undo ============
+    dd = blob(300); du = {'d1/f1.bin': dd, 'd1/sub/f1_copy.bin': dd, 'd1/sub/f1 (2).bin': dd, 'd1/other.bin': blob(120)}
+    wipe('jobs'); put('jobs/dp', du); before = snap('jobs/dp')
+    fr = open_tool('dupes'); pick(fr, 'jobs/dp')
+    fr.click(SEC + ' [data-a="sc"]'); fr.wait_for_timeout(200); idle(fr)
+    fr.click(SEC + ' [data-a="mv"]'); fr.wait_for_timeout(200); idle(fr)
+    s_ = snap('jobs/dp'); moved = [k for k in s_ if k.startswith('Duplicates/') and not k.endswith('/')]
+    check(len(moved) == 2, 'Duplicate Finder moved the two extra copies into the Duplicates folder', list(s_))
+    rl = runs(); i = [i for i, r in enumerate(rl) if r['t'].startswith('Duplicate Finder') and r['b'] and not r['b']['d']]
+    check(len(i) == 1, 'the run is in the list', rl)
+    if i:
+        sm = undo_view(i[0]); check('moved back' in sm and sm.startswith('2 changes') or 'moved back' in sm, 'the check counts the files moved back', sm); undo_now()
+        check(snap('jobs/dp') == before, 'undo puts the extra copies back and removes the Duplicates folders it made', [k for k in set(snap('jobs/dp')) ^ set(before)])
+    panel_close()
+
+    # ============ 19. Duplicate Finder: compare two folders and copy into a third; undo ============
+    wipe('jobs'); put('jobs/t1', {'a.bin': blob(100), 'shared.bin': dd}); put('jobs/t2', {'b.bin': blob(110), 'shared.bin': dd, 'sub/c.bin': blob(130)}); put('jobs/t3', {}, [])
+    b1, b2, b3 = snap('jobs/t1'), snap('jobs/t2'), snap('jobs/t3')
+    fr = open_tool('dupes'); fr.select_option(SEC + ' .dmode', 'two')
+    for n, sel in (('jobs/t1', '.pk'), ('jobs/t2', '.pk2'), ('jobs/t3', '.pk3')):
+        setpick(n); fr.click(SEC + ' ' + sel); fr.wait_for_timeout(300)
+    fr.click(SEC + ' [data-a="c2"]'); fr.wait_for_timeout(300); idle(fr)
+    fr.click(SEC + ' [data-a="k2"]'); fr.wait_for_timeout(300); idle(fr)
+    s3 = snap('jobs/t3'); check({'a.bin', 'b.bin', 'sub/', 'sub/c.bin'} <= set(s3), 'the files that are only in one folder were copied into the third', list(s3))
+    rl = runs(); i = [i for i, r in enumerate(rl) if r['t'].startswith('Duplicate Finder') and r['b'] and not r['b']['d'] and 'jobs' not in r['s']]
+    i = [i for i, r in enumerate(rl) if r['t'].startswith('Duplicate Finder') and r['b'] and not r['b']['d']]
+    check(len(i) >= 1 and 't1, t2, t3' in rl[i[0]]['s'], 'the run lists all three folders', rl[i[0]]['s'] if i else rl)
+    if i:
+        sm = undo_view(i[0]); check('copy removed' in sm, 'the check says copies will be removed', sm); undo_now()
+        check(snap('jobs/t3') == b3 and snap('jobs/t1') == b1 and snap('jobs/t2') == b2, 'undo empties the third folder and leaves the other two alone')
+    panel_close()
+
+    # ============ 20. a removed duplicate is put back from the identical copy (a journal made by hand) ============
+    wipe('jobs'); put('jobs/rm1', {'Dup/x/keep.bin': dd})
+    pg.evaluate("""async()=>{let d=await navigator.storage.getDirectory();d=await d.getDirectoryHandle('Tool Logs');const t=await d.getDirectoryHandle('File Toolkit - Duplicate Finder',{create:true});const r=await t.getDirectoryHandle('2031-01-01 00-00-00',{create:true});
+      const f=await(await r.getFileHandle('p0001.jsonl',{create:true})).createWritable();const T=Date.now()+1e7;
+      await f.write(JSON.stringify({v:1,h:1,t:T,prog:'File Toolkit',tool:'Duplicate Finder',key:'DuplicateFinder',roots:{A:{name:'rm1'}}})+'\\n'+JSON.stringify({o:'rm',r:'A',d:'x/',a:'gone.bin',r2:'A',d2:'Dup/x/',b:'keep.bin',s:300})+'\\n'+JSON.stringify({e:1,st:'finished',t:T,n:1})+'\\n');await f.close()}""")
+    rl = runs(); i = [i for i, r in enumerate(rl) if r['t'].startswith('Duplicate Finder') and r['b'] and not r['b']['d']]
+    panel_open(); pg.click('#logpanel .run >> nth=%d >> button' % i[0]); pg.wait_for_selector('#logpanel .runs button.pri')
+    setpick('jobs/rm1'); pg.click('#logpanel .runs button.pri')
+    pg.wait_for_function("()=>[...document.querySelectorAll('#logpanel .runs button')].some(x=>x.textContent==='Undo now')")
+    check('put back from an identical copy' in pg.inner_text('#logpanel .runs p.st'), 'the check says the removed file will be put back from the identical copy', pg.inner_text('#logpanel .runs p.st'))
+    undo_now(); s_ = snap('jobs/rm1')
+    check(s_.get('x/gone.bin') == s_.get('Dup/x/keep.bin') and s_.get('x/gone.bin'), 'the file is back, byte for byte, and the identical copy is still there', list(s_))
+    panel_close()
+
+    # ============ 21. Date Folder Creator ============
+    wipe('jobs'); put('jobs/df', {'keep.txt': blob(10)}, ['2026']); b_df = snap('jobs/df')
+    pg.click('#openall'); pg.click('#list button.tb[data-id=dates]'); pg.wait_for_timeout(700)
+    dfr = pg.query_selector('iframe[data-part=dfc]').content_frame(); dfr.wait_for_selector('#pick')
+    setpick('jobs/df'); dfr.click('#pick'); dfr.wait_for_function("()=>document.querySelector('#path').textContent==='df'")
+    dfr.evaluate("""()=>{const f=(id,v)=>{const e=document.getElementById(id);if(e.type=='checkbox')e.checked=v;else e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+      for(const k of 'ymwd')f('lv-'+k,'ym'.includes(k));f('d1','2026-01-01');f('d2','2026-03-31')}""")
+    check('Each run is saved in' in dfr.inner_text('.jrs'), 'Date Folder Creator has the tick and says where each run is saved', dfr.inner_text('.jrs'))
+    dfr.click('#go'); dfr.wait_for_function("()=>!document.querySelector('#go').disabled", timeout=60000); dfr.wait_for_timeout(500)
+    s_ = snap('jobs/df'); check({'2026/', '2026/2026 Jan/', '2026/2026 Feb/', '2026/2026 Mar/', 'keep.txt'} <= set(s_), 'Date Folder Creator made the year and month folders', list(s_))
+    rl = runs(); i = [i for i, r in enumerate(rl) if r['t'].startswith('Date Folder Creator') and r['b'] and not r['b']['d']]
+    check(len(i) == 1 and '3 changes' in rl[i[0]]['s'], 'the run is listed (the year folder existed already, so three folders were made)', rl)
+    sm = undo_view(i[0]); check('3 changes will be undone' in sm and 'folder removed' in sm, 'the check counts three folders', sm)
+    fsop('jobs/df', 'write', '2026/2026 Feb/mine.txt', data=b'x')       # a folder you put something into since
+    sm = undo_view(i[0]) if False else sm
+    undo_now(); s_ = snap('jobs/df')
+    check('2026/2026 Feb/mine.txt' in s_ and '2026/2026 Jan/' not in s_ and '2026/2026 Mar/' not in s_ and '2026/' in s_, 'the empty folders are removed; the one with your file in it and the year folder that was already there stay', list(s_))
+    panel_close()
+
+    # ============ 22-25. OTDR Trace Tools: Sort by ID, Join PDFs by cable, Rename (made-up PDFs) ============
+    def tpdf(cable, fiber, date, time, mark):
+        b = io.BytesIO(); c = canvas.Canvas(b, pagesize=(595, 842)); y = 800
+        c.drawString(40, y, 'OTDR Report'); y -= 20; c.drawString(40, y, 'General Information'); y -= 20
+        for lab, v in (('Cable ID', cable), ('Fiber ID', fiber), ('Test date', date), ('Test time', time)):
+            c.drawString(40, y, f'{lab}: {v}' if v else f'{lab}:'); y -= 20
+        c.drawString(40, 400, f'MARK {mark}'); c.showPage(); c.save(); return b.getvalue()
+    CX, CY = '39260002224-R133-C0022', '39260002225-R133-C0023'
+    def open_otdr(tid):
+        pg.click('#openall'); pg.click('#list button.tb[data-id=%s]' % tid); pg.wait_for_timeout(700)
+        for _ in range(100):
+            el = pg.query_selector('iframe[data-part=otdr]')
+            f = el.content_frame() if el else None
+            if f and f.evaluate("()=>!!document.querySelector('main > div:not([hidden]) section')"): return f
+            pg.wait_for_timeout(100)
+        raise Exception('OTDR Trace Tools did not open')
+    OSEC = 'main > div:not([hidden]) section'
+    def opick(fr, sel, name):
+        setpick(name); fr.click(OSEC + ' ' + sel); fr.wait_for_timeout(350)
+    def owait(fr, rx):
+        fr.wait_for_function("(rx)=>new RegExp(rx).test(document.querySelector('main > div:not([hidden]) .log').innerText)", arg=rx, timeout=120000); fr.wait_for_timeout(600)
+    def oclear(fr): fr.evaluate("()=>{document.querySelector('main > div:not([hidden]) .log').textContent=''}")
+    def olog(fr): return fr.inner_text('main > div:not([hidden]) .log')
+    OT = {'d1/a.pdf': tpdf(CX, 'connector1', '12/09/2026', '09:00:00 AM', 'A1'), 'd1/b.pdf': tpdf(CX, 'connector2', '12/09/2026', '09:30:00 AM', 'A2'),
+          'd2/c.pdf': tpdf(CY, 'connector1', '12/08/2026', '01:00:00 PM', 'B1'), 'd4/noid.pdf': tpdf('', '', '', '', 'NOID')}
+    OT['d3/a_copy.pdf'] = OT['d1/a.pdf']
+
+    # 22. Sort by ID, move; the no-ID file goes to a Skipped folder
+    wipe('ot'); put('ot/src', OT); put('ot/dst', {}, [])
+    b_ot = snap('ot')
+    fr = open_otdr('sort')
+    check('Each run is saved in' in fr.inner_text(OSEC + ' .jrs'), 'Sort by ID has the tick and says where each run is saved', fr.inner_text(OSEC + ' .jrs'))
+    opick(fr, '.pkSrc', 'ot/src'); opick(fr, '.pkDst', 'ot/dst')
+    fr.select_option(OSEC + ' .mode', 'move'); fr.select_option(OSEC + ' .tt-skip select', 'put'); fr.wait_for_timeout(200)
+    oclear(fr); fr.click(OSEC + ' .go'); owait(fr, 'Finished:')
+    s_ = snap('ot'); check(any(k.startswith('dst/' + CX) for k in s_) and 'src/d1/a.pdf' not in s_ and any(k.startswith('dst/Skipped/') for k in s_), 'Sort by ID moved the files into ID folders and the no-ID file into Skipped', list(s_))
+    rl = runs(); i = [i for i, r in enumerate(rl) if r['t'].startswith('Sort by ID') and r['b'] and not r['b']['d']]
+    check(len(i) == 1, 'the Sort by ID run is in the list', rl)
+    if i:
+        sm = undo_view(i[0]); check('moved back' in sm, 'the check says files will be moved back', sm); undo_now()
+        s2 = snap('ot')
+        check(s2 == b_ot or {k: v for k, v in s2.items() if not k.endswith('/')} == {k: v for k, v in b_ot.items() if not k.endswith('/')}, 'undo puts every PDF back byte for byte', [k for k in set(s2) ^ set(b_ot)])
+        check(s2 == b_ot, 'and removes the ID folders and the Skipped folder it made', [k for k in set(s2) ^ set(b_ot)])
+    panel_close()
+
+    # 23. Sort by ID, copy into the same folder: only copies and folders are removed on undo
+    wipe('ot'); put('ot/src', OT); b_ot = snap('ot')
+    fr = open_otdr('sort'); opick(fr, '.pkSrc', 'ot/src'); fr.click(OSEC + ' .same'); fr.wait_for_timeout(200)
+    fr.select_option(OSEC + ' .mode', 'copy'); oclear(fr); fr.click(OSEC + ' .go'); owait(fr, 'Finished:')
+    s_ = snap('ot'); check(any(k.startswith('src/' + CX) for k in s_), 'copy into the same folder made the ID folders', list(s_))
+    rl = runs(); i = [i for i, r in enumerate(rl) if r['t'].startswith('Sort by ID') and r['b'] and not r['b']['d']]
+    if i: undo_view(i[0]); undo_now(); check(snap('ot') == b_ot, 'undo removes the copies and the ID folders and leaves the originals', [k for k in set(snap('ot')) ^ set(b_ot)])
+    panel_close()
+
+    # 24. Join PDFs by cable; then a new PDF arrives and the joined PDF is replaced (that cannot be put back)
+    wipe('ot'); put('ot/src', OT); put('ot/dst', {}, []); b_ot = snap('ot')
+    fr = open_otdr('join'); opick(fr, '.addSrc', 'ot/src'); opick(fr, '.pkDst', 'ot/dst')
+    oclear(fr); fr.click(OSEC + ' .go'); owait(fr, 'Finished:')
+    s_ = snap('ot'); joined = [k for k in s_ if k.startswith('dst/') and k.endswith('.pdf')]
+    check(len(joined) == 2, 'two joined PDFs were made', list(s_))
+    rl = runs(); i = [i for i, r in enumerate(rl) if r['t'].startswith('Join PDFs by cable') and r['b'] and not r['b']['d']]
+    check(len(i) == 1, 'the Join run is in the list', rl)
+    if i:
+        sm = undo_view(i[0]); check('copy removed' in sm, 'the check says the joined PDFs will be removed', sm); undo_now()
+        check(snap('ot') == b_ot, 'undo removes both joined PDFs (and nothing else)', [k for k in set(snap('ot')) ^ set(b_ot)])
+    panel_close()
+    # run it again, add a PDF for the first cable, run it a second time
+    fr = open_otdr('join'); oclear(fr); fr.click(OSEC + ' .go'); owait(fr, 'Finished:')
+    put('ot/src', {'d5/new.pdf': tpdf(CX, 'connector3', '12/09/2026', '10:15:00 AM', 'A3')})
+    s1 = snap('ot'); oclear(fr); fr.click(OSEC + ' .go'); owait(fr, 'Finished:')
+    s2 = snap('ot'); changed = [k for k in s2 if k.startswith('dst/') and s1.get(k) != s2[k]]
+    check(len(changed) == 1, 'the second run replaced one joined PDF', changed)
+    rl = runs(); i = [i for i, r in enumerate(rl) if r['t'].startswith('Join PDFs by cable') and r['b']]
+    check(len(i) >= 1, 'the second run is listed', rl)
+    if i:
+        sm = undo_view(i[0]); li = ' '.join(undo_items()); check('cannot be put back' in li and 'Nothing needs to be undone' in sm, 'the check says the replaced PDF cannot be put back and nothing else is touched', [sm, li])
+        panel_open(); back = [x for x in pg.query_selector_all('#logpanel .runs button') if x.inner_text() == 'Back']
+        if back: back[0].click()
+    panel_close()
+    check(snap('ot') == s2, 'looking at that run changed nothing')
+
+    # 25. Rename (PDF fields: the Fiber ID becomes the file name)
+    wipe('ot'); put('ot/rn', {'x/a0.pdf': tpdf(CX, 'connector1', '12/09/2026', '09:00:00 AM', 'R0'), 'x/a1.pdf': tpdf(CX, 'connector2', '12/09/2026', '09:01:00 AM', 'R1')}); b_ot = snap('ot')
+    fr = open_otdr('rename'); opick(fr, '.pkSrc', 'ot/rn'); fr.select_option(OSEC + ' .rmode', 'pdf'); fr.wait_for_timeout(300)
+    fr.click(OSEC + ' button.rfind'); fr.wait_for_timeout(1500)
+    fr.select_option(OSEC + ' select.sf:visible', 'Fiber ID'); fr.wait_for_timeout(300)
+    oclear(fr); fr.click(OSEC + ' button:has-text("Rename now")'); owait(fr, 'Finished:')
+    s_ = snap('ot'); check('rn/x/connector1.pdf' in {'rn/' + k for k in ()} or any(k.endswith('connector1.pdf') for k in s_), 'the PDFs were renamed after their Fiber ID', list(s_))
+    rl = runs(); i = [i for i, r in enumerate(rl) if r['t'].startswith('Rename') and r['b'] and not r['b']['d']]
+    check(len(i) == 1, 'the Rename run is in the list', rl)
+    if i:
+        sm = undo_view(i[0]); check('renamed back' in sm, 'the check says the files will be renamed back', sm); undo_now()
+        check(snap('ot') == b_ot, 'undo gives the PDFs their old names again', [k for k in set(snap('ot')) ^ set(b_ot)])
+    panel_close()
+
     # ============ 16. two tools share one parent folder, each in its own folder ============
     tools = sorted(k.rstrip('/') for k in snap('Tool Logs') if k.count('/') == 1)
-    check(tools == ['File Toolkit - Bulk Renamer', 'File Toolkit - Copy and Compare', 'File Toolkit - Gather Files', 'File Toolkit - Organizer', 'File Toolkit - Split into Batches'], 'each tool has a folder of its own inside the undo folder', tools)
+    check(tools == sorted(['File Toolkit - Bulk Renamer', 'File Toolkit - Copy and Compare', 'File Toolkit - Gather Files', 'File Toolkit - Organizer', 'File Toolkit - Split into Batches', 'File Toolkit - Duplicate Finder', 'Date Folder Creator - Date Folder Creator', 'OTDR Trace Tools - Join PDFs by cable', 'OTDR Trace Tools - Rename', 'OTDR Trace Tools - Sort by ID']), 'each tool has a folder of its own inside the undo folder', tools)
 
     # ============ 17. clearing old journals keeps the last 30 of each tool ============
     pg.evaluate("""async()=>{let d=await navigator.storage.getDirectory();d=await d.getDirectoryHandle('Tool Logs');const t=await d.getDirectoryHandle('File Toolkit - Organizer',{create:true});

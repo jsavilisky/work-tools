@@ -1,4 +1,10 @@
-# Changelog (File Toolkit 2.14, Work Tools' own copy)
+# Changelog (File Toolkit 2.15, Work Tools' own copy)
+
+## 2.15 - 2026-12-30
+
+* **Undo journal** on **Duplicate Finder**, in both ways: moving the extra copies aside (each file moved is written down first; a file removed because an identical copy was already in the Duplicates folder is written down as such, and undo puts it back from that copy while the copy is still the same size) and comparing two folders and copying into a third (only the third folder is changed: copies and the folders made for them are written down). Same tick, **Keep an undo journal**.
+* The journal writes one change at a time even when a tab works on several files at once, and folders made at the same moment by two files are written down once.
+* The undo folder is told about every folder the run changes (the third folder in the two-folder way).
 
 ## 2.14 - 2026-12-30
 

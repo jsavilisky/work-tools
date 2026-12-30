@@ -91,12 +91,12 @@
     "sha": "c8ab45fc7f9278fe"
    },
    "dfc": {
-    "file": "Date_Folder_Creator_v2.7.html",
-    "sha": "1c563d33b26a058c"
+    "file": "Date_Folder_Creator_v2.8.html",
+    "sha": "5a5620a656d26377"
    },
    "ft": {
-    "file": "FileToolkit_v2.14.html",
-    "sha": "6ffc094ac2e38752"
+    "file": "FileToolkit_v2.15.html",
+    "sha": "9248a952c285094b"
    },
    "job": {
     "file": "EXFO_Exchange_Job_Builder_v1.6.html",
@@ -111,8 +111,8 @@
     "sha": "0d6beed6bded3fb9"
    },
    "otdr": {
-    "file": "OTDR_Trace_Tools_v2.14.html",
-    "sha": "37547559411de537"
+    "file": "OTDR_Trace_Tools_v2.15.html",
+    "sha": "e253417ca0d9eca4"
    },
    "pdf": {
     "file": "PDF_Merge_and_Split_v1.7.html",
@@ -127,9 +127,9 @@
     "sha": "13c44bdb39ac3fbd"
    }
   },
-  "shell": "2c20c9a403c05770",
+  "shell": "1a9f36ec922b8c44",
   "tabs": "d4971e344be76442",
   "tops": "005570682e87c272",
-  "version": "1.2"
+  "version": "1.3"
  }
 }

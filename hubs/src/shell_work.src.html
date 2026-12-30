@@ -969,15 +969,21 @@ var LOG=(function(){
       try{if(!R.dir)await open();await putText(R.dir,'p'+String(R.part+1).padStart(4,'0')+'.jsonl',lines.join('\n')+'\n');R.part++;R.last=Date.now()}
       catch(e){R.buf=lines.concat(R.buf);R.broken=new Error('The undo journal could not be written ('+(e.message||e)+'). Nothing more was changed.');if(R.onFail)try{R.onFail(R.broken)}catch(x){}throw R.broken}
     }
-    R.add=async function(op){
-      if(R.broken)throw R.broken;
-      R.buf.push(JSON.stringify(op));R.n++;R.pend++;
-      if(R.n===1||R.pend>=FLUSH_N||Date.now()-R.last>=FLUSH_MS)await flush();
+    var chain=Promise.resolve();
+    R.add=function(op){
+      /* one at a time, in the order they come, even when a tool works on several files at once */
+      var p=chain.then(async function(){
+        if(R.broken)throw R.broken;
+        R.buf.push(JSON.stringify(op));R.n++;R.pend++;
+        if(R.n===1||R.pend>=FLUSH_N||Date.now()-R.last>=FLUSH_MS)await flush();
+      });
+      chain=p.catch(function(){});return p;
     };
     R.end=async function(status,sum){
       if(R.ended)return;R.ended=true;
       if(!R.part&&R.dir){try{await R.tf.removeEntry(R.name,{recursive:true});await kvDel('run:'+R.id)}catch(e){}notify();return}
       if(!R.n)return;
+      await chain;
       if(!R.broken){R.buf.push(JSON.stringify({e:1,st:status,t:Date.now(),n:R.n,sum:sum||''}));try{await flush()}catch(e){}}
       notify();
     };
@@ -1048,7 +1054,7 @@ var LOG=(function(){
       if(x[k].kind==='file'){if(!await sameFile(x[k],o))return false}else if(!await treesEqual(x[k],o))return false}
     return true}
   async function isEmpty(d){for await(var e of d.keys())return false;return true}
-  var KIND={rn:'renamed back',mv:'moved back',mvd:'moved back',cp:'copy removed',cpd:'copy removed',md:'folder removed',rd:'folder put back'};
+  var KIND={rn:'renamed back',mv:'moved back',mvd:'moved back',rm:'put back from an identical copy',ow:'replaced an older file, cannot be put back',cp:'copy removed',cpd:'copy removed',md:'folder removed',rd:'folder put back'};
   /* what is true on the disk now for one line of the journal: {s:'do'|'done'|'no', why} */
   async function look(fs,op){
     var A,B,i;
@@ -1063,7 +1069,12 @@ var LOG=(function(){
       if(!A)return{s:'do'};
       if(A.kind==='file'&&await sameFile(A,B))return{s:'do'};
       return{s:'no',why:'a different file called “'+op.a+'” is in the old place'}}
+    if(op.o==='rm'){A=await fs.ent(op.r,op.d,op.a);if(A)return{s:'done'};B=await fs.ent(op.r2,op.d2,op.b);
+      if(!B||B.kind!=='file')return{s:'no',why:'“'+op.a+'” was removed because an identical copy was already in “'+op.d2+'”, and that copy is not there any more'};
+      i=await sizeOf(B);return i===op.s?{s:'do'}:{s:'no',why:'the identical copy “'+op.b+'” changed since (it is '+i+' bytes now, it was '+op.s+'), so “'+op.a+'” cannot be put back from it'}}
+    if(op.o==='ow'){B=await fs.ent(op.r2,op.d2,op.b);return B?{s:'no',why:'“'+op.b+'” replaced an older file of the same name, and that older file cannot be put back (the files it was made from were not changed)'}:{s:'done'}}
     if(op.o==='cp'){B=await fs.ent(op.r2,op.d2,op.b);if(!B)return{s:'done'};if(B.kind!=='file')return{s:'no',why:'“'+op.b+'” is a folder now'};
+      if(op.s<0)return{s:'no',why:'“'+op.b+'” was being written when the run stopped, so its size was never written down; delete it by hand if you do not want it'};
       i=await sizeOf(B);return i===op.s?{s:'do'}:{s:'no',why:'“'+op.b+'” changed since (it is '+i+' bytes now, it was '+op.s+')'}}
     if(op.o==='md'){B=await fs.ent(op.r2,op.d2,op.b);return B?(B.kind==='directory'?{s:'do'}:{s:'no',why:'“'+op.b+'” is a file now'}):{s:'done'}}
     if(op.o==='rd'){B=await fs.ent(op.r,op.p.split('/').slice(0,-1).join('/'),op.p.split('/').pop());return B?{s:'done'}:{s:'do'}}
@@ -1087,8 +1098,11 @@ var LOG=(function(){
         var f2=await B.getFile(),fh=await d.getFileHandle(op.a,{create:true}),w2=await fh.createWritable();await f2.stream().pipeTo(w2);
         if(!await sameFile(B,fh)){try{await d.removeEntry(op.a)}catch(e){}throw new Error('the copy of “'+op.a+'” did not match, so nothing was removed')}}
       await dd.removeEntry(op.b);return}
+    if(op.o==='rm'){B=await fs.ent(op.r2,op.d2,op.b);d=await fs.dir(op.r,op.d,true);if(!d)throw new Error('the folder “'+op.d+'” could not be made');
+      var f3=await B.getFile(),fh3=await d.getFileHandle(op.a,{create:true}),w3=await fh3.createWritable();await f3.stream().pipeTo(w3);
+      if(!await sameFile(B,fh3)){try{await d.removeEntry(op.a)}catch(e){}throw new Error('the copy of “'+op.a+'” did not match, so it was removed again')}return}
     if(op.o==='cp'){dd=await fs.dir(op.r2,op.d2);if(op.f){var fw=await(await dd.getFileHandle(op.b)).createWritable();await fw.close()}else await dd.removeEntry(op.b);return}
-    if(op.o==='md'){dd=await fs.dir(op.r2,op.d2);B=await dd.getDirectoryHandle(op.b);if(!await isEmpty(B))throw new Error('the folder “'+op.b+'” still has files in it, so it was left');await dd.removeEntry(op.b);fs.reset();return}
+    if(op.o==='md'){dd=await fs.dir(op.r2,op.d2);try{B=await dd.getDirectoryHandle(op.b)}catch(e){return}if(!await isEmpty(B))throw new Error('the folder “'+op.b+'” still has files in it, so it was left');await dd.removeEntry(op.b);fs.reset();return}
     if(op.o==='rd'){await fs.dir(op.r,op.p,true);fs.reset();for(var si=0,sb=op.sub||[];si<sb.length;si++)await fs.dir(op.r,op.p+'/'+sb[si],true);return}
     if(op.o==='mvd'){B=await fs.ent(op.r2,op.d2,op.b);A=await fs.ent(op.r,op.d,op.a);dd=await fs.dir(op.r2,op.d2);
       if(!A){d=await fs.dir(op.r,op.d,true);if(!d)throw new Error('the folder “'+op.d+'” could not be made');var nd=await d.getDirectoryHandle(op.a,{create:true});
@@ -1102,6 +1116,8 @@ var LOG=(function(){
     function P(d,n){return(d?d:'')+n}
     if(op.o==='rn')return P(op.d,op.b)+'  →  '+op.a;
     if(op.o==='mv'||op.o==='mvd')return P(op.d2,op.b)+'  →  '+P(op.d,op.a);
+    if(op.o==='rm')return P(op.d,op.a)+'  ←  '+P(op.d2,op.b);
+    if(op.o==='ow')return P(op.d2,op.b);
     if(op.o==='cp'||op.o==='cpd'||op.o==='md')return P(op.d2,op.b);
     if(op.o==='rd')return op.p;return'';
   }
